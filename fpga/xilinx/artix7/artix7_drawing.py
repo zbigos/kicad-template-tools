@@ -14,7 +14,7 @@ GRID = 1.27
 PITCH = 7.62            # cap to cap
 WIDE = 11.43            # after a tantalum, which shows its part number
 ROW = 26 * PITCH        # longest row
-ROW_STEP = 17.78        # row to row on one rail
+ROW_STEP = 20.32        # row to row on one rail
 LEFT, TOP = 25.4, 35.56
 
 
@@ -52,7 +52,7 @@ def groups(d: "Supplies") -> list[Group]:
     y = 0.0
     for net, members in of_net.items():
         if out and out[-1].rail and net not in d.rails and net != "GND":
-            y += 5.08                       # its power symbol is close to the GND of the last row
+            y += 7.62                       # its power symbol is close to the GND of the last row
         g = Group(net, members, y, d.rails.get(net))
         out.append(g)
         y += max(len(g.rows) * ROW_STEP + 2.54, len(members) * 2.54 + 7.62)
@@ -108,8 +108,8 @@ def draw_group(s: Sheet, g: Group, x: float, y: float, ref: int) -> int:
             s.wire((bus, stops[-1]), (bus, stops[-1] + 2.54))
             s.rail("GND", bus, stops[-1] + 2.54)
         else:
-            s.wire((bus, y), (bus + 5.08, y))
-            s.rail(g.net, bus + 5.08, y)
+            s.wire((bus, y), (bus + 5.08, y), (bus + 5.08, y - 2.54))
+            s.rail(g.net, bus + 5.08, y - 2.54)
         return ref
     s.note(describe(g.rail), title_x(g, bus), y - 1.27, 1.27)
     for i, at in enumerate(rows):
@@ -134,11 +134,13 @@ def draw_row(s: Sheet, g: Group, row: int, bus: float, y: float, ref: int) -> in
             s.junction(x, ground)
         if x < xs[-1] or row == 0:
             s.junction(x, y)
-    s.rail("GND", xs[0], ground)
+    s.wire((xs[0], ground), (xs[0], ground + 2.54))
+    s.rail("GND", xs[0], ground + 2.54)
     if row == 0:
-        s.rail(g.net, xs[-1], y)
+        s.wire((xs[-1], y), (xs[-1], y - 2.54))
+        s.rail(g.net, xs[-1], y - 2.54)
     s.xs.append(xs[-1] + 7.62)
-    s.ys.append(ground + 5.08)
+    s.ys.append(ground + 7.62)
     return ref + len(caps)
 
 

@@ -7203,7 +7203,7 @@
 	(wire
 		(pts
 			(xy 146.05 78.74)
-			(xy 154.94 78.74)
+			(xy 157.48 78.74)
 		)
 		(stroke
 			(width 0)
@@ -7212,7 +7212,7 @@
 		(uuid "260a7658-a2bb-5818-b822-514ff001342f")
 	)
 	(junction
-		(at 154.94 78.74)
+		(at 157.48 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "03a7c96e-051c-5631-a3f9-56c8f9a90ecb")
@@ -7307,7 +7307,7 @@
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF2491X")
-		(at 154.94 85.09 270)
+		(at 157.48 85.09 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7317,7 +7317,7 @@
 		(dnp no)
 		(uuid "f371cfaf-66b0-57cb-9efb-fa8bfb79daa8")
 		(property "Reference" "R30"
-			(at 156.94 83.82 90)
+			(at 159.48 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7328,7 +7328,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF2491X"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7339,7 +7339,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7350,7 +7350,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7361,7 +7361,7 @@
 			)
 		)
 		(property "Description" "2.49kOhm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7372,7 +7372,7 @@
 			)
 		)
 		(property "Spec" "2.49k"
-			(at 156.94 86.36 90)
+			(at 159.48 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7383,7 +7383,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7394,7 +7394,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF2491X"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7405,7 +7405,7 @@
 			)
 		)
 		(property "Resistance" "2.49kOhm"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7416,7 +7416,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7427,7 +7427,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7438,7 +7438,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7449,7 +7449,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7460,7 +7460,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7471,7 +7471,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 154.94 85.09 0)
+			(at 157.48 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7498,8 +7498,8 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 78.74)
-			(xy 154.94 82.55)
+			(xy 157.48 78.74)
+			(xy 157.48 82.55)
 		)
 		(stroke
 			(width 0)
@@ -7509,8 +7509,8 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 87.63)
-			(xy 154.94 91.44)
+			(xy 157.48 87.63)
+			(xy 157.48 91.44)
 		)
 		(stroke
 			(width 0)
@@ -7521,7 +7521,7 @@
 	(wire
 		(pts
 			(xy 129.54 91.44)
-			(xy 154.94 91.44)
+			(xy 157.48 91.44)
 		)
 		(stroke
 			(width 0)
@@ -7540,14 +7540,14 @@
 		(uuid "3b1bda59-bfb4-5f06-8eba-dc73082478b5")
 	)
 	(junction
-		(at 154.94 91.44)
+		(at 157.48 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4a3f65c5-6f47-5b41-aa72-4fb66511edc2")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF1002X")
-		(at 154.94 97.79 270)
+		(at 157.48 97.79 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7557,7 +7557,7 @@
 		(dnp no)
 		(uuid "23ad91a6-aecd-5ba2-aad6-5c904a0cf8ca")
 		(property "Reference" "R31"
-			(at 156.94 96.52 90)
+			(at 159.48 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7568,7 +7568,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF1002X"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7579,7 +7579,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7590,7 +7590,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7601,7 +7601,7 @@
 			)
 		)
 		(property "Description" "10kOhm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7612,7 +7612,7 @@
 			)
 		)
 		(property "Spec" "10k"
-			(at 156.94 99.06 90)
+			(at 159.48 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7623,7 +7623,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7634,7 +7634,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF1002X"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7645,7 +7645,7 @@
 			)
 		)
 		(property "Resistance" "10kOhm"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7656,7 +7656,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7667,7 +7667,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7678,7 +7678,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7689,7 +7689,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7700,7 +7700,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7711,7 +7711,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 154.94 97.79 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7738,8 +7738,8 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 91.44)
-			(xy 154.94 95.25)
+			(xy 157.48 91.44)
+			(xy 157.48 95.25)
 		)
 		(stroke
 			(width 0)
@@ -7749,8 +7749,8 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 100.33)
-			(xy 154.94 104.14)
+			(xy 157.48 100.33)
+			(xy 157.48 104.14)
 		)
 		(stroke
 			(width 0)
@@ -7760,7 +7760,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 154.94 104.14 0)
+		(at 157.48 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7770,7 +7770,7 @@
 		(dnp no)
 		(uuid "ac963c81-2aee-534b-ac34-8f08e98300c5")
 		(property "Reference" "#PWR0175"
-			(at 154.94 104.14 0)
+			(at 157.48 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7781,7 +7781,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 154.94 108.74 0)
+			(at 157.48 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7791,7 +7791,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 104.14 0)
+			(at 157.48 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7802,7 +7802,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 104.14 0)
+			(at 157.48 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7813,7 +7813,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 104.14 0)
+			(at 157.48 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8045,9 +8045,20 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 144.78 96.52)
+			(xy 147.32 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a18d567-b79d-50b1-a0c8-cd9d2286d0aa")
+	)
 	(symbol
 		(lib_id "a7_board:+5V")
-		(at 144.78 96.52 270)
+		(at 147.32 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8055,9 +8066,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1a18d567-b79d-50b1-a0c8-cd9d2286d0aa")
+		(uuid "4479a4f0-7ffd-56f5-ba9d-96bf85c91409")
 		(property "Reference" "#PWR0176"
-			(at 144.78 96.52 0)
+			(at 147.32 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8068,7 +8079,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 150.86 96.52 90)
+			(at 153.4 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8078,7 +8089,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 144.78 96.52 0)
+			(at 147.32 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8089,7 +8100,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144.78 96.52 0)
+			(at 147.32 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8100,7 +8111,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 144.78 96.52 0)
+			(at 147.32 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8111,7 +8122,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "447fa564-a93d-5767-a90f-62490dd938d5")
+			(uuid "40abf5e3-7d4b-57e1-84b3-c5d547995190")
 		)
 		(instances
 			(project "max20408_buck"
@@ -8124,18 +8135,18 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 78.74)
-			(xy 166.37 78.74)
+			(xy 157.48 78.74)
+			(xy 168.91 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "40abf5e3-7d4b-57e1-84b3-c5d547995190")
+		(uuid "9b9ea345-b8dd-5b50-a412-d2cbd3bea8fb")
 	)
 	(symbol
 		(lib_id "Murata_GRM_1210:GRM32ER70J476KE20L")
-		(at 166.37 88.9 270)
+		(at 168.91 88.9 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8143,9 +8154,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9b9ea345-b8dd-5b50-a412-d2cbd3bea8fb")
+		(uuid "b514ae4c-8e0a-5b43-bbe2-fe9b24b8b6f1")
 		(property "Reference" "C156"
-			(at 168.47 88.5 90)
+			(at 171.01 88.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8156,7 +8167,7 @@
 			)
 		)
 		(property "Value" "GRM32ER70J476KE20L"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8167,7 +8178,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_1210_3225Metric_T2.5_X7R"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8178,7 +8189,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM32ER70J476KE20"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8189,7 +8200,7 @@
 			)
 		)
 		(property "Description" "47uF ±10% 6.3 V X7R 1210 Murata GRM MLCC (general purpose), 3.2x2.5x2.5 mm"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8200,7 +8211,7 @@
 			)
 		)
 		(property "Spec" "47uF 6.3V X7R"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8211,7 +8222,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8222,7 +8233,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER70J476KE20L"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8233,7 +8244,7 @@
 			)
 		)
 		(property "Capacitance" "47uF"
-			(at 168.47 90.1 90)
+			(at 171.01 90.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8244,7 +8255,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8255,7 +8266,7 @@
 			)
 		)
 		(property "Voltage" "6.3 V"
-			(at 168.47 91.15 90)
+			(at 171.01 91.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8266,7 +8277,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 168.47 92.2 90)
+			(at 171.01 92.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8277,7 +8288,7 @@
 			)
 		)
 		(property "Size" "1210 (3.2x2.5x2.5 mm)"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8288,7 +8299,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8299,7 +8310,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8310,7 +8321,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 166.37 88.9 0)
+			(at 168.91 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8321,10 +8332,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d90a11c-865d-50b3-ab52-4222088ee64b")
+			(uuid "5ef74e7e-478d-55bb-98c1-daa9d3d051bb")
 		)
 		(pin "2"
-			(uuid "2d008873-12ad-5926-afe3-d52563c71ad0")
+			(uuid "ac31da7a-35ef-57ea-bd5b-2278f6ebfe05")
 		)
 		(instances
 			(project "max20408_buck"
@@ -8337,19 +8348,8 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 78.74)
-			(xy 166.37 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac31da7a-35ef-57ea-bd5b-2278f6ebfe05")
-	)
-	(wire
-		(pts
-			(xy 166.37 91.44)
-			(xy 166.37 104.14)
+			(xy 168.91 78.74)
+			(xy 168.91 86.36)
 		)
 		(stroke
 			(width 0)
@@ -8357,9 +8357,20 @@
 		)
 		(uuid "af7597b2-84dc-56c4-8973-6292673591fc")
 	)
+	(wire
+		(pts
+			(xy 168.91 91.44)
+			(xy 168.91 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71df7fb2-7c1b-59f4-a14f-67a2be343d90")
+	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 166.37 104.14 0)
+		(at 168.91 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8367,9 +8378,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "71df7fb2-7c1b-59f4-a14f-67a2be343d90")
+		(uuid "bdfc24a0-93da-5ef0-a8e5-5a7a281f94d7")
 		(property "Reference" "#PWR0177"
-			(at 166.37 104.14 0)
+			(at 168.91 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8380,7 +8391,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 166.37 108.74 0)
+			(at 168.91 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8390,7 +8401,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 166.37 104.14 0)
+			(at 168.91 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8401,7 +8412,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 166.37 104.14 0)
+			(at 168.91 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8412,7 +8423,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 166.37 104.14 0)
+			(at 168.91 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8423,7 +8434,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "779af1cb-5a28-5223-907a-59b39a1c6c4b")
+			(uuid "ae336525-2fea-5905-a925-a06f894cf189")
 		)
 		(instances
 			(project "max20408_buck"
@@ -8435,25 +8446,25 @@
 		)
 	)
 	(junction
-		(at 166.37 78.74)
+		(at 168.91 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ae336525-2fea-5905-a925-a06f894cf189")
+		(uuid "e8ef8727-a914-5889-80c9-bc8a4092eb12")
 	)
 	(wire
 		(pts
-			(xy 166.37 78.74)
-			(xy 172.72 78.74)
+			(xy 168.91 78.74)
+			(xy 175.26 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e8ef8727-a914-5889-80c9-bc8a4092eb12")
+		(uuid "789963ee-4089-546a-9084-56f044d94f01")
 	)
 	(symbol
 		(lib_id "Murata_GRM_1210:GRM32ER70J476KE20L")
-		(at 172.72 83.82 270)
+		(at 175.26 83.82 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8461,9 +8472,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "789963ee-4089-546a-9084-56f044d94f01")
+		(uuid "d4ebd58d-37bd-5bbb-bf95-124a8be7cac9")
 		(property "Reference" "C157"
-			(at 174.82 83.42 90)
+			(at 177.36 83.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8474,7 +8485,7 @@
 			)
 		)
 		(property "Value" "GRM32ER70J476KE20L"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8485,7 +8496,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_1210_3225Metric_T2.5_X7R"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8496,7 +8507,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM32ER70J476KE20"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8507,7 +8518,7 @@
 			)
 		)
 		(property "Description" "47uF ±10% 6.3 V X7R 1210 Murata GRM MLCC (general purpose), 3.2x2.5x2.5 mm"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8518,7 +8529,7 @@
 			)
 		)
 		(property "Spec" "47uF 6.3V X7R"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8529,7 +8540,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8540,7 +8551,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER70J476KE20L"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8551,7 +8562,7 @@
 			)
 		)
 		(property "Capacitance" "47uF"
-			(at 174.82 85.02 90)
+			(at 177.36 85.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8562,7 +8573,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8573,7 +8584,7 @@
 			)
 		)
 		(property "Voltage" "6.3 V"
-			(at 174.82 86.07 90)
+			(at 177.36 86.07 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8584,7 +8595,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 174.82 87.12 90)
+			(at 177.36 87.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8595,7 +8606,7 @@
 			)
 		)
 		(property "Size" "1210 (3.2x2.5x2.5 mm)"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8606,7 +8617,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8617,7 +8628,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8628,7 +8639,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 172.72 83.82 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8639,10 +8650,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f16cbd14-197e-5c7e-82d9-98020577ad0a")
+			(uuid "f83a6f84-41d8-5afd-8e29-92e3489db41f")
 		)
 		(pin "2"
-			(uuid "337f9ad0-43f6-587a-bd42-621cef79392f")
+			(uuid "577e814d-45bc-52a5-bbba-372d18add89d")
 		)
 		(instances
 			(project "max20408_buck"
@@ -8655,19 +8666,8 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 78.74)
-			(xy 172.72 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "577e814d-45bc-52a5-bbba-372d18add89d")
-	)
-	(wire
-		(pts
-			(xy 172.72 86.36)
-			(xy 172.72 104.14)
+			(xy 175.26 78.74)
+			(xy 175.26 81.28)
 		)
 		(stroke
 			(width 0)
@@ -8675,9 +8675,20 @@
 		)
 		(uuid "281bde44-ec82-5312-bd8e-09c38e764fb6")
 	)
+	(wire
+		(pts
+			(xy 175.26 86.36)
+			(xy 175.26 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35073aba-085f-58b2-8bf4-d47fe94ee4b6")
+	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 172.72 104.14 0)
+		(at 175.26 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8685,9 +8696,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "35073aba-085f-58b2-8bf4-d47fe94ee4b6")
+		(uuid "46fdd710-7568-5f89-836a-6a55f854957a")
 		(property "Reference" "#PWR0178"
-			(at 172.72 104.14 0)
+			(at 175.26 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8698,7 +8709,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 172.72 108.74 0)
+			(at 175.26 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8708,7 +8719,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 172.72 104.14 0)
+			(at 175.26 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8719,7 +8730,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 104.14 0)
+			(at 175.26 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8730,7 +8741,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 172.72 104.14 0)
+			(at 175.26 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8741,7 +8752,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6601ee40-57eb-5058-9b92-0a4b45bd6ad8")
+			(uuid "97e505e6-0f53-5c4f-896a-76f2a5594ad6")
 		)
 		(instances
 			(project "max20408_buck"
@@ -8753,25 +8764,25 @@
 		)
 	)
 	(junction
-		(at 172.72 78.74)
+		(at 175.26 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "97e505e6-0f53-5c4f-896a-76f2a5594ad6")
+		(uuid "9dc4c3b1-b0e6-5fbe-9f2a-dfa95d2e3bca")
 	)
 	(wire
 		(pts
-			(xy 172.72 78.74)
-			(xy 179.07 78.74)
+			(xy 175.26 78.74)
+			(xy 181.61 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9dc4c3b1-b0e6-5fbe-9f2a-dfa95d2e3bca")
+		(uuid "3226ee7b-674a-546d-a0fb-7aa810ded8ff")
 	)
 	(symbol
 		(lib_id "Murata_GRM_1210:GRM32ER70J476KE20L")
-		(at 179.07 88.9 270)
+		(at 181.61 88.9 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8779,9 +8790,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3226ee7b-674a-546d-a0fb-7aa810ded8ff")
+		(uuid "7b146829-a803-5146-8849-a6de3ddb84c6")
 		(property "Reference" "C158"
-			(at 181.17 88.5 90)
+			(at 183.71 88.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8792,7 +8803,7 @@
 			)
 		)
 		(property "Value" "GRM32ER70J476KE20L"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8803,7 +8814,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_1210_3225Metric_T2.5_X7R"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8814,7 +8825,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM32ER70J476KE20"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8825,7 +8836,7 @@
 			)
 		)
 		(property "Description" "47uF ±10% 6.3 V X7R 1210 Murata GRM MLCC (general purpose), 3.2x2.5x2.5 mm"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8836,7 +8847,7 @@
 			)
 		)
 		(property "Spec" "47uF 6.3V X7R"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8847,7 +8858,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8858,7 +8869,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER70J476KE20L"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8869,7 +8880,7 @@
 			)
 		)
 		(property "Capacitance" "47uF"
-			(at 181.17 90.1 90)
+			(at 183.71 90.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8880,7 +8891,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8891,7 +8902,7 @@
 			)
 		)
 		(property "Voltage" "6.3 V"
-			(at 181.17 91.15 90)
+			(at 183.71 91.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8902,7 +8913,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 181.17 92.2 90)
+			(at 183.71 92.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8913,7 +8924,7 @@
 			)
 		)
 		(property "Size" "1210 (3.2x2.5x2.5 mm)"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8924,7 +8935,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8935,7 +8946,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8946,7 +8957,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 179.07 88.9 0)
+			(at 181.61 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8957,10 +8968,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed52e1c1-93ce-50ae-ae32-ada7bfb8d92b")
+			(uuid "166f254a-b3f8-5e01-b2bf-f306b0407d1d")
 		)
 		(pin "2"
-			(uuid "705b810c-07f8-5b9f-a66c-28e35dbbd984")
+			(uuid "5862a4ae-3ab3-5621-a109-60c7a557ee2e")
 		)
 		(instances
 			(project "max20408_buck"
@@ -8973,19 +8984,8 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 78.74)
-			(xy 179.07 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5862a4ae-3ab3-5621-a109-60c7a557ee2e")
-	)
-	(wire
-		(pts
-			(xy 179.07 91.44)
-			(xy 179.07 104.14)
+			(xy 181.61 78.74)
+			(xy 181.61 86.36)
 		)
 		(stroke
 			(width 0)
@@ -8993,9 +8993,20 @@
 		)
 		(uuid "62cb7547-fd5a-596b-9f77-0a8ca76d3163")
 	)
+	(wire
+		(pts
+			(xy 181.61 91.44)
+			(xy 181.61 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68a38d91-4032-58dd-9d98-bee15f648dee")
+	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 179.07 104.14 0)
+		(at 181.61 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9003,9 +9014,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "68a38d91-4032-58dd-9d98-bee15f648dee")
+		(uuid "dff835fb-c33b-5c56-97f7-cc0e5b641bdc")
 		(property "Reference" "#PWR0179"
-			(at 179.07 104.14 0)
+			(at 181.61 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9016,7 +9027,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 179.07 108.74 0)
+			(at 181.61 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9026,7 +9037,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 179.07 104.14 0)
+			(at 181.61 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9037,7 +9048,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 179.07 104.14 0)
+			(at 181.61 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9048,7 +9059,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 179.07 104.14 0)
+			(at 181.61 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9059,7 +9070,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a27e5835-7b27-5104-bd4e-fbb64e483bbb")
+			(uuid "4a7fe561-5f49-5f90-a028-19b51286135d")
 		)
 		(instances
 			(project "max20408_buck"
@@ -9071,25 +9082,25 @@
 		)
 	)
 	(junction
-		(at 179.07 78.74)
+		(at 181.61 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4a7fe561-5f49-5f90-a028-19b51286135d")
+		(uuid "a0ba1d9a-9701-57c4-a13b-8112a698f649")
 	)
 	(wire
 		(pts
-			(xy 179.07 78.74)
-			(xy 185.42 78.74)
+			(xy 181.61 78.74)
+			(xy 187.96 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a0ba1d9a-9701-57c4-a13b-8112a698f649")
+		(uuid "bd1ef708-dafc-5bd3-948d-d6daaaf6a17d")
 	)
 	(symbol
 		(lib_id "Murata_GRM_1210:GRM32ER70J476KE20L")
-		(at 185.42 83.82 270)
+		(at 187.96 83.82 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9097,9 +9108,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bd1ef708-dafc-5bd3-948d-d6daaaf6a17d")
+		(uuid "4b967489-a211-59ad-80d9-a8136d14ebf9")
 		(property "Reference" "C159"
-			(at 187.52 83.42 90)
+			(at 190.06 83.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9110,7 +9121,7 @@
 			)
 		)
 		(property "Value" "GRM32ER70J476KE20L"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9121,7 +9132,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_1210_3225Metric_T2.5_X7R"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9132,7 +9143,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM32ER70J476KE20"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9143,7 +9154,7 @@
 			)
 		)
 		(property "Description" "47uF ±10% 6.3 V X7R 1210 Murata GRM MLCC (general purpose), 3.2x2.5x2.5 mm"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9154,7 +9165,7 @@
 			)
 		)
 		(property "Spec" "47uF 6.3V X7R"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9165,7 +9176,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9176,7 +9187,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER70J476KE20L"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9187,7 +9198,7 @@
 			)
 		)
 		(property "Capacitance" "47uF"
-			(at 187.52 85.02 90)
+			(at 190.06 85.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9198,7 +9209,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9209,7 +9220,7 @@
 			)
 		)
 		(property "Voltage" "6.3 V"
-			(at 187.52 86.07 90)
+			(at 190.06 86.07 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9220,7 +9231,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 187.52 87.12 90)
+			(at 190.06 87.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9231,7 +9242,7 @@
 			)
 		)
 		(property "Size" "1210 (3.2x2.5x2.5 mm)"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9242,7 +9253,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9253,7 +9264,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9264,7 +9275,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 185.42 83.82 0)
+			(at 187.96 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9275,10 +9286,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fcf645a0-5c7f-5a5c-b6d9-906860dfe5aa")
+			(uuid "1ec74099-9572-5507-ab5f-f65b5fe59664")
 		)
 		(pin "2"
-			(uuid "296d9e42-1448-5ba6-be3c-db83aa52b151")
+			(uuid "b8bf8484-030e-58f8-822e-ccd9e05ea879")
 		)
 		(instances
 			(project "max20408_buck"
@@ -9291,19 +9302,8 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 78.74)
-			(xy 185.42 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b8bf8484-030e-58f8-822e-ccd9e05ea879")
-	)
-	(wire
-		(pts
-			(xy 185.42 86.36)
-			(xy 185.42 104.14)
+			(xy 187.96 78.74)
+			(xy 187.96 81.28)
 		)
 		(stroke
 			(width 0)
@@ -9311,9 +9311,20 @@
 		)
 		(uuid "c5945e09-8d76-5ba6-9782-dc2755ba9d7d")
 	)
+	(wire
+		(pts
+			(xy 187.96 86.36)
+			(xy 187.96 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a94b90c5-84a2-5aee-af3f-cb99cb4b3a2a")
+	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 185.42 104.14 0)
+		(at 187.96 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9321,9 +9332,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a94b90c5-84a2-5aee-af3f-cb99cb4b3a2a")
+		(uuid "11aa77aa-2b1a-5b83-b9ef-b0fe82c3b3aa")
 		(property "Reference" "#PWR0180"
-			(at 185.42 104.14 0)
+			(at 187.96 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9334,7 +9345,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 185.42 108.74 0)
+			(at 187.96 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9344,7 +9355,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 185.42 104.14 0)
+			(at 187.96 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9355,7 +9366,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 104.14 0)
+			(at 187.96 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9366,7 +9377,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 104.14 0)
+			(at 187.96 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9377,7 +9388,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "12e2512c-9880-5dae-8300-a20648649e99")
+			(uuid "81225354-3d6f-57dd-80ce-844b2e9d95f1")
 		)
 		(instances
 			(project "max20408_buck"
@@ -9389,25 +9400,25 @@
 		)
 	)
 	(junction
-		(at 185.42 78.74)
+		(at 187.96 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "81225354-3d6f-57dd-80ce-844b2e9d95f1")
+		(uuid "a2877585-1581-5712-9178-ccb96058c4ea")
 	)
 	(wire
 		(pts
-			(xy 185.42 76.2)
-			(xy 185.42 78.74)
+			(xy 187.96 76.2)
+			(xy 187.96 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a2877585-1581-5712-9178-ccb96058c4ea")
+		(uuid "18017fa7-6662-54ee-8325-282c2df83255")
 	)
 	(symbol
 		(lib_id "a7_board:+1V0")
-		(at 185.42 76.2 0)
+		(at 187.96 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9415,9 +9426,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "18017fa7-6662-54ee-8325-282c2df83255")
+		(uuid "6c757893-d4df-5d55-8c41-661436ff70ed")
 		(property "Reference" "#PWR0181"
-			(at 185.42 76.2 0)
+			(at 187.96 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9428,7 +9439,7 @@
 			)
 		)
 		(property "Value" "+1V0"
-			(at 185.42 71.9 0)
+			(at 187.96 71.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9438,7 +9449,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 185.42 76.2 0)
+			(at 187.96 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9449,7 +9460,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 76.2 0)
+			(at 187.96 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9460,7 +9471,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 76.2 0)
+			(at 187.96 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9471,7 +9482,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ac8b2a4b-91bf-596b-bbb5-0ab9ed52727e")
+			(uuid "6d31495a-a823-5e5b-ab19-6f09171751f0")
 		)
 		(instances
 			(project "max20408_buck"

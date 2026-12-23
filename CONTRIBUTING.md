@@ -29,6 +29,7 @@ Symbols:
 Layout:
 
 - Keep it tight. Crossing wires are fine if that makes the block smaller, but a crossing must never look like a connection.
+- **Power symbols never touch a part or a junction.** Each one, GND included, hangs on the end of its own piece of wire, 2.54 mm or longer. `tests/test_drawing.py` checks this; add new templates to it.
 - Power symbols point up and share one line. GND symbols point down and share one line.
 - Supplies and reference voltages are power symbols, not global labels.
 - Let one column do several jobs: a pull-up can share the rail of the capacitor next to it, and EN can be tied to VIN at the VIN capacitor.

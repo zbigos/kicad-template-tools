@@ -38,7 +38,7 @@ def draw(d: "Buck", s: Sheet) -> None:
     pitch, stagger = 6.35, 5.08                 # alternate cap heights
     ic_x, ic_y = 114.3, s.bus + 10.16
     lx, rx = ic_x - 15.24, ic_x + 15.24         # pin ends, left and right
-    en_x, fb_x = lx - 20.32, rx + 25.4
+    en_x, fb_x = lx - 20.32, rx + 27.94
     bias_x, boot_x = lx - 10.16, rx + 7.62
     c_out = d.ref_c + 1
     c_in = c_out + len(d.cout)
@@ -112,7 +112,8 @@ def draw(d: "Buck", s: Sheet) -> None:
     s.wire((rx, pg), (pg_x - 2.54, pg))
     s.label(d.net("PG"), rx + 1.27, pg)
     s.resistor_flat(d.r_pg, d.ref_r + 3, pg_x, pg)
-    s.rail(d.pull_rail, pg_x + 2.54, pg, 270)
+    s.wire((pg_x + 2.54, pg), (pg_x + 5.08, pg))
+    s.rail(d.pull_rail, pg_x + 5.08, pg, 270)
 
     s.output_bank(d.out_rail, list(enumerate(d.cout, c_out)),
                   fb_x, fb_x + 11.43, 76.2, pitch, stagger)
