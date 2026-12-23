@@ -76,7 +76,7 @@ def draw(d: "Ddr3", s: Sheet) -> None:
     body = HALF + PIN
     bank = CAP_PITCH * (len(d.c_vdd) - 1) / 2
     before = max(body + width(d.member("RESET_N")) + 2.54, bank + 5.08)     # room left and right of the
-    after = max(body + dq_width(d) + 5.08 + max(width(d.bus(lane)) for lane in d.lanes),    # chip's middle
+    after = max(body + dq_width(d) + 7.62 + max(width(d.bus(lane)) for lane in d.lanes),    # chip's middle
                 body + 22.86 + CAP_PITCH * len(d.c_vref), bank + 7.62)
     column = math.ceil((before + after + 5.08) / 2.54) * 2.54
     first = LEFT + math.ceil((before - body) / 1.27) * 1.27
@@ -142,10 +142,11 @@ def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: floa
 
 
 def bus_label(s: Sheet, name: str, kind: str, x: float, y: float, shape: str) -> None:
-    if kind == "local":
-        s.bus_wire((x, y), (x + width(name), y))
-    s.port(name, kind, x, y, output=True, shape=shape)
-    s.xs.append(x + width(name) + 5.08)
+    """At the end of a bus, after a straight bit of it. A local label lies on the bus."""
+    end = x + (width(name) if kind == "local" else 2.54)
+    s.bus_wire((x, y), (end, y))
+    s.port(name, kind, x if kind == "local" else end, y, output=True, shape=shape)
+    s.xs.append(x + width(name) + 7.62)
 
 
 # ---------------------------------------------------------------- supplies

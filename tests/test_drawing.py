@@ -68,3 +68,14 @@ def test_wires_leave_pins_straight(name: str) -> None:
             if others and not ahead:
                 bent.append(f"{ref} pin {pin.number}")
     assert bent == []
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_labels_have_a_straight_bit_of_wire(name: str) -> None:
+    """A global or hierarchical label is at the end of one horizontal wire or bus, not on a corner."""
+    items: Any = parse(DESIGNS[name].schematic())
+    wires = [[point(p) for p in item[1][1:]] for item in items if item[0] in ("wire", "bus")]
+    for item in (i for i in items if i[0] in ("global_label", "hierarchical_label")):
+        at = point(next(c for c in item if c[0] == "at"))
+        ends = [b if a == at else a for a, b in wires if at in (a, b)]
+        assert len(ends) == 1 and ends[0][1] == at[1], f"{item[1]}: {ends}"
