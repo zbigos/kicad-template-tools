@@ -69,14 +69,13 @@ def test_every_option_is_documented() -> None:
 def test_every_ball_of_the_example(label: str) -> None:
     d = Pins(label=label)
     nets = ball_nets(d)
-    signal = {w.ball: g.net(w) for g in d.groups for w in g.wires}
-    assert signal.keys() == {p.ball for p in read_pinout(EXAMPLE)}
+    signal = {w.ball: g.net(w) for g in d.groups for w in g.wires if d.pins[w.ball].name.startswith("IO_")}
+    assert signal.keys() == {p.ball for p in read_pinout(EXAMPLE) if d.pins[p.ball].name.startswith("IO_")}
     assert {b: nets[b] for b in signal} == signal
     rest = {d.pins[b].name: net for b, net in nets.items() if b not in signal}
     assert {n for n, net in rest.items() if net == "VREF_0V675"} == {"IO_L6N_T0_VREF_35", "IO_L19N_T3_VREF_35"}
-    assert {n for n, net in rest.items() if net == "GND"} == {f"MGTPRX{s}{i}_216" for s in "PN" for i in (2, 3)}
-    assert "MGTRREF_216" in {n for n, net in rest.items() if net == "open"}
     assert all(net == "x" for n, net in rest.items() if n.startswith("IO_") and "VREF_35" not in n)
+    assert {net for n, net in rest.items() if not n.startswith("IO_")} == {"open"}      # left as KiCad has them
     assert len(nets) == len(d.pins)                         # every ball but the supplies is placed
 
 
@@ -102,15 +101,25 @@ def test_every_wire_is_in_its_bus() -> None:
         assert not g.prefix or {w.net for w in g.wires} == members, g.title
 
 
+def test_transceivers_and_configuration_are_as_kicad_draws_them() -> None:
+    """Same distances between the pins as in KiCad's symbol; only MGTRREF comes from another unit."""
+    d = Pins()
+    for unit in (7, 8):
+        pins = [p for p in d.split.pins if p.unit == unit and not p.name.startswith("MGTRREF")]
+        assert {(d.pins[p.number].x, d.pins[p.number].y, d.pins[p.number].angle) for p in pins} == {
+            (p.x, p.y, p.angle) for p in pins}
+    assert "Unit 7: as KiCad draws it, wire GTP_TX (4), GTP_RX (4), CLK (2) yourself" in d.summary()
+
+
 def test_net_classes_and_boxes() -> None:
     text = flat(Pins())
     classes = re.findall(r'\(property "Netclass" "([^"]+)"', text)
     count = {c: classes.count(c) for c in classes}
     assert count["DDR3_CH0_B1"] == 9 and count["DDR3_CH0_B1_DQS"] == 2 and count["DDR3_CH0_ADDR"] == 26
     assert count["DDR3_CH0_CK"] == count["RX_CLK"] == 2 and count["RX"] == 16
-    assert count["CLK"] == 1 and count["CLK_DIFF"] == 4
+    assert count["CLK"] == 1 and count["CLK_DIFF"] == 2
     boxes = re.findall(r'\(text_box "([^"]+)"', text)
-    assert {"DDR3_CH0_B0", "DDR3_CH0_ADDR", "GTP_TX", "BOARD", "CLK"} <= set(boxes)
+    assert {"DDR3_CH0_B0", "DDR3_CH0_ADDR", "RX", "BOARD", "CLK"} <= set(boxes)
     bare = Pins(no_netclasses=True).schematic()
     assert "netclass_flag" not in bare and bare.count("(text_box") == len(boxes)
 
@@ -129,11 +138,15 @@ def test_options(tmp_path: Path) -> None:
     assert ball_nets(d)["E3"] == "x" and "MEM.DQ0" in ball_nets(d).values() and "OSC.CLK100" in ball_nets(d).values()
 
 
-def test_without_transceivers_the_quad_is_grounded(tmp_path: Path) -> None:
-    d = Pins(pinout=table(tmp_path, "led Y21 io gpio out LVCMOS33", "vin T20 io gpio in LVCMOS33"))
-    nets = {d.pins[b].name: net for b, net in ball_nets(d).items()}
-    assert {net for n, net in nets.items() if n.startswith("MGTPRX") or n.startswith("MGTRREF")} == {"GND"}
-    assert nets["MGTPTXP0_216"] == nets["MGTREFCLK0P_216"] == "x" and nets["IO_L6N_T0_D08_VREF_14"] == "VIN"
+def test_a_signal_on_the_other_vref_pin_means_internal_vref(tmp_path: Path) -> None:
+    d = Pins(pinout=table(tmp_path, "m_dq[0] C2 m dq inout SSTL135", "vin E3 io gpio in LVCMOS15"))
+    nets = ball_nets(d)
+    assert nets["E3"] == "VIN" and nets["N3"] == "x" and not d.vref
+
+
+def test_two_quads_can_share_one_unit(tmp_path: Path) -> None:
+    d = Pins(part="XC7A100T-2FGG676I", pinout=table(tmp_path, "led U25 io gpio out"), banks=["213"])
+    assert d.split.banks[213] == d.split.banks[216] and d.kept == [d.split.banks[213]]
 
 
 def test_single_ended_link_without_clock(tmp_path: Path) -> None:

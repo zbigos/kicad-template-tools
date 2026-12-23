@@ -23,7 +23,7 @@ DESIGNS: dict[str, Block] = {
     "ddr3": Ddr3(), "ddr3 x32": Ddr3(dq=["0-7", "8-15", "16-23", "24-31"], bus_type="hierarchical"),
     "ddr3 small": Ddr3(dq=["8-15"], vdd_caps=["GRM155R61C105KA12D"], vref_caps=["GRM155R71C104KA88D"]),
     "artix7": Supplies(), "artix7 gtp": Supplies(mgtavcc_net="+1V0_MGT", mgtavtt_net="+1V2_MGT", extra=1.0),
-    "artix7 io": Pins(), "artix7 io local": Pins(label="local"), "artix7 io sheet": Pins(label="hierarchical", banks=["14", "216"]),
+    "artix7 io": Pins(), "artix7 io local": Pins(label="local"), "artix7 io sheet": Pins(label="hierarchical", banks=["14", "35"]),
     "artix7 battery": Supplies(vccbatt_net="+1V8_BATT")}
 
 

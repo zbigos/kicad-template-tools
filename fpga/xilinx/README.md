@@ -5,7 +5,7 @@ One folder per device family.
 | Folder | Makes | Devices |
 |---|---|---|
 | [`artix7/`](artix7/) | supply pins grouped by rail, and their decoupling | XC7A15T to XC7A200T, every package KiCad has a symbol for |
-| [`artix7_io/`](artix7_io/) | every signal pin, sorted by interface, from a pinout made with [xilinx-ballout-tools](https://github.com/zbigos/xilinx-ballout-tools) | the same |
+| [`artix7_io/`](artix7_io/) | the I/O banks, sorted by interface, from a pinout made with [xilinx-ballout-tools](https://github.com/zbigos/xilinx-ballout-tools) | the same |
 
 ## Adding a family
 

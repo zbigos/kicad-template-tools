@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from artix7_part import fields
 from artix7_symbol import ROW, Places, bank_half, bank_pin
 from interfaces import Group, Wire
-from kicad_blocks import DesignError, Sheet, Text
+from kicad_blocks import DesignError, LibraryPin, Sheet, Text
 from kicad_blocks.signals import box, bus_label, collect, inner_box, netclass, width
 
 if TYPE_CHECKING:
@@ -23,15 +23,14 @@ class Unit(NamedTuple):
     places: Places
     groups: list[tuple[Group, int, int]]    # group, side, first row
     vref: list[str]                         # balls, on the right
-    grounded: list[str]                     # balls, on the left
     unused: list[str]
     rows: int
 
 
 # ---------------------------------------------------------------- where the pins go
 def plan(d: "Pins", bank: int) -> Unit:
-    """Each group goes to the side that is shorter so far, the first one to the right. Then VREF and
-    the pins to be grounded, and the rest so that both sides end level."""
+    """Each group goes to the side that is shorter so far, the first one to the right. Then VREF,
+    and the unused pins so that both sides end level."""
     pins = d.bank_pins(bank)
     balls = {p.number for p in pins}
     places: Places = {}
@@ -51,16 +50,11 @@ def plan(d: "Pins", bank: int) -> Unit:
         end[1] += 2                                         # the power symbol goes there
         places |= {b: (1, end[1] + i) for i, b in enumerate(vref)}
         end[1] += len(vref) + 1
-    grounded = [p.number for p in pins if p.number not in places and p.name.startswith(grounds(d))]
-    if grounded:
-        places |= {b: (-1, end[-1] + i) for i, b in enumerate(grounded)}
-        end[-1] += len(grounded) + 3
     rest = [p.number for p in pins if p.number not in places]
     left = min(max((len(rest) + end[1] - end[-1] + 1) // 2, 0), len(rest))
     for i, b in enumerate(rest):
         places[b] = (-1, end[-1] + i) if i < left else (1, end[1] + i - left)
-    unused = [p.number for p in pins if p.number in rest and bank and not p.name.startswith("MGTRREF")]
-    return Unit(places, placed, vref, grounded, unused, max(row for _, row in places.values()) + 1)
+    return Unit(places, placed, vref, rest, max(row for _, row in places.values()) + 1)
 
 
 def above(g: Group) -> int:
@@ -68,39 +62,65 @@ def above(g: Group) -> int:
     return 5 if g.prefix else 3
 
 
-def grounds(d: "Pins") -> tuple[str, ...]:
-    """Pins that UG482 v1.9, Tables 5-4 to 5-6, connects to GND when unused. MGTRREF only if no quad is used."""
-    return ("MGTPRX",) if d.quads_used() else ("MGTPRX", "MGTRREF")
-
-
 # ---------------------------------------------------------------- units on the page
 def draw(d: "Pins", s: Sheet) -> None:
     """Side by side, in as many lines as it takes to fill the smallest page that they fit on."""
-    order = sorted(d.shown, key=lambda b: d.split.banks[b])
-    size = {b: extent(d, b) for b in order}
+    bank = {d.split.banks[b]: b for b in d.units}
+    order = sorted([*bank, *d.kept])
+    size = {u: extent(d, bank[u]) if u in bank else kept_extent(d, u) for u in order}
+    tall = {u: d.units[bank[u]].rows * ROW if u in bank else kept_height(d, u) for u in order}
     for name, page_w, page_h in PAPERS:
         lines: list[list[int]] = [[]]
-        for b in order:
-            if lines[-1] and sum(sum(size[c]) for c in [*lines[-1], b]) > page_w - 20:
+        for u in order:
+            if lines[-1] and sum(sum(size[v]) for v in [*lines[-1], u]) > page_w - 20:
                 lines.append([])
-            lines[-1].append(b)
-        tall = [max(d.units[b].rows for b in line) * ROW + BELOW for line in lines]
-        if max(sum(sum(size[b]) for b in line) for line in lines) < page_w - 20 and TOP + sum(tall) < page_h:
+            lines[-1].append(u)
+        heights = [max(tall[u] for u in line) + BELOW for line in lines]
+        if max(sum(sum(size[u]) for u in line) for line in lines) < page_w - 20 and TOP + sum(heights) < page_h:
             break
     else:
         raise DesignError(["The drawing does not fit on A0. Draw some of the banks with `banks`."])
     s.paper = name
     ref, y = d.ref_c, TOP
-    for line, height in zip(lines, tall):
+    for line, height in zip(lines, heights):
         x = 10.16
-        for b in line:
-            left, right = size[b]
-            ref = draw_unit(d, s, b, math.ceil((x + left) / 1.27) * 1.27, y, ref)
+        for u in line:
+            left, right = size[u]
+            middle = math.ceil((x + left) / 1.27) * 1.27
+            if u in bank:
+                ref = draw_unit(d, s, bank[u], middle, y, ref)
+            else:
+                draw_kept(d, s, u, middle, y)
             x += left + right
         y = math.ceil((y + height) / ROW) * ROW
     s.aliases |= d.aliases()
 
 
+# ---------------------------------------------------------------- KiCad's own units
+def kept_pins(d: "Pins", unit: int) -> list[LibraryPin]:
+    return [p for p in d.split.pins if p.unit == unit]
+
+
+def kept_extent(d: "Pins", unit: int) -> tuple[float, float]:
+    """KiCad's bodies are symmetrical, also with pins on one side only."""
+    half = max(abs(p.x) for p in kept_pins(d, unit)) + 7.62
+    return half, half
+
+
+def kept_height(d: "Pins", unit: int) -> float:
+    ys = [p.y for p in kept_pins(d, unit)]
+    return max(ys) - min(ys) + ROW
+
+
+def draw_kept(d: "Pins", s: Sheet, unit: int, x: float, y: float) -> None:
+    """A transceiver or configuration unit, without wires. Its first pin is at y."""
+    top = y + max(p.y for p in kept_pins(d, unit))
+    s.symbol(d.lib_id, x, round(top, 2), f"U{d.ref_u}", [p.number for p in kept_pins(d, unit)],
+             fields(d.stock, d.part, d.footprint),
+             {"Reference": Text(x, y - 9.78, 1.27), "Value": Text(x, y - 7.48, 1.27)}, unit=unit)
+
+
+# ---------------------------------------------------------------- sizes
 def edge(d: "Pins", bank: int) -> float:
     """From the middle of a unit to where its pins end."""
     pins = d.bank_pins(bank)
@@ -138,8 +158,6 @@ def draw_unit(d: "Pins", s: Sheet, bank: int, x: float, y: float, ref: int) -> i
     for ball in unit.unused if not d.open_unused else []:
         side, row = unit.places[ball]
         s.no_connect(x + side * out, y + ROW * row)
-    if unit.grounded:
-        draw_grounded(s, x - out, [y + ROW * unit.places[b][1] for b in unit.grounded])
     if unit.vref:
         draw_vref(d, s, d.vref[bank], x + out, [y + ROW * unit.places[b][1] for b in unit.vref], ref)
     return ref + len(unit.vref)
@@ -178,18 +196,6 @@ def net_label(s: Sheet, kind: str, w: Wire, x: float, y: float, side: int, lengt
     else:
         s.wire((x, y), (x + side * MARKS, y))
         s.port(w.net, kind, x + side * MARKS, y, output=side > 0, shape=w.shape)
-
-
-def draw_grounded(s: Sheet, x: float, ys: list[float]) -> None:
-    """Pins on the left that share one GND symbol."""
-    join = x - 2.54
-    for i, y in enumerate(ys):
-        s.wire((x, y), (join, y))
-        if i:
-            s.wire((join, ys[i - 1]), (join, y))
-            s.junction(join, y)
-    s.wire((join, ys[-1]), (join, ys[-1] + 2.54))
-    s.rail("GND", join, ys[-1] + 2.54)
 
 
 def draw_vref(d: "Pins", s: Sheet, net: str, x: float, ys: list[float], ref: int) -> None:

@@ -10,9 +10,10 @@ or, as a library:
     from artix7_io_gen import Pins
     Pins(pinout="out/pinout.csv", names=["ddr3=CH0"]).write("fpga_io.kicad_sch")
 
-Every bank becomes a unit with its pins sorted by interface. Each interface gets a bus, net class
-directives and a box, VREF its capacitors, and unused pins a cross. The pinout is taken as it is:
-check it with `ballout check`. Invalid input raises DesignError.
+Every I/O bank becomes a unit with its pins sorted by interface. Each interface gets a bus, net class
+directives and a box, VREF its capacitors, and unused pins a cross. The transceiver and configuration
+units are placed as KiCad draws them, without wires. The pinout is taken as it is: check it with
+`ballout check`. Invalid input raises DesignError.
 """
 import re
 import sys
@@ -119,13 +120,13 @@ class Pins(Block):
         return [replace(g, label=labels.get(owner[id(g)], self.label)) for g in groups]
 
     def read_banks(self) -> list[int]:
-        """The banks to draw, in the order of the units."""
+        """The banks, quads and configuration (0) to draw."""
         all_banks = {artix7_symbol.bank_of(p.name) for p in self.pins.values()}
         for option in ("banks", "internal_vref"):
             if odd := [b for b in getattr(self, option) if not b.isdigit() or int(b) not in all_banks]:
                 self.errors.append(f"{option}: {self.part} has no bank {', '.join(odd)}.")
         shown = [b for b in all_banks if b is not None and (not self.banks or str(b) in self.banks)]
-        return sorted(shown, key=lambda b: (b == 0, self.is_quad(b), b))
+        return sorted(shown)
 
     def find_vref(self) -> dict[int, str]:
         """Bank -> VREF net, for the banks with inputs that need one."""
@@ -147,10 +148,11 @@ class Pins(Block):
     def build_symbol(self) -> None:
         self.lib_id = f"a7_board:{self.device}-{self.package}_io"
         supplies = sorted({p.name for p in library_pins(self.stock)} - {p.name for p in self.pins.values()})
-        self.units = {bank: drawing.plan(self, bank) for bank in self.shown}
+        self.units = {bank: drawing.plan(self, bank) for bank in self.shown if self.is_io(bank)}
         self.split = artix7_symbol.split(self.stock, self.lib_id, lambda pin: artix7_symbol.bank_of(pin) is None,
                                          {name: 2.54 * i for i, name in enumerate(supplies)},
                                          {bank: unit.places for bank, unit in self.units.items()})
+        self.kept = sorted({self.split.banks[bank] for bank in self.shown if not self.is_io(bank)})
 
     def bank_pins(self, bank: int) -> list[LibraryPin]:
         return sorted((p for p in self.pins.values() if artix7_symbol.bank_of(p.name) == bank), key=artix7_symbol.site)
@@ -159,37 +161,34 @@ class Pins(Block):
         return [p for p in self.bank_pins(bank) if "VREF" in p.name and p.name.startswith("IO_")]
 
     def netclasses(self) -> list[str]:
-        shown = {ball for bank in self.shown for ball in self.units[bank].places}
-        return list(dict.fromkeys(w.netclass for g in self.groups for w in g.wires if w.netclass and w.ball in shown))
+        return list(dict.fromkeys(w.netclass for u in self.units.values() for g, *_ in u.groups for w in g.wires if w.netclass))
 
     def aliases(self) -> dict[str, list[str]]:
-        return {} if self.long_labels else {g.alias: g.members for g in self.groups if g.prefix}
+        return {} if self.long_labels else {g.alias: g.members for u in self.units.values() for g, *_ in u.groups if g.prefix}
 
     def summary(self) -> str:
         lines = [f"{self.part}: symbol {self.lib_id}, {len(self.ports)} pins used"]
         for bank, unit in self.units.items():
-            what = "configuration" if not bank else f"quad {bank}" if self.is_quad(bank) else f"bank {bank}"
             parts = [f"{g.title} ({len(g.wires)})" for g, *_ in unit.groups]
-            lines.append(f"  Unit {self.split.banks[bank]}, {what}: {', '.join(parts) or 'unused'}"
+            lines.append(f"  Unit {self.split.banks[bank]}, bank {bank}: {', '.join(parts) or 'unused'}"
                          + (f"; {self.vref[bank]} with {len(self.vref_pins(bank))}x {self.c_vref.fields['Capacitance']}"
                             if bank in self.vref else ""))
+        lines += [f"  Unit {unit}: as KiCad draws it, {self.not_wired(unit)}" for unit in self.kept]
         if not self.no_netclasses:
             lines.append(f"  Net classes: {', '.join(self.netclasses())}")
         if aliases := self.aliases():
             lines.append("  Aliases: after pasting, add them under Schematic Setup > Bus Alias Definitions, once per project")
             lines += [f"           {name} = {' '.join(members)}" for name, members in aliases.items()]
-        lines += [f"  Left open: {text}" for text in self.left_open()]
         return "\n".join(lines)
 
-    def is_quad(self, bank: int) -> bool:
-        return self.bank_pins(bank)[0].name.startswith("MGT")
+    def is_io(self, bank: int) -> bool:
+        return any(p.name.startswith("IO_") and artix7_symbol.bank_of(p.name) == bank for p in self.pins.values())
 
-    def left_open(self) -> list[str]:
-        out = [f"MGTRREF_{b}, through 100 Ohm 1 % to MGTAVTT" for b in self.shown if self.is_quad(b) and self.quads_used()]
-        return out + (["configuration pins without a port, see UG470"] if 0 in self.shown else [])
-
-    def quads_used(self) -> bool:
-        return any(p.role == "gt" for p in self.ports)
+    def not_wired(self, unit: int) -> str:
+        """What the pinout has on a unit that is placed without wires."""
+        balls = {p.number for p in self.split.pins if p.unit == unit}
+        parts = [f"{g.title} ({len(g.wires)})" for g in (g.part(balls) for g in self.groups) if g.wires]
+        return f"wire {', '.join(parts)} yourself" if parts else "without wires"
 
     # -- drawing
     def library_symbol(self) -> Node:

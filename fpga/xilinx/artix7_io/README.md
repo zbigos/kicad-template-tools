@@ -1,12 +1,13 @@
 # Artix-7 pins
 
-All signal pins of an Artix-7, drawn from a pinout. You plan the pinout with [xilinx-ballout-tools](https://github.com/zbigos/xilinx-ballout-tools), and this script turns its `pinout.csv` into a schematic:
+The I/O banks of an Artix-7, drawn from a pinout. You plan the pinout with [xilinx-ballout-tools](https://github.com/zbigos/xilinx-ballout-tools), and this script turns its `pinout.csv` into a schematic:
 
-- every bank is a unit, with its pins sorted by interface instead of by number
+- every I/O bank is a unit, with its pins sorted by interface instead of by number
 - every interface has its own bus, a net class directive on each wire, and a box
-- all clock inputs share one bus, whichever bank they are in
+- all clock inputs of the I/O banks share one bus
 - VREF pins that are needed get a power symbol and their capacitors
-- every pin that isn't assigned gets a cross
+- every I/O pin that isn't assigned gets a cross
+- the transceivers and configuration are placed as KiCad draws them, [for you to wire](#transceivers-and-configuration)
 
 ![Default schematic](artix7_io_pins.png)
 
@@ -67,13 +68,12 @@ The script reads the columns `port`, `ball`, `block`, `role`, `dir` and `iostand
 | `dram`, each byte | `CH0{DDR3_B0}` | `CH0.DQ0`, `CH0.DQS0_P`, `CH0.DM0` | `DDR3_CH0_B0`, `DDR3_CH0_B0_DQS` |
 | `dram`, address and control | `CH0{DDR3}` | `CH0.A0`, `CH0.BA0`, `CH0.CK_P`, `CH0.RAS_N` | `DDR3_CH0_ADDR`, `DDR3_CH0_CK` |
 | `ioserdes` | `RX{LINK8}` | `RX.D0_P`, `RX.D0_N`, `RX.CLK_P` | `RX`, `RX_CLK` |
-| `gt` | `GTP{GT4_TX}`, `GTP{GT4_RX}` | `GTP.TX0_P`, `GTP.RX0_N` | `GTP_TX`, `GTP_RX` |
-| `qspi` | `QSPI{FLASH}` | `QSPI.DQ0`, `QSPI.CS_N`, `QSPI.CCLK` | `QSPI` |
+| `qspi` | `QSPI{FLASH}` | `QSPI.DQ0`, `QSPI.CS_N` | `QSPI` |
 | `gpio` | none, a label per net | `UART_TX`, `LED0` | only for differential pairs: `BOARD_DIFF` |
-| every clock input | `CLK{CLOCKS}` | `CLK.CLK100`, `CLK.GTP_REFCLK_P` | `CLK`, `CLK_DIFF` |
+| every clock input | `CLK{CLOCKS}` | `CLK.CLK100`, `CLK.SYNC_P` | `CLK`, `CLK_DIFF` |
 
 - **Memory** has the names of [`ddr3_x8`](../../../memory/dram/ddr3_x8/). Give that template the same `--channel`, and `--dq-type global`.
-- **Clock inputs** are oscillators, transceiver reference clocks and the memory controller's clock. They go to a clock generator, so they share a bus. A clock that comes with data stays with its link.
+- **Clock inputs** are oscillators and the memory controller's clock. They go to a clock generator, so they share a bus. A clock that comes with data stays with its link.
 - **An interface on several banks** gets a box in each, all with the same bus label.
 - **To add an interface**, write a function in [`interfaces.py`](interfaces.py) that returns its groups. The drawing needs no change.
 
@@ -83,17 +83,19 @@ The script reads the columns `port`, `ball`, `block`, `role`, `dir` and `iostand
 
 How the labels connect to other sheets is described in [`ddr3_x8`](../../../memory/dram/ddr3_x8/).
 
-## Pins without a signal
+An I/O pin without a signal gets a cross. The VREF pins of a bank with DDR3 inputs get `VREF_0V675` and a capacitor each.
 
-| Pin | Gets |
-|---|---|
-| I/O, transmitters, reference clocks | a cross |
-| VREF of a bank with DDR3 inputs | `VREF_0V675` and a capacitor per pin |
-| receivers | GND, as UG482 asks |
-| MGTRREF | GND if no transceiver is used. Otherwise it stays open: it needs 100 Ohm 1 % to MGTAVTT |
-| configuration pins | stay open: mode straps, JTAG and the others have to be wired, see UG470 |
+## Transceivers and configuration
 
-The summary lists what stays open.
+These units keep the pins where KiCad has them, and nothing is connected: no buses, crosses or GND. The summary says how many pins of the pinout are on them. Only the supply pins are taken out, and MGTRREF is moved to the quad it belongs to.
+
+What to connect:
+
+- **QSPI:** CCLK is a configuration pin. `QSPI.CCLK` is already a member of the flash's bus.
+- **Reference clocks:** `CLK.GTP_REFCLK_P` and `_N` are already members of the clock bus.
+- **Unused transceivers:** receivers to GND, transmitters and reference clocks open.
+- **MGTRREF:** 100 Ohm 1 % to MGTAVTT, or GND if no transceiver is used at all.
+- **Mode straps, JTAG and the other configuration pins:** see UG470.
 
 ## Symbol
 
@@ -107,7 +109,7 @@ All of these are errors:
 
 - column missing in the pinout, port without block or role, port or ball listed twice
 - ball that the part doesn't have, or that is a supply pin
-- two pins with the same net name, inputs with different VREF voltages in one bank
+- two pins with the same net name (the ones left for you to wire included), inputs with different VREF voltages in one bank
 - unknown name in `--names`, `--labels`, `--banks` or `--internal-vref`
 - VREF capacitor outside of 22 to 470 nF
 
