@@ -49,11 +49,11 @@ class Sheet:
         self.count, self.pwr = 0, first_pwr
         self.bus = self.gnd = 0.0
 
-    def body(self, ic: Node) -> list[Node]:
-        """The embedded library symbols, then everything placed."""
-        nets = [*sorted(self.nets - {"GND"}), "GND"]
+    def body(self, ic: Node | None) -> list[Node]:
+        """The embedded library symbols, then everything placed. `ic` is None if there is none."""
+        nets = [*sorted(self.nets - {"GND"}), *(["GND"] if ic or "GND" in self.nets else [])]
         return [["lib_symbols", *(gigalib_symbol(p) for p in sorted(self.parts)),
-                 *(power_symbol(n) for n in nets), ic, *self.symbols], *self.items]
+                 *(power_symbol(n) for n in nets), *([ic] if ic else []), *self.symbols], *self.items]
 
     def uid(self) -> Node:
         u = uuid.uuid5(self.seed, f"{len(self.items)}/{self.count}")
@@ -149,12 +149,14 @@ class Sheet:
         self.symbol(p.symbol, x, y, ref, pins, {"Value": p.mpn, **p.fields}, texts, rot)
 
     def rail(self, net: str, x: float, y: float, rot: int = 0, beside: bool = False) -> None:
-        """A power symbol. GND can lie down: `rot` 270 points left, 90 right. `beside` puts the name to the
-        right of the arrow, where there is no room above it."""
+        """A power symbol. GND can lie down or hang upwards: `rot` 270 points left, 90 right,
+        180 up. `beside` puts the name to the right of the arrow, where there is no room above it."""
         # Power symbols keep KiCad's standard 50 mil net name.
         tx, ty = (x, y + 4.6) if net == "GND" else (x + 6.08, y) if rot else (x, y - 4.3)
         text = Text(tx, ty, 1.27)
-        if net == "GND" and rot:
+        if net == "GND" and rot == 180:
+            text = Text(x, y - 4.6, 1.27)
+        elif net == "GND" and rot:
             text = Text(x + (4.6 if rot == 90 else -4.6), y, 1.27, upright=True)
         elif beside:
             text = Text(x + 1.27, y - 1.27, 1.27, LEFT)

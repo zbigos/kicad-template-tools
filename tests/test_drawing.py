@@ -7,13 +7,18 @@ from helpers import ROOT  # noqa: F401  (sets the import paths)
 
 import ap61300_gen
 import max20408_gen
+from abm_gen import Crystal
 from artix7_gen import Supplies
 from artix7_io_gen import Pins
+from clearclock_gen import DiffClock
+from cmos_gen import Clock
 from ddr3_gen import Ddr3
+from diffconv_gen import DiffConverter
 from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
 from lm2991_gen import Lm2991
+from lvcmos_gen import FromLvcmos
 from qspi_flash_gen import QspiFlash
 from rp2040_gen import Rp2040
 from rp2350_gen import Rp2350
@@ -32,6 +37,16 @@ DESIGNS: dict[str, Block] = {
     "ddr3 small": Ddr3(dq=["8-15"], vdd_caps=["GRM155R61C105KA12D"], vref_caps=["GRM155R71C104KA88D"]),
     "artix7": Supplies(), "artix7 gtp": Supplies(mgtavcc_net="+1V0_MGT", mgtavtt_net="+1V2_MGT", extra=1.0),
     "artix7 io": Pins(), "artix7 io local": Pins(label="local"), "artix7 io sheet": Pins(label="hierarchical", banks=["14", "35"]),
+    "crystal": Crystal(), "crystal bare": Crystal(rs="none", rf="none", net_type="global"), "cmos": Clock(rs="none", out_type="global"),
+    "cmos enable": Clock(en_signal="EN", en_signal_type="hierarchical", input_caps=["GRM155R71C104KA88D"] * 3),
+    "lvds": DiffClock(), "lvds bias": DiffClock(mpn="AX5DCF1-156.2500", bias_net="+1V3_VOCM", bias_volts=1.3),
+    "lvpecl": DiffClock(mpn="AX3PAF1-156.2500T"), "lvpecl ac": DiffClock(mpn="AX3PAF1-156.2500T", coupling="ac"),
+    "hcsl ac": DiffClock(mpn="AX3HAF1-100.0000T", coupling="ac", out_type="hierarchical", en_signal="EN"),
+    "hcsl to lvds": DiffConverter(), "lvpecl to cml": DiffConverter(source="lvpecl", sink="cml", in_type="global", out_type="global"),
+    "cml to hcsl": DiffConverter(source="cml", sink="hcsl", r_pullup="49R9", vcc_source=2.5, vcc_net="+3V3_CLOCKS"),
+    "lvds to lvds": DiffConverter(source="lvds", net_class="none"),
+    "lvcmos to diff": FromLvcmos(), "lvcmos to xtal": FromLvcmos(sink="crystal", in_type="hierarchical", out_type="global"),
+    "lvcmos down": FromLvcmos(sink="lvcmos", vcc=1.8), "active low": DiffClock(mpn="AX7DAF2-322.265625T"),
     "rp2040": Rp2040(), "rp2040 bare": Rp2040(run_tied=True, no_usb=True, no_swd_header=True, label="hierarchical"),
     "rp2040 gpio": Rp2040(gpio=["0-3=A", "4-7=SPI:RX,CS,SCK,TX", "9=LED"], qspi_type="global", usb_type="local"),
     "rp2350": Rp2350(), "rp2350 b": Rp2350(part="RP2350B", gpio=["0-7=A", "8-15=B", "40-47=ADC"], label="local", run_tied=True),
@@ -90,6 +105,25 @@ def test_wires_leave_pins_straight(name: str) -> None:
             if others and not ahead:
                 bent.append(f"{ref} pin {pin.number}")
     assert bent == []
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_no_pin_touches_a_passing_wire(name: str) -> None:
+    """KiCad connects a pin whose end lies on a wire. Ends meet at ends here, so that is a mistake."""
+    items: Any = parse(DESIGNS[name].schematic())
+    library = {str(s[1]): library_pins(s) for s in next(i for i in items if i[0] == "lib_symbols")[1:]}
+    wires = [sorted(point(p) for p in item[1][1:]) for item in items if item[0] == "wire"]
+    touching = []
+    for item in (i for i in items if i[0] == "symbol"):
+        (x, y), turn = point(item[2]), math.radians(float(item[2][3]))
+        unit = next(int(c[1]) for c in item if c[0] == "unit")
+        for pin in library[str(item[1][1])]:
+            if pin.unit in (0, unit):
+                end = (round(x + pin.x * math.cos(turn) - pin.y * math.sin(turn), 3),
+                       round(y - pin.x * math.sin(turn) - pin.y * math.cos(turn), 3))
+                if any(a < end < b and (a[0] == end[0] == b[0] or a[1] == end[1] == b[1]) for a, b in wires):
+                    touching.append(f"{item[1][1]} pin {pin.number}")
+    assert touching == []
 
 
 @pytest.mark.parametrize("name", DESIGNS)

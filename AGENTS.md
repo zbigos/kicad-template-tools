@@ -14,7 +14,7 @@
 
 From Python, a rejected design raises `DesignError`; `.problems` lists all reasons. Unknown part numbers raise `ValueError` and a missing gigalib raises `FileNotFoundError`.
 
-To add a block to an existing schematic, use `--paste <file>` and have the user paste the file's text into KiCad. Give each block its own reference designators (`--ref-*`): the script does not know what the board already uses. Always ask for or pass the IC's (`--ref-u`), because the block's inner nets are named after it.
+To add a block to an existing schematic, use `--paste <file>` and have the user paste the file's text into KiCad. Give each block its own reference designators (`--ref-*`): the script does not know what the board already uses. Always ask for or pass the IC's (`--ref-u`; `--ref-x` for oscillators, `--ref-y` for crystals), because the block's inner nets are named after it. Blocks without an IC, such as the clock converters, name them after `--out-net` instead.
 
 ## Rules
 

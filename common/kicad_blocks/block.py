@@ -26,8 +26,8 @@ class Block(ABC):
     ref_pwr: int            # number of the first #PWR symbol
 
     @abstractmethod
-    def library_symbol(self) -> Node:
-        """The IC's symbol."""
+    def library_symbol(self) -> Node | None:
+        """The IC's symbol, or None for a block of R, L and C only."""
 
     @abstractmethod
     def draw(self, sheet: Sheet) -> None:

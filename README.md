@@ -8,6 +8,11 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 
 | Path | Template | Input | Output |
 |---|---|---|---|
+| [`clock/crystal/ABM`](clock/crystal/ABM/) | crystal with load capacitors, Rs and 1M | crystal part number | XIN, XOUT |
+| [`clock/oscillator/CMOS`](clock/oscillator/CMOS/) | CMOS oscillator | oscillator part number, 1.8 to 3.3 V | one clock |
+| [`clock/oscillator/ClearClock`](clock/oscillator/ClearClock/) | LVPECL, LVDS or HCSL oscillator with its termination | oscillator part number, 1.8 to 3.3 V | a differential clock |
+| [`clock/conversion/Differential`](clock/conversion/Differential/) | converter between LVPECL, LVDS, HCSL and CML | a differential clock | the same clock in another standard |
+| [`clock/conversion/LVCMOS`](clock/conversion/LVCMOS/) | LVCMOS clock to a differential, crystal or lower-voltage input | LVCMOS clock | a clock that fits the input |
 | [`connector/optical/sfp`](connector/optical/sfp/) | one, two or four SFP or SFP+ ports | kind, number of ports, 3.3 V | connectors, cage, filters for VccT and VccR, pull-ups, two buses per port |
 | [`fpga/xilinx/artix7`](fpga/xilinx/artix7/) | Artix-7 supply pins and decoupling | device, VCCO of each bank, GTP supplies | rails wired, UG483 and UG482 capacitors |
 | [`fpga/xilinx/artix7_io`](fpga/xilinx/artix7_io/) | the I/O banks of an Artix-7: memory, links, clocks, plain I/O | `pinout.csv` from [xilinx-ballout-tools](https://github.com/zbigos/xilinx-ballout-tools) | every I/O bank with a bus, net classes and a box per interface, VREF, crosses on unused pins |
@@ -22,6 +27,8 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`power/linear/LM2991S`](power/linear/LM2991S/) | negative LDO, 1 A, ON/OFF | -4 to -26 V | -3 to -24 V |
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
+
+Clocks: [`clock/README.md`](clock/README.md) helps to pick the right one of the five.
 
 ## Quick start
 
