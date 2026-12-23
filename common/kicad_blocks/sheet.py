@@ -50,8 +50,10 @@ class Sheet:
 
     # -- plain items
     def wire(self, *points: Point) -> None:
-        """One KiCad wire per segment."""
+        """One KiCad wire per segment, none where two points are the same."""
         for a, b in pairwise(points):
+            if a == b:
+                continue
             self.items.append(["wire", ["pts", ["xy", *a], ["xy", *b]],
                                ["stroke", ["width", 0], ["type", "default"]], self.uid()])
 
@@ -70,13 +72,15 @@ class Sheet:
         """Name a net that stays inside the block, such as the switch node. 25 mil."""
         self.label(name, x, y, VALUE_SIZE)
 
-    def port(self, name: str, kind: str, x: float, y: float) -> None:
-        """An input at the left end of a wire: a local, hierarchical or global label."""
+    def port(self, name: str, kind: str, x: float, y: float, output: bool = False) -> None:
+        """A local, hierarchical or global label: an input at the left end of a wire or an
+        output at its right end. A local one lies on the wire, to the right of x."""
         if kind == "local":
             self.label(name, x, y)
             return
-        self.items.append([PORTS[kind], Q(name), ["shape", "input"], ["at", x, y, 180],
-                           effects(1.27, "right"), self.uid()])
+        self.items.append([PORTS[kind], Q(name), ["shape", "output" if output else "input"],
+                           ["at", x, y, 0 if output else 180],
+                           effects(1.27, "left" if output else "right"), self.uid()])
 
     def note(self, text: str, x: float, y: float) -> None:
         self.items.append(["text", Q(text), ["exclude_from_sim", "no"], ["at", x, y, 0],
@@ -118,8 +122,12 @@ class Sheet:
         self.symbol(p.symbol, x, y, ref, 2, {"Value": p.mpn, **p.fields}, texts, rot)
 
     def rail(self, net: str, x: float, y: float, rot: int = 0) -> None:
+        """A power symbol, pointing up (GND: down), or left with rot=90, or right with rot=270."""
         # Power symbols keep KiCad's standard 50 mil net name.
-        tx, ty = (x, y + 4.6) if net == "GND" else (x + 6.08, y) if rot else (x, y - 4.3)
+        tx, ty = (x, y + 4.6) if net == "GND" else (x, y - 4.3)
+        if rot:
+            away = max(6.08, 2.8 + 0.62 * len(net))
+            tx, ty = (x + away if rot == 270 else x - away), y
         ref = f"#PWR{self.pwr:04d}"
         self.pwr += 1
         self.nets.add(net)

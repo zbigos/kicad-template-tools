@@ -17,10 +17,12 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+HERE = Path(__file__).resolve()
+sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[3] / "common")]
 import ap61300_drawing as drawing  # noqa: E402
-from kicad_buck import (PORTS, Converter, Divider, Node, Sheet, fmt_ohms, main,  # noqa: E402
-                        rail_name)
+from kicad_blocks import (PORTS, Divider, Node, Sheet, fmt_ohms, main,  # noqa: E402
+                          rail_name)
+from kicad_buck import Converter  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # Diodes DS43404 (AP61300/AP61302). Electrical table read from Rev. 1; VOUT_MAX
@@ -49,7 +51,7 @@ FB_RPAR_MAX = 121e3                 # largest R1||R2 in Table 1 (200k||301k)
 # ---------------------------------------------------------------- design
 @dataclass
 class Buck(Converter):
-    PART, KEY = "AP61300", "ap61300"
+    PART, KEY, WHAT = "AP61300", "ap61300", "buck converter"
 
     vout: float = 3.3
     iout: float = 3.0

@@ -77,7 +77,7 @@ def biased(c: Cap, volts: float) -> float:
 
 @functools.lru_cache(None)
 def gigalib() -> Gigalib:
-    beside_this_repo = Path(__file__).resolve().parents[4] / "kicad-gigalib"
+    beside_this_repo = Path(__file__).resolve().parents[3] / "kicad-gigalib"
     root = Path(os.environ.get("GIGALIB_DIR") or beside_this_repo)
     tool = root / "tools" / "parts_mcp"
     if not (tool / "partsdb.py").exists():

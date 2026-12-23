@@ -13,7 +13,7 @@ class DesignError(ValueError):
 
     def __init__(self, problems: Iterable[str]) -> None:
         self.problems = list(problems)
-        super().__init__("invalid converter design:\n" + "\n".join(f"  - {p}" for p in self.problems))
+        super().__init__("invalid design:\n" + "\n".join(f"  - {p}" for p in self.problems))
 
 
 def nearest(series: Sequence[int], ohms: float) -> float:

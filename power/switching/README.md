@@ -7,7 +7,7 @@ Buck converter templates, one folder per regulator part number.
 | [`AP61300Z6-7/`](AP61300Z6-7/) | Diodes AP61300Z6-7 | up to 3 A from 5 V or 3.3 V | divider from another rail, or a net | |
 | [`MAX20408AFOE/`](MAX20408AFOE/) | Analog Devices MAX20408AFOE/VY+ | up to 8 A | RC delay from the input | PGOOD, forced PWM or skip mode |
 
-`kicad_buck/` is shared by all of them: gigalib access, resistor picking, common checks, KiCad output, drawing helpers and the command line. Its `__init__.py` says what is in which file. The scripts find it one folder up, so keep the layout.
+`kicad_buck/` is shared by all of them: the options and checks that every buck has. It builds on [`common/`](../../common/), which has the gigalib access, resistor picking, drawing helpers, KiCad output and command line. The scripts find both by their relative position, so keep the layout.
 
 ## What the templates have in common
 
@@ -48,7 +48,7 @@ Local labels only connect on the same sheet, so paste both blocks into one, or u
 
 | Member | Purpose |
 |---|---|
-| `PART`, `KEY` | display name; prefix for file names and UUIDs |
+| `PART`, `KEY`, `WHAT` | display name; prefix for file names and UUIDs; `"buck converter"` |
 | dataclass fields | the options. The base classes need `vout iout vin vin_tol input_caps output_caps inductor r_case ambient vin_net vout_net ref_u ref_pwr strict` |
 | `check()` | set `self.fb`; append to `self.errors`, `self.warnings` and `self.report`. Check ranges first and call `self.stop_on_errors()` before any maths. The resolved parts are in `self.cin`, `cout` and `coil`, the rail names in `in_rail` and `out_rail` |
 | `library_symbol()` | the IC symbol |

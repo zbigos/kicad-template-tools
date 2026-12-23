@@ -2,8 +2,7 @@
 import math
 from typing import NamedTuple
 
-from .parts import Cap, Divider, Inductor, Resistor, biased, pick_resistor, resistor
-from .values import E96, fmt_ohms, nearest
+from kicad_blocks import Cap, Divider, Inductor, Regulator, biased
 
 
 class Ripple(NamedTuple):
@@ -12,52 +11,19 @@ class Ripple(NamedTuple):
     peak: float             # worst inductor current
 
 
-class Checks:
-    PART: str
+class Checks(Regulator):
     vout: float
     vin: float
     iout: float
     vout_tol: float
-    ambient: float
-    r_case: str
     # set by Converter
     vlo: float
     vhi: float
     in_rail: str
-    out_rail: str
     cin: list[Cap]
     cout: list[Cap]
     coil: Inductor
     fb: Divider
-    errors: list[str]
-    warnings: list[str]
-    report: list[str]
-
-    def divider(self, what: str, vref: float, target: float, tol: float, top: str | float | None,
-                bottom: str | float | None, default_bottom: str) -> Divider:
-        """Complete and verify a divider that puts vref on its tap at `target` volts."""
-        def error(t: Resistor, b: Resistor) -> float:
-            return abs(vref * Divider(t, b).gain / target - 1)
-        ratio = target / vref - 1
-        if top is None:
-            low = resistor(default_bottom if bottom is None else bottom, self.r_case)
-            high = pick_resistor(low.ohms * ratio, lambda r: error(r, low), tol, self.r_case)
-        else:
-            high = resistor(top, self.r_case)
-            low = (pick_resistor(high.ohms / ratio, lambda r: error(high, r), tol, self.r_case)
-                   if bottom is None else resistor(bottom, self.r_case))
-        d = Divider(high, low)
-        if error(high, low) > tol:
-            got = vref * d.gain
-            self.errors.append(
-                f"{what}: Rtop={high}, Rbot={low} gives {got:.3f} V, wanted {target:.3f} V "
-                f"({100 * (got / target - 1):+.1f} %, limit {100 * tol:.1f} %). With that Rbot use "
-                f"Rtop={fmt_ohms(nearest(E96, low.ohms * ratio))}.")
-        for name, r in (("Rtop", high), ("Rbot", low)):
-            if not 1e3 <= r.ohms <= 10e6:
-                self.errors.append(f"{what}: {name}={fmt_ohms(r.ohms)} is outside the sane "
-                                   f"1k..10M range.")
-        return d
 
     def check_ranges(self, vref: float, vout_max: float, iout_max: float, vin_min: float,
                      vin_max: float, vin_tol: float) -> None:
@@ -124,13 +90,6 @@ class Checks:
             if total < 0.999 * minimum:
                 self.errors.append(f"{bank} capacitance is {total * 1e6:.3g} uF nominal; the "
                                    f"datasheet recommends at least {minimum * 1e6:g} uF.")
-
-    def check_cap_voltage(self, what: str, c: Cap, vmax: float) -> None:
-        if c.volts < vmax:
-            self.errors.append(f"{what} {c}: rated {c.volts:g} V but sees {vmax:.2f} V.")
-        elif c.volts < 1.5 * vmax:
-            self.warnings.append(f"{what} {c}: {c.volts:g} V rating leaves under 50 % margin "
-                                 f"on {vmax:.2f} V; expect heavy DC-bias loss.")
 
     def check_output_ripple(self, ripple: Ripple, fsw: float) -> float:
         """Returns the output capacitance left under bias."""

@@ -8,7 +8,8 @@ from helpers import AP61300, MAX20408
 
 import ap61300_gen
 import max20408_gen
-from kicad_buck import Converter, DesignError, main
+from kicad_blocks import DesignError, main
+from kicad_buck import Converter
 
 C22U, C100N = "GRM21BR61A226ME44L", "GRM155R71C104KA88D"
 CONVERTERS: list[type[Converter]] = [ap61300_gen.Buck, max20408_gen.Buck]
@@ -91,6 +92,6 @@ def test_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> Non
     assert out.read_text(encoding="utf-8").startswith("(kicad_sch")
     assert fragment.read_text(encoding="utf-8").startswith("(lib_symbols")
     assert "2 A load step" in capsys.readouterr().out
-    with pytest.raises(SystemExit, match="error: invalid converter design"):
+    with pytest.raises(SystemExit, match="error: invalid design"):
         main(max20408_gen.Buck, ["--iout", "9", "-o", str(tmp_path / "none.kicad_sch")])
     assert not (tmp_path / "none.kicad_sch").exists()

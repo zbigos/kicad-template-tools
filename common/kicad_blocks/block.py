@@ -1,0 +1,63 @@
+"""Base class of the templates: turns a drawn sheet into files."""
+import uuid
+from abc import ABC, abstractmethod
+from pathlib import Path
+
+from .sexpr import Node, Q, dump
+from .sheet import Sheet
+
+
+class Block(ABC):
+    """Subclasses are dataclasses; their fields become the command line options."""
+
+    PART: str               # display name
+    KEY: str                # prefix of file names and UUIDs
+    WHAT: str               # for the help text and the default file name, e.g. "buck converter"
+    ref_pwr: int            # number of the first #PWR symbol
+
+    @abstractmethod
+    def library_symbol(self) -> Node:
+        """The IC's symbol."""
+
+    @abstractmethod
+    def draw(self, sheet: Sheet) -> None:
+        """Place everything."""
+
+    @abstractmethod
+    def summary(self) -> str:
+        """The result and the warnings, for people."""
+
+    @abstractmethod
+    def seed(self, project: str) -> str:
+        """What the UUIDs are derived from. Two blocks of one project need different ones."""
+
+    @abstractmethod
+    def paper(self, sheet: Sheet) -> str:
+        """The page size. Raises DesignError if the drawing doesn't fit any."""
+
+    def _sheet(self, project: str, path: str) -> Sheet:
+        sheet = Sheet(self.seed(project), project, path, self.ref_pwr)
+        self.draw(sheet)
+        self.paper(sheet)
+        return sheet
+
+    def schematic(self, project: str = "a7_board") -> str:
+        """Complete .kicad_sch text."""
+        root = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{self.KEY}/{project}"))
+        sheet = self._sheet(project, "/" + root)
+        return dump(["kicad_sch", ["version", "20251028"], ["generator", Q(self.KEY + "_gen")],
+                     ["generator_version", Q("1.0")], ["uuid", Q(root)],
+                     ["paper", Q(self.paper(sheet))],
+                     *sheet.body(self.library_symbol()),
+                     ["sheet_instances", ["path", Q("/"), ["page", Q("1")]]],
+                     ["embedded_fonts", "no"]]) + "\n"
+
+    def clipboard(self, project: str = "a7_board") -> str:
+        """Bare fragment: paste it straight into an open KiCad schematic."""
+        body = self._sheet(project, "").body(self.library_symbol())
+        return "\n".join(dump(n) for n in body) + "\n"
+
+    def write(self, path: str | Path, project: str | None = None) -> Path:
+        path = Path(path)
+        path.write_text(self.schematic(project or path.stem), encoding="utf-8")
+        return path

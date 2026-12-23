@@ -18,9 +18,11 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+HERE = Path(__file__).resolve()
+sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[3] / "common")]
 import max20408_drawing as drawing  # noqa: E402
-from kicad_buck import Converter, Node, Sheet, biased, cap, main, resistor  # noqa: E402
+from kicad_blocks import Node, Sheet, biased, cap, main, resistor  # noqa: E402
+from kicad_buck import Converter  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # Analog Devices MAX20408/MAX20410, non-E part, 2.1 MHz option (AFOE).
@@ -49,7 +51,7 @@ F_CROSS = 100e3                     # lesser of fSW/10 and 100 kHz
 # ---------------------------------------------------------------- design
 @dataclass
 class Buck(Converter):
-    PART, KEY = "MAX20408", "max20408"
+    PART, KEY, WHAT = "MAX20408", "max20408", "buck converter"
 
     vout: float = 1.0
     iout: float = 8.0

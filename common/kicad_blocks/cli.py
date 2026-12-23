@@ -1,4 +1,4 @@
-"""The command line, built from the fields of a converter's dataclass."""
+"""The command line, built from the fields of a template's dataclass."""
 import argparse
 import dataclasses
 import os
@@ -8,9 +8,9 @@ import typing
 from collections.abc import Sequence
 from pathlib import Path
 
-from .converter import Converter
+from .block import Block
 
-BANKS = {"input_caps": "--cin", "output_caps": "--cout"}
+SHORT = {"input_caps": "--cin", "output_caps": "--cout"}      # flags that differ from the field
 
 
 def expand(tokens: Sequence[str]) -> list[str]:
@@ -22,20 +22,20 @@ def expand(tokens: Sequence[str]) -> list[str]:
     return out
 
 
-def _parser(cls: type[Converter], fields: Sequence[dataclasses.Field[typing.Any]]) -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description=f"Generate a checked {cls.PART} buck converter for KiCad 10. "
+def _parser(cls: type[Block], fields: Sequence[dataclasses.Field[typing.Any]]) -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description=f"Generate a checked {cls.PART} {cls.WHAT} for KiCad 10. "
                                             "Parts are gigalib part numbers.")
-    p.add_argument("-o", "--output", default=f"{cls.KEY}_buck.kicad_sch")
+    p.add_argument("-o", "--output", default=f"{cls.KEY}_{cls.WHAT.split()[0]}.kicad_sch")
     p.add_argument("--paste", metavar="FILE", help="also write a fragment to paste into a schematic")
     p.add_argument("--gigalib", metavar="DIR", help="kicad-gigalib clone; default: $GIGALIB_DIR")
     hints = typing.get_type_hints(cls)
     for f in fields:
-        flag = BANKS.get(f.name, "--" + f.name.replace("_", "-"))
+        flag = SHORT.get(f.name, "--" + f.name.replace("_", "-"))
         if f.default_factory is not dataclasses.MISSING:
-            p.add_argument(flag, dest=f.name, nargs="+", metavar="[Nx]MPN",
+            p.add_argument(flag, dest=f.name, nargs="+", metavar="VALUE",
                            help="default: " + " ".join(f.default_factory()))
         elif isinstance(f.default, bool):
-            p.add_argument(flag, action="store_true", help="treat warnings as errors")
+            p.add_argument(flag, action="store_true", help="default: off")
         else:
             allowed = typing.get_args(hints[f.name]) or (hints[f.name],)    # float | None -> float
             kind = next(t for t in (str, int, float) if t in allowed)
@@ -43,7 +43,7 @@ def _parser(cls: type[Converter], fields: Sequence[dataclasses.Field[typing.Any]
     return p
 
 
-def main(cls: type[Converter], argv: Sequence[str] | None = None) -> None:
+def main(cls: type[Block], argv: Sequence[str] | None = None) -> None:
     assert dataclasses.is_dataclass(cls)
     fields = dataclasses.fields(cls)
     args = _parser(cls, fields).parse_args(argv)
@@ -51,9 +51,7 @@ def main(cls: type[Converter], argv: Sequence[str] | None = None) -> None:
         os.environ["GIGALIB_DIR"] = args.gigalib
     try:
         options = {f.name: getattr(args, f.name) for f in fields if getattr(args, f.name) is not None}
-        for bank in BANKS:
-            if bank in options:
-                options[bank] = expand(options[bank])
+        options = {k: expand(v) if isinstance(v, list) else v for k, v in options.items()}
         design = cls(**options)
         out = design.write(args.output)
         if args.paste:

@@ -8,6 +8,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 
 | Path | Template | Input | Output |
 |---|---|---|---|
+| [`power/linear/TPS51200DRC`](power/linear/TPS51200DRC/) | DDR termination (VTT, VREF), sinks and sources 3 A | 1.1 to 3.5 V, plus 3.3 V | 0.5 to 1.8 V |
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
 
@@ -28,6 +29,7 @@ In KiCad, install gigalib's footprint libraries under their folder names. Its RE
 ```
 <domain>/<type>/<part number>/    one template: script, README, example schematic and picture
 <domain>/<type>/<package>/        code shared by the templates of that type
+common/                           code shared by all templates
 tests/                            checks that CI runs
 ```
 

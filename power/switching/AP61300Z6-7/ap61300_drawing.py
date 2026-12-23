@@ -2,7 +2,7 @@
 import math
 from typing import TYPE_CHECKING
 
-from kicad_buck import Field, Node, Pin, Q, Sheet, effects, lib_symbol, style
+from kicad_blocks import Field, Node, Pin, Q, Sheet, effects, lib_symbol, style
 
 if TYPE_CHECKING:
     from ap61300_gen import Buck

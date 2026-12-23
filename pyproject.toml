@@ -1,13 +1,15 @@
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["power", "tests"]
+files = ["common", "power", "tests"]
 explicit_package_bases = true
 # one entry per template folder: the scripts there are not packages
 mypy_path = [
+    "common",
     "power/switching",
     "power/switching/AP61300Z6-7",
     "power/switching/MAX20408AFOE",
+    "power/linear/TPS51200DRC",
     "tests",
 ]
 
