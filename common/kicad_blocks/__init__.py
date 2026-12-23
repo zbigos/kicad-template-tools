@@ -5,6 +5,7 @@ parts       resistors, capacitors and inductors from gigalib
 sexpr       KiCad's file format: parse, dump and common nodes
 symbols     library symbols: from library files, power rails, ICs
 sheet       places symbols and wires
+signals     buses with their labels, net class directives, boxes around groups of nets
 block       base class of the templates: summary, schematic, clipboard, write
 regulator   what regulators add to it: net names, dividers, voltage and thermal checks
 cli         the command line, built from a template's fields

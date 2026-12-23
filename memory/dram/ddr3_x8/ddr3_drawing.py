@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from kicad_blocks import Cap, Field, Node, Pin, Sheet, Text, lib_symbol, style
 from kicad_blocks.sexpr import Point
+from kicad_blocks.signals import bus_label, byte_signals, collect, width
 
 if TYPE_CHECKING:
     from ddr3_gen import Ddr3
@@ -66,11 +67,6 @@ def library_symbol() -> Node:
                       [[body]], pins, name_offset=1.016)
 
 
-def width(name: str) -> float:
-    """Room for a 50 mil label, on the grid."""
-    return math.ceil((1.1 * len(name) + 1.27) / 1.27) * 1.27
-
-
 def draw(d: "Ddr3", s: Sheet) -> None:
     """Chips side by side. Their address buses meet in one above them, with the label over the last chip."""
     body = HALF + PIN
@@ -123,30 +119,9 @@ def dq_width(d: "Ddr3") -> float:
 
 def draw_dq(d: "Ddr3", s: Sheet, lane: int, rx: float, y: float) -> None:
     """The chip's own bus."""
-    signals = [*(f"DQ{8 * lane + i}" for i in range(8)), f"DQS{lane}_P", f"DQS{lane}_N", f"DM{lane}"]
-    end = collect(s, {y + ROW * i: d.member(n) for i, n in enumerate(signals)}, rx, dq_width(d), y + DQ_LABEL)
+    rows = {y + ROW * i: d.member(n) for i, n in enumerate(byte_signals(lane))}
+    end = collect(s, rows, rx, dq_width(d), y + DQ_LABEL)
     bus_label(s, d.bus(lane), d.dq_type, *end, "bidirectional")
-
-
-def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: float) -> Point:
-    """Named wires from pins at x into a bus, which goes up and turns right at `top`. A negative
-    length goes left. Returns the bus's end."""
-    end = x + length
-    bus = end + math.copysign(2.54, length)
-    for y, name in rows.items():
-        s.wire((x, y), (end, y))
-        s.label(name, end, y, end=length > 0)
-        s.bus_entry(end, y, bus - end, -2.54)
-    s.bus_wire(*((bus, y - 2.54) for y in sorted(rows, reverse=True)), (bus, top + 2.54), (bus + 2.54, top))
-    return bus + 2.54, top
-
-
-def bus_label(s: Sheet, name: str, kind: str, x: float, y: float, shape: str) -> None:
-    """At the end of a bus, after a straight bit of it. A local label lies on the bus."""
-    end = x + (width(name) if kind == "local" else 2.54)
-    s.bus_wire((x, y), (end, y))
-    s.port(name, kind, x if kind == "local" else end, y, output=True, shape=shape)
-    s.xs.append(x + width(name) + 7.62)
 
 
 # ---------------------------------------------------------------- supplies

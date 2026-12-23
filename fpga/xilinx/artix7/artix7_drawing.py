@@ -4,6 +4,7 @@ from collections import Counter
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
+from artix7_part import fields
 from artix7_symbol import HALF, PIN
 from kicad_blocks import Cap, Sheet, Text
 
@@ -155,11 +156,7 @@ def title_x(g: Group, bus: float) -> float:
 # ---------------------------------------------------------------- the FPGA
 def place(d: "Supplies", s: Sheet, unit: int, x: float, y: float, ref_y: float) -> None:
     pins = [p for p in d.split.pins if p.unit == unit]
-    fields = {str(c[1]): str(c[2]) for c in d.stock
-              if isinstance(c, list) and c[0] == "property" and not str(c[1]).startswith("ki_")}
-    fields |= {"Value": d.part, "Footprint": d.footprint or f"Package_BGA:Xilinx_{d.package}"}
-    del fields["Reference"]
-    s.symbol(d.lib_id, x, y, f"U{d.ref_u}", [p.number for p in pins], fields,
+    s.symbol(d.lib_id, x, y, f"U{d.ref_u}", [p.number for p in pins], fields(d.stock, d.part, d.footprint),
              {"Reference": Text(x, ref_y, 1.27), "Value": Text(x, ref_y + 2.3, 1.27)}, unit=unit)
     s.ys.append(y - min(p.y for p in pins) + 7.62)
 

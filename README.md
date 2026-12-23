@@ -9,6 +9,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | Path | Template | Input | Output |
 |---|---|---|---|
 | [`fpga/xilinx/artix7`](fpga/xilinx/artix7/) | Artix-7 supply pins and decoupling | device, VCCO of each bank, GTP supplies | rails wired, UG483 and UG482 capacitors |
+| [`fpga/xilinx/artix7_ddr3`](fpga/xilinx/artix7_ddr3/) | the FPGA side of a DDR3 data bus | ball of each signal | data banks with a bus and net classes per byte, VREF |
 | [`memory/dram/ddr3_x8`](memory/dram/ddr3_x8/) | one to four DDR3 x8 chips on a channel | DQ range of each chip | chips wired, address as buses |
 | [`power/linear/TPS51200DRC`](power/linear/TPS51200DRC/) | DDR termination (VTT, VREF), sinks and sources 3 A | 1.1 to 3.5 V, plus 3.3 V | 0.5 to 1.8 V |
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |

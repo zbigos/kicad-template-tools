@@ -9,7 +9,8 @@ import pytest
 from helpers import ARTIX7
 
 from artix7_drawing import groups
-from artix7_gen import LIBRARY, Supplies, library_text
+from artix7_gen import Supplies
+from artix7_part import LIBRARY, library_text
 from kicad_blocks import DesignError, library_pins, library_symbol, main
 from kicad_blocks.sexpr import parse
 

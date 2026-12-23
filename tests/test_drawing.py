@@ -7,6 +7,7 @@ from helpers import ROOT  # noqa: F401  (sets the import paths)
 
 import ap61300_gen
 import max20408_gen
+from artix7_ddr3_gen import DataBanks
 from artix7_gen import Supplies
 from ddr3_gen import Ddr3
 from kicad_blocks import Block
@@ -22,6 +23,7 @@ DESIGNS: dict[str, Block] = {
     "ddr3": Ddr3(), "ddr3 x32": Ddr3(dq=["0-7", "8-15", "16-23", "24-31"], bus_type="hierarchical"),
     "ddr3 small": Ddr3(dq=["8-15"], vdd_caps=["GRM155R61C105KA12D"], vref_caps=["GRM155R71C104KA88D"]),
     "artix7": Supplies(), "artix7 gtp": Supplies(mgtavcc_net="+1V0_MGT", mgtavtt_net="+1V2_MGT", extra=1.0),
+    "artix7 ddr3": DataBanks(), "artix7 ddr3 global": DataBanks(dq_type="global"),
     "artix7 battery": Supplies(vccbatt_net="+1V8_BATT")}
 
 

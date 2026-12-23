@@ -76,6 +76,8 @@ Buses are KiCad group buses, so their nets are named `CH0.A0`, with a dot.
 
 The summary prints the ones a design needs. A written `.kicad_sch` includes them.
 
+[`artix7_ddr3`](../../../fpga/xilinx/artix7_ddr3/) draws the FPGA side of the DQ buses, with the same names.
+
 How the bus labels connect to other sheets:
 
 - **global:** also connects to single global labels. `CH0{DDR3}` here and `CH0.A0` on the FPGA's sheet are one net.

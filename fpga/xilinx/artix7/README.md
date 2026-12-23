@@ -64,7 +64,15 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 
 ## Symbol
 
-The script starts from KiCad's own symbol and moves all supply pins to a new last unit. Balls with the same name become one stacked pin. The other units keep KiCad's layout, without their supply pins. The result is called `a7_board:<device>-<package>_split` and is embedded in the schematic.
+The script starts from KiCad's own symbol and rearranges its units:
+
+1. one unit per I/O bank, in order of the bank number (KiCad puts two banks in one unit)
+2. KiCad's transceiver and configuration units, without their supply pins. MGTRREF joins its transceivers
+3. all supply pins on the last unit. Balls with the same name become one stacked pin
+
+For the XC7A100T-2FGG484I that is banks 13, 14, 15, 16, 34 and 35 on units 1 to 6, the GTPs on 7, configuration on 8 and the supplies on 9. The result is called `a7_board:<device>-<package>_split` and is embedded in the schematic.
+
+[`artix7_ddr3`](../artix7_ddr3/) numbers its units the same way, so both can be parts of one FPGA: give them the same `--part`, `--footprint` and `--ref-u`. Take the data banks from there and don't place them from here.
 
 The supply pins sit level with their capacitors, so their order follows `--vcco`. Use one generated symbol per board.
 

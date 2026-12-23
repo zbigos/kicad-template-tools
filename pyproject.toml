@@ -11,6 +11,7 @@ mypy_path = [
     "power/switching/MAX20408AFOE",
     "power/linear/TPS51200DRC",
     "fpga/xilinx/artix7",
+    "fpga/xilinx/artix7_ddr3",
     "memory/dram/ddr3_x8",
     "tests",
 ]
