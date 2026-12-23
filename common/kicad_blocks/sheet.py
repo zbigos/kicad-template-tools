@@ -1,12 +1,14 @@
 """Places symbols, wires and text. Coordinates are mm, y pointing down."""
 import uuid
 from collections.abc import Mapping, Sequence
+from dataclasses import replace
 from itertools import pairwise
 from typing import NamedTuple
 
 from .parts import Cap, Inductor, Part, Resistor
 from .sexpr import Node, Point, Q, effects, prop
 from .symbols import gigalib_symbol, power_symbol
+from .values import fmt_ohms
 
 VALUE_SIZE = 0.635      # 25 mil, all component values
 PITCH = 7.62            # cap to cap
@@ -20,8 +22,13 @@ class Text(NamedTuple):
     justify: tuple[str, ...] = ()
 
 
-LEFT = ("left",)
+LEFT, RIGHT = ("left",), ("right",)
 PORTS = {"local": "label", "hierarchical": "hierarchical_label", "global": "global_label"}
+
+
+def value_only(r: Resistor) -> Resistor:
+    """The drawing shows "10k", not "10k 1% 0.1W"; the hidden fields have the rest."""
+    return replace(r, fields={**r.fields, "Spec": fmt_ohms(r.ohms)})
 
 
 class Sheet:
@@ -149,17 +156,21 @@ class Sheet:
             self.wire((x, y_from), (x, y - 2.54))
         self.ground(x, y + 2.54)
 
-    def resistor(self, r: Resistor, ref: int, x: float, y_top: float, y: float, y_bottom: float) -> None:
+    def resistor(self, r: Resistor, ref: int, x: float, y_top: float, y: float, y_bottom: float,
+                 text_left: bool = False) -> None:
         """Upright, pin 1 on top, centred on y and wired to y_top and y_bottom."""
-        self.part(r, f"R{ref}", x, y, 270, {"Reference": Text(x + 2, y - 1.27, 1.27, LEFT),
-                                            "Spec": Text(x + 2, y + 1.27, justify=LEFT)})
+        texts = {"Reference": Text(x + 2, y - 1.27, 1.27, LEFT), "Spec": Text(x + 2, y + 1.27, justify=LEFT)}
+        if text_left:
+            texts = {"Reference": Text(x - 1.27, y - 1.016, 1.27, RIGHT),
+                     "Spec": Text(x - 1.524, y + 0.508, justify=RIGHT)}
+        self.part(value_only(r), f"R{ref}", x, y, 270, texts)
         self.wire((x, y_top), (x, y - 2.54))
         self.wire((x, y + 2.54), (x, y_bottom))
 
     def resistor_flat(self, r: Resistor, ref: int, x: float, y: float) -> None:
         """Lying down, pin 1 on the right."""
-        self.part(r, f"R{ref}", x, y, 180, {"Reference": Text(x, y - 2.2, 1.27),
-                                            "Spec": Text(x, y + 1.9)})
+        self.part(value_only(r), f"R{ref}", x, y, 180, {"Reference": Text(x, y - 2.2, 1.27),
+                                                        "Spec": Text(x, y + 1.9)})
 
     def coil(self, ind: Inductor, ref: int, x: float, y: float) -> None:
         """Lying down, pin 1 on the left."""

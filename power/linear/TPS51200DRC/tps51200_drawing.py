@@ -35,7 +35,7 @@ def width(name: str, size: float = 1.27) -> float:
 def draw(d: "Ldo", s: Sheet) -> None:
     s.gnd = 101.6
     ic_y = 88.9
-    lx = draw_inputs(d, s, 50.8, ic_y)          # pin ends, left and right
+    lx = draw_inputs(d, s, 64.77, ic_y)          # pin ends, left and right
     ic_x, rx = lx + 12.7, lx + 25.4
     s.ic(SYMBOL, ic_x, ic_y, f"U{d.ref_u}", VALUE, FOOTPRINT, 11, ic_y - 17.2)
     enable = f"EN follows {d.in_rail}" if d.en_signal is None else f"{d.en_signal} low: VTT off, VREF stays on"
@@ -46,39 +46,46 @@ def draw(d: "Ldo", s: Sheet) -> None:
 
 
 def draw_inputs(d: "Ldo", s: Sheet, left: float, ic_y: float) -> float:
-    """From left to right: VLDOIN bank, reference divider and its filter, VIN cap, PGOOD pull-up.
+    """From left to right: VLDOIN bank, reference divider and its filter, PGOOD pull-up, VIN cap.
     Returns the x of the pins."""
     vin, en, ldoin, refin, pg = (ic_y + y for y in (-10.16, -7.62, -5.08, 2.54, 7.62))
     rails, upper = vin - 2.54, ic_y - 1.27      # all rails on one line; parts between VLDOIN and REFIN
     refin_net = d.inner_net("REFIN")
     caps_x = [left + PITCH * i for i in range(len(d.cin))]
     div_x = caps_x[-1] + 7.62
-    filter_x = div_x + 10.16
-    vin_x = filter_x + max(8.89, width(refin_net, 0.635) + 1.27)
-    # Labels sit next to the pins, clear of the upright wires
-    labels = [10.16]
+    filter_x = div_x + 7.62
+
+    # Signals leave to the left of the pull-up and the VIN cap: room for their names
+    names = [width(refin_net, 0.635) + 2.54]
+    en_x = pg_x = 0.0
     if d.en_signal:
-        labels.append(width(d.en_signal) + (0 if d.en_signal_type == "local" else 6.35))
+        en_x = width(d.en_signal) if d.en_signal_type == "local" else 2.54
+        names.append(width(d.en_signal) + (0 if d.en_signal_type == "local" else 6.35) - 5.08)
     if d.pg:
-        labels.append(width(d.net("PG")))
-    pg_x = vin_x + 8.89
-    lx = (pg_x if d.pg else vin_x) + max(labels)
+        pg_x = width(d.pg_name) - 1.27
+        names.append(pg_x + 7.62)               # clear of the filter cap's text
+    first_x = filter_x + max(names)             # the pull-up, or the VIN cap without it
+    shared_pull = d.pg and d.pull_rail == d.in_rail
+    vin_x = first_x
+    if d.pg:
+        vin_x += 3.81 if shared_pull else 2.54 + (width(d.pull_rail) + width(d.in_rail)) // 2.54 * 1.27
+    lx = vin_x + 5.08
 
     # VIN, with EN tied to it or driven by a net
-    stops = [vin_x, *([pg_x] if d.pg and d.pull_rail == d.in_rail else []),
-             *([] if d.en_signal else [lx - 2.54]), lx]
-    s.wire(*((x, vin) for x in stops))
-    s.wire((vin_x, rails), (vin_x, vin))
-    s.rail(d.in_rail, vin_x, rails)
-    for x in stops[:-1]:
+    rail_x = first_x if shared_pull else vin_x
+    s.wire((rail_x, rails), (rail_x, vin))
+    s.rail(d.in_rail, rail_x, rails)
+    s.wire((rail_x, vin), (vin_x, vin), (lx, vin))
+    for x in sorted({rail_x, vin_x}):
         s.junction(x, vin)
-    s.cap_to_ground(d.c_vin, d.ref_c + 1, vin_x, vin, upper)
     if d.en_signal:
-        x = lx - (width(d.en_signal) if d.en_signal_type == "local" else 2.54)
-        s.wire((lx, en), (x, en))
-        s.port(d.en_signal, d.en_signal_type, x, en)
+        s.cap_to_ground(d.c_vin, d.ref_c + 1, vin_x, vin, upper)
+        s.wire((lx, en), (first_x - en_x, en))
+        s.port(d.en_signal, d.en_signal_type, first_x - en_x, en)
     else:
-        s.wire((lx, en), (lx - 2.54, en), (lx - 2.54, vin))
+        s.wire((vin_x, vin), (vin_x, en), (lx, en))
+        s.junction(vin_x, en)
+        s.cap_to_ground(d.c_vin, d.ref_c + 1, vin_x, en, upper)
 
     # Supply of the output stage. The divider hangs off it unless VDDQ is another rail
     s.wire((caps_x[0], rails), (caps_x[0], ldoin))
@@ -101,16 +108,16 @@ def draw_inputs(d: "Ldo", s: Sheet, left: float, ic_y: float) -> float:
     s.wire((div_x, refin), (filter_x, refin), (lx, refin))
     s.junction(filter_x, refin)
     s.cap_to_ground(d.c_refin, d.ref_c, filter_x, refin, refin + 5.08)
-    s.small_net(refin_net, filter_x + 0.635, refin)
+    s.small_net(refin_net, first_x - width(refin_net, 0.635) - 1.27, refin)
 
     # PGOOD, pulled up to VIN or to a rail of its own
     if d.pg:
-        own = d.pull_rail != d.in_rail
-        s.resistor(d.r_pg, d.ref_r + 2, pg_x, rails if own else vin, upper, pg)
-        if own:
-            s.rail(d.pull_rail, pg_x, rails)
-        s.wire((pg_x, pg), (lx, pg))
-        s.label(d.net("PG"), lx - width(d.net("PG")) + 0.635, pg)
+        s.resistor(d.r_pg, d.ref_r + 2, first_x, vin if shared_pull else rails, upper, pg, text_left=True)
+        if not shared_pull:
+            s.rail(d.pull_rail, first_x, rails)
+        s.wire((lx, pg), (first_x, pg), (first_x - pg_x, pg))
+        s.junction(first_x, pg)
+        s.label(d.pg_name, first_x - pg_x, pg)
     else:
         s.no_connect(lx, pg)
     return lx
@@ -134,7 +141,7 @@ def draw_outputs(d: "Ldo", s: Sheet, rx: float, ic_y: float) -> None:
     s.wire((rx, refout), (cap_x, refout))
     s.junction(cap_x, refout)
     s.cap_to_ground(d.c_refout, first + len(d.cout), cap_x, refout, refout + 5.08)
-    bank_x = cap_x + 7.62
+    bank_x = cap_x + PITCH
     if d.refout_type == "power":
         s.wire((cap_x, refout), (cap_x, vo - 2.54))         # crosses VO
         s.rail(d.refout, cap_x, vo - 2.54)
@@ -153,14 +160,15 @@ def draw_outputs(d: "Ldo", s: Sheet, rx: float, ic_y: float) -> None:
     s.junction(gx, vo)
     xs = [bank_x + PITCH * i for i in range(len(d.cout))]
     s.wire((rx, vo), (gx, vo), (xs[0], vo))
-    bank(s, d.cout, first, xs, vo, ic_y - 2.54)
+    bank(s, d.cout, first, xs, vo, ic_y - 2.54, high_first=True)
     s.wire((xs[-1], vo - 2.54), (xs[-1], vo))
     s.rail(d.out_rail, xs[-1], vo - 2.54)
 
 
-def bank(s: Sheet, caps: list[Cap], ref: int, xs: list[float], bus: float, y: float) -> None:
+def bank(s: Sheet, caps: list[Cap], ref: int, xs: list[float], bus: float, y: float,
+         high_first: bool = False) -> None:
     """Caps with alternating heights below a bus."""
     s.wire(*((x, bus) for x in xs))
     for i, (c, x) in enumerate(zip(caps, xs)):
-        s.cap_to_ground(c, ref + i, x, bus, y + (0 if i % 2 else STAGGER))
+        s.cap_to_ground(c, ref + i, x, bus, y + (0 if (i % 2 == 0) == high_first else STAGGER))
         s.junction(x, bus)

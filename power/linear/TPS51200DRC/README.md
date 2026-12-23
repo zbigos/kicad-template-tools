@@ -39,6 +39,7 @@ This is the complete list. In Python the same names are fields of `Ldo`, with un
 | `--en-signal` | none | net that drives EN. Without it EN is tied to VIN |
 | `--en-signal-type` | local | label type: `local`, `hierarchical` or `global` |
 | `--pg` | off | bring PGOOD out with a pull-up. Without it the pin is left open |
+| `--pg-name` | VTT_PGOOD | net name of PGOOD. Give each copy of the block on a sheet its own |
 | `--pg-r` | ERJ2RKF1002X (10k) | R. Pull-up, 1k to 100k |
 | `--pg-net`, `--pg-rail` | VIN | pull-up rail: name and voltage. Set both. Up to 3.5 V |
 | `--ambient` | 25 | C, for the thermal estimate |
@@ -72,7 +73,7 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 | `GND` | power symbol | | |
 | `VREF_0V675` | power symbol, or the label of `--refout-type` | out | `--refout-net`. Reference for the memory and the controller |
 | name given with `--en-signal` | `--en-signal-type` label | in | low turns VTT off; VREF stays on |
-| `PG_0V675_VTT` | local label | out | only with `--pg` |
+| `VTT_PGOOD` | local label | out | `--pg-name`, only with `--pg` |
 | `U5_REFIN_0V675_VTT` | local label | inner | divider tap |
 
 ## Checks

@@ -30,6 +30,7 @@ Layout:
 - Keep it tight. Crossing wires are fine if that makes the block smaller, but a crossing must never look like a connection.
 - Power symbols point up and share one line. GND symbols point down and share one line.
 - Supplies and reference voltages are power symbols, not global labels.
+- Let one column do several jobs: a pull-up can share the rail of the capacitor next to it, and EN can be tied to VIN at the VIN capacitor.
 - Put parts next to the pin they serve. Stagger the capacitors of a bank so they can sit closer together.
 - No text on top of wires, parts or other text. Check this with long net names, more capacitors and every optional part, not only with the default.
 
@@ -42,6 +43,7 @@ Text:
 | values and ratings of R, L and C, inductor part number, notes | 25 mil |
 | nets that stay inside the block (`U12_SW_3V3`) | 25 mil |
 
+- Resistors show only their value (`10k`), capacitors their capacitance, voltage and dielectric.
 - Only ICs and inductors show their part number. For resistors and capacitors it is in the hidden `Value` and `MPN` fields.
 - Every net has a name. Nets inside the block start with the IC's designator, which the caller gives with `--ref-u`.
 - Notes are worked out from the design, so they stay right when an option changes.

@@ -3472,7 +3472,7 @@
 				)
 			)
 		)
-		(property "Spec" "3.3k 1% 0.1W"
+		(property "Spec" "3.3k"
 			(at 202.66 132.08 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3702,7 +3702,7 @@
 				)
 			)
 		)
-		(property "Spec" "10k 1% 0.1W"
+		(property "Spec" "10k"
 			(at 202.66 148.59 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4550,7 +4550,7 @@
 				)
 			)
 		)
-		(property "Spec" "453k 1% 0.1W"
+		(property "Spec" "453k"
 			(at 253.46 140.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4790,7 +4790,7 @@
 				)
 			)
 		)
-		(property "Spec" "100k 1% 0.1W"
+		(property "Spec" "100k"
 			(at 253.46 148.59 90)
 			(show_name no)
 			(do_not_autoplace no)

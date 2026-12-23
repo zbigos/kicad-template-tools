@@ -66,6 +66,7 @@ class Ldo(Regulator):
     en_signal_type: str = "local"   # "local", "hierarchical" or "global"
     # PGOOD is left open unless pg is set
     pg: bool = False
+    pg_name: str = "VTT_PGOOD"
     pg_r: str = "ERJ2RKF1002X"
     pg_rail: float | None = None    # pull-up rail; default: VIN
     pg_net: str | None = None

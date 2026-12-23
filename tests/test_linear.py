@@ -43,7 +43,7 @@ def test_control_pins() -> None:
     assert "(no_connect" in tied and "EN follows +3V3" in tied
     text = Ldo(en_signal="VTT_EN", en_signal_type="global", pg=True, ref_u=8, refout_type="local").schematic()
     assert '(global_label "VTT_EN"' in text and "(no_connect" not in text
-    assert set(re.findall(r'\(label "([^"]+)"', text)) == {"PG_0V675_VTT", "U8_REFIN_0V675_VTT", "VREF_0V675"}
+    assert set(re.findall(r'\(label "([^"]+)"', text)) == {"VTT_PGOOD", "U8_REFIN_0V675_VTT", "VREF_0V675"}
 
 
 @pytest.mark.parametrize("options, message", [
