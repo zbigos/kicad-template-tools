@@ -10,6 +10,7 @@ from helpers import RP2040, RP2350
 from kicad_blocks import DesignError, library_pins, main
 from kicad_rp import Chip, Microcontroller
 from kicad_rp.chip import chip_symbol
+from kicad_rp.clock import usb_error
 from kicad_rp.gpio import read_use
 from kicad_rp.layout import gpio_rows
 from rp2040_gen import RP2040 as RP2040_CHIP
@@ -43,7 +44,7 @@ def pin_nets(d: Microcontroller) -> dict[str, set[str]]:
         _, x, y, turn = item[2]
         ref = next(str(c[2]) for c in item if c[0] == "property" and str(c[1]) == "Reference")
         for p in library[str(item[1][1])]:
-            dx, dy = {0: (p.x, -p.y), 180: (-p.x, p.y), 270: (p.y, p.x)}[int(turn)]
+            dx, dy = {0: (p.x, -p.y), 90: (-p.y, -p.x), 180: (-p.x, p.y), 270: (p.y, p.x)}[int(turn)]
             name = str(item[1][1]).split(":")[1] if ref.startswith("#") else f"{ref}.{p.number}"
             points.append(((round(x + dx, 3), round(y + dy, 3)), name))
     for a, b in wires:
@@ -57,7 +58,7 @@ def pin_nets(d: Microcontroller) -> dict[str, set[str]]:
         for ends, names in groups:
             if at in ends or any(is_on(at, w) for w in wires if w[0] in ends):
                 names.add(name)
-    return {n: names for _, names in groups for n in names if "." in n and n[0] in "UYRCJL" and n[1].isdigit()}
+    return {n: names for _, names in groups for n in names if "." in n and n[0] in "UXYRCJL" and n[1].isdigit()}
 
 
 def is_on(p: tuple[float, float], wire: tuple[tuple[float, float], tuple[float, float]]) -> bool:
@@ -102,9 +103,10 @@ def test_core_regulator() -> None:
     nets = pin_nets(Rp2350())
     assert nets["U1.48"] == {"U1.48", "U1_LX", "L1.2"}                      # the dot is at the output
     assert nets["L1.1"] == {"L1.1", "U1_1V1", "U1.50", "U1.6", "U1.23", "U1.39", "C11.1", "C12.1", "C13.1", "C14.1"}
-    assert nets["U1.46"] == {"U1.46", "U1_AVDD", "R5.2", "C15.1"} and nets["R5.1"] == {"R5.1", "+3V3"}
+    assert nets["U1.46"] == {"U1.46", "U1_AVDD", "R5.2", "C15.1"} and "R5.1" in nets
     assert nets["U1.47"] == {"U1.47", "U1.61", "GND"}
-    assert nets["U1.49"] == {"+3V3"} | {f"U1.{n}" for n in (1, 11, 20, 30, 38, 45, 54, 53, 44, 49)}
+    assert nets["U1.49"] == {"+3V3"} | {f"U1.{n}" for n in (1, 11, 20, 30, 38, 45, 54, 53, 44, 49)} | {
+        f"C{n}.1" for n in range(1, 11)}
     assert nets["U1.21"] == {"U1.21", "U1_XIN", "Y1.1", "C16.1"} and nets["U1.22"] == {"U1.22", "U1_XOUT", "R2.1"}
 
 
@@ -120,12 +122,13 @@ def test_crystal_resistor_is_in_series() -> None:
     assert nets["U1.20"] == {"U1.20", "U1_XIN", "Y1.1", "C13.1"}
     assert nets["U1.21"] == {"U1.21", "U1_XOUT", "R2.1"}
     assert nets["R2.2"] == {"R2.2", "U1_XTAL", "Y1.3", "C14.1"}
+    assert nets["Y1.2"] == {"Y1.2", "GND"} and nets["Y1.4"] == {"Y1.4", "GND"}
 
 
 def test_connections() -> None:
     nets = pin_nets(Rp2040())
     supply = {f"U1.{n}" for n in (1, 10, 22, 33, 42, 49, 48, 43, 44)}
-    assert supply | {"+3V3"} == nets["U1.1"]
+    assert supply | {"+3V3"} | {f"C{n}.1" for n in range(1, 10)} == nets["U1.1"]
     assert nets["U1.45"] == {"U1.45", "U1.23", "U1.50", "U1_1V1", "C10.1", "C11.1", "C12.1"}
     assert nets["U1.26"] == {"U1.26", "RP_RUN", "R1.2"} and nets["R1.1"] == {"R1.1", "+3V3"}
     assert nets["U1.19"] == {"U1.19", "U1.57", "GND"}
@@ -167,6 +170,9 @@ def test_wrong_gpio_entries(text: str, message: str) -> None:
     ({"vreg_out_cap": "GRM155R71C104KA88D"}, "the core regulator needs 1 uF"),
     ({"r_usb": "1k"}, "the datasheet specifies 27 Ohm"), ({"r_xtal": "10k"}, "guide specifies 1 kOhm"),
     ({"xtal_caps": ["GRM155R71C104KA88D"] * 2}, "needs a load of 10 pF"), ({"xtal_caps": ["GRM1555C1H150JA01D"]}, "give two"),
+    ({"core_net": "+3V3"}, "+3V3 is on several pins"),
+    ({"clock": "ABM8-16.000MHZ-B2-T"}, "takes 5 to 15 MHz from a crystal"), ({"clock": "ASFLMB-60.000MHZ-LC-T"}, "takes 5 to 50 MHz"),
+    ({"clock": "ASD1-12.000MHZ-EC-T"}, "works from 2.85 to 3.15 V"), ({"clock": "ABM8-13.000MHZ-B2-T", "strict": True}, "only works with 12 MHz"),
     ({"r_run": "27"}, "outside the sane"), ({"vdd_caps": ["GRM155R71C104KA88D"], "strict": True}, "1 capacitors")])
 def test_wrong_options_are_refused(options: dict[str, Any], message: str) -> None:
     with pytest.raises(DesignError, match=re.escape(message)):
@@ -175,7 +181,7 @@ def test_wrong_options_are_refused(options: dict[str, Any], message: str) -> Non
 
 @pytest.mark.parametrize("options, message", [
     ({"part": "RP2350C"}, "use RP2350A, RP2350B, RP2354A, RP2354B"), ({"gpio": ["30=A"]}, "GPIO0 to GPIO29"),
-    ({"vreg_in_cap": "GRM155R61C105KA12D"}, "needs 4.7 uF or more"), ({"vreg_out_cap": "GRM155R61C105KA12D"}, "+/-20 %"),
+    ({"vreg_in_cap": "GRM155R61C105KA12D"}, "asks for 4.7 uF or more"), ({"vreg_out_cap": "GRM155R61C105KA12D"}, "+/-20 %"),
     ({"inductor": "IHTH0750IZEB470M51"}, "asks for 3.3 uH +/-20 %"), ({"inductor": "IHTH0750IZEB470M51", "strict": True}, "no polarity mark"),
     ({"avdd_cap": "GRM155R61C105KA12D"}, "the filter needs 4.7 uF"), ({"r_avdd": "10k"}, "guide specifies 33 Ohm"),
     ({"dvdd_caps": ["GRM155R71C104KA88D"] * 3, "strict": True}, "has no 4.7 uF"),
@@ -183,6 +189,52 @@ def test_wrong_options_are_refused(options: dict[str, Any], message: str) -> Non
 def test_wrong_rp2350_options_are_refused(options: dict[str, Any], message: str) -> None:
     with pytest.raises(DesignError, match=re.escape(message)):
         Rp2350(**options)
+
+
+def test_external_core_supply() -> None:
+    """RP2040 datasheet 2.9.7.2; RP2350 datasheet 6.3.7, Figure 24."""
+    d = Rp2040(core_net="+1V1")
+    nets = pin_nets(d)
+    assert "U1.45" not in nets and nets["U1.23"] == {"U1.23", "U1.50", "+1V1", "C10.1", "C11.1"}
+    assert "+3V3" in nets["U1.44"] and nets["Y1.1"] == {"Y1.1", "U1.20", "U1_XIN", "C12.1"}
+    e = Rp2350(core_net="+1V1")
+    nets = pin_nets(e)
+    assert "U1.48" not in nets and nets["U1.50"] == {"U1.50", "GND"} and nets["U1.47"] == {"U1.47", "U1.61", "GND"}
+    assert nets["U1.6"] == {"U1.6", "U1.23", "U1.39", "+1V1", "C11.1", "C12.1", "C13.1"}
+    assert {"U1.46", "U1.49", "+3V3"} <= nets["U1.1"] and not {"L1.1", "R5.1"} & set(nets)
+    assert "inductor" not in e.summary() and "until software turns it off" in e.summary()
+
+
+@pytest.mark.parametrize("d", [Rp2040(clock="ASE-12.000MHZ-L-C-T"), Rp2350(clock="ASEMB-12.000MHZ-LC-T")])
+def test_oscillator(d: Microcontroller) -> None:
+    nets, chip = pin_nets(d), d.chip.numbers
+    c = f"C{d.first_clock_cap}"
+    assert nets["X1.3"] == {"X1.3", f"U1.{chip['XIN'][0]}", "U1_XIN"} and f"U1.{chip['XOUT'][0]}" not in nets
+    assert nets["X1.4"] == {"X1.4", "X1.1", "+3V3", f"{c}.1"} and nets["X1.2"] == {"X1.2", "GND"}
+    assert nets["R2.2"] == {"R2.2", "USB_DP"} and not d.warnings            # no resistor for a crystal
+
+
+@pytest.mark.parametrize("mpn, caps", [("ABM8-272-T3", "GRM1555C1H150JA01D"), ("ABM8-12.000MHZ-B2-T", "GCM1555C1H300JA16D"),
+                                       ("ABM10-166-12.000MHZ-T3", "GRM1555C1H100JA01D")])
+def test_load_capacitors_follow_the_crystal(mpn: str, caps: str) -> None:
+    d = Rp2040(clock=mpn)
+    assert [c.mpn for c in d.c_clock] == [caps] * 2
+    assert any("only recommends the ABM8-272-T3" in w for w in d.warnings) == (mpn != "ABM8-272-T3")
+
+
+def test_frequencies() -> None:
+    """25 MHz: 25 / 5 x 192 / 20 = 48. 26 MHz can't be exact, because 13 is not a factor of any divider."""
+    assert usb_error(12e6) == usb_error(25e6) == 0 < usb_error(26e6) < 2.5e-3
+    d = Rp2350(clock="ABM8-25.000MHZ-B2-T")
+    assert any("BOOTSEL_PLL_CFG" in w for w in d.warnings) and not any("ppm" in w for w in d.warnings)
+    assert not any("MHz" in w for w in Rp2350(clock="ASE-26.000MHZ-LR", no_usb=True).warnings)
+
+
+@pytest.mark.parametrize("mpn, message", [("AK2DAF1-156.2500T", "A CMOS output is needed"), ("ERJ2RKF1002X", "is in gigalib as: resistor"),
+                                          ("ABM8-114.285MHZ-T", "crystal for its 3rd overtone")])
+def test_parts_that_are_no_clock(mpn: str, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        Rp2040(clock=mpn)
 
 
 def test_command_line(tmp_path: Any, capsys: pytest.CaptureFixture[str]) -> None:

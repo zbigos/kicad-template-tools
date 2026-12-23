@@ -18,10 +18,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[3] / "common")]
-from kicad_blocks import Cap, DesignError, Sheet, cap, inductor, main, resistor  # noqa: E402
+from kicad_blocks import Cap, DesignError, Sheet, Text, cap, inductor, main, resistor  # noqa: E402
+from kicad_blocks.sheet import value_only  # noqa: E402
 from kicad_blocks.banks import CAP_PITCH  # noqa: E402
 from kicad_rp import Chip, Microcontroller  # noqa: E402
-from kicad_rp.layout import RAIL, TOP  # noqa: E402
+from kicad_rp.layout import draw_external_core  # noqa: E402
 from rp2350_pins import CHIPS  # noqa: E402
 
 # RP2350 datasheet, Release 9; Hardware design with RP2350, Release 3
@@ -29,6 +30,7 @@ C_IN = 4.7e-6                       # F, at least: datasheet 6.3.8.2
 C_OUT, C_OUT_TOL = 4.7e-6, 0.2      # F: datasheet 6.3.8.2
 C_DVDD_FAR = 4.7e-6                 # F, at the DVDD pin furthest from the regulator: datasheet 6.1.3
 L_CORE, ISAT_MIN, DCR_MAX = 3.3e-6, 1.5, 0.25     # H, A, ohm: datasheet 6.3.8.2
+C100N = "GRM155R71C104KA88D"
 R_AVDD, C_AVDD = 33.0, 4.7e-6       # ohm, F, filter of VREG_AVDD: guide 2.1
 
 
@@ -40,7 +42,7 @@ class Rp2350(Microcontroller):
     inductor: str = "AOTA-B201610S3R3-101-T"    # its dot has to be pin 1
     vreg_in_cap: str = "GRM155R61A475MEAAD"
     vreg_out_cap: str = "GRM155R61A475MEAAD"
-    dvdd_caps: list[str] = field(default_factory=lambda: ["GRM155R71C104KA88D"] * 2 + ["GRM155R61A475MEAAD"])
+    dvdd_caps: list[str] = field(default_factory=list)      # default: 2x 100 nF and 4.7 uF, or 3x 100 nF with core_net
     avdd_cap: str = "GRM155R61A475MEAAD"
     r_avdd: str = "ERJ2RKF33R0X"
     ref_l: int = 1
@@ -51,16 +53,26 @@ class Rp2350(Microcontroller):
         return CHIPS[self.part]
 
     def read_core(self) -> tuple[Cap, list[Cap]]:
-        """The last one belongs to VREG_AVDD."""
+        """With the regulator, the last one belongs to VREG_AVDD. Without it, that pin shares the supply."""
+        if self.core_net:
+            return cap(self.vreg_in_cap), [cap(c) for c in self.dvdd_caps or [C100N] * 3]
         self.c_avdd = cap(self.avdd_cap)
-        return cap(self.vreg_in_cap), [*(cap(c) for c in (self.vreg_out_cap, *self.dvdd_caps)), self.c_avdd]
+        dvdd = self.dvdd_caps or [C100N, C100N, "GRM155R61A475MEAAD"]
+        return cap(self.vreg_in_cap), [*(cap(c) for c in (self.vreg_out_cap, *dvdd)), self.c_avdd]
+
+    @property
+    def supplied(self) -> tuple[str, ...]:
+        return (*self.chip.supplies, "VREG_AVDD") if self.core_net else self.chip.supplies
 
     def check_core(self) -> None:
+        if self.c_vreg_in.farads < 0.99 * C_IN:
+            self.errors.append(f"VREG_VIN cap {self.c_vreg_in}: the datasheet asks for 4.7 uF or more.")
+        if self.core_net:
+            self.check_count("DVDD", self.c_core, len(self.chip.numbers["DVDD"]))
+            return
         self.coil, self.r_avdd_part = inductor(self.inductor), resistor(self.r_avdd, "0402")
         self.check_inductor()
         out, dvdd = self.c_core[0], self.c_core[1:-1]
-        if self.c_vreg_in.farads < 0.99 * C_IN:
-            self.errors.append(f"VREG_VIN cap {self.c_vreg_in}: the core regulator needs 4.7 uF or more.")
         if abs(out.farads / C_OUT - 1) > C_OUT_TOL:
             self.errors.append(f"Core regulator output cap {out}: it has to be 4.7 uF +/-20 %, no more either. "
                                f"Capacitors for the DVDD pins go into dvdd_caps.")
@@ -88,11 +100,20 @@ class Rp2350(Microcontroller):
     def notes(self) -> list[str]:
         inside = "for BOOTSEL and a second chip; 2 MB of flash are inside" if self.part[5] == "4" else \
             "the flash itself is not included"
-        return [f"  Core inductor {self.coil}: pin 1, the dot, is on the 1.1 V side",
-                f"  Flash bus {self.flash()} ({self.qspi_type}), {inside}"]
+        core = [] if self.core_net else [f"  Core inductor {self.coil}: pin 1, the dot, is on the 1.1 V side"]
+        return [*core, f"  Flash bus {self.flash()} ({self.qspi_type}), {inside}"]
 
     # -- drawing
-    def draw_core(self, s: Sheet, lx: float, y: dict[str, float]) -> None:
+    def draw_core(self, s: Sheet, lx: float, y: dict[str, float]) -> float:
+        if self.core_net:                           # datasheet 6.3.7, Figure 24
+            s.no_connect(lx, y["VREG_LX"])
+            s.wire((lx, y["VREG_FB"]), (lx - 2.54, y["VREG_FB"]), (lx - 2.54, y["DVDD"] + 8.89))    # crosses DVDD
+            s.rail("GND", lx - 2.54, y["DVDD"] + 8.89)
+            return draw_external_core(self, s, lx, y["DVDD"])
+        self.draw_regulator(s, lx, y)
+        return lx
+
+    def draw_regulator(self, s: Sheet, lx: float, y: dict[str, float]) -> None:
         """The inductor next to the chip, then the 1.1 V node that also feeds back to VREG_FB and DVDD, with
         its capacitors further left, and the filter of VREG_AVDD at the end."""
         out, node, coil = y["VREG_LX"], lx - 20.32, lx - 12.7
@@ -117,13 +138,19 @@ class Rp2350(Microcontroller):
         self.draw_filter(s, lx, y["VREG_AVDD"], left - 10.16, out, gnd)
 
     def draw_filter(self, s: Sheet, lx: float, y: float, x: float, level: float, gnd: float) -> None:
-        """VREG_AVDD: a resistor from the supply and a capacitor, level with those of the core supply."""
+        """VREG_AVDD: a resistor from the supply and a capacitor, level with those of the core supply. The
+        supply's symbol keeps clear of the GND symbol of the capacitors above."""
+        r, bank = x - 5.08, lx - 2.54 - CAP_PITCH * (len(self.c_vdd) + 1)
+        end = r - 5.08 if abs(r - 5.08 - bank) > 6.35 else bank - 7.62
         s.wire((lx, y), (x, y))
         s.small_net(self.inner("AVDD"), lx - 7.62, y)
         s.junction(x, y)
+        s.wire((x, y), (r + 2.54, y))
         number = self.first_usb_resistor + (0 if self.no_usb else 2)
-        s.resistor(self.r_avdd_part, number, x, TOP + RAIL, y - 7.62, y)
-        s.rail(self.vdd_net, x, TOP + RAIL)
+        s.part(value_only(self.r_avdd_part), f"R{number}", r, y, 0, {"Reference": Text(r, y + 2.2, 1.27),
+                                                                     "Spec": Text(r, y - 1.6)})
+        s.wire((r - 2.54, y), (end, y), (end, y - 2.54))
+        s.rail(self.vdd_net, end, y - 2.54)
         s.wire((x, y), (x, level + 3.81))
         self.core_cap(s, self.c_avdd, len(self.c_core) - 1, x, level, gnd)
 

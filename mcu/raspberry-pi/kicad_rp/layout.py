@@ -1,14 +1,14 @@
-"""Layout: supplies, crystal, USB and SWD on the left of the chip, flash bus and GPIOs on the right.
+"""Layout: supplies, clock, USB and SWD on the left of the chip, flash bus and GPIOs on the right.
 The core supply differs from chip to chip: each template draws its own."""
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 from kicad_blocks import Sheet, Text
-from kicad_blocks.banks import decoupling_row
+from kicad_blocks.banks import CAP_PITCH, STAGGER, ladder
 from kicad_blocks.sheet import LEFT as START, value_only
 from kicad_blocks.signals import box, bus_label, collect, netclass, width
 
-from . import crystal
+from . import clock
 from .chip import HALF, PIN, ROW, SWD, SWD_GND, SWD_HALF, Chip, swd_symbol
 from .gpio import Use
 
@@ -16,7 +16,8 @@ if TYPE_CHECKING:
     from .base import Microcontroller
 
 TOP = 55.88                         # first pins
-BANK, RAIL = -22.86, -5.08          # above the first pins: GND wire of the capacitors, the supply's symbol
+BANK, BANK_GND, RAIL = -6.35, 7.62, -8.89      # from the first pins: wires of the capacitors, the supply's symbol
+MARGIN = 27.94                      # left of the first capacitor
 LABEL, BEND = -7.62, -5.08          # above the first pin of a bus: the label of the flash's, of the GPIOs'
 OUT = 2.54                          # straight bit of wire at a pin
 
@@ -34,17 +35,16 @@ def gpio_rows(chip: Chip, uses: Sequence[Use]) -> dict[str, int]:
 
 
 def draw(d: "Microcontroller", s: Sheet) -> None:
-    chip, x = d.chip, d.chip.middle
+    chip = d.chip
+    x = max(chip.middle, MARGIN + CAP_PITCH * (len(d.c_vdd) + 1) + OUT + PIN + HALF)
     lx, rx = x - HALF - PIN, x + HALF + PIN
     y = {name: TOP + ROW * row for name, row in {**chip.left, **chip.qspi, **d.rows}.items()}
     s.symbol(chip.symbol, x, TOP, f"U{d.ref_u}", [str(n) for numbers in chip.numbers.values() for n in numbers],
              {"Value": chip.name, "Footprint": d.footprint or chip.footprint, "Datasheet": chip.datasheet, "Description": ""},
              {"Reference": Text(x, TOP - 7.24, 1.27), "Value": Text(x, TOP - 4.94, 1.27)})
-    decoupling_row(s, d.vdd_net, [*d.c_vdd, d.c_vreg_in], d.ref_c, x, TOP + BANK)
     draw_supply(d, s, lx, y)
-    d.draw_core(s, lx, y)
-    draw_run(d, s, lx, y["RUN"])
-    draw_crystal(d, s, lx, y["XIN"], y["XOUT"])
+    clear = draw_run(d, s, min(lx - 17.78, d.draw_core(s, lx, y) - CAP_PITCH), lx, y["RUN"])
+    clock.draw(d, s, lx, y["XIN"], y["XOUT"], clear)
     draw_usb(d, s, lx, y["USB_DP"], y["USB_DM"])
     draw_swd(d, s, lx, y["SWCLK"], y["SWCLK"] + ROW, y["GND"] + OUT)
     draw_ground(s, lx, *(y[name] for name in chip.grounds))
@@ -60,15 +60,43 @@ def draw(d: "Microcontroller", s: Sheet) -> None:
 
 # ---------------------------------------------------------------- supplies
 def draw_supply(d: "Microcontroller", s: Sheet, lx: float, y: dict[str, float]) -> None:
-    join = lx - OUT
-    previous = TOP + RAIL
-    for name in d.chip.supplies:
+    """One symbol for the pins and their capacitors, which stand to the left."""
+    join, bus, gnd = lx - OUT, TOP + BANK, TOP + BANK_GND
+    caps = [*d.c_vdd, d.c_vreg_in]
+    xs = [join - CAP_PITCH * (len(caps) - i) for i in range(len(caps))]
+    ladder(s, caps, d.ref_c, xs, bus, [bus + 3.81, bus + 3.81 + STAGGER], gnd)
+    s.junction(xs[-1], bus)
+    s.junction(xs[0], gnd)
+    s.wire((xs[0], gnd), (xs[0], gnd + 2.54))
+    s.rail("GND", xs[0], gnd + 2.54)
+    s.wire((xs[-1], bus), (join, bus), (join, TOP + RAIL))
+    s.junction(join, bus)
+    s.rail(d.vdd_net, join, TOP + RAIL)
+    previous = bus
+    for name in d.supplied:
         s.wire((lx, y[name]), (join, y[name]))
         s.wire((join, previous), (join, y[name]))
-        if name != d.chip.supplies[-1]:
+        if name != d.supplied[-1]:
             s.junction(join, y[name])
         previous = y[name]
-    s.rail(d.vdd_net, join, TOP + RAIL)
+
+
+def draw_external_core(d: "Microcontroller", s: Sheet, lx: float, y: float) -> float:
+    """DVDD on a supply of its own, with its capacitors. Returns the x of the last one."""
+    assert d.core_net
+    x = left = lx
+    for i, c in enumerate(d.c_core):
+        x = lx - 7.62 - CAP_PITCH * i
+        s.wire((left, y), (x, y))
+        s.junction(x, y)
+        s.wire((x, y), (x, y + 1.27))
+        s.cap(c, d.first_core_cap + i, x, y + 3.81, tight=True)
+        s.wire((x, y + 6.35), (x, y + 8.89))
+        s.rail("GND", x, y + 8.89)
+        left = x
+    s.wire((x, y), (x, y - 2.54))
+    s.rail(d.core_net, x, y - 2.54, beside=True)
+    return x
 
 
 def draw_ground(s: Sheet, lx: float, first: float, gnd: float) -> None:
@@ -79,12 +107,12 @@ def draw_ground(s: Sheet, lx: float, first: float, gnd: float) -> None:
     s.rail("GND", join, gnd + OUT)
 
 
-# ---------------------------------------------------------------- reset, crystal
-def draw_run(d: "Microcontroller", s: Sheet, lx: float, y: float) -> None:
-    """With its pull-up, or straight to the supply."""
-    x = lx - 30.48
+# ---------------------------------------------------------------- reset
+def draw_run(d: "Microcontroller", s: Sheet, x: float, lx: float, y: float) -> float:
+    """With its pull-up at x, or straight to the supply. Returns where it ends on the left."""
     top = y - 10.16
     s.wire((lx, y), (x, y))
+    end = x
     if d.run_tied:
         s.wire((x, y), (x, top))
     else:
@@ -93,40 +121,9 @@ def draw_run(d: "Microcontroller", s: Sheet, lx: float, y: float) -> None:
         end = x - (width(d.net("RUN")) if d.label == "local" else OUT)
         s.wire((x, y), (end, y))
         s.port(d.net("RUN"), d.label, end, y)
+        end -= 0 if d.label == "local" else width(d.net("RUN")) + 3.81
     s.rail(d.vdd_net, x, top)
-
-
-def draw_crystal(d: "Microcontroller", s: Sheet, lx: float, xin: float, xout: float) -> None:
-    """XOUT goes through its resistor to the crystal. Each side has a load capacitor."""
-    x, middle, r = lx - 20.32, (xin + xout) / 2, lx - 10.16
-    near, far = x - 11.43, x - 16.51                    # the capacitors of XOUT and XIN
-    cap, gnd = xout + 5.08, xout + 10.16
-    first = d.first_core_cap + len(d.c_core)
-    s.symbols.append(crystal.symbol())
-    s.symbol(crystal.SYMBOL, x, middle, f"Y{d.ref_y}", ["1", "2", "3", "4"],
-             {"Value": d.xtal.mpn, "Footprint": d.xtal.footprint, "Datasheet": "", "Description": "",
-              "Spec": f"{d.xtal.hertz / 1e6:g}MHz {d.xtal.load * 1e12:g}pF"},
-             {"Reference": Text(x + 3.81, middle - 1.6, 1.27, START), "Value": Text(x + 3.81, middle, justify=START),
-              "Spec": Text(x + 3.81, middle + 1.05, justify=START)})
-    s.wire((lx, xin), (x, xin))
-    s.wire((x, xin), (x, middle - 3.81))
-    s.junction(x, xin)
-    s.wire((x, xin), (far, xin), (far, cap - 2.54))
-    s.small_net(d.inner("XIN"), lx - 7.62, xin)
-    s.wire((lx, xout), (r + 2.54, xout))
-    s.small_net(d.inner("XOUT"), lx - 7.0, xout)
-    s.resistor_flat(d.r_xtal_part, d.ref_r + (0 if d.run_tied else 1), r, xout)
-    s.wire((r - 2.54, xout), (x, xout))
-    s.small_net(d.inner("XTAL"), x + 0.635, xout)
-    s.wire((x, xout), (x, middle + 3.81))
-    s.junction(x, xout)
-    s.wire((x, xout), (near, xout), (near, cap - 2.54))
-    for i, at in enumerate((far, near)):
-        s.cap(d.c_xtal[i], first + i, at, cap, tight=True)
-        s.wire((at, cap + 2.54), (at, gnd))
-        s.rail("GND", at, gnd)
-    s.wire((x - 5.08, middle), (x - 6.35, middle), (x - 6.35, gnd))     # crosses the wire of XOUT
-    s.rail("GND", x - 6.35, gnd)
+    return end
 
 
 # ---------------------------------------------------------------- USB, debug

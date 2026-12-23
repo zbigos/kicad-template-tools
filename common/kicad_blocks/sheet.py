@@ -15,11 +15,12 @@ PITCH = 7.62            # cap to cap
 
 
 class Text(NamedTuple):
-    """Where a visible field goes. Always horizontal."""
+    """Where a visible field goes. Horizontal, unless `upright`."""
     x: float
     y: float
     size: float = VALUE_SIZE
     justify: tuple[str, ...] = ()
+    upright: bool = False
 
 
 LEFT, RIGHT = ("left",), ("right",)
@@ -120,7 +121,7 @@ class Sheet:
             t = texts.get(key)
             if t is None:
                 return prop(key, value, (x, y, 0), True)
-            angle = 90 if rot in (90, 270) else 0       # relative to the symbol
+            angle = 90 if (rot in (90, 270)) != t.upright else 0        # relative to the symbol
             return prop(key, value, (t.x, t.y, angle), False, t.size, *t.justify)
         self.items.append([
             "symbol", ["lib_id", Q(lib_id)], ["at", x, y, rot], ["unit", unit], ["body_style", 1],
@@ -140,21 +141,28 @@ class Sheet:
                     {"Value": value, "Footprint": footprint, "Datasheet": "", "Description": ""},
                     {"Reference": Text(x, ref_y, 1.27), "Value": Text(x, ref_y + 2.3, 1.27)})
 
-    def part(self, p: Part, ref: str, x: float, y: float, rot: int, texts: Mapping[str, Text]) -> None:
+    def part(self, p: Part, ref: str, x: float, y: float, rot: int, texts: Mapping[str, Text], pins: str = "12") -> None:
         """Place a gigalib part with all its fields. Its Value is the part number, which
         stays hidden unless `texts` places it (only the inductor does)."""
         self.parts.add(p.symbol)
-        self.symbol(p.symbol, x, y, ref, "12", {"Value": p.mpn, **p.fields}, texts, rot)
+        self.symbol(p.symbol, x, y, ref, pins, {"Value": p.mpn, **p.fields}, texts, rot)
 
-    def rail(self, net: str, x: float, y: float, rot: int = 0) -> None:
+    def rail(self, net: str, x: float, y: float, rot: int = 0, beside: bool = False) -> None:
+        """A power symbol. GND can lie down: `rot` 270 points left, 90 right. `beside` puts the name to the
+        right of the arrow, where there is no room above it."""
         # Power symbols keep KiCad's standard 50 mil net name.
         tx, ty = (x, y + 4.6) if net == "GND" else (x + 6.08, y) if rot else (x, y - 4.3)
+        text = Text(tx, ty, 1.27)
+        if net == "GND" and rot:
+            text = Text(x + (4.6 if rot == 90 else -4.6), y, 1.27, upright=True)
+        elif beside:
+            text = Text(x + 1.27, y - 1.27, 1.27, LEFT)
         ref = f"#PWR{self.pwr:04d}"
         self.pwr += 1
         self.nets.add(net)
         self.symbol(f"a7_board:{net}", x, y, ref, "1",
                     {"Value": net, "Footprint": "", "Datasheet": "", "Description": ""},
-                    {"Value": Text(tx, ty, 1.27)}, rot)
+                    {"Value": text}, rot)
 
     def ground(self, x: float, y: float) -> None:
         self.wire((x, y), (x, self.gnd))
@@ -169,6 +177,13 @@ class Sheet:
         for i, key in enumerate(shown):
             texts[key] = Text(x + side, y + down + 1.05 * i, justify=LEFT)
         self.part(c, f"C{ref}", x, y, 270, texts)
+
+    def cap_flat(self, c: Cap, ref: int, x: float, y: float) -> None:
+        """Lying down, pin 1 on the right, with upright text below the plates."""
+        texts = {"Reference": Text(x + 1.6, y + 0.6, 1, LEFT, True)}
+        for i, key in enumerate(("Capacitance", "Voltage", "Dielectric")):
+            texts[key] = Text(x - 1.55 - 1.05 * i, y + 0.6, justify=LEFT, upright=True)
+        self.part(c, f"C{ref}", x, y, 180, texts)
 
     def cap_to_ground(self, c: Cap, ref: int, x: float, y_from: float, y: float) -> None:
         """Wire from y_from down to a cap centred on y, then on to the GND line."""

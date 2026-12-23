@@ -30,6 +30,8 @@ DESIGNS: dict[str, Block] = {
     "rp2040": Rp2040(), "rp2040 bare": Rp2040(run_tied=True, no_usb=True, no_swd_header=True, label="hierarchical"),
     "rp2040 gpio": Rp2040(gpio=["0-3=A", "4-7=SPI:RX,CS,SCK,TX", "9=LED"], qspi_type="global", usb_type="local"),
     "rp2350": Rp2350(), "rp2350 b": Rp2350(part="RP2350B", gpio=["0-7=A", "8-15=B", "40-47=ADC"], label="local", run_tied=True),
+    "rp2040 external": Rp2040(core_net="+1V1", clock="ASE-12.000MHZ-L-C-T", vdd_caps=["GRM155R71C104KA88D"] * 14),
+    "rp2350 external": Rp2350(core_net="+1V1", clock="ASE-25.000MHZ-L-C-T", name="MCU_MAIN"), "rp2350 b regulator": Rp2350(part="RP2350B"),
     "qspi flash": QspiFlash(), "qspi flash pull-up": QspiFlash(part="W25Q128JVPIQ", r_cs="10k", label="global"),
     "artix7 battery": Supplies(vccbatt_net="+1V8_BATT")}
 

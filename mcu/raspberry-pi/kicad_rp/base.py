@@ -5,24 +5,25 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from kicad_blocks import PORTS, Block, Cap, DesignError, Node, Resistor, Sheet, cap, resistor, smallest_paper
+from kicad_blocks.parts import Crystal, Oscillator
 from kicad_blocks.signals import group
 
-from . import crystal, layout
+from . import clock, layout
 from .chip import Chip, chip_symbol
 from .gpio import read_uses
 
 # Datasheets and hardware design guides of both families
-VDD = 3.3               # V. USB needs it, and the crystal circuit is tuned for it
 CORE = 1.1              # V, nominal
 C_PINS = 100e-9         # F, one per supply pin
 R_USB = 27.0            # ohm
-R_XTAL = 1e3            # ohm, limits the drive of the crystal
 FLASH = ["SS", "SCLK", "SD[0..3]"]
 C100N = "GRM155R71C104KA88D"
 
 
 @dataclass
 class Microcontroller(Block):
+    VDD = 3.3                       # V. USB needs it, and the crystal circuit is tuned for it
+
     # GPIOs: 20=NET, 8-15=BUS (BUS0 to BUS7) or 16-19=BUS:A,B,C,D (BUS.A to BUS.D). The others are left open
     gpio: list[str] = field(default_factory=list)
     labels: list[str] = field(default_factory=list)     # name=type for some of them, e.g. JTAG=local
@@ -33,13 +34,16 @@ class Microcontroller(Block):
     name: str = "RP"                # start of the nets RP_QSPI, RP_RUN, RP_SWCLK and RP_SWDIO
     usb_nets: list[str] = field(default_factory=lambda: ["USB_DP", "USB_DN"])
     vdd_net: str = "+3V3"
+    core_net: str | None = None     # an external 1.1 V supply; the regulator on the chip when None
     run_tied: bool = False          # RUN straight to the supply instead of a pull-up and a net
     no_usb: bool = False
     no_swd_header: bool = False     # bring SWCLK and SWDIO out on labels instead
     no_netclasses: bool = False     # leave out the directives; the boxes stay
     # parts
     vdd_caps: list[str] = field(default_factory=list)       # default: 100 nF per pin
-    xtal_caps: list[str] = field(default_factory=lambda: ["GRM1555C1H150JA01D"] * 2)       # XIN, XOUT
+    clock: str = clock.RECOMMENDED  # a crystal, or an oscillator with a CMOS output
+    xtal_caps: list[str] = field(default_factory=list)      # XIN, XOUT; default: from the crystal's load capacitance
+    osc_cap: str = C100N            # at the supply of an oscillator
     r_xtal: str = "ERJ2RKF1001X"
     r_usb: str = "ERJ2RKF27R0X"
     r_run: str = "ERJ2RKF1002X"
@@ -49,7 +53,7 @@ class Microcontroller(Block):
     ref_u: int = 1
     ref_r: int = 1                  # RUN, crystal, USB D+, USB D-
     ref_c: int = 1                  # supply, input of the core regulator, core supply, XIN, XOUT
-    ref_y: int = 1
+    ref_y: int = 1                  # crystal Y1, or oscillator X1
     ref_j: int = 1
     ref_pwr: int = 1
     strict: bool = False            # treat warnings as errors
@@ -57,6 +61,8 @@ class Microcontroller(Block):
     def __post_init__(self) -> None:
         self.errors: list[str] = []
         self.warnings: list[str] = []
+        self.source: Crystal | Oscillator
+        self.c_clock: list[Cap]     # load capacitors, or the one of the oscillator
         self.chip = self.find_chip()
         self.uses = read_uses(self.gpio, len(self.chip.gpios), self.label, self.labels, self.errors)
         self.rows = layout.gpio_rows(self.chip, self.uses)
@@ -66,7 +72,7 @@ class Microcontroller(Block):
         self.check_supplies()
         self.check_core()
         self.check_resistors()
-        self.check_crystal()
+        clock.check(self)
         if self.strict:
             self.errors += self.warnings
         if self.errors:
@@ -79,15 +85,22 @@ class Microcontroller(Block):
 
     @abstractmethod
     def read_core(self) -> tuple[Cap, list[Cap]]:
-        """The capacitors of the core regulator's input, and of the core supply in order of their numbers."""
+        """The capacitors of the core regulator's input, and of the core supply in order of their numbers. With
+        `core_net` the core supply only has the ones of the DVDD pins."""
 
     @abstractmethod
     def check_core(self) -> None:
         """The core regulator and its parts."""
 
     @abstractmethod
-    def draw_core(self, s: Sheet, lx: float, y: dict[str, float]) -> None:
-        """The core regulator. The pins on the left end at lx; y has the height of each."""
+    def draw_core(self, s: Sheet, lx: float, y: dict[str, float]) -> float:
+        """The core supply. The pins on the left end at lx; y has the height of each. Returns how far to the
+        left it goes at the height of RUN's pull-up, or lx if it doesn't."""
+
+    @property
+    def supplied(self) -> tuple[str, ...]:
+        """Pins that share the supply's symbol, from the top."""
+        return self.chip.supplies
 
     # -- names
     def net(self, name: str) -> str:
@@ -116,8 +129,12 @@ class Microcontroller(Block):
         return self.ref_c + len(self.c_vdd) + 1
 
     @property
+    def first_clock_cap(self) -> int:
+        return self.first_core_cap + len(self.c_core)
+
+    @property
     def first_usb_resistor(self) -> int:
-        return self.ref_r + (1 if self.run_tied else 2)
+        return self.ref_r + (0 if self.run_tied else 1) + isinstance(self.source, Crystal)
 
     # -- checks
     def check_names(self) -> None:
@@ -130,6 +147,7 @@ class Microcontroller(Block):
             self.errors.append(f"usb_nets: give two names, D+ first, not {len(self.usb_nets)}.")
             self.usb_nets = ["USB_DP", "USB_DN"]
         nets = [n for u in self.uses for n in u.nets] + [self.vdd_net, "GND"]
+        nets += [self.core_net] if self.core_net else []
         nets += [] if self.no_usb else self.usb_nets
         nets += [] if self.run_tied else [self.net("RUN")]
         nets += [self.net("SWCLK"), self.net("SWDIO")] if self.no_swd_header else []
@@ -138,7 +156,7 @@ class Microcontroller(Block):
 
     def check_supplies(self) -> None:
         self.check_count(self.vdd_net, self.c_vdd, self.chip.decoupled_pins)
-        for what, caps, volts in ((self.vdd_net, [*self.c_vdd, self.c_vreg_in], VDD), ("core supply", self.c_core, CORE)):
+        for what, caps, volts in ((self.vdd_net, [*self.c_vdd, self.c_vreg_in], self.VDD), ("core supply", self.c_core, CORE)):
             self.check_rating(what, caps, volts)
 
     def check_count(self, what: str, caps: list[Cap], pins: int) -> None:
@@ -160,24 +178,8 @@ class Microcontroller(Block):
         self.r_xtal_part, self.r_usb_part = resistor(self.r_xtal, "0402"), resistor(self.r_usb, "0402")
         self.r_run_pullup = resistor(self.r_run, "0402")
         self.check_ohms("USB", self.r_usb_part, R_USB, "the datasheet specifies 27 Ohm.")
-        self.check_ohms("Crystal", self.r_xtal_part, R_XTAL, "Raspberry Pi's guide specifies 1 kOhm.")
         if not 1e3 <= self.r_run_pullup.ohms <= 100e3:
             self.errors.append(f"RUN pull-up {self.r_run_pullup} is outside the sane 1k..100k range.")
-
-    def check_crystal(self) -> None:
-        self.xtal = crystal.ABM8
-        self.c_xtal = [cap(c) for c in self.xtal_caps]
-        if len(self.c_xtal) != 2:
-            self.errors.append(f"xtal_caps: give two, for XIN and XOUT, not {len(self.c_xtal)}.")
-            return
-        a, b = (c.farads for c in self.c_xtal)
-        self.load = a * b / (a + b) + crystal.STRAY
-        if abs(self.load / self.xtal.load - 1) > crystal.LOAD_TOL:
-            self.errors.append(f"Crystal {self.xtal.mpn} needs a load of {self.xtal.load * 1e12:g} pF and gets "
-                               f"{self.load * 1e12:.1f} pF: {self.c_xtal[0]} and {self.c_xtal[1]} in series, plus "
-                               f"{crystal.STRAY * 1e12:g} pF of the board.")
-        if any(c.fields["Dielectric"] != "C0G" for c in self.c_xtal):
-            self.errors.append("xtal_caps: use C0G parts, others drift with temperature.")
 
     # -- result
     def notes(self) -> list[str]:
@@ -189,7 +191,9 @@ class Microcontroller(Block):
             return ", ".join(f"{n}x {v}" for v, n in Counter(c.fields["Capacitance"] for c in caps).items())
         lines = [f"{self.chip.name}, U{self.ref_u}",
                  f"  {self.vdd_net}: {count([*self.c_vdd, self.c_vreg_in])}; core: {count(self.c_core)}",
-                 f"  Crystal {self.xtal.mpn}: {self.load * 1e12:.1f} pF load, wants {self.xtal.load * 1e12:g} pF",
+                 clock.summary(self),
+                 *([f"  Core from {self.core_net}, 1.1 V. The regulator on the chip starts too, until software turns it off"]
+                   if self.core_net else []),
                  *self.notes(),
                  *(f"  GPIO{u.first}{f'-{u.last}' if u.bus else ''}: {u.bus or u.nets[0]} ({u.label})" for u in self.uses)]
         if not self.no_netclasses:

@@ -23,7 +23,9 @@ class Chip:
     supplies: tuple[str, ...]       # pins that share the supply's symbol, from the top
     decoupled: tuple[str, ...]      # the ones that get 100 nF per pin
     grounds: tuple[str, ...]        # at the bottom, with one GND symbol
-    middle: float                   # x of the chip on the page
+    middle: float                   # x of the chip on the page, moved right for longer rows of capacitors
+    crystal_max: float              # Hz
+    usb_boot: str                   # what the USB bootloader needs if the clock is not 12 MHz
 
     @property
     def gpios(self) -> list[str]:

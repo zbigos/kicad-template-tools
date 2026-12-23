@@ -537,17 +537,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "a7_board:QSPI_Flash_8"
-			(pin_names
-				(offset 1.016)
-			)
+		(symbol "Winbond_Flash:W25Q16JVSNIQ"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 0 0)
+				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -556,8 +553,8 @@
 					)
 				)
 			)
-			(property "Value" "QSPI_Flash_8"
-				(at 0 -2.54 0)
+			(property "Value" "W25Q16JVSNIQ"
+				(at 0 -17.78 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -566,18 +563,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
+			(property "Footprint" "Winbond_Packages:SOIC-8-150mil_Winbond_SN"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -588,7 +574,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Datasheet" "https://www.winbond.com/resource-files/W25Q16JV%20SPI%20RevI%2012242024%20Plus.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -599,7 +585,149 @@
 					)
 				)
 			)
-			(symbol "QSPI_Flash_8_1_1"
+			(property "Description" "16 Mbit QSPI NOR flash, 2.7-3.6 V, SOIC-8 150mil, Quad enabled at factory (QE=1)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Spec" "16 Mbit 3.3V SOIC-8 150mil"
+				(at 0 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Winbond"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "W25Q16JVSNIQ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Function" "QSPI NOR flash"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Pinout" "1:CS 2:IO1 3:IO2 4:GND 5:IO0 6:CLK 7:IO3 8:VCC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Capacity" "16 Mbit (2 MB)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin min" "2.7 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin max" "3.6 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package" "SOIC-8 150mil"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Quad enable" "Quad enabled at factory (QE=1)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Operating temperature" "-40 to +85 C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Series" "W25Q16JV"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "W25Q16JVSNIQ_1_1"
 				(rectangle
 					(start -8.89 2.54)
 					(end 8.89 -15.24)
@@ -612,7 +740,7 @@
 					)
 				)
 				(pin input line
-					(at -11.43 -0 0)
+					(at -11.43 0 0)
 					(length 2.54)
 					(name "~{CS}"
 						(effects
@@ -650,7 +778,7 @@
 				(pin bidirectional line
 					(at -11.43 -5.08 0)
 					(length 2.54)
-					(name "DI/IO0"
+					(name "IO0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -668,7 +796,7 @@
 				(pin bidirectional line
 					(at -11.43 -7.62 0)
 					(length 2.54)
-					(name "DO/IO1"
+					(name "IO1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -686,7 +814,7 @@
 				(pin bidirectional line
 					(at -11.43 -10.16 0)
 					(length 2.54)
-					(name "~{WP}/IO2"
+					(name "IO2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -704,7 +832,7 @@
 				(pin bidirectional line
 					(at -11.43 -12.7 0)
 					(length 2.54)
-					(name "~{HOLD}/IO3"
+					(name "IO3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -720,7 +848,7 @@
 					)
 				)
 				(pin power_in line
-					(at 11.43 -0 180)
+					(at 11.43 0 180)
 					(length 2.54)
 					(name "VCC"
 						(effects
@@ -760,7 +888,7 @@
 		)
 	)
 	(symbol
-		(lib_id "a7_board:QSPI_Flash_8")
+		(lib_id "Winbond_Flash:W25Q16JVSNIQ")
 		(at 93.98 45.72 0)
 		(unit 1)
 		(body_style 1)
@@ -790,7 +918,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "Winbond_Packages:SOIC-8-150mil_Winbond_SN"
 			(at 93.98 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -801,7 +929,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.winbond.com/resource-files/W25Q16JV%20SPI%20RevI%2012242024%20Plus.pdf"
 			(at 93.98 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -812,7 +940,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16 Mbit QSPI NOR flash, 2.7-3.6 V, SOIC-8 150mil, Quad enabled at factory (QE=1)"
 			(at 93.98 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -823,7 +951,128 @@
 				)
 			)
 		)
-		(property "Spec" "16Mbit QSPI"
+		(property "Spec" "16 Mbit 3.3V SOIC-8 150mil"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Winbond"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "W25Q16JVSNIQ"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "QSPI NOR flash"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Pinout" "1:CS 2:IO1 3:IO2 4:GND 5:IO0 6:CLK 7:IO3 8:VCC"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Capacity" "16 Mbit (2 MB)"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vin min" "2.7 V"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vin max" "3.6 V"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SOIC-8 150mil"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Quad enable" "Quad enabled at factory (QE=1)"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Operating temperature" "-40 to +85 C"
+			(at 93.98 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Series" "W25Q16JV"
 			(at 93.98 45.72 0)
 			(hide yes)
 			(show_name no)

@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v5         # only what the parts lookup reads, not the 600 MB
         with:
           repository: zbigos/kicad-gigalib
-          ref: 2f5475e428422089d39f20d2cb5d025d6876e822
+          ref: 56a3fd9d6ca64bdf3d49149492883fdcd9c48a73
           path: kicad-gigalib
           sparse-checkout-cone-mode: false
           sparse-checkout: |

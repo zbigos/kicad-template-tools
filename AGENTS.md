@@ -33,7 +33,7 @@ db = PartsDB()
 db.search(category="capacitor", filters={"Capacitance": "22uF", "Voltage": ">=10V", "package": "0805"})
 ```
 
-Categories used here: `capacitor`, `polarized_capacitor` (tantalum), `resistor`, `inductor`.
+Categories used here: `capacitor`, `polarized_capacitor` (tantalum), `resistor`, `inductor`, `crystal`, `oscillator`, `ic` (flash).
 
 ## Changing this repository
 

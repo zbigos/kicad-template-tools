@@ -22,8 +22,9 @@ from kicad_blocks import Cap, Sheet, cap, main  # noqa: E402
 from kicad_blocks.banks import CAP_PITCH  # noqa: E402
 from kicad_rp import Chip, Microcontroller  # noqa: E402
 from kicad_rp.chip import gpio_names  # noqa: E402
+from kicad_rp.layout import draw_external_core  # noqa: E402
 
-# RP2040 datasheet, Release 14: pins 1.4, supplies 2.9, regulator 2.10
+# RP2040 datasheet, Release 14: pins 1.4, supplies 2.9, regulator 2.10, crystal 2.16
 C_VREG = 1e-6           # F, at VREG_IN and at VREG_VOUT: 2.10.1
 GPIO_PINS = (2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 27, 28, 29, 30, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41)
 RP2040 = Chip(
@@ -40,7 +41,8 @@ RP2040 = Chip(
     kinds={"IOVDD": "power_in", "USB_VDD": "power_in", "ADC_AVDD": "power_in", "VREG_IN": "power_in",
            "DVDD": "power_in", "GND": "power_in", "VREG_VOUT": "power_out"},
     supplies=("IOVDD", "USB_VDD", "ADC_AVDD", "VREG_IN"), decoupled=("IOVDD", "USB_VDD", "ADC_AVDD"),
-    grounds=("TESTEN", "GND"), middle=93.98)
+    grounds=("TESTEN", "GND"), middle=93.98, crystal_max=15e6,
+    usb_boot="The USB bootloader only works with 12 MHz. Without it, the first program goes in over SWD.")
 
 
 @dataclass
@@ -55,35 +57,40 @@ class Rp2040(Microcontroller):
         return RP2040
 
     def read_core(self) -> tuple[Cap, list[Cap]]:
-        return cap(self.vreg_in_cap), [cap(c) for c in (self.vreg_out_cap, *self.dvdd_caps)]
+        output = [] if self.core_net else [self.vreg_out_cap]
+        return cap(self.vreg_in_cap), [cap(c) for c in (*output, *self.dvdd_caps)]
 
     def check_core(self) -> None:
-        for pin, c in (("VREG_IN", self.c_vreg_in), ("VREG_VOUT", self.c_core[0])):
+        output = [] if self.core_net else [("VREG_VOUT", self.c_core[0])]
+        for pin, c in [("VREG_IN", self.c_vreg_in), *output]:
             if c.farads < 0.99 * C_VREG:
                 self.errors.append(f"{pin} cap {c}: the core regulator needs 1 uF there.")
-        self.check_count("DVDD", self.c_core[1:], len(RP2040.numbers["DVDD"]))
+        self.check_count("DVDD", self.c_core[len(output):], len(RP2040.numbers["DVDD"]))
 
     def notes(self) -> list[str]:
         return [f"  Flash bus {self.flash()} ({self.qspi_type}), the flash itself is not included"]
 
-    def draw_core(self, s: Sheet, lx: float, y: dict[str, float]) -> None:
-        """The regulator's output feeds DVDD. Its capacitors hang on the wire to the left."""
-        top, join = y["VREG_VOUT"], lx - 2.54
-        s.wire((lx, top), (join, top))
-        s.wire((lx, y["DVDD"]), (join, y["DVDD"]), (join, top))
-        s.junction(join, top)
-        left = join
+    def draw_core(self, s: Sheet, lx: float, y: dict[str, float]) -> float:
+        """The regulator's output feeds DVDD. The first capacitor is below both pins, the others to the left."""
+        top, dvdd, join = y["VREG_VOUT"], y["DVDD"], lx - 2.54
+        if self.core_net:                           # 2.9.7.2: VREG_VOUT stays open, VREG_IN keeps its supply
+            s.no_connect(lx, top)
+            return draw_external_core(self, s, lx, dvdd)
+        s.wire((lx, top), (join, top), (join, dvdd))
+        s.wire((lx, dvdd), (join, dvdd))
+        s.junction(join, dvdd)
+        x = join
         for i, c in enumerate(self.c_core):
-            x = join - CAP_PITCH * (i + 1)
-            s.wire((left, top), (x, top))
-            s.junction(x, top)
-            s.wire((x, top), (x, top + 3.81))
+            x = join - CAP_PITCH * i
+            if i:
+                s.junction(x + CAP_PITCH, top)
+                s.wire((x + CAP_PITCH, top), (x, top))
+            s.wire((x, top if i else dvdd), (x, top + 3.81))
             s.cap(c, self.first_core_cap + i, x, top + 6.35, tight=True)
             s.wire((x, top + 8.89), (x, top + 11.43))
             s.rail("GND", x, top + 11.43)
-            left = x
-        s.wire((left, top), (left - 7.62, top))
-        s.small_net(self.inner("1V1"), left - 7.62, top)
+        s.small_net(self.inner("1V1"), x, top)
+        return x
 
 
 if __name__ == "__main__":

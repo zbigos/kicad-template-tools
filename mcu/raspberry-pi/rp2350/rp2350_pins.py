@@ -22,9 +22,9 @@ QSPI_SD3 QSPI_SCLK QSPI_SD0 QSPI_SD2 QSPI_SD1 QSPI_SS IOVDD GPIO0 GPIO1 GPIO2 GP
 """
 FLASH_PINS = ("QSPI_SS", "QSPI_SCLK", "QSPI_SD0", "QSPI_SD1", "QSPI_SD2", "QSPI_SD3")
 # Pin -> row from the top
-LEFT = {"IOVDD": 0, "QSPI_IOVDD": 1, "USB_OTP_VDD": 2, "ADC_AVDD": 3, "VREG_VIN": 4, "VREG_AVDD": 6, "VREG_LX": 8,
-        "VREG_FB": 10, "DVDD": 11, "RUN": 21, "XIN": 24, "XOUT": 28, "USB_DP": 37, "USB_DM": 38, "SWCLK": 43,
-        "SWDIO": 44, "VREG_PGND": 46, "GND": 47}
+LEFT = {"IOVDD": 0, "QSPI_IOVDD": 1, "USB_OTP_VDD": 2, "ADC_AVDD": 3, "VREG_VIN": 4, "VREG_AVDD": 7, "VREG_LX": 9,
+        "VREG_FB": 11, "DVDD": 12, "RUN": 19, "XIN": 22, "XOUT": 26, "USB_DP": 35, "USB_DM": 36, "SWCLK": 41,
+        "SWDIO": 42, "VREG_PGND": 44, "GND": 45}
 SUPPLIES = ("IOVDD", "QSPI_IOVDD", "USB_OTP_VDD", "ADC_AVDD", "VREG_VIN")
 # DVDD is fed through the inductor, which ERC would report as "not driven" if it were a power input
 KINDS = {**dict.fromkeys((*SUPPLIES, "VREG_PGND", "GND"), "power_in"),
@@ -39,7 +39,9 @@ def make(name: str, pins: str, gpios: list[str], package: str, footprint: str) -
                 datasheet="https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf",
                 numbers={n: tuple(i for i, p in enumerate(names, 1) if p == n) for n in order},
                 left=LEFT, kinds=KINDS, supplies=SUPPLIES, decoupled=SUPPLIES[:-1], grounds=("VREG_PGND", "GND"),
-                middle=101.6)
+                middle=101.6, crystal_max=50e6,         # 8.2
+                usb_boot="The USB and UART bootloaders expect 12 MHz. For another clock, program BOOTSEL_XOSC_CFG and "
+                         "BOOTSEL_PLL_CFG in OTP over SWD, then ENABLE_BOOTSEL_NON_DEFAULT_PLL_XOSC_CFG in BOOT_FLAGS0.")
 
 
 CHIPS = {name: make(name, QFN60, gpio_names(30, 26), "QFN60", "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm")

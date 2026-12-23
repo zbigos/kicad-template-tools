@@ -14,7 +14,7 @@ How templates in this repository are designed, drawn and documented. For using a
 
 ## Parts
 
-- Resistors, capacitors and inductors come from [gigalib](https://github.com/zbigos/kicad-gigalib). Find them with its lookup tool, and never make up a part number.
+- Resistors, capacitors, inductors, crystals, oscillators and flash come from [gigalib](https://github.com/zbigos/kicad-gigalib). Find them with its lookup tool, and never make up a part number.
 - Check ratings against the values gigalib gives, not against numbers typed into the script.
 - **IC symbols:** if KiCad has a symbol for the part, compare every pin number and name with it and with the datasheet. A symbol of our own is fine when it gives a better drawing. Don't change a KiCad symbol and keep its name.
 - **Big ICs:** give the supply pins a unit of their own, with equal names stacked into one pin, level with their capacitors. Make it from KiCad's symbol with a script, and test that no pin is lost or renamed.
@@ -31,13 +31,14 @@ Layout:
 - Keep it tight. Crossing wires are fine if that makes the block smaller, but a crossing must never look like a connection.
 - **Power symbols never touch a part or a junction.** Each one, GND included, hangs on the end of its own piece of wire, 2.54 mm or longer. `tests/test_drawing.py` checks this; add new templates to it.
 - **A wire leaves a pin straight.** On every pin of a part there is a bit of wire in the pin's own direction, 1.27 mm or longer, before a corner or a junction. The same goes for a global or hierarchical label. The same test checks this.
-- Power symbols point up and share one line. GND symbols point down and share one line.
+- Power symbols point up and share one line. GND symbols point down and share one line. Only at a crystal do its load capacitors and their GND symbols lie on their side.
 - Supplies and reference voltages are power symbols, not global labels.
 - Signals that belong together leave the block as one bus label, such as `CH0{DDR3}`, a group bus with a bus alias. Whether it is local, hierarchical or global is an option. Every wire into the bus has its own net name, the names line up at the bus, and the bus turns at 45 degrees.
 - Several equal chips stand side by side and share one bus above them. The decoupling capacitors go above their chip.
 - Nets with length or impedance rules carry a net class directive on every wire, in a dashed box with the name of the class. Smaller groups inside, such as DQS, get a second box.
 - Let one column do several jobs: a pull-up can share the rail of the capacitor next to it, and EN can be tied to VIN at the VIN capacitor.
 - Large banks (an FPGA rail) are a ladder between a supply bus and a GND bus, with a title that says what is on it. The power symbol goes straight up from the last capacitor and GND straight down from the first, without a detour to the side.
+- The capacitors of a microcontroller stand to the left of its supply pins, on the wire that joins the pins. One power symbol serves both.
 - Put parts next to the pin they serve. Stagger the capacitors of a bank so they can sit closer together.
 - No text on top of wires, parts or other text. Check this with long net names, more capacitors and every optional part, not only with the default.
 
