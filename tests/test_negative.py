@@ -80,6 +80,13 @@ def test_start_up_and_thermal_figures() -> None:
     assert "IC loss 1.88 W at 0.5 A, Tj 88 C" in Tps7a33().summary()
 
 
+@pytest.mark.parametrize("name, theta", [("TPS7A3001DGN", "63.4"), ("LM2991S", "27.8")])
+def test_the_drawing_notes_the_dissipation(name: str, theta: str) -> None:
+    text = TEMPLATES[name](vin=-15, vout=-12, iout=0.1).schematic()
+    assert "P = (Vin - Vout) x Iout = (15 V - 12 V) x 0.1 A = 0.30 W" in text
+    assert f"dT = P x theta JA = 0.30 W x {theta} C/W" in text
+
+
 def test_rail_names() -> None:
     assert [neg_rail(v) for v in (-3.3, -5, -12, -1.2)] == ["-3V3", "-5V", "-12V", "-1V2"]
 

@@ -2,6 +2,8 @@
 
 Negative adjustable linear regulator with the TI TPS7A3001 (HVSSOP-8 PowerPAD). Low noise, up to 200 mA. It has a noise reduction and soft-start pin (NR/SS). The default makes -3.3 V from -5 V.
 
+![Default schematic](tps7a30_regulator.png)
+
 ```sh
 python3 tps7a30_gen.py                                  # the example in this folder
 python3 tps7a30_gen.py --vin -15 --vout -12 -o neg.kicad_sch
@@ -69,6 +71,7 @@ With magnitudes, and `VREF` = 1.179 V:
 - **Divider current:** `VOUT / (Rtop + Rbot)`, at least 5 uA.
 - **Headroom:** lowest input minus output. Below 0.6 V (maximum dropout) is an error, below 1 V a warning.
 - **Thermal:** `P = (highest VIN - VOUT) x IOUT`, `Tj = ambient + P x 63.4 C/W`. Ground current is left out.
+- **Note on the drawing:** `P = (VIN - VOUT) x IOUT` and the rise above ambient, `dT = P x 63.4 C/W`. It uses the nominal VIN, so it is a little below the worst case in the summary.
 - **DC bias:** the capacitance left on a ceramic is a rough assumption of the shared code, not vendor data.
 - **Start-up:** about 0.9 ms per nF on NR/SS.
 
@@ -88,4 +91,4 @@ With magnitudes, and `VREF` = 1.179 V:
 
 Limits come from TI SBVS125D (June 2015).
 
-The footprint is gigalib's `HVSSOP-8-PowerPAD_TI_DGN0008D` (added to gigalib in [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12)). The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12).
+The footprint is gigalib's `HVSSOP-8-PowerPAD_TI_DGN0008D`. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#16](https://github.com/zbigos/kicad-gigalib/pull/16).

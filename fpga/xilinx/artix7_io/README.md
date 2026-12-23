@@ -91,7 +91,7 @@ These units keep the pins where KiCad has them, and nothing is connected: no bus
 
 What to connect:
 
-- **QSPI:** CCLK is a configuration pin. `QSPI.CCLK` is already a member of the flash's bus.
+- **QSPI:** the flash comes from [`qspi_flash`](../../../memory/flash/qspi_flash/). CCLK is a configuration pin. `QSPI.CCLK` is already a member of the flash's bus.
 - **Reference clocks:** `CLK.GTP_REFCLK_P` and `_N` are already members of the clock bus.
 - **Unused transceivers:** receivers to GND, transmitters and reference clocks open.
 - **MGTRREF:** 100 Ohm 1 % to MGTAVTT, or GND if no transceiver is used at all.

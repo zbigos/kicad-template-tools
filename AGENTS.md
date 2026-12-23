@@ -33,7 +33,33 @@ db = PartsDB()
 db.search(category="capacitor", filters={"Capacitance": "22uF", "Voltage": ">=10V", "package": "0805"})
 ```
 
-Categories used here: `capacitor`, `polarized_capacitor` (tantalum), `resistor`, `inductor`.
+Categories used here: `capacitor`, `polarized_capacitor` (tantalum), `resistor`, `inductor`, `crystal`, `oscillator`, `ic` (flash).
+
+## Running KiCad 10 in a container
+
+Ubuntu 24.04 only has KiCad 7, which can't open the files made here. If the KiCad PPA is blocked but the Ubuntu archive works, take KiCad 10 from a newer Ubuntu release in a chroot. It needs root, 1.7 GB and a few minutes.
+
+```sh
+apt-get update && apt-get install -y debootstrap poppler-utils
+ln -sf gutsy /usr/share/debootstrap/scripts/stonking      # the script is the same for all Ubuntu releases
+debootstrap --variant=minbase --components=main,universe stonking /tmp/k10 http://archive.ubuntu.com/ubuntu
+cp /etc/resolv.conf /tmp/k10/etc/
+chroot /tmp/k10 apt-get update
+chroot /tmp/k10 env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends kicad
+```
+
+`kicad-cli` needs no display. It only sees files inside the chroot, and wants a project file next to the schematic:
+
+```sh
+mkdir -p /tmp/k10/w && cp my.kicad_sch /tmp/k10/w/ && echo '{}' > /tmp/k10/w/my.kicad_pro
+k() { chroot /tmp/k10 env HOME=/root LC_ALL=C.UTF-8 kicad-cli "$@"; }
+k sch export netlist /w/my.kicad_sch -o /w/my.net
+k sch erc --severity-all --format json /w/my.kicad_sch -o /w/erc.json
+k sch export pdf -e -n /w/my.kicad_sch -o /w/my.pdf
+pdftoppm -r 150 -png -singlefile /tmp/k10/w/my.pdf my
+```
+
+A block on its own always gives these ERC messages, which are harmless: `undefined_netclass`, `power_pin_not_driven`, `pin_not_driven`, `isolated_pin_label`, `lib_symbol_issues`, `footprint_link_issues`.
 
 ## Changing this repository
 

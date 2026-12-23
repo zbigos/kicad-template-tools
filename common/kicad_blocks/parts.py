@@ -1,6 +1,7 @@
-"""Resistors, capacitors and inductors, read from gigalib with its own lookup tool."""
+"""Resistors, capacitors, inductors, clocks and flash, read from gigalib with its own lookup tool."""
 import functools
 import os
+import re
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -59,6 +60,25 @@ class Inductor(Part):
 class Resistor(Part):
     ohms: float
     tol: float
+
+
+@dataclass(frozen=True)
+class Crystal(Part):
+    hertz: float
+    load: float             # F
+    esr: float              # max, ohm
+
+
+@dataclass(frozen=True)
+class Oscillator(Part):
+    hertz: float
+    supply: tuple[float, float]     # V
+
+
+@dataclass(frozen=True)
+class Flash(Part):
+    mbit: int
+    supply: tuple[float, float]     # V
 
 
 class Divider(NamedTuple):
@@ -142,6 +162,40 @@ def _resistor(mpn: str) -> Resistor:
     r = _row(mpn, "resistor")
     return Resistor(*_base(r), ohms=_number(r, "Resistance", "Ohm"),
                     tol=_number(r, "Tolerance", "%") / 100)
+
+
+def clock(mpn: str) -> Crystal | Oscillator:
+    """A crystal with two grounded pads, or an oscillator with a CMOS output."""
+    found = gigalib().db.get(mpn)
+    if not found or found["category"] != "oscillator":
+        r = _row(mpn, "crystal")
+        if r["fields"]["Mode"] != "fundamental":
+            raise ValueError(f"{mpn} is a crystal for its {r['fields']['Mode']}. It needs a different circuit.")
+        return Crystal(*_base(r), hertz=_number(r, "Frequency", "Hz"), load=_number(r, "Load capacitance", "F"),
+                       esr=_number(r, "ESR max", "Ohm"))
+    r = _row(mpn, "oscillator")
+    if r["fields"]["Output"] != "CMOS":
+        raise ValueError(f"{mpn} has an {r['fields']['Output']} output. A CMOS output is needed.")
+    low, high = re.findall(r"[\d.]+", r["fields"]["Supply voltage range"])
+    return Oscillator(*_base(r), hertz=_number(r, "Frequency", "Hz"), supply=(float(low), float(high)))
+
+
+def flash(mpn: str) -> Flash:
+    """A quad SPI flash in an 8-pin package."""
+    r = _row(mpn, "ic")
+    if "flash" not in r["fields"]["Function"]:
+        raise ValueError(f"{mpn} is not a flash but: {r['fields']['Function']}.")
+    return Flash(*_base(r), mbit=int(r["fields"]["Capacity"].split()[0]),
+                 supply=(_number(r, "Vin min", "V"), _number(r, "Vin max", "V")))
+
+
+def find_load_cap(farads: float) -> Cap | None:
+    """An 0402 C0G part of Murata for 50 V, 5 % if there is one. General purpose (GRM) before automotive (GCM)."""
+    hits = gigalib().db.search(category="capacitor", limit=200, filters={
+        "Capacitance": f"{farads * 1e12:.4g}pF", "Dielectric": "C0G", "Voltage": "50V", "package": "0402"})["results"]
+    mpns = sorted((h["mpn"] for h in hits if re.match("G(RM|CM)1555C1H", h["mpn"])),
+                  key=lambda m: ("GRM" not in m, "J" not in m[10:], m))
+    return cap(mpns[0]) if mpns else None
 
 
 @functools.lru_cache(None)

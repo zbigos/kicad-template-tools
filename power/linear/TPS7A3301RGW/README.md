@@ -2,6 +2,8 @@
 
 Negative adjustable linear regulator with the TI TPS7A3301 (VQFN-20). Low noise, up to 1 A. It has a noise reduction and soft-start pin (NR/SS). The default makes -12 V from -15 V.
 
+![Default schematic](tps7a33_regulator.png)
+
 ```sh
 python3 tps7a33_gen.py                                  # the example in this folder
 python3 tps7a33_gen.py --vin -5 --vout -3.3 --iout 1 -o neg.kicad_sch
@@ -69,6 +71,7 @@ With magnitudes, and `VREF` = 1.175 V:
 - **Divider current:** `VOUT / (Rtop + Rbot)`, at least 5 uA.
 - **Headroom:** lowest input minus output. Below 0.8 V (maximum dropout) is an error, below 1 V a warning.
 - **Thermal:** `P = (highest VIN - VOUT) x IOUT`, `Tj = ambient + P x 33.7 C/W`. Ground current is left out.
+- **Note on the drawing:** `P = (VIN - VOUT) x IOUT` and the rise above ambient, `dT = P x 33.7 C/W`. It uses the nominal VIN, so it is a little below the worst case in the summary.
 - **DC bias:** the capacitance left on a ceramic is a rough assumption of the shared code, not vendor data.
 - **Start-up:** about 1.2 ms per nF on NR/SS.
 
@@ -88,4 +91,4 @@ With magnitudes, and `VREF` = 1.175 V:
 
 Limits come from TI SBVS169D (April 2015).
 
-The footprint is gigalib's `VQFN-20-5x5_TI_RGW0020A`. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12).
+The footprint is gigalib's `VQFN-20-5x5_TI_RGW0020A`. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#16](https://github.com/zbigos/kicad-gigalib/pull/16).

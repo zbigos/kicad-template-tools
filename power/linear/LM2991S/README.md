@@ -2,6 +2,8 @@
 
 Negative adjustable linear regulator with the TI LM2991 (TO-263-5). Up to 1 A, with a logic ON/OFF input. FB is the pin the datasheet calls ADJ. The default makes -12 V from -15 V.
 
+![Default schematic](lm2991_regulator.png)
+
 ```sh
 python3 lm2991_gen.py                                  # the example in this folder
 python3 lm2991_gen.py --vin -9 --vout -5 -o neg.kicad_sch
@@ -68,6 +70,7 @@ With magnitudes, and `VREF` = 1.21 V:
 - **Divider current:** `VOUT / (Rtop + Rbot)`, at least 10 uA.
 - **Headroom:** lowest input minus output. Below 1.0 V (maximum dropout) is an error, below 1 V a warning.
 - **Thermal:** `P = (highest VIN - VOUT) x IOUT`, `Tj = ambient + P x 27.8 C/W`. Ground current is left out.
+- **Note on the drawing:** `P = (VIN - VOUT) x IOUT` and the rise above ambient, `dT = P x 27.8 C/W`. It uses the nominal VIN, so it is a little below the worst case in the summary.
 - **DC bias:** the capacitance left on a ceramic is a rough assumption of the shared code, not vendor data.
 - **ESR:** the output capacitors in parallel, from their gigalib values.
 
@@ -89,4 +92,4 @@ With magnitudes, and `VREF` = 1.21 V:
 
 Limits come from TI SNVS099I (October 2016). The smallest input of 4 V is the smallest output plus the dropout. The FB current, Rbot and divider current limits are choices of this template, not datasheet limits.
 
-The footprint is gigalib's `TO-263-5_TI_KTT0005B` (added to gigalib in [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12)). The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12).
+The footprint is gigalib's `TO-263-5_TI_KTT0005B`. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#16](https://github.com/zbigos/kicad-gigalib/pull/16).

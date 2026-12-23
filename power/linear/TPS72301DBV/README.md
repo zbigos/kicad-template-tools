@@ -2,6 +2,8 @@
 
 Negative adjustable linear regulator with the TI TPS72301 (SOT-23-5). Up to 200 mA, from a low input voltage. The default makes -3.3 V from -5 V.
 
+![Default schematic](tps723_regulator.png)
+
 ```sh
 python3 tps723_gen.py                                  # the example in this folder
 python3 tps723_gen.py --vin -3.3 --vout -2.5 -o neg.kicad_sch
@@ -68,6 +70,7 @@ With magnitudes, and `VREF` = 1.186 V:
 - **Divider current:** `VOUT / (Rtop + Rbot)`, at least 10 uA.
 - **Headroom:** lowest input minus output. Below 0.5 V (maximum dropout) is an error, below 1 V a warning.
 - **Thermal:** `P = (highest VIN - VOUT) x IOUT`, `Tj = ambient + P x 206.9 C/W`. Ground current is left out.
+- **Note on the drawing:** `P = (VIN - VOUT) x IOUT` and the rise above ambient, `dT = P x 206.9 C/W`. It uses the nominal VIN, so it is a little below the worst case in the summary.
 - **DC bias:** the capacitance left on a ceramic is a rough assumption of the shared code, not vendor data.
 
 ## Checks
@@ -86,4 +89,4 @@ With magnitudes, and `VREF` = 1.186 V:
 
 Limits come from TI SLVS346E (March 2026).
 
-The footprint is gigalib's `SOT-23-5_TI_DBV0005A`. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12).
+The footprint is gigalib's `SOT-23-5_TI_DBV0005A`. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#16](https://github.com/zbigos/kicad-gigalib/pull/16).
