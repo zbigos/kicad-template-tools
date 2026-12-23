@@ -120,7 +120,7 @@ class Buck(Converter):
             self.errors.append(f"en_signal_type={self.en_signal_type!r}: use {', '.join(PORTS)}.")
         if self.en_rtop is not None or self.en_rbot is not None:
             self.errors.append("en_signal replaces the enable divider; drop en_rtop and en_rbot.")
-        if self.en_signal in (self.out_rail, self.net("SW"), self.net("FB")):
+        if self.en_signal in (self.out_rail, self.inner_net("SW"), self.inner_net("FB")):
             self.errors.append(f"EN is fed from the converter's own net {self.en_signal}; "
                                f"it would never start.")
         self.v_on = EN_RISE

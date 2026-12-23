@@ -2,7 +2,7 @@
 
 ## Using a template
 
-1. Pick one from the table in [README.md](README.md) and read the README in its folder. It lists every option.
+1. Pick one from the table in [README.md](README.md) and read the README in its folder. It lists every option, and the nets that connect the block to others.
 2. Run the script with `-o <file>.kicad_sch`, or import its class.
 3. Read the printed summary and pass every `WARNING:` line on to the user.
 
@@ -14,7 +14,7 @@
 
 From Python, a rejected design raises `DesignError`; `.problems` lists all reasons. Unknown part numbers raise `ValueError` and a missing gigalib raises `FileNotFoundError`.
 
-To add a block to an existing schematic, use `--paste <file>` and have the user paste the file's text into KiCad. Give each block its own reference designators (`--ref-*`): the script does not know what the board already uses.
+To add a block to an existing schematic, use `--paste <file>` and have the user paste the file's text into KiCad. Give each block its own reference designators (`--ref-*`): the script does not know what the board already uses. Always ask for or pass the IC's (`--ref-u`), because the block's inner nets are named after it.
 
 ## Rules
 

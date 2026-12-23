@@ -57,9 +57,13 @@ class Converter(Checks, ABC):
         """Place everything."""
 
     def net(self, name: str) -> str:
-        """A net name of this block, e.g. SW_3V3. Unique per output, so that two blocks on one
-        sheet are not connected by their labels."""
+        """A signal of this block for use elsewhere, e.g. EN_3V3. Unique per output, so that two
+        blocks on one sheet are not connected by their labels."""
         return f"{name}_{self.out_rail.lstrip('+')}"
+
+    def inner_net(self, name: str) -> str:
+        """A net that never leaves the block, e.g. U12_SW_3V3."""
+        return f"U{self.ref_u}_{self.net(name)}"
 
     def summary(self) -> str:
         return "\n".join(

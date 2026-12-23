@@ -11,9 +11,9 @@ Buck converter templates, one folder per regulator part number.
 
 ## What the templates have in common
 
-**Command line.** `--vout`, `--vin`, `--iout`, `--cin`, `--cout`, `--inductor`, `--rtop`, `--rbot`, `--ambient`, rail names (`--vin-net`, `--vout-net`), designators (`--ref-*`), `--strict` (warnings become errors), `-o`, `--paste`, `--gigalib`. `--help` lists all options with defaults.
+**Options.** Each folder's README lists every option with its default, and the nets the block takes and offers. `--help` prints the options too.
 
-**Python.** Each script has a `Buck` dataclass whose fields are the same options with underscores. `--cin` and `--cout` are `input_caps` and `output_caps`.
+**Python.** Each script has a `Buck` dataclass whose fields are the options. This makes a 1.0 V core supply and a 3.3 V supply that starts once the core is good:
 
 ```python
 import sys
@@ -21,16 +21,20 @@ sys.path[:0] = ["power/switching/AP61300Z6-7", "power/switching/MAX20408AFOE"]
 from ap61300_gen import Buck as AP61300
 from max20408_gen import Buck as MAX20408
 
-core = MAX20408(output_caps=["GRM32ER70J476KE20L"] * 6)     # checks run here
-print(core.summary())                                        # results and warnings
-core.write("core.kicad_sch")                                 # or core.clipboard()
+core = MAX20408(vout=1.0, iout=8, output_caps=["GRM32ER70J476KE20L"] * 6, ref_u=1)
+io = AP61300(vout=3.3, iout=2, en_signal=core.net("PG"), ref_u=2, ref_l=2)      # PG_1V0
+for name, block in (("core", core), ("io", io)):
+    print(block.summary())                  # the checks ran above; this shows results and warnings
+    block.write(f"{name}.kicad_sch")        # or block.clipboard(), to paste into a schematic
 ```
+
+Local labels only connect on the same sheet, so paste both blocks into one, or use `en_signal_type="hierarchical"` or `"global"` and give `PG_1V0` a matching label.
 
 **Parts.** Capacitors and inductors are gigalib part numbers; `3xGRM...` repeats one. Resistors are part numbers or values: `453k` becomes the 1 % part of that value in `--r-case` (default 0402).
 
 **Dividers.** With neither resistor given, Rbot takes its default and Rtop is picked. With one given, the other is picked. With both given, the result is checked. The picker prefers E12, then E24, then E96.
 
-**Drawing.** The IC and the inductor show their part numbers. Resistors and capacitors show ratings only; their part numbers are in the hidden `Value` and `MPN` fields. Component text is 25 mil and all GNDs sit on one line. Nets that stay inside the block, such as `SW_3V3` and `FB_3V3`, are named after the output, also at 25 mil. The note below the IC is worked out from the design.
+**Drawing.** The IC and the inductor show their part numbers. Resistors and capacitors show ratings only; their part numbers are in the hidden `Value` and `MPN` fields. Component text is 25 mil and all GNDs sit on one line. Nets that stay inside the block carry the IC's designator, such as `U12_SW_3V3` and `U12_FB_3V3`, also at 25 mil. Pass the designator the board will use as `--ref-u`: re-annotating in KiCad does not rename them. The note below the IC is worked out from the design.
 
 **Common checks.** Errors: VIN, VOUT and IOUT range; minimum on-time; dropout; divider accuracy; inductor saturation and DC rating; peak current against the guaranteed limit; capacitor voltage rating and minimum capacitance; output ripple above 1 %; junction temperature; input and output rails with the same name. Warnings: thin voltage or saturation margin, soft-start current, Tj within 25 C of the limit.
 
@@ -58,4 +62,4 @@ Drawing traps:
 - Coordinates are mm with y pointing down, on a 1.27 mm grid.
 - gigalib symbols lie flat with pins at x = -2.54 and +2.54. `cap()` and `resistor()` turn them so that pin 1 is on top; `resistor_flat()` puts pin 1 on the right, `coil()` on the left.
 - A crossing without `junction()` is not a connection. Three or more wire ends at one point need one.
-- Name labels per output with `self.net("EN")` (`EN_1V0`). A fixed label shorts two copies of the block together.
+- Name labels with `self.net("EN")` (`EN_1V0`), or `self.inner_net("SW")` (`U9_SW_1V0`) for nets that never leave the block. A fixed label shorts two copies of the block together.

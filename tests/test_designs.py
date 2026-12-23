@@ -23,10 +23,11 @@ def test_the_committed_examples_are_up_to_date(make: type[Converter], example: P
 @pytest.mark.parametrize("make", CONVERTERS)
 def test_every_option_is_documented(make: type[Converter]) -> None:
     folder = AP61300 if make is ap61300_gen.Buck else MAX20408
-    docs = "".join((d / "README.md").read_text(encoding="utf-8") for d in (folder, folder.parent))
+    docs = (folder / "README.md").read_text(encoding="utf-8")
     assert dataclasses.is_dataclass(make)
     names = {f.name for f in dataclasses.fields(make)} - {"input_caps", "output_caps"}
-    assert {n for n in names if f"--{n.replace('_', '-')}`" not in docs} == set()
+    flags = {f"--{n.replace('_', '-')}" for n in names | {"cin", "cout", "output", "paste", "gigalib"}}
+    assert {flag for flag in flags if f"`{flag}`" not in docs} == set()
 
 
 @pytest.mark.parametrize("rtop, rbot", [(None, None), ("453k", None), (None, "100k"),
@@ -78,9 +79,9 @@ def test_note_follows_the_values() -> None:
     assert r'EN_1V8 = +3V3 x 10/32.6: \nU5 on at +3V3 > 2.97 V (90 %)' in text
 
 
-def test_small_nets_are_named_per_output() -> None:
-    text = max20408_gen.Buck(vout=1.8, iout=6).schematic()
-    assert {"SW_1V8", "FB_1V8", "BST_1V8", "BIAS_1V8"} <= set(re.findall(r'\(label "([^"]+)"', text))
+def test_small_nets_carry_the_designator() -> None:
+    text = max20408_gen.Buck(vout=1.8, iout=6, ref_u=21).schematic()
+    assert {"U21_SW_1V8", "U21_FB_1V8", "U21_BST_1V8", "U21_BIAS_1V8", "EN_1V8", "PG_1V8"} == set(re.findall(r'\(label "([^"]+)"', text))
 
 
 def test_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

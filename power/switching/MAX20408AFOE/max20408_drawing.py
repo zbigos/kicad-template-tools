@@ -38,8 +38,8 @@ def draw(d: "Buck", s: Sheet) -> None:
     pitch, stagger = 6.35, 5.08                 # alternate cap heights
     ic_x, ic_y = 114.3, s.bus + 10.16
     lx, rx = ic_x - 15.24, ic_x + 15.24         # pin ends, left and right
-    en_x, fb_x = lx - 19.05, rx + 25.4
-    bias_x = lx - 8.89
+    en_x, fb_x = lx - 20.32, rx + 25.4
+    bias_x, boot_x = lx - 10.16, rx + 7.62
     c_out = d.ref_c + 1
     c_in = c_out + len(d.cout)
     c_bias = c_in + len(d.cin)
@@ -70,7 +70,7 @@ def draw(d: "Buck", s: Sheet) -> None:
         s.wire((lx, bias), (bias_x, bias))
         s.junction(x, ic_y + 7.62)
     s.cap_to_ground(d.bias, c_bias, bias_x, bias, bias + 2.54)
-    s.small_net(d.net("BIAS"), bias_x + 0.635, bias)
+    s.small_net(d.inner_net("BIAS"), bias_x + 0.254, bias)
     s.wire((lx, ic_y + 7.62), (x, ic_y + 7.62), (x, ic_y + 10.16))
     s.wire((lx, ic_y + 10.16), (x, ic_y + 10.16))
     s.junction(x, ic_y + 10.16)
@@ -87,12 +87,12 @@ def draw(d: "Buck", s: Sheet) -> None:
 
     # Switch node: boot cap, inductor
     coil_x, pg_x = rx + 13.97, rx + 12.7
-    s.wire((rx, s.bus), (rx + 5.08, s.bus), (coil_x - 2.54, s.bus))
-    s.small_net(d.net("SW"), rx + 0.635, s.bus)
-    s.junction(rx + 5.08, s.bus)
-    s.cap(d.boot, d.ref_c, rx + 5.08, s.bus + 2.54)
-    s.wire((rx, ic_y - 5.08), (rx + 5.08, ic_y - 5.08))
-    s.small_net(d.net("BST"), rx + 0.635, ic_y - 5.08)
+    s.wire((rx, s.bus), (boot_x, s.bus), (coil_x - 2.54, s.bus))
+    s.small_net(d.inner_net("SW"), rx + 0.254, s.bus)
+    s.junction(boot_x, s.bus)
+    s.cap(d.boot, d.ref_c, boot_x, s.bus + 2.54)
+    s.wire((rx, ic_y - 5.08), (boot_x, ic_y - 5.08))
+    s.small_net(d.inner_net("BST"), rx + 0.254, ic_y - 5.08)
     s.coil(d.coil, d.ref_l, coil_x, s.bus)
     s.wire((coil_x + 2.54, s.bus), (fb_x, s.bus))
     s.junction(fb_x, s.bus)
@@ -102,7 +102,7 @@ def draw(d: "Buck", s: Sheet) -> None:
     # Feedback divider, tapped level with the FB pin
     s.resistor(d.fb.top, d.ref_r, fb_x, s.bus, bias - 6.35, bias)
     s.wire((rx, bias), (fb_x, bias))
-    s.small_net(d.net("FB"), rx + 1.27, bias)
+    s.small_net(d.inner_net("FB"), rx + 1.27, bias)
     s.junction(fb_x, bias)
     s.resistor(d.fb.bottom, d.ref_r + 1, fb_x, bias, bias + 6.35, s.gnd)
     s.rail("GND", fb_x, s.gnd)

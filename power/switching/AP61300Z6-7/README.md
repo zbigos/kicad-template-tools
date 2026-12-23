@@ -13,25 +13,57 @@ python3 ap61300_gen.py --en-signal PG_1V0 --en-signal-type global -o buck_3v3.ki
 
 ## Options
 
-Options shared by all bucks are explained [one level up](../README.md).
+This is the complete list. In Python the same names are fields of `Buck`, with underscores (`--en-rail` is `en_rail`); `--cin` and `--cout` are the lists `input_caps` and `output_caps`. MPN means a gigalib part number. R means a part number or a value such as `453k`, `4k53` or `100R`.
 
 | Option | Default | Notes |
 |---|---|---|
 | `--vout` | 3.3 | above 0.6, up to 3.6 V |
 | `--vin`, `--vin-tol` | 5, 0.05 | the whole range must stay within 2.4 to 5.5 V |
 | `--iout` | 3 | A |
-| `--cin` | GRM21BR61A226ME44L (22 uF), GRM155R71C104KA88D (100 nF) | at least 10 uF in total |
-| `--cout` | 2x GRM21BR61A226ME44L (22 uF) | at least 22 uF in total |
-| `--inductor` | IHLP2020BZEK1R0M01 (1 uH) | 0.47 to 2.2 uH |
-| `--rtop`, `--rbot` | picked, 100k | feedback, VREF 0.6 V |
+| `--cin` | GRM21BR61A226ME44L (22 uF), GRM155R71C104KA88D (100 nF) | MPNs, `2xMPN` repeats one. At least 10 uF in total |
+| `--cout` | 2x GRM21BR61A226ME44L (22 uF) | MPNs. At least 22 uF in total |
+| `--inductor` | IHLP2020BZEK1R0M01 (1 uH) | MPN. 0.47 to 2.2 uH |
+| `--rtop`, `--rbot` | picked, 100k | R. Feedback, VREF 0.6 V |
 | `--vout-tol` | 0.015 | allowed setpoint error |
 | `--en-signal` | none | net that drives EN. Replaces the enable divider and its rail |
 | `--en-signal-type` | local | label type: `local`, `hierarchical` or `global` |
-| `--en-rail`, `--en-net` | 1.35, from voltage | rail that enables the converter |
+| `--en-rail` | 1.35 | V, rail that enables the converter through the divider |
+| `--en-net` | from `--en-rail` (`+1V35`) | name of that rail |
 | `--en-on` | 0.9 | start when that rail reaches this fraction |
-| `--en-rtop`, `--en-rbot` | picked, 10k | enable divider |
-| `--en-rail-tol`, `--en-on-tol` | 0.05, 0.02 | |
-| `--ref-u`, `--ref-l`, `--ref-c`, `--ref-fb`, `--ref-en`, `--ref-pwr` | 12, 8, 176, 38, 42, 210 | first designators. Capacitors count output first, then input |
+| `--en-rtop`, `--en-rbot` | picked, 10k | R. Enable divider |
+| `--en-rail-tol` | 0.05 | how far that rail may sag and still enable the converter |
+| `--en-on-tol` | 0.02 | allowed error of the start point |
+| `--r-case` | 0402 | case size of resistors that are picked or given as values: `0402`, `0603`, `0805`, ... |
+| `--vin-net` | from `--vin` (`+5V`) | input rail name |
+| `--vout-net` | from `--vout` (`+3V3`) | output rail name. Also the ending of the block's net names |
+| `--ambient` | 25 | C, for the thermal estimate |
+| `--strict` | off | warnings become errors |
+| `--ref-u` | 12 | designator of the IC. Also starts the names of the inner nets |
+| `--ref-l` | 8 | inductor |
+| `--ref-c` | 176 | first capacitor: outputs, then inputs |
+| `--ref-fb` | 38 | Rtop; Rbot is the next one |
+| `--ref-en` | 42 | enable Rtop; Rbot is the next one |
+| `--ref-pwr` | 210 | first `#PWR` symbol |
+
+Files (command line only; in Python use `write()`, `clipboard()` and `summary()`):
+
+| Option | Default | Notes |
+|---|---|---|
+| `-o`, `--output` | `ap61300_buck.kicad_sch` | schematic to write |
+| `--paste` | none | also write a fragment to paste into an open schematic |
+| `--gigalib` | `$GIGALIB_DIR` | gigalib clone |
+
+## Nets
+
+| Net | Kind | Direction | Notes |
+|---|---|---|---|
+| `+5V` | power symbol | in | `--vin-net` |
+| `+3V3` | power symbol | out | `--vout-net` |
+| `GND` | power symbol | | |
+| `+1V35` | power symbol | in | `--en-net`. Not there with `--en-signal` |
+| `EN_3V3` | local label | inner | EN pin, at the divider. Not there with `--en-signal` |
+| name given with `--en-signal` | `--en-signal-type` label | in | drives the EN pin directly |
+| `U12_SW_3V3`, `U12_FB_3V3` | local label | inner | switch and feedback nodes |
 
 ## Checks specific to this part
 

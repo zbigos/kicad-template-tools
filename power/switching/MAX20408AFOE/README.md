@@ -12,25 +12,54 @@ python3 max20408_gen.py --vout 1.8 --iout 6 --mode skip --pg-net +3V3 --pg-rail 
 
 ## Options
 
-Options shared by all bucks are explained [one level up](../README.md).
+This is the complete list. In Python the same names are fields of `Buck`, with underscores (`--en-rail` is `en_rail`); `--cin` and `--cout` are the lists `input_caps` and `output_caps`. MPN means a gigalib part number. R means a part number or a value such as `453k`, `4k53` or `100R`.
 
 | Option | Default | Notes |
 |---|---|---|
 | `--vout` | 1.0 | above 0.8, up to 6 V |
 | `--vin`, `--vin-tol` | 5, 0.05 | the whole range must stay within 3 to 36 V |
 | `--iout` | 8 | A |
-| `--cin` | 2x GRM155R71C104KA88D (100 nF), 2x GRM21BR71A475KE51L (4.7 uF), 2x GRM21BR61A226ME44L (22 uF) | at least two 100 nF and two of 4.7 uF or more: one pair for each side of the IC |
-| `--cout` | 4x GRM32ER70J476KE20L (47 uF) | at least 70 uF in total |
-| `--inductor` | IHLP2020BZEKR47M01 (0.47 uH) | |
-| `--rtop`, `--rbot` | picked, 10k | feedback, VREF 0.8 V. Rbot must stay below 20k |
+| `--cin` | 2x GRM155R71C104KA88D (100 nF), 2x GRM21BR71A475KE51L (4.7 uF), 2x GRM21BR61A226ME44L (22 uF) | MPNs, `2xMPN` repeats one. At least two 100 nF and two of 4.7 uF or more: one pair for each side of the IC |
+| `--cout` | 4x GRM32ER70J476KE20L (47 uF) | MPNs. At least 70 uF in total |
+| `--inductor` | IHLP2020BZEKR47M01 (0.47 uH) | MPN. 0.235 to 0.705 uH |
+| `--rtop`, `--rbot` | picked, 10k | R. Feedback, VREF 0.8 V. Rbot must stay below 20k |
 | `--vout-tol` | 0.015 | allowed setpoint error |
-| `--en-r`, `--en-cap` | ERJ2RKF1003X (100k), GRM155R61C105KA12D (1 uF) | start-up delay from VIN |
-| `--pg-r` | ERJ2RKF1002X (10k) | PGOOD pull-up |
-| `--pg-net`, `--pg-rail` | VIN | pull-up rail, name and voltage. Set both or neither |
-| `--boot-cap`, `--bias-cap` | GRM155R71C104KA88D (100 nF), GRM188C71E225KE11D (2.2 uF) | |
+| `--en-r`, `--en-cap` | ERJ2RKF1003X (100k), GRM155R61C105KA12D (1 uF) | R and MPN. Start-up delay from VIN |
+| `--pg-r` | ERJ2RKF1002X (10k) | R. PGOOD pull-up |
+| `--pg-net`, `--pg-rail` | the input rail | pull-up rail: name, and voltage up to 6 V. Set both or neither |
+| `--boot-cap`, `--bias-cap` | GRM155R71C104KA88D (100 nF), GRM188C71E225KE11D (2.2 uF) | MPNs. 0.1 uF, and at least 2.2 uF |
 | `--mode` | fpwm | `fpwm` ties SYNC to BIAS, `skip` ties it to GND |
 | `--load-step` | half of `--iout` | A, for the droop estimate |
-| `--ref-u`, `--ref-l`, `--ref-c`, `--ref-r`, `--ref-pwr` | 9, 1, 155, 30, 164 | first designators. Capacitors count boot, output, input, BIAS, EN; resistors count Rtop, Rbot, EN, PGOOD |
+| `--r-case` | 0402 | case size of resistors that are picked or given as values: `0402`, `0603`, `0805`, ... |
+| `--vin-net` | from `--vin` (`+5V`) | input rail name |
+| `--vout-net` | from `--vout` (`+1V0`) | output rail name. Also the ending of the block's net names |
+| `--ambient` | 25 | C, for the thermal estimate |
+| `--strict` | off | warnings become errors |
+| `--ref-u` | 9 | designator of the IC. Also starts the names of the inner nets |
+| `--ref-l` | 1 | inductor |
+| `--ref-c` | 155 | first capacitor: boot, outputs, inputs, BIAS, EN |
+| `--ref-r` | 30 | first resistor: Rtop, Rbot, EN, PGOOD |
+| `--ref-pwr` | 164 | first `#PWR` symbol |
+
+Files (command line only; in Python use `write()`, `clipboard()` and `summary()`):
+
+| Option | Default | Notes |
+|---|---|---|
+| `-o`, `--output` | `max20408_buck.kicad_sch` | schematic to write |
+| `--paste` | none | also write a fragment to paste into an open schematic |
+| `--gigalib` | `$GIGALIB_DIR` | gigalib clone |
+
+## Nets
+
+| Net | Kind | Direction | Notes |
+|---|---|---|---|
+| `+5V` | power symbol | in | `--vin-net` |
+| `+1V0` | power symbol | out | `--vout-net` |
+| `GND` | power symbol | | |
+| PGOOD pull-up rail | power symbol | in | `--pg-net`; the input rail by default |
+| `PG_1V0` | local label | out | open drain with pull-up, high when the output is good |
+| `EN_1V0` | local label | in | RC delay from the input. Pull it low to switch the converter off |
+| `U9_SW_1V0`, `U9_FB_1V0`, `U9_BST_1V0`, `U9_BIAS_1V0` | local label | inner | |
 
 ## Checks specific to this part
 

@@ -4148,7 +4148,7 @@
 		)
 		(uuid "29db9dab-8bd1-5e1b-90b2-ae2b9c59ced5")
 	)
-	(label "SW_3V3"
+	(label "U12_SW_3V3"
 		(at 233.68 135.89 0)
 		(effects
 			(font
@@ -4708,7 +4708,7 @@
 		)
 		(uuid "67eec536-8a59-594f-b5cb-8a8ce0b65b63")
 	)
-	(label "FB_3V3"
+	(label "U12_FB_3V3"
 		(at 234.95 143.51 0)
 		(effects
 			(font
