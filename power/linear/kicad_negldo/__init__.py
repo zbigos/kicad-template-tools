@@ -2,9 +2,9 @@
 
 limits      what a datasheet says about a regulator
 regulator   options, dividers and checks
-drawing     the IC symbol and the layout of the schematic
+drawing     the layout of the schematic, around gigalib's IC symbol
 """
-from .limits import Limits, Pinout
+from .limits import Limits
 from .regulator import NegativeLdo, neg_rail
 
-__all__ = ["Limits", "NegativeLdo", "Pinout", "neg_rail"]
+__all__ = ["Limits", "NegativeLdo", "neg_rail"]

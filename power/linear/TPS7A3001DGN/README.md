@@ -2,10 +2,6 @@
 
 Negative adjustable linear regulator with the TI TPS7A3001 (HVSSOP-8 PowerPAD). Low noise, up to 200 mA. It has a noise reduction and soft-start pin (NR/SS). The default makes -3.3 V from -5 V.
 
-![Default schematic](tps7a30_regulator.png)
-
-The picture is drawn from the schematic file by a script, not exported from KiCad.
-
 ```sh
 python3 tps7a30_gen.py                                  # the example in this folder
 python3 tps7a30_gen.py --vin -15 --vout -12 -o neg.kicad_sch
@@ -92,4 +88,4 @@ With magnitudes, and `VREF` = 1.179 V:
 
 Limits come from TI SBVS125D (June 2015).
 
-The footprint is gigalib's `HVSSOP-8-PowerPAD_TI_DGN0008D` (added to gigalib in [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12)). The IC symbol is `a7_board:TPS7A3001DGN`, embedded in the schematic.
+The footprint is gigalib's `HVSSOP-8-PowerPAD_TI_DGN0008D` (added to gigalib in [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12)). The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12).

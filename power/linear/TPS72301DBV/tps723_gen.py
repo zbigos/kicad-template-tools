@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[3] / "common"), str(HERE.parents[1])]
 from kicad_blocks import main  # noqa: E402
-from kicad_negldo import Limits, NegativeLdo, Pinout  # noqa: E402
+from kicad_negldo import Limits, NegativeLdo  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # TI SLVS346E, March 2026. TPS72301DBVR may be the legacy or the new chip, so every
@@ -22,7 +22,6 @@ from kicad_negldo import Limits, NegativeLdo, Pinout  # noqa: E402
 LIMITS = Limits(
     value="TPS72301DBVR",
     footprint="TI_Packages:SOT-23-5_TI_DBV0005A",
-    pins=Pinout(("2",), "3", ("5",), "4", ("1",)),
     vin=(2.7, 10.0),
     vout=(1.186, 10.0),
     iout=0.2,
@@ -36,7 +35,6 @@ LIMITS = Limits(
     cout=(2.2e-6, 100e-6),
     theta_ja=206.9,
     tj_max=125.0,
-    en_pin="EN",
     en_high_is_off=False,
     en_note="on above +1.5 V or below -1.5 V, off within +/-0.4 V; at most +5 V",
     cff_max=10e-9,

@@ -1253,17 +1253,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "a7_board:LM2991"
-			(pin_names
-				(offset 1.016)
-			)
+		(symbol "TI_LDO:LM2991SX/NOPB"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 0 0)
+				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1273,7 +1270,7 @@
 				)
 			)
 			(property "Value" "LM2991SX/NOPB"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1293,7 +1290,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm2991.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1304,7 +1301,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "1 A adjustable negative LDO, Vout adj -24 to -3 V, Vin up to -26 V, TO-263-5 (D2PAK / DDPAK)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1315,10 +1312,218 @@
 					)
 				)
 			)
-			(symbol "LM2991_1_1"
+			(property "ki_keywords" "LDO regulator linear negative TI LM2991 TO-263-5 (D2PAK / DDPAK)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Spec" "ADJ 1A neg LDO"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "LM2991SX/NOPB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Function" "LDO"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Pinout" "1:ADJ 2:~{ON}/OFF 3:IN 4:GND 5:OUT 6:IN"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vout" "adj -24 to -3 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin max" "-26 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iout" "1 A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Accuracy" "+-2% (reference)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Dropout" "600 mV typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iq" "700 uA typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Noise" "200 uVrms"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PSRR" "60 dB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package" "TO-263-5 (D2PAK / DDPAK) (KTT)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Operating temperature" "-40..125 C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Marking" "LM2991S"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Packing" "LARGE T&R 500"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Series" "LM2991"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LM2991SX/NOPB_0_1"
 				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -10.16)
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1327,8 +1532,10 @@
 						(type background)
 					)
 				)
+			)
+			(symbol "LM2991SX/NOPB_1_1"
 				(pin power_in line
-					(at -12.7 7.62 0)
+					(at -10.16 2.54 0)
 					(length 2.54)
 					(name "IN"
 						(effects
@@ -1346,7 +1553,7 @@
 					)
 				)
 				(pin passive line
-					(at -12.7 7.62 0)
+					(at -10.16 2.54 0)
 					(length 2.54)
 					(hide yes)
 					(name "IN"
@@ -1365,7 +1572,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 2.54 0)
+					(at -10.16 0 0)
 					(length 2.54)
 					(name "~{ON}/OFF"
 						(effects
@@ -1383,7 +1590,7 @@
 					)
 				)
 				(pin power_out line
-					(at 12.7 7.62 180)
+					(at 10.16 2.54 180)
 					(length 2.54)
 					(name "OUT"
 						(effects
@@ -1401,9 +1608,9 @@
 					)
 				)
 				(pin input line
-					(at 12.7 0 180)
+					(at -2.54 -7.62 90)
 					(length 2.54)
-					(name "FB"
+					(name "ADJ"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1419,7 +1626,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -12.7 90)
+					(at 2.54 -7.62 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -1442,8 +1649,8 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 76.2)
 			(xy 63.5 81.28)
+			(xy 63.5 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1453,7 +1660,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:-15V")
-		(at 63.5 76.2 0)
+		(at 63.5 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1463,7 +1670,7 @@
 		(dnp no)
 		(uuid "a4d1cdeb-7b57-5107-bf97-03872c647948")
 		(property "Reference" "#PWR0092"
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1474,7 +1681,7 @@
 			)
 		)
 		(property "Value" "-15V"
-			(at 63.5 71.9 0)
+			(at 63.5 76.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1484,7 +1691,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1495,7 +1702,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1506,7 +1713,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1530,7 +1737,7 @@
 	)
 	(symbol
 		(lib_id "Panasonic_HybridCaps:EEHZA1V470P")
-		(at 63.5 88.9 90)
+		(at 63.5 93.98 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1540,7 +1747,7 @@
 		(dnp no)
 		(uuid "8f924ead-8e3b-5023-a089-2130714e7e8a")
 		(property "Reference" "C125"
-			(at 65.6 88.5 90)
+			(at 65.6 93.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1551,7 +1758,7 @@
 			)
 		)
 		(property "Value" "EEHZA1V470P"
-			(at 65.6 92.2 90)
+			(at 65.6 97.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1562,7 +1769,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_HybridCapacitors:CP_Panasonic_Hybrid_D6.3x5.8"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1573,7 +1780,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/ABA0000C1221.pdf"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1584,7 +1791,7 @@
 			)
 		)
 		(property "Description" "47uF 20% 35V ZA hybrid polymer aluminium electrolytic, 6.3x5.8 mm, 105C 10000h, ripple 1300 mA (100 kHz), ESR 0.06 Ohm"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1595,7 +1802,7 @@
 			)
 		)
 		(property "Spec" "47uF 35V"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1606,7 +1813,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1617,7 +1824,7 @@
 			)
 		)
 		(property "MPN" "EEHZA1V470P"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1628,7 +1835,7 @@
 			)
 		)
 		(property "Capacitance" "47uF"
-			(at 65.6 90.1 90)
+			(at 65.6 95.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1639,7 +1846,7 @@
 			)
 		)
 		(property "Tolerance" "20%"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1650,7 +1857,7 @@
 			)
 		)
 		(property "Voltage" "35 V"
-			(at 65.6 91.15 90)
+			(at 65.6 96.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1661,7 +1868,7 @@
 			)
 		)
 		(property "Size" "D6.3x5.8 mm"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1672,7 +1879,7 @@
 			)
 		)
 		(property "Height" "5.8 mm"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1683,7 +1890,7 @@
 			)
 		)
 		(property "Endurance" "10000 h at 105 C"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1694,7 +1901,7 @@
 			)
 		)
 		(property "Ripple current" "1300 mA rms at 100 kHz"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1705,7 +1912,7 @@
 			)
 		)
 		(property "ESR" "0.06 Ohm at 100 kHz"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1716,7 +1923,7 @@
 			)
 		)
 		(property "tan delta" "0.12"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1727,7 +1934,7 @@
 			)
 		)
 		(property "Leakage" "16.45 uA"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1738,7 +1945,7 @@
 			)
 		)
 		(property "Series" "ZA"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1749,7 +1956,7 @@
 			)
 		)
 		(property "Reflow" "high-temp"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1760,7 +1967,7 @@
 			)
 		)
 		(property "AEC-Q200" "compliant"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1787,8 +1994,8 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 81.28)
 			(xy 63.5 86.36)
+			(xy 63.5 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1798,7 +2005,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 91.44)
+			(xy 63.5 96.52)
 			(xy 63.5 114.3)
 		)
 		(stroke
@@ -1885,15 +2092,15 @@
 		)
 	)
 	(junction
-		(at 63.5 81.28)
+		(at 63.5 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "af879479-1cf6-529f-ac79-9215c1776af0")
 	)
 	(wire
 		(pts
-			(xy 63.5 81.28)
-			(xy 76.2 81.28)
+			(xy 63.5 86.36)
+			(xy 76.2 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1903,8 +2110,8 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 86.36)
-			(xy 71.12 86.36)
+			(xy 76.2 88.9)
+			(xy 71.12 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1914,7 +2121,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 86.36)
+			(xy 71.12 88.9)
 			(xy 71.12 114.3)
 		)
 		(stroke
@@ -2001,8 +2208,8 @@
 		)
 	)
 	(symbol
-		(lib_id "a7_board:LM2991")
-		(at 88.9 88.9 0)
+		(lib_id "TI_LDO:LM2991SX/NOPB")
+		(at 86.36 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2012,7 +2219,7 @@
 		(dnp no)
 		(uuid "53280100-421f-58c3-a08f-753d390a92e7")
 		(property "Reference" "U5"
-			(at 88.9 73.66 0)
+			(at 86.36 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2022,7 +2229,7 @@
 			)
 		)
 		(property "Value" "LM2991SX/NOPB"
-			(at 88.9 75.96 0)
+			(at 86.36 81.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2032,7 +2239,7 @@
 			)
 		)
 		(property "Footprint" "TI_Packages:TO-263-5_TI_KTT0005B"
-			(at 88.9 88.9 0)
+			(at 86.36 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2043,7 +2250,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 88.9 0)
+			(at 86.36 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2054,7 +2261,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 88.9 0)
+			(at 86.36 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2064,22 +2271,22 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "3"
 			(uuid "5d09d65a-6a77-56b9-ac3d-0c89b4b5b9df")
 		)
-		(pin "2"
+		(pin "6"
 			(uuid "634c91d1-237a-5589-af17-f88930c54fac")
 		)
-		(pin "3"
+		(pin "2"
 			(uuid "6911e5f3-69a3-5175-bd77-7fb2b143b4cd")
 		)
-		(pin "4"
+		(pin "5"
 			(uuid "722aab3a-ee60-5354-b203-cbee176b65cd")
 		)
-		(pin "5"
+		(pin "1"
 			(uuid "a7516c58-fb53-5bb7-93e4-d89525d14235")
 		)
-		(pin "6"
+		(pin "4"
 			(uuid "07799cf1-fe25-5cff-b606-0b66c9d59ec4")
 		)
 		(instances
@@ -2093,7 +2300,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 101.6)
+			(xy 88.9 96.52)
 			(xy 88.9 114.3)
 		)
 		(stroke
@@ -2181,7 +2388,7 @@
 	)
 	(text "-12V = -1.21 V x (1 + 88.7/10) = -11.943 V\nalways on"
 		(exclude_from_sim no)
-		(at 78.74 124.46 0)
+		(at 76.2 124.46 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2192,8 +2399,8 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 88.9)
-			(xy 124.46 88.9)
+			(xy 83.82 96.52)
+			(xy 83.82 104.14)
 		)
 		(stroke
 			(width 0)
@@ -2201,19 +2408,52 @@
 		)
 		(uuid "3dc79741-546b-59ff-a852-356308f0ab07")
 	)
+	(wire
+		(pts
+			(xy 83.82 104.14)
+			(xy 119.38 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec12ab6d-fdeb-50b1-ad98-c3cbeb9781ac")
+	)
+	(wire
+		(pts
+			(xy 119.38 104.14)
+			(xy 119.38 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec455136-be4f-5d38-a004-3d44a3518d66")
+	)
+	(wire
+		(pts
+			(xy 119.38 96.52)
+			(xy 124.46 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24c9e501-cb39-5702-b63b-ea655c4b2928")
+	)
 	(label "U5_FB_N12V"
-		(at 102.235 88.9 0)
+		(at 97.155 104.14 0)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
 			(justify left bottom)
 		)
-		(uuid "ec12ab6d-fdeb-50b1-ad98-c3cbeb9781ac")
+		(uuid "a02defdb-787f-55e4-bed9-ef190e31210f")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF8872X")
-		(at 124.46 85.09 270)
+		(at 124.46 91.44 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2221,9 +2461,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ec455136-be4f-5d38-a004-3d44a3518d66")
+		(uuid "68df15ca-44da-54ad-bc67-44fe5cc175e4")
 		(property "Reference" "R17"
-			(at 126.46 83.82 90)
+			(at 126.46 90.17 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2234,7 +2474,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF8872X"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2245,7 +2485,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2256,7 +2496,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2267,7 +2507,7 @@
 			)
 		)
 		(property "Description" "88.7kOhm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2278,7 +2518,7 @@
 			)
 		)
 		(property "Spec" "88.7k"
-			(at 126.46 86.36 90)
+			(at 126.46 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2289,7 +2529,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2300,7 +2540,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF8872X"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2311,7 +2551,7 @@
 			)
 		)
 		(property "Resistance" "88.7kOhm"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2322,7 +2562,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2333,7 +2573,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2344,7 +2584,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2355,7 +2595,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2366,7 +2606,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2377,7 +2617,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 124.46 85.09 0)
+			(at 124.46 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2388,10 +2628,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d68fd8b-261b-52ae-81ff-de3d04db7185")
+			(uuid "70374593-07f7-567a-8919-b5361ce64dfe")
 		)
 		(pin "2"
-			(uuid "07d43003-eeb0-5f5d-a6d4-639a6a97fb65")
+			(uuid "f7309864-0f76-50f1-a4a2-baf61fb40255")
 		)
 		(instances
 			(project "lm2991_regulator"
@@ -2404,29 +2644,29 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 81.28)
-			(xy 124.46 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e2da27f-c8bc-5d7f-9870-88a1be1856de")
-	)
-	(wire
-		(pts
-			(xy 124.46 87.63)
+			(xy 124.46 86.36)
 			(xy 124.46 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "23f7f572-f343-5db1-9aea-fe51759e217c")
+		(uuid "4c638763-e66a-59ef-ba3c-cdbfba1dbd4f")
+	)
+	(wire
+		(pts
+			(xy 124.46 93.98)
+			(xy 124.46 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6854eeaa-50c7-5383-b7ff-b5595be9ccea")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF1002X")
-		(at 124.46 95.25 270)
+		(at 124.46 104.14 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2434,9 +2674,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f7309864-0f76-50f1-a4a2-baf61fb40255")
+		(uuid "c0a55ea7-ab67-531f-ade2-1563b7a575e4")
 		(property "Reference" "R18"
-			(at 126.46 93.98 90)
+			(at 126.46 102.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2447,7 +2687,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF1002X"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2458,7 +2698,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2469,7 +2709,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2480,7 +2720,7 @@
 			)
 		)
 		(property "Description" "10kOhm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2491,7 +2731,7 @@
 			)
 		)
 		(property "Spec" "10k"
-			(at 126.46 96.52 90)
+			(at 126.46 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2502,7 +2742,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2513,7 +2753,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF1002X"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2524,7 +2764,7 @@
 			)
 		)
 		(property "Resistance" "10kOhm"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2535,7 +2775,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2546,7 +2786,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2557,7 +2797,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2568,7 +2808,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2579,7 +2819,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2590,7 +2830,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 124.46 95.25 0)
+			(at 124.46 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2601,10 +2841,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "59fa8a2c-9018-52a4-8f0f-a60b5ec477f1")
+			(uuid "9a0e8c4e-8bba-5448-b6bc-7cb4650d77af")
 		)
 		(pin "2"
-			(uuid "85c2e02c-f98d-5c31-af2c-b6c3e5a0706a")
+			(uuid "04978134-dbae-5706-be32-0539c535d972")
 		)
 		(instances
 			(project "lm2991_regulator"
@@ -2617,25 +2857,25 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 88.9)
-			(xy 124.46 92.71)
+			(xy 124.46 96.52)
+			(xy 124.46 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b31a511f-f3d0-5805-b26d-43a936b3c33e")
+		(uuid "6c1cf82f-3aca-5e3a-9191-9cd256f36478")
 	)
 	(wire
 		(pts
-			(xy 124.46 97.79)
+			(xy 124.46 106.68)
 			(xy 124.46 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "992a7832-a09a-581c-a96a-f8b34d2e6a78")
+		(uuid "213cd820-bbde-5dd3-b66a-f5313e0099ae")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
@@ -2647,7 +2887,7 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "04978134-dbae-5706-be32-0539c535d972")
+		(uuid "345ca293-00e1-54f4-8520-f60e5fd6eb87")
 		(property "Reference" "#PWR0096"
 			(at 124.46 114.3 0)
 			(hide yes)
@@ -2703,7 +2943,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "296bcfe2-8faa-5ff1-8dcd-e261f7152a76")
+			(uuid "e58759cc-ae32-559f-ae0c-222f14bf015c")
 		)
 		(instances
 			(project "lm2991_regulator"
@@ -2715,42 +2955,42 @@
 		)
 	)
 	(junction
-		(at 124.46 88.9)
+		(at 124.46 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2fb20b78-4297-58c4-bff6-4781c938096a")
+		(uuid "0c49e2d4-d93a-5937-9172-6e7ee9e0fd3f")
 	)
 	(junction
-		(at 124.46 81.28)
+		(at 124.46 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6352e9eb-7177-535b-836d-14b826af6a0c")
+		(uuid "efe1eb07-6e60-599d-af59-995704a6d1af")
 	)
 	(wire
 		(pts
-			(xy 101.6 81.28)
-			(xy 124.46 81.28)
+			(xy 96.52 86.36)
+			(xy 124.46 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e58759cc-ae32-559f-ae0c-222f14bf015c")
+		(uuid "3e23869a-2e0b-5bc0-8e61-187b677b34c1")
 	)
 	(wire
 		(pts
-			(xy 124.46 81.28)
-			(xy 137.16 81.28)
+			(xy 124.46 86.36)
+			(xy 137.16 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0c49e2d4-d93a-5937-9172-6e7ee9e0fd3f")
+		(uuid "2290b9cf-6e61-5a52-b0cf-872e20936cd4")
 	)
 	(symbol
 		(lib_id "Panasonic_HybridCaps:EEHZA1V470P")
-		(at 137.16 86.36 90)
+		(at 137.16 93.98 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2758,9 +2998,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "efe1eb07-6e60-599d-af59-995704a6d1af")
+		(uuid "4b379357-57f3-594b-a129-d9f9458d8598")
 		(property "Reference" "C126"
-			(at 139.26 85.96 90)
+			(at 139.26 93.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2771,7 +3011,7 @@
 			)
 		)
 		(property "Value" "EEHZA1V470P"
-			(at 139.26 89.66 90)
+			(at 139.26 97.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2782,7 +3022,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_HybridCapacitors:CP_Panasonic_Hybrid_D6.3x5.8"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2793,7 +3033,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/ABA0000C1221.pdf"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2804,7 +3044,7 @@
 			)
 		)
 		(property "Description" "47uF 20% 35V ZA hybrid polymer aluminium electrolytic, 6.3x5.8 mm, 105C 10000h, ripple 1300 mA (100 kHz), ESR 0.06 Ohm"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2815,7 +3055,7 @@
 			)
 		)
 		(property "Spec" "47uF 35V"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2826,7 +3066,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2837,7 +3077,7 @@
 			)
 		)
 		(property "MPN" "EEHZA1V470P"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2848,7 +3088,7 @@
 			)
 		)
 		(property "Capacitance" "47uF"
-			(at 139.26 87.56 90)
+			(at 139.26 95.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2859,7 +3099,7 @@
 			)
 		)
 		(property "Tolerance" "20%"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2870,7 +3110,7 @@
 			)
 		)
 		(property "Voltage" "35 V"
-			(at 139.26 88.61 90)
+			(at 139.26 96.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2881,7 +3121,7 @@
 			)
 		)
 		(property "Size" "D6.3x5.8 mm"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2892,7 +3132,7 @@
 			)
 		)
 		(property "Height" "5.8 mm"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2903,7 +3143,7 @@
 			)
 		)
 		(property "Endurance" "10000 h at 105 C"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2914,7 +3154,7 @@
 			)
 		)
 		(property "Ripple current" "1300 mA rms at 100 kHz"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2925,7 +3165,7 @@
 			)
 		)
 		(property "ESR" "0.06 Ohm at 100 kHz"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2936,7 +3176,7 @@
 			)
 		)
 		(property "tan delta" "0.12"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2947,7 +3187,7 @@
 			)
 		)
 		(property "Leakage" "16.45 uA"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2958,7 +3198,7 @@
 			)
 		)
 		(property "Series" "ZA"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2969,7 +3209,7 @@
 			)
 		)
 		(property "Reflow" "high-temp"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2980,7 +3220,7 @@
 			)
 		)
 		(property "AEC-Q200" "compliant"
-			(at 137.16 86.36 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2991,10 +3231,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "06920da0-41e4-527e-95e4-6b31503c88e7")
+			(uuid "a167dc19-b88c-5d0f-9b23-e528da6a1fa6")
 		)
 		(pin "2"
-			(uuid "7cd7f4a6-b4a3-5f59-aab8-c80404398abb")
+			(uuid "3140101e-eee9-5f2d-b710-33403042a750")
 		)
 		(instances
 			(project "lm2991_regulator"
@@ -3007,25 +3247,25 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 81.28)
-			(xy 137.16 83.82)
+			(xy 137.16 86.36)
+			(xy 137.16 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "079956b5-c255-5856-a9f5-989e0f92d0d5")
+		(uuid "241ac9c5-b228-5c89-b226-de3d59f6a47f")
 	)
 	(wire
 		(pts
-			(xy 137.16 88.9)
+			(xy 137.16 96.52)
 			(xy 137.16 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0257ebf4-a9b7-5a3a-9a71-8fa395751def")
+		(uuid "92337242-2763-504c-8d4d-240beda80ba5")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
@@ -3037,7 +3277,7 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3140101e-eee9-5f2d-b710-33403042a750")
+		(uuid "bec164b5-b864-54f7-9db8-dbb0eef4c93b")
 		(property "Reference" "#PWR0097"
 			(at 137.16 114.3 0)
 			(hide yes)
@@ -3093,7 +3333,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "34ff9f2b-1705-5a63-8783-2992cc276413")
+			(uuid "be487589-8905-5250-9d5a-fa7b2630c9aa")
 		)
 		(instances
 			(project "lm2991_regulator"
@@ -3105,25 +3345,25 @@
 		)
 	)
 	(junction
-		(at 137.16 81.28)
+		(at 137.16 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "286bdc99-6336-5153-a1f5-8ec4a6787ed0")
+		(uuid "fb21cc01-4003-5e73-8353-301f501a4f16")
 	)
 	(wire
 		(pts
-			(xy 137.16 76.2)
 			(xy 137.16 81.28)
+			(xy 137.16 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f77e1b71-b2dc-5fdd-a4dc-f5e7237149c3")
+		(uuid "80e6f1d4-80f0-5e85-8dbf-2ad87e20c6db")
 	)
 	(symbol
 		(lib_id "a7_board:-12V")
-		(at 137.16 76.2 0)
+		(at 137.16 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3131,9 +3371,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "be487589-8905-5250-9d5a-fa7b2630c9aa")
+		(uuid "1be4e1b0-eedd-5df8-9bc8-7cc913f0a1af")
 		(property "Reference" "#PWR0098"
-			(at 137.16 76.2 0)
+			(at 137.16 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3144,7 +3384,7 @@
 			)
 		)
 		(property "Value" "-12V"
-			(at 137.16 71.9 0)
+			(at 137.16 76.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3154,7 +3394,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 137.16 76.2 0)
+			(at 137.16 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3165,7 +3405,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 76.2 0)
+			(at 137.16 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3176,7 +3416,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 137.16 76.2 0)
+			(at 137.16 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3187,7 +3427,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3d40997b-354b-5870-8f4f-7e5c5db7ead6")
+			(uuid "022bd522-11c8-5755-b032-673bb4449a8d")
 		)
 		(instances
 			(project "lm2991_regulator"

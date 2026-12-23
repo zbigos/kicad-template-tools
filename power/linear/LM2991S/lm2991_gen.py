@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[3] / "common"), str(HERE.parents[1])]
 from kicad_blocks import main  # noqa: E402
-from kicad_negldo import Limits, NegativeLdo, Pinout  # noqa: E402
+from kicad_negldo import Limits, NegativeLdo  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # TI SNVS099I, October 2016. Dropout is the 1 A maximum over temperature; theta JA is
@@ -22,7 +22,6 @@ from kicad_negldo import Limits, NegativeLdo, Pinout  # noqa: E402
 LIMITS = Limits(
     value="LM2991SX/NOPB",
     footprint="TI_Packages:TO-263-5_TI_KTT0005B",
-    pins=Pinout(("3", "6"), "2", ("5",), "1", ("4",)),
     vin=(4.0, 26.0),
     vout=(3.0, 24.0),
     iout=1.0,
@@ -36,7 +35,6 @@ LIMITS = Limits(
     cout=(10e-6, 0.0),
     theta_ja=27.8,
     tj_max=125.0,
-    en_pin="~{ON}/OFF",
     en_high_is_off=True,
     en_note="high (2.4 V to 5 V) turns it off, low (below 0.8 V) on",
     needs_esr=(0.025, 10.0),

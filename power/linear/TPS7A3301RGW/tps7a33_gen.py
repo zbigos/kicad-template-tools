@@ -14,15 +14,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[3] / "common"), str(HERE.parents[1])]
 from kicad_blocks import main  # noqa: E402
-from kicad_negldo import Limits, NegativeLdo, Pinout  # noqa: E402
+from kicad_negldo import Limits, NegativeLdo  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # TI SBVS169D, April 2015. Dropout is the 1 A maximum; theta JA is the RGW package.
 LIMITS = Limits(
     value="TPS7A3301RGWR",
     footprint="TI_Packages:VQFN-20-5x5_TI_RGW0020A",
-    pins=Pinout(("15", "16"), "13", ("1", "20"), "3", ("7", "21"), nr="14",
-                nc=("2", "4", "5", "6", "8", "9", "10", "11", "12", "17", "18", "19")),
     vin=(3.0, 35.0),
     vout=(1.18, 33.2),
     iout=1.0,
@@ -36,7 +34,6 @@ LIMITS = Limits(
     cout=(10e-6, 47e-6),
     theta_ja=33.7,
     tj_max=125.0,
-    en_pin="EN",
     en_high_is_off=False,
     en_note="on above +2 V or below -2 V, off within +/-0.4 V; at most +10 V",
     nr_max=1e-6,

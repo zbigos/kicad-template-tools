@@ -2,10 +2,6 @@
 
 Negative adjustable linear regulator with the TI TPS7A3301 (VQFN-20). Low noise, up to 1 A. It has a noise reduction and soft-start pin (NR/SS). The default makes -12 V from -15 V.
 
-![Default schematic](tps7a33_regulator.png)
-
-The picture is drawn from the schematic file by a script, not exported from KiCad.
-
 ```sh
 python3 tps7a33_gen.py                                  # the example in this folder
 python3 tps7a33_gen.py --vin -5 --vout -3.3 --iout 1 -o neg.kicad_sch
@@ -92,4 +88,4 @@ With magnitudes, and `VREF` = 1.175 V:
 
 Limits come from TI SBVS169D (April 2015).
 
-The footprint is gigalib's `VQFN-20-5x5_TI_RGW0020A`. The IC symbol is `a7_board:TPS7A3301RGW`, embedded in the schematic.
+The footprint is gigalib's `VQFN-20-5x5_TI_RGW0020A`. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12).

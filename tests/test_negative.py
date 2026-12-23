@@ -49,6 +49,7 @@ def test_tps7a33_stacks_its_double_pins() -> None:
 
 def test_lm2991_tab_is_on_the_input_and_tantalum_plus_on_ground() -> None:
     found = nets(Lm2991().schematic())
+    assert found["U5_FB_N12V"] == {"U5.1", "R17.2", "R18.1"}
     assert found["-15V"] == {"C125.2", "U5.3", "U5.6"}
     assert found["-12V"] == {"U5.5", "R17.1", "C126.2"}
     assert found["GND"] == {"U5.2", "U5.4", "C125.1", "R18.2", "C126.1"}

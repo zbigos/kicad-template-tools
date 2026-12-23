@@ -1452,17 +1452,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "a7_board:TPS72301DBV"
-			(pin_names
-				(offset 1.016)
-			)
+		(symbol "TI_LDO:TPS72301DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 0 0)
+				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1472,7 +1469,7 @@
 				)
 			)
 			(property "Value" "TPS72301DBVR"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1492,7 +1489,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps723.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1503,7 +1500,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "200 mA low-noise negative LDO, Vout adj -10 to -1.186 V, Vin -10 to -2.7 V, SOT-23-5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1514,10 +1511,229 @@
 					)
 				)
 			)
-			(symbol "TPS72301DBV_1_1"
+			(property "ki_keywords" "LDO regulator linear negative TI TPS723 SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Spec" "ADJ 200mA neg LDO"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "TPS72301DBVR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Function" "LDO"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Pinout" "1:GND 2:IN 3:EN 4:FB 5:OUT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vout" "adj -10 to -1.186 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin min" "-2.7 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin max" "-10 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iout" "0.2 A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Accuracy" "+-3%"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Dropout" "280 mV typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iq" "130 uA typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Noise" "60 uVrms"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PSRR" "65 dB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package" "SOT-23-5 (DBV)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Operating temperature" "-40..125 C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Marking" "T08I"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Packing" "LARGE T&R 3000"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Series" "TPS723"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS72301DBVR_0_1"
 				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -10.16)
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1526,8 +1742,10 @@
 						(type background)
 					)
 				)
+			)
+			(symbol "TPS72301DBVR_1_1"
 				(pin power_in line
-					(at -12.7 7.62 0)
+					(at -7.62 2.54 0)
 					(length 2.54)
 					(name "IN"
 						(effects
@@ -1545,7 +1763,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 2.54 0)
+					(at -7.62 0 0)
 					(length 2.54)
 					(name "EN"
 						(effects
@@ -1563,7 +1781,7 @@
 					)
 				)
 				(pin power_out line
-					(at 12.7 7.62 180)
+					(at 7.62 2.54 180)
 					(length 2.54)
 					(name "OUT"
 						(effects
@@ -1581,7 +1799,7 @@
 					)
 				)
 				(pin input line
-					(at 12.7 0 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "FB"
 						(effects
@@ -1599,7 +1817,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -12.7 90)
+					(at 0 -7.62 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -1622,8 +1840,8 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 76.2)
 			(xy 63.5 81.28)
+			(xy 63.5 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1633,7 +1851,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:-5V")
-		(at 63.5 76.2 0)
+		(at 63.5 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1643,7 +1861,7 @@
 		(dnp no)
 		(uuid "581c9667-468a-5b45-8342-fb6511ca4862")
 		(property "Reference" "#PWR0092"
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1654,7 +1872,7 @@
 			)
 		)
 		(property "Value" "-5V"
-			(at 63.5 71.9 0)
+			(at 63.5 76.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1664,7 +1882,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1675,7 +1893,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1686,7 +1904,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 76.2 0)
+			(at 63.5 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1710,7 +1928,7 @@
 	)
 	(symbol
 		(lib_id "Murata_GRM_0603:GRM188R61C105KA12D")
-		(at 63.5 88.9 270)
+		(at 63.5 93.98 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1720,7 +1938,7 @@
 		(dnp no)
 		(uuid "38f5468a-b084-56e5-ad19-f59f9fe57c9e")
 		(property "Reference" "C125"
-			(at 65.6 88.5 90)
+			(at 65.6 93.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1731,7 +1949,7 @@
 			)
 		)
 		(property "Value" "GRM188R61C105KA12D"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1742,7 +1960,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0603_1608Metric_T0.8_X5R"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1753,7 +1971,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM188R61C105KA12"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1764,7 +1982,7 @@
 			)
 		)
 		(property "Description" "1uF ±10% 16 V X5R 0603 Murata GRM MLCC (general purpose), 1.6x0.8x0.8 mm"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1775,7 +1993,7 @@
 			)
 		)
 		(property "Spec" "1uF 16V X5R"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1786,7 +2004,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1797,7 +2015,7 @@
 			)
 		)
 		(property "MPN" "GRM188R61C105KA12D"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1808,7 +2026,7 @@
 			)
 		)
 		(property "Capacitance" "1uF"
-			(at 65.6 90.1 90)
+			(at 65.6 95.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1819,7 +2037,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1830,7 +2048,7 @@
 			)
 		)
 		(property "Voltage" "16 V"
-			(at 65.6 91.15 90)
+			(at 65.6 96.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1841,7 +2059,7 @@
 			)
 		)
 		(property "Dielectric" "X5R"
-			(at 65.6 92.2 90)
+			(at 65.6 97.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1852,7 +2070,7 @@
 			)
 		)
 		(property "Size" "0603 (1.6x0.8x0.8 mm)"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1863,7 +2081,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 85 C"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1874,7 +2092,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1885,7 +2103,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 63.5 88.9 0)
+			(at 63.5 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1912,8 +2130,8 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 81.28)
 			(xy 63.5 86.36)
+			(xy 63.5 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1923,7 +2141,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 91.44)
+			(xy 63.5 96.52)
 			(xy 63.5 114.3)
 		)
 		(stroke
@@ -2010,15 +2228,15 @@
 		)
 	)
 	(junction
-		(at 63.5 81.28)
+		(at 63.5 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "58a0b528-8a32-573e-a7f2-20499f08ebf8")
 	)
 	(wire
 		(pts
-			(xy 63.5 81.28)
-			(xy 71.12 81.28)
+			(xy 63.5 86.36)
+			(xy 71.12 86.36)
 		)
 		(stroke
 			(width 0)
@@ -2028,8 +2246,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 81.28)
-			(xy 76.2 81.28)
+			(xy 71.12 86.36)
+			(xy 76.2 86.36)
 		)
 		(stroke
 			(width 0)
@@ -2039,8 +2257,8 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 86.36)
-			(xy 71.12 86.36)
+			(xy 76.2 88.9)
+			(xy 71.12 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2050,8 +2268,8 @@
 	)
 	(wire
 		(pts
+			(xy 71.12 88.9)
 			(xy 71.12 86.36)
-			(xy 71.12 81.28)
 		)
 		(stroke
 			(width 0)
@@ -2060,14 +2278,14 @@
 		(uuid "03888005-ae82-5363-9b4b-73f4bc00339b")
 	)
 	(junction
-		(at 71.12 81.28)
+		(at 71.12 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "48635132-9eba-5ee6-ba18-92f98f1143cd")
 	)
 	(symbol
-		(lib_id "a7_board:TPS72301DBV")
-		(at 88.9 88.9 0)
+		(lib_id "TI_LDO:TPS72301DBVR")
+		(at 83.82 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2077,7 +2295,7 @@
 		(dnp no)
 		(uuid "c0ed5964-deaf-5554-ae1e-0111679e9e35")
 		(property "Reference" "U5"
-			(at 88.9 73.66 0)
+			(at 83.82 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2087,7 +2305,7 @@
 			)
 		)
 		(property "Value" "TPS72301DBVR"
-			(at 88.9 75.96 0)
+			(at 83.82 81.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2097,7 +2315,7 @@
 			)
 		)
 		(property "Footprint" "TI_Packages:SOT-23-5_TI_DBV0005A"
-			(at 88.9 88.9 0)
+			(at 83.82 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2108,7 +2326,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 88.9 0)
+			(at 83.82 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2119,7 +2337,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 88.9 0)
+			(at 83.82 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2129,19 +2347,19 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "0f6f59c3-a1ae-5466-88c0-a23522b6ac68")
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "f14108fe-63a9-5c52-94b1-4963b1d1b878")
 		)
-		(pin "3"
+		(pin "5"
 			(uuid "939b2ded-e356-5fd7-bd81-7c05049a63db")
 		)
 		(pin "4"
 			(uuid "a9150b5f-6f5c-57f7-8f20-c6dad432058c")
 		)
-		(pin "5"
+		(pin "1"
 			(uuid "d5c3a2f2-fa0a-5a6a-a8f9-99c6c1b1904f")
 		)
 		(instances
@@ -2155,8 +2373,8 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 101.6)
-			(xy 88.9 114.3)
+			(xy 83.82 96.52)
+			(xy 83.82 114.3)
 		)
 		(stroke
 			(width 0)
@@ -2166,7 +2384,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 88.9 114.3 0)
+		(at 83.82 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2176,7 +2394,7 @@
 		(dnp no)
 		(uuid "bf86b4be-a8b0-5695-83ff-91a259976760")
 		(property "Reference" "#PWR0094"
-			(at 88.9 114.3 0)
+			(at 83.82 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2187,7 +2405,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 88.9 118.9 0)
+			(at 83.82 118.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2197,7 +2415,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 88.9 114.3 0)
+			(at 83.82 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2208,7 +2426,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 114.3 0)
+			(at 83.82 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2219,7 +2437,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 114.3 0)
+			(at 83.82 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2243,7 +2461,7 @@
 	)
 	(text "-3V3 = -1.186 V x (1 + 64.9/36) = -3.324 V\nalways on"
 		(exclude_from_sim no)
-		(at 78.74 124.46 0)
+		(at 76.2 124.46 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2254,8 +2472,8 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 88.9)
-			(xy 124.46 88.9)
+			(xy 91.44 88.9)
+			(xy 114.3 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2263,19 +2481,41 @@
 		)
 		(uuid "407ef923-b8c0-529b-91e4-af6f4b098c45")
 	)
+	(wire
+		(pts
+			(xy 114.3 88.9)
+			(xy 114.3 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97dae2e6-d590-5c31-8d6c-a14ed138a5de")
+	)
+	(wire
+		(pts
+			(xy 114.3 96.52)
+			(xy 119.38 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff5e9621-760d-51a1-a0c9-c0fb7bb7b28c")
+	)
 	(label "U5_FB_N3V3"
-		(at 102.235 88.9 0)
+		(at 92.075 88.9 0)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
 			(justify left bottom)
 		)
-		(uuid "97dae2e6-d590-5c31-8d6c-a14ed138a5de")
+		(uuid "c974fea7-29f7-5c57-9663-171e67fc7e9d")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF6492X")
-		(at 124.46 85.09 270)
+		(at 119.38 91.44 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2283,9 +2523,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ff5e9621-760d-51a1-a0c9-c0fb7bb7b28c")
+		(uuid "fc82bed7-2bea-5117-9f16-c5c3f558777f")
 		(property "Reference" "R17"
-			(at 126.46 83.82 90)
+			(at 121.38 90.17 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2296,7 +2536,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF6492X"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2307,7 +2547,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2318,7 +2558,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2329,7 +2569,7 @@
 			)
 		)
 		(property "Description" "64.9kOhm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2340,7 +2580,7 @@
 			)
 		)
 		(property "Spec" "64.9k"
-			(at 126.46 86.36 90)
+			(at 121.38 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2351,7 +2591,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2362,7 +2602,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF6492X"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2373,7 +2613,7 @@
 			)
 		)
 		(property "Resistance" "64.9kOhm"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2384,7 +2624,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2395,7 +2635,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2406,7 +2646,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2417,7 +2657,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2428,7 +2668,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2439,7 +2679,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 124.46 85.09 0)
+			(at 119.38 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2450,10 +2690,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "dd1185c8-a864-54ce-8225-79cfb31554cc")
+			(uuid "a86044ff-e11a-57f3-95d0-7ecb960e0fe7")
 		)
 		(pin "2"
-			(uuid "9143e4c3-6142-5dcb-98a1-3d48e88096ed")
+			(uuid "1c7e329d-557a-5ca9-bed5-04e1ad1091a2")
 		)
 		(instances
 			(project "tps723_regulator"
@@ -2466,29 +2706,29 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 81.28)
-			(xy 124.46 82.55)
+			(xy 119.38 86.36)
+			(xy 119.38 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f8a3345a-f394-5382-a549-c1a418865244")
+		(uuid "4d4d03e1-6c6e-5816-b873-2df7728fb759")
 	)
 	(wire
 		(pts
-			(xy 124.46 87.63)
-			(xy 124.46 88.9)
+			(xy 119.38 93.98)
+			(xy 119.38 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1c7e329d-557a-5ca9-bed5-04e1ad1091a2")
+		(uuid "168325fa-9771-5335-974d-310a9fb582aa")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF3602X")
-		(at 124.46 95.25 270)
+		(at 119.38 104.14 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2496,9 +2736,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4d4d03e1-6c6e-5816-b873-2df7728fb759")
+		(uuid "f2736e88-7252-5b26-bde2-c82d69deb4c5")
 		(property "Reference" "R18"
-			(at 126.46 93.98 90)
+			(at 121.38 102.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2509,7 +2749,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF3602X"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2520,7 +2760,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2531,7 +2771,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2542,7 +2782,7 @@
 			)
 		)
 		(property "Description" "36kOhm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2553,7 +2793,7 @@
 			)
 		)
 		(property "Spec" "36k"
-			(at 126.46 96.52 90)
+			(at 121.38 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2564,7 +2804,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2575,7 +2815,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF3602X"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2586,7 +2826,7 @@
 			)
 		)
 		(property "Resistance" "36kOhm"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2597,7 +2837,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2608,7 +2848,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2619,7 +2859,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2630,7 +2870,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2641,7 +2881,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2652,7 +2892,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 124.46 95.25 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2663,10 +2903,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "75593531-1642-5395-b1f3-b74345464bae")
+			(uuid "8b5be4ce-0fc5-5ad2-833e-3cc67f6b7316")
 		)
 		(pin "2"
-			(uuid "fb150a93-b817-528c-9305-a421b5949900")
+			(uuid "5b91bc4f-7f31-5a87-aa9b-73210170caed")
 		)
 		(instances
 			(project "tps723_regulator"
@@ -2679,29 +2919,29 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 88.9)
-			(xy 124.46 92.71)
+			(xy 119.38 96.52)
+			(xy 119.38 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "61a45147-1988-5182-8b94-1c1fd8f1db1c")
+		(uuid "be36b843-ba13-53c5-b7fc-aba4575cb2e1")
 	)
 	(wire
 		(pts
-			(xy 124.46 97.79)
-			(xy 124.46 114.3)
+			(xy 119.38 106.68)
+			(xy 119.38 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5b91bc4f-7f31-5a87-aa9b-73210170caed")
+		(uuid "22fd7d77-49b3-50de-8490-d455ac2829d5")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 124.46 114.3 0)
+		(at 119.38 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2709,9 +2949,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "be36b843-ba13-53c5-b7fc-aba4575cb2e1")
+		(uuid "d635601a-80b3-55d1-86d0-0b09a1e3ceb1")
 		(property "Reference" "#PWR0095"
-			(at 124.46 114.3 0)
+			(at 119.38 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2722,7 +2962,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 118.9 0)
+			(at 119.38 118.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2732,7 +2972,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 114.3 0)
+			(at 119.38 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2743,7 +2983,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 114.3 0)
+			(at 119.38 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2754,7 +2994,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 124.46 114.3 0)
+			(at 119.38 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2765,7 +3005,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a3d26759-93cc-5a78-99ad-fd13a03fea38")
+			(uuid "35cbaa3e-3ddc-58e1-b07d-f2cf12faf3d1")
 		)
 		(instances
 			(project "tps723_regulator"
@@ -2777,42 +3017,42 @@
 		)
 	)
 	(junction
-		(at 124.46 88.9)
+		(at 119.38 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "72779de7-458a-52c8-a75a-b764238c5d51")
-	)
-	(junction
-		(at 124.46 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "35cbaa3e-3ddc-58e1-b07d-f2cf12faf3d1")
-	)
-	(wire
-		(pts
-			(xy 101.6 81.28)
-			(xy 124.46 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
 		(uuid "8bf59da2-a53c-5cc2-9741-dda8fa913c25")
 	)
+	(junction
+		(at 119.38 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "17e28727-fdfa-5c67-b117-eb10bbcfb88b")
+	)
 	(wire
 		(pts
-			(xy 124.46 81.28)
-			(xy 137.16 81.28)
+			(xy 91.44 86.36)
+			(xy 119.38 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "17e28727-fdfa-5c67-b117-eb10bbcfb88b")
+		(uuid "35a6ce41-1ed9-5b06-8302-6f7a3b521cb2")
+	)
+	(wire
+		(pts
+			(xy 119.38 86.36)
+			(xy 132.08 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca3d1bc3-06dd-5661-a4ac-8f6e126e705a")
 	)
 	(symbol
 		(lib_id "Murata_GRM_0805:GRM21BR61E106KA73L")
-		(at 137.16 86.36 270)
+		(at 132.08 93.98 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2820,9 +3060,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "35a6ce41-1ed9-5b06-8302-6f7a3b521cb2")
+		(uuid "289b797f-ac11-52f1-ac64-fe4fafb45be4")
 		(property "Reference" "C126"
-			(at 139.26 85.96 90)
+			(at 134.18 93.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2833,7 +3073,7 @@
 			)
 		)
 		(property "Value" "GRM21BR61E106KA73L"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2844,7 +3084,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0805_2012Metric_T1.25_X5R_Tol0.15"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2855,7 +3095,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM21BR61E106KA73"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2866,7 +3106,7 @@
 			)
 		)
 		(property "Description" "10uF ±10% 25 V X5R 0805 Murata GRM MLCC (general purpose), 2x1.25x1.25 mm"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2877,7 +3117,7 @@
 			)
 		)
 		(property "Spec" "10uF 25V X5R"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2888,7 +3128,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2899,7 +3139,7 @@
 			)
 		)
 		(property "MPN" "GRM21BR61E106KA73L"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2910,7 +3150,7 @@
 			)
 		)
 		(property "Capacitance" "10uF"
-			(at 139.26 87.56 90)
+			(at 134.18 95.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2921,7 +3161,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2932,7 +3172,7 @@
 			)
 		)
 		(property "Voltage" "25 V"
-			(at 139.26 88.61 90)
+			(at 134.18 96.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2943,7 +3183,7 @@
 			)
 		)
 		(property "Dielectric" "X5R"
-			(at 139.26 89.66 90)
+			(at 134.18 97.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2954,7 +3194,7 @@
 			)
 		)
 		(property "Size" "0805 (2x1.25x1.25 mm)"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2965,7 +3205,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 85 C"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2976,7 +3216,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2987,7 +3227,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 137.16 86.36 0)
+			(at 132.08 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2998,10 +3238,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ae05775b-3da4-540f-97f1-d9e17e107684")
+			(uuid "3ddf049e-0c14-5398-b3fb-e08405c98243")
 		)
 		(pin "2"
-			(uuid "bb4faea6-32e6-583b-b573-669897dcb976")
+			(uuid "30bb56f1-8607-56b5-8f5e-311b62008574")
 		)
 		(instances
 			(project "tps723_regulator"
@@ -3014,29 +3254,29 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 81.28)
-			(xy 137.16 83.82)
+			(xy 132.08 86.36)
+			(xy 132.08 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "296524bf-be35-5ce5-9720-1b47b93447a4")
+		(uuid "aab22611-a63b-5335-90f0-dd4bb22641cd")
 	)
 	(wire
 		(pts
-			(xy 137.16 88.9)
-			(xy 137.16 114.3)
+			(xy 132.08 96.52)
+			(xy 132.08 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "30bb56f1-8607-56b5-8f5e-311b62008574")
+		(uuid "34071f26-b69c-5714-bde4-9bb38de226b4")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 137.16 114.3 0)
+		(at 132.08 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3044,9 +3284,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "aab22611-a63b-5335-90f0-dd4bb22641cd")
+		(uuid "1d69c36b-db80-5b24-befe-7b4489025689")
 		(property "Reference" "#PWR0096"
-			(at 137.16 114.3 0)
+			(at 132.08 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3057,7 +3297,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 137.16 118.9 0)
+			(at 132.08 118.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3067,7 +3307,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 137.16 114.3 0)
+			(at 132.08 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3078,7 +3318,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 114.3 0)
+			(at 132.08 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3089,7 +3329,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 137.16 114.3 0)
+			(at 132.08 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3100,7 +3340,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b97c60d-398b-5f1f-a92f-9685d796b26b")
+			(uuid "595337a6-91bd-5b1e-a4a8-74e717343311")
 		)
 		(instances
 			(project "tps723_regulator"
@@ -3112,25 +3352,25 @@
 		)
 	)
 	(junction
-		(at 137.16 81.28)
+		(at 132.08 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "51f367e1-d29e-5b6d-bd76-8b8cdedced3e")
+		(uuid "1a530998-d8d0-5ea8-af75-0e130088cb78")
 	)
 	(wire
 		(pts
-			(xy 137.16 76.2)
-			(xy 137.16 81.28)
+			(xy 132.08 81.28)
+			(xy 132.08 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "595337a6-91bd-5b1e-a4a8-74e717343311")
+		(uuid "c5e6a5b8-9c73-5037-a0e8-daf3167ebab7")
 	)
 	(symbol
 		(lib_id "a7_board:-3V3")
-		(at 137.16 76.2 0)
+		(at 132.08 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3138,9 +3378,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1a530998-d8d0-5ea8-af75-0e130088cb78")
+		(uuid "a917fc55-604d-5325-8ea8-cc2fd4143422")
 		(property "Reference" "#PWR0097"
-			(at 137.16 76.2 0)
+			(at 132.08 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3151,7 +3391,7 @@
 			)
 		)
 		(property "Value" "-3V3"
-			(at 137.16 71.9 0)
+			(at 132.08 76.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3161,7 +3401,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 137.16 76.2 0)
+			(at 132.08 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3172,7 +3412,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 76.2 0)
+			(at 132.08 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3183,7 +3423,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 137.16 76.2 0)
+			(at 132.08 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3194,7 +3434,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f50a5fd7-046a-5fba-9eaa-ba170478ddb5")
+			(uuid "66941111-3997-50d3-a840-9a85075f79f8")
 		)
 		(instances
 			(project "tps723_regulator"

@@ -2,10 +2,6 @@
 
 Negative adjustable linear regulator with the TI LM2991 (TO-263-5). Up to 1 A, with a logic ON/OFF input. FB is the pin the datasheet calls ADJ. The default makes -12 V from -15 V.
 
-![Default schematic](lm2991_regulator.png)
-
-The picture is drawn from the schematic file by a script, not exported from KiCad.
-
 ```sh
 python3 lm2991_gen.py                                  # the example in this folder
 python3 lm2991_gen.py --vin -9 --vout -5 -o neg.kicad_sch
@@ -93,4 +89,4 @@ With magnitudes, and `VREF` = 1.21 V:
 
 Limits come from TI SNVS099I (October 2016). The smallest input of 4 V is the smallest output plus the dropout. The FB current, Rbot and divider current limits are choices of this template, not datasheet limits.
 
-The footprint is gigalib's `TO-263-5_TI_KTT0005B` (added to gigalib in [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12)). The IC symbol is `a7_board:LM2991`, embedded in the schematic.
+The footprint is gigalib's `TO-263-5_TI_KTT0005B` (added to gigalib in [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12)). The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic. It needs a gigalib with [kicad-gigalib#12](https://github.com/zbigos/kicad-gigalib/pull/12).
