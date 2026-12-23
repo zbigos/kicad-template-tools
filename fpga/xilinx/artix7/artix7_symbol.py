@@ -1,6 +1,6 @@
-"""Rearranges KiCad's FPGA symbol: every I/O bank gets a unit of its own, and so do the supply pins.
+"""Rearranges KiCad's FPGA symbol: every bank gets a unit of its own, and so do the supply pins.
 
-In order: the I/O banks, KiCad's transceiver and configuration units, and the supply unit last.
+In order: the I/O banks, the transceiver quads, configuration (bank 0), and the supply unit last.
 On the supply unit, balls with the same name are stacked into one pin: the first is shown, the
 others are hidden under it.
 """
@@ -23,7 +23,7 @@ class Split(NamedTuple):
     symbol: list[Node]
     pins: list[LibraryPin]
     units: list[int]                # in order; the last one is the supply unit
-    banks: dict[int, int]           # I/O bank -> unit
+    banks: dict[int, int]           # bank or quad -> unit
 
 
 def head(node: Node) -> str:
@@ -31,16 +31,17 @@ def head(node: Node) -> str:
 
 
 def bank_of(name: str) -> int | None:
-    """The bank of an I/O pin, None for any other pin."""
-    m = re.fullmatch(r"IO_.*?_?(\d+)", name)
+    """The bank or transceiver quad of a pin, 0 for configuration, None for a supply pin."""
+    m = re.fullmatch(r"(?!VCC|GND|MGTAV).+_(\d+)", name)
     return int(m[1]) if m else None
 
 
-def site(p: LibraryPin) -> tuple[int, str]:
+def site(p: LibraryPin) -> tuple[str, int, str]:
     """Sorts the pins of a bank: IO_0, L1P, L1N, ... L24N, IO_25. P comes before N."""
-    m = re.match(r"IO_L?(\d+)([PN]?)", p.name)
-    assert m
-    return int(m[1]), {"P": "0", "N": "1"}.get(m[2], "")
+    m = re.match(r"(IO_L?|MGT[A-Z]*?|[A-Z_]+?)(\d*)([PN]?)(\d*)_", p.name)
+    if not m or not m[1].startswith(("IO", "MGT")):
+        return p.name, 0, ""
+    return m[1].rstrip("L"), int(m[2] or m[4] or 0), {"P": "0", "N": "1"}.get(m[3], "")
 
 
 def split(stock: list[Node], name: str, is_supply: Callable[[str], bool], rows: dict[str, float],
@@ -48,33 +49,28 @@ def split(stock: list[Node], name: str, is_supply: Callable[[str], bool], rows: 
     """`rows` gives the y of every supply pin name on the supply unit, measured down from the first.
     `layouts` places the pins of a bank; the others are in order of their names."""
     pins = library_pins(stock)
-    supply = [p for p in pins if is_supply(p.name)]
-    banks = sorted({b for p in pins if (b := bank_of(p.name)) is not None})
-    rref = {p.number: p for p in pins if p.name.startswith("MGTRREF")}
-    moved = {p.number for p in supply} | {p.number for p in pins if bank_of(p.name) is not None} | set(rref)
     old, new = (n.split(":")[1] + "_" for n in (str(stock[1]), name))
+    of_bank: dict[int, list[LibraryPin]] = {}
+    for p in pins:
+        if not is_supply(p.name):
+            bank = bank_of(p.name)
+            assert bank is not None, p
+            of_bank.setdefault(bank, []).append(p)
+    order = sorted(of_bank, key=lambda b: (b == 0, not of_bank[b][0].name.startswith("IO_"), b))
+    banks = {b: i for i, b in enumerate(order, 1)}
     out: list[Node] = ["symbol", Q(name)]
-    units: list[Node] = []
-    for i, b in enumerate(banks, 1):
-        own = sorted((p for p in pins if bank_of(p.name) == b), key=site)
-        units.append(bank_unit(f"{new}{i}_1", own, (layouts or {}).get(b) or in_order(own)))
     for item in stock[2:]:
-        if not isinstance(item, list) or head(item) != "symbol":
-            if head(item) != "embedded_fonts":
-                out.append(item)
-            continue
-        number, style_no = map(int, str(item[1])[len(old):].split("_"))
-        kept = [p for p in pins if p.unit == number and p.number not in moved]
-        if number and not kept:
-            continue                                        # all its pins are on other units now
-        body = [c for c in item[2:] if head(c) != "pin" or number_of(c) not in moved]
-        if number:
-            body = [crop(c, max(p.y for p in kept) + 5.08) for c in body]
-            body += [beside(p, kept) for p in rref.values() if quad(p, kept)]
-        units.append(["symbol", Q(f"{new}{len(units) + 1 if number else 0}_{style_no}"), *body])
-    last = len(units) + 1
-    out += [*units, supply_unit(f"{new}{last}_1", supply, rows), ["embedded_fonts", "no"]]
-    return Split(out, library_pins(out), list(range(1, last + 1)), {b: i for i, b in enumerate(banks, 1)})
+        if isinstance(item, list) and head(item) == "symbol":
+            if str(item[1]).startswith(old + "0_"):         # shapes shared by all units
+                out.append(["symbol", Q(new + str(item[1])[len(old):]), *item[2:]])
+        elif head(item) != "embedded_fonts":
+            out.append(item)
+    for bank, unit in banks.items():
+        own = sorted(of_bank[bank], key=site)
+        out.append(bank_unit(f"{new}{unit}_1", own, (layouts or {}).get(bank) or in_order(own)))
+    last = len(banks) + 1
+    out += [supply_unit(f"{new}{last}_1", [p for p in pins if is_supply(p.name)], rows), ["embedded_fonts", "no"]]
+    return Split(out, library_pins(out), list(range(1, last + 1)), banks)
 
 
 # ---------------------------------------------------------------- I/O banks
@@ -103,33 +99,9 @@ def bank_unit(name: str, pins: list[LibraryPin], places: Places) -> Node:
     for p in pins:
         side, row = places[p.number]
         at = (side * (half + length), -ROW * row, 180 if side > 0 else 0)
-        out.append(pin_node(Pin("passive" if "VREF" in p.name else "bidirectional", at, length, p.name, p.number)))
+        kind = "bidirectional" if p.name.startswith("IO_") and "VREF" not in p.name else "passive"
+        out.append(pin_node(Pin(kind, at, length, p.name, p.number)))
     return out
-
-
-# ---------------------------------------------------------------- the rest
-def quad(rref: LibraryPin, pins: list[LibraryPin]) -> list[LibraryPin]:
-    """The pins of the same transceiver quad."""
-    return [p for p in pins if p.name.startswith("MGT") and p.name.split("_")[-1] == rref.name.split("_")[-1]]
-
-
-def beside(rref: LibraryPin, pins: list[LibraryPin]) -> Node:
-    """MGTRREF, below its quad. In KiCad's symbol it is between the supply pins."""
-    lowest = min(quad(rref, pins), key=lambda p: p.y)
-    return pin_node(Pin("passive", (lowest.x, lowest.y - ROW, lowest.angle), 6.35, rref.name, rref.number))
-
-
-def number_of(pin: Node) -> str:
-    assert isinstance(pin, list)
-    return next(str(c[1]) for c in pin if isinstance(c, list) and head(c) == "number")
-
-
-def crop(shape: Node, top: float) -> Node:
-    """Lowers the top edge of a body to where the VCCO pins no longer are."""
-    if not isinstance(shape, list) or head(shape) != "rectangle":
-        return shape
-    return [[c[0], c[1], min(float(str(c[2])), top)] if isinstance(c, list) and head(c) in ("start", "end")
-            else c for c in shape]
 
 
 def supply_unit(name: str, pins: list[LibraryPin], rows: dict[str, float]) -> Node:

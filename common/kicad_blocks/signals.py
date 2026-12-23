@@ -7,6 +7,10 @@ from .sheet import Sheet
 BLUE, PALE, ORANGE = (0, 0, 194), (220, 230, 255), (200, 90, 0)
 
 
+# Clock and control nets of a DDR3 channel, in the order they are drawn
+CONTROL_NETS = ("CK_P", "CK_N", "CKE", "CS_N", "ODT", "RAS_N", "CAS_N", "WE_N", "RESET_N")
+
+
 def width(name: str) -> float:
     """Room for a 50 mil label, on the grid."""
     return math.ceil((1.1 * len(name) + 1.27) / 1.27) * 1.27
@@ -25,6 +29,11 @@ def byte_signals(lane: int) -> list[str]:
 def byte_members(lane: int) -> list[str]:
     """The same as members of a bus."""
     return [f"DQ[{8 * lane}..{8 * lane + 7}]", f"DQS{lane}_P", f"DQS{lane}_N", f"DM{lane}"]
+
+
+def address_members(bits: int = 16) -> list[str]:
+    """Address, clock and control of a DDR3 channel as members of a bus."""
+    return [f"A[0..{bits - 1}]", "BA[0..2]", *CONTROL_NETS]
 
 
 def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: float, turn: int = 1) -> Point:

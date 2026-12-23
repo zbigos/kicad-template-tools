@@ -1,0 +1,20 @@
+# The spec that example_pinout.csv was planned from:  ballout plan example.yaml -o out
+title: XC7A100T with DDR3L, GTP, LVDS links and I/O
+part: xc7a100tfgg484
+vcco: {14: 3.3, 15: 2.5, 16: 2.5}
+
+blocks:
+  - {name: ch0, kind: dram, type: ddr3l, width: 16, edge: left, addr_bank: 34, byte_lanes: [35.T3, 35.T0]}
+  - {name: gtp, kind: gt, lanes: 2}
+  - {name: rx, kind: ioserdes, dir: rx, lanes: 8, factor: 8, std: LVDS_25, diff_term: true, bank: 16}
+  - {name: tx, kind: ioserdes, dir: tx, lanes: 8, factor: 8, std: LVDS_25, bank: 15}
+  - {name: qspi, kind: qspi}
+  - name: board
+    kind: gpio
+    std: LVCMOS33
+    signals:
+      clk100: {clock: true}
+      sync: {diff: true, clock: true, std: LVDS_25, dir: in}
+      uart_tx: {dir: out}
+      uart_rx: {dir: in}
+      led: {count: 4, dir: out}

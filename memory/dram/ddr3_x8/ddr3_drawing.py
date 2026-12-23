@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from kicad_blocks import Cap, Field, Node, Pin, Sheet, Text, lib_symbol, style
 from kicad_blocks.sexpr import Point
-from kicad_blocks.signals import bus_label, byte_signals, collect, width
+from kicad_blocks.signals import CONTROL_NETS, bus_label, byte_signals, collect, width
 
 if TYPE_CHECKING:
     from ddr3_gen import Ddr3
@@ -34,8 +34,7 @@ BALL_OF = [(name, f"{row}{column}") for row, line in zip("ABCDEFGHJKLMN", BALLS.
            for name, column in zip(line.split(), "123789")]
 
 # Pin name -> row from the top. Control nets also have their signal name.
-CONTROL = {"CK": "CK_P", "CK#": "CK_N", "CKE": "CKE", "CS#": "CS_N", "ODT": "ODT", "RAS#": "RAS_N",
-           "CAS#": "CAS_N", "WE#": "WE_N", "RESET#": "RESET_N"}
+CONTROL = dict(zip(("CK", "CK#", "CKE", "CS#", "ODT", "RAS#", "CAS#", "WE#", "RESET#"), CONTROL_NETS))
 A_ROW, BA_ROW = 10, 27
 SPECIAL = {10: "A10/AP", 12: "A12/BC#"}
 LEFT_ROWS = ({name: i for i, name in enumerate(CONTROL)}

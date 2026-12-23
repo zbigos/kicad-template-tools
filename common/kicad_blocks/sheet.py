@@ -41,6 +41,7 @@ class Sheet:
         self.aliases: dict[str, list[str]] = {}         # bus alias -> members
         self.xs: list[float] = []
         self.ys: list[float] = []
+        self.paper = ""                 # page size, if the drawing picks its own
         self.nets: set[str] = set()
         self.parts: set[str] = set()
         self.count, self.pwr = 0, first_pwr

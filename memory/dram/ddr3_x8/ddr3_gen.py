@@ -23,7 +23,7 @@ sys.path[:0] = [str(HERE.parents[3] / "common")]
 import ddr3_drawing as drawing  # noqa: E402
 from kicad_blocks import (PORTS, Block, Cap, DesignError, Node, Sheet, cap, main,  # noqa: E402
                           rail_name, resistor, smallest_paper)
-from kicad_blocks.signals import byte_members, group  # noqa: E402
+from kicad_blocks.signals import address_members, byte_members, group  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # Micron 4Gb x4, x8, x16 DDR3L SDRAM, Rev. H 4/13
@@ -128,8 +128,7 @@ class Ddr3(Block):
 
     def bus_members(self) -> list[str]:
         """Address, clock and control. An alias serves chips of every size, so it has all of A."""
-        top = max(ADDRESS_BITS) if self.bus_alias else self.address_bits
-        return [f"A[0..{top - 1}]", "BA[0..2]", *drawing.CONTROL.values()]
+        return address_members(max(ADDRESS_BITS) if self.bus_alias else self.address_bits)
 
     def buses(self) -> dict[str, list[str]]:
         """Alias -> members: the shared bus, then the one of each chip."""
