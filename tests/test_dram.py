@@ -44,20 +44,39 @@ def test_each_chip_takes_its_range(dq: list[str]) -> None:
     text = d.schematic()
     assert len(set(re.findall(r'\(reference "(U\d+)"', text))) == len(dq)
     first = [int(r.split("-")[0]) for r in dq]
-    data = [f"CH0_DQ{f + i}" for f in first for i in range(8)]
-    strobes = [f"CH0_{n}" for f in first for n in (f"DQS{f // 8}_P", f"DQS{f // 8}_N", f"DM{f // 8}")]
+    data = [f"CH0.DQ{f + i}" for f in first for i in range(8)]
+    strobes = [f"CH0.{n}" for f in first for n in (f"DQS{f // 8}_P", f"DQS{f // 8}_N", f"DM{f // 8}")]
     found = labels(d, "label")
-    assert {n for n in found if re.match(r"CH0_D", n)} == {*data, *strobes}
+    assert {n for n in found if re.match(r"CH0\.D", n)} == {*data, *strobes}
     assert all(found[n] == 1 for n in data)
-    assert all(found[f"CH0_A{i}"] == len(dq) for i in range(16))        # one per chip
+    assert all(found[f"CH0{{DDR3_B{f // 8}}}"] == 1 for f in first)     # each chip its own bus
+    assert all(found[f"CH0.A{i}"] == len(dq) for i in range(16))
+    assert labels(d, "global_label") == {"CH0{DDR3}": 1}                # one for all chips
 
 
 @pytest.mark.parametrize("kind, item", [("local", "label"), ("hierarchical", "hierarchical_label"),
                                         ("global", "global_label")])
-def test_address_bus_labels(kind: str, item: str) -> None:
-    found = labels(Ddr3(address_type=kind, address_bits=15), item)
-    assert found["CH0_A[0..14]"] == found["CH0_BA[0..2]"] == 2
-    assert "CH0_A15" not in labels(Ddr3(address_bits=15), "label")
+def test_bus_labels(kind: str, item: str) -> None:
+    assert labels(Ddr3(bus_type=kind), item)["CH0{DDR3}"] == 1
+    assert labels(Ddr3(dq_type=kind), item)["CH0{DDR3_B1}"] == 1
+
+
+def test_bus_aliases() -> None:
+    text = re.sub(r"\s+(?=\))", "", re.sub(r"\s+", " ", Ddr3(dq=["8-15"]).schematic()))
+    names = "CK_P CK_N CKE CS_N ODT RAS_N CAS_N WE_N RESET_N".split()
+    for alias, members in (("DDR3", ["A[0..15]", "BA[0..2]", *names]),
+                           ("DDR3_B1", ["DQ[8..15]", "DQS1_P", "DQS1_N", "DM1"])):
+        quoted = " ".join(f'"{m}"' for m in members)
+        assert f'(bus_alias "{alias}" (members {quoted}))' in text
+        assert f"| `{alias}` | `{' '.join(members)}` |" in (DDR3 / "README.md").read_text(encoding="utf-8")
+    assert "bus_alias" not in Ddr3().clipboard()            # KiCad 10 refuses it in a paste
+
+
+def test_without_alias_the_labels_list_the_members() -> None:
+    d = Ddr3(bus_alias="", address_bits=15)
+    assert "CH0{DQ[8..15] DQS1_P DQS1_N DM1}" in labels(d, "label")
+    assert any(n.startswith("CH0{A[0..14] BA[0..2] CK_P") for n in labels(d, "global_label"))
+    assert "CH0.A15" not in labels(d, "label") and "bus_alias" not in d.schematic()
 
 
 def test_vref_capacitance_is_checked() -> None:
@@ -73,7 +92,7 @@ def test_vref_capacitance_is_checked() -> None:
     ({"dq": ["a"]}, "DQ range 'a'"),
     ({"vdd": 1.2}, "use 1.35 V"),
     ({"address_bits": 17}, "use 14"),
-    ({"address_type": "bus"}, "use local, hierarchical, global"),
+    ({"bus_type": "bus"}, "use local, hierarchical, global"),
     ({"zq": "10k"}, "240 Ohm"),
     ({"vref_net": "+1V35"}, "need different names"),
     ({"vdd_caps": []}, "at least one capacitor")])
@@ -86,4 +105,4 @@ def test_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> Non
     out = tmp_path / "d.kicad_sch"
     main(Ddr3, ["--dq", *WIDE, "--vref-caps", f"2x{C47N}", "--channel", "CH1", "-o", str(out)])
     assert "U5 DQ24-31" in capsys.readouterr().out
-    assert "CH1_A[0..15]" in out.read_text(encoding="utf-8")
+    assert "CH1{DDR3}" in out.read_text(encoding="utf-8")

@@ -2567,7 +2567,7 @@
 	)
 	(symbol
 		(lib_id "Murata_GRM_0402:GRM155R61A106ME11D")
-		(at 64.77 91.44 270)
+		(at 64.77 92.71 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2577,7 +2577,7 @@
 		(dnp no)
 		(uuid "64e0faee-b739-5292-9710-e0a80db138a2")
 		(property "Reference" "C127"
-			(at 66.87 91.04 90)
+			(at 66.87 92.31 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2588,7 +2588,7 @@
 			)
 		)
 		(property "Value" "GRM155R61A106ME11D"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2599,7 +2599,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X5R_Tol0.2"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2610,7 +2610,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R61A106ME11"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2621,7 +2621,7 @@
 			)
 		)
 		(property "Description" "10uF ±20% 10 V X5R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2632,7 +2632,7 @@
 			)
 		)
 		(property "Spec" "10uF 10V X5R"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2643,7 +2643,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2654,7 +2654,7 @@
 			)
 		)
 		(property "MPN" "GRM155R61A106ME11D"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2665,7 +2665,7 @@
 			)
 		)
 		(property "Capacitance" "10uF"
-			(at 66.87 92.64 90)
+			(at 66.87 93.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2676,7 +2676,7 @@
 			)
 		)
 		(property "Tolerance" "±20%"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2687,7 +2687,7 @@
 			)
 		)
 		(property "Voltage" "10 V"
-			(at 66.87 93.69 90)
+			(at 66.87 94.96 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2698,7 +2698,7 @@
 			)
 		)
 		(property "Dielectric" "X5R"
-			(at 66.87 94.74 90)
+			(at 66.87 96.01 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2709,7 +2709,7 @@
 			)
 		)
 		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2720,7 +2720,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 85 C"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2731,7 +2731,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2742,7 +2742,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment"
-			(at 64.77 91.44 0)
+			(at 64.77 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2770,7 +2770,7 @@
 	(wire
 		(pts
 			(xy 64.77 83.82)
-			(xy 64.77 88.9)
+			(xy 64.77 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2780,7 +2780,7 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 93.98)
+			(xy 64.77 95.25)
 			(xy 64.77 101.6)
 		)
 		(stroke
@@ -2874,7 +2874,7 @@
 	)
 	(symbol
 		(lib_id "Murata_GRM_0402:GRM155R61A106ME11D")
-		(at 71.12 86.36 270)
+		(at 71.12 87.63 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2884,7 +2884,7 @@
 		(dnp no)
 		(uuid "a530b381-7c1c-5d46-825e-e157385f3ef4")
 		(property "Reference" "C128"
-			(at 73.22 85.96 90)
+			(at 73.22 87.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2895,7 +2895,7 @@
 			)
 		)
 		(property "Value" "GRM155R61A106ME11D"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2906,7 +2906,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X5R_Tol0.2"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2917,7 +2917,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R61A106ME11"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2928,7 +2928,7 @@
 			)
 		)
 		(property "Description" "10uF ±20% 10 V X5R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2939,7 +2939,7 @@
 			)
 		)
 		(property "Spec" "10uF 10V X5R"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2950,7 +2950,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2961,7 +2961,7 @@
 			)
 		)
 		(property "MPN" "GRM155R61A106ME11D"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2972,7 +2972,7 @@
 			)
 		)
 		(property "Capacitance" "10uF"
-			(at 73.22 87.56 90)
+			(at 73.22 88.83 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2983,7 +2983,7 @@
 			)
 		)
 		(property "Tolerance" "±20%"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2994,7 +2994,7 @@
 			)
 		)
 		(property "Voltage" "10 V"
-			(at 73.22 88.61 90)
+			(at 73.22 89.88 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3005,7 +3005,7 @@
 			)
 		)
 		(property "Dielectric" "X5R"
-			(at 73.22 89.66 90)
+			(at 73.22 90.93 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3016,7 +3016,7 @@
 			)
 		)
 		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3027,7 +3027,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 85 C"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3038,7 +3038,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3049,7 +3049,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment"
-			(at 71.12 86.36 0)
+			(at 71.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3077,7 +3077,7 @@
 	(wire
 		(pts
 			(xy 71.12 83.82)
-			(xy 71.12 83.82)
+			(xy 71.12 85.09)
 		)
 		(stroke
 			(width 0)
@@ -3087,7 +3087,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 88.9)
+			(xy 71.12 90.17)
 			(xy 71.12 101.6)
 		)
 		(stroke

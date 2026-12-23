@@ -1,4 +1,5 @@
 """Drawing rules from CONTRIBUTING.md, checked on every template with its options in use."""
+import math
 from typing import Any
 
 import pytest
@@ -16,6 +17,7 @@ from artix7_gen import Supplies
 from ddr3_gen import Ddr3
 from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
+from kicad_blocks.symbols import library_pins
 from tps51200_gen import Ldo
 
 DESIGNS: dict[str, Block] = {
@@ -27,17 +29,19 @@ DESIGNS: dict[str, Block] = {
     "tlv767": tlv767_gen.Ldo(package="DGN", iout=0.4, vin=6), "tlv767 net": tlv767_gen.Ldo(vout=2.0, en_signal="EN"),
     "tps7a20": tps7a20_gen.Ldo(package="DQN"), "tps7a47": tps7a47_gen.Ldo(),
     "tps7a47 divider": tps7a47_gen.Ldo(resistors=True, en_signal="EN", en_signal_type="global"),
-    "ddr3": Ddr3(), "ddr3 x32": Ddr3(dq=["0-7", "8-15", "16-23", "24-31"], address_type="hierarchical"),
+    "ddr3": Ddr3(), "ddr3 x32": Ddr3(dq=["0-7", "8-15", "16-23", "24-31"], bus_type="hierarchical"),
     "ddr3 small": Ddr3(dq=["8-15"], vdd_caps=["GRM155R61C105KA12D"], vref_caps=["GRM155R71C104KA88D"]),
     "artix7": Supplies(), "artix7 gtp": Supplies(mgtavcc_net="+1V0_MGT", mgtavtt_net="+1V2_MGT", extra=1.0),
     "artix7 battery": Supplies(vccbatt_net="+1V8_BATT")}
 
 
+def point(at: Any) -> tuple[float, float]:
+    return round(float(at[1]), 3), round(float(at[2]), 3)
+
+
 @pytest.mark.parametrize("name", DESIGNS)
 def test_power_symbols_keep_their_distance(name: str) -> None:
     """Each hangs on the end of one wire, with no junction or part there."""
-    def point(at: Any) -> tuple[float, float]:
-        return round(float(at[1]), 3), round(float(at[2]), 3)
     items: Any = parse(DESIGNS[name].schematic())
     ends: list[tuple[float, float]] = []
     junctions, power = set(), []
@@ -50,3 +54,38 @@ def test_power_symbols_keep_their_distance(name: str) -> None:
             power.append((str(item[1][1]), point(item[2])))
     assert power
     assert [(net, at) for net, at in power if ends.count(at) != 1 or at in junctions] == []
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_wires_leave_pins_straight(name: str) -> None:
+    """A wire on a pin goes on in the pin's direction before it turns."""
+    items: Any = parse(DESIGNS[name].schematic())
+    library = {str(s[1]): library_pins(s) for s in next(i for i in items if i[0] == "lib_symbols")[1:]}
+    wires = [[point(p) for p in item[1][1:]] for item in items if item[0] == "wire"]
+    bent = []
+    for item in (i for i in items if i[0] == "symbol"):
+        (x, y), turn = point(item[2]), math.radians(float(item[2][3]))
+        unit = next(int(c[1]) for c in item if c[0] == "unit")
+        ref = next(str(c[2]) for c in item if c[0] == "property" and str(c[1]) == "Reference")
+        for pin in library[str(item[1][1])]:
+            if pin.unit not in (0, unit) or ref.startswith("#"):
+                continue
+            end = (round(x + pin.x * math.cos(turn) - pin.y * math.sin(turn), 3),
+                   round(y - pin.x * math.sin(turn) - pin.y * math.cos(turn), 3))
+            out = math.radians(pin.angle) + turn + math.pi
+            others = [b if a == end else a for a, b in wires if end in (a, b)]
+            ahead = [o for o in others if (o[0] - end[0]) * math.cos(out) - (o[1] - end[1]) * math.sin(out) > 1.2]
+            if others and not ahead:
+                bent.append(f"{ref} pin {pin.number}")
+    assert bent == []
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_labels_have_a_straight_bit_of_wire(name: str) -> None:
+    """A global or hierarchical label is at the end of one horizontal wire or bus, not on a corner."""
+    items: Any = parse(DESIGNS[name].schematic())
+    wires = [[point(p) for p in item[1][1:]] for item in items if item[0] in ("wire", "bus")]
+    for item in (i for i in items if i[0] in ("global_label", "hierarchical_label")):
+        at = point(next(c for c in item if c[0] == "at"))
+        ends = [b if a == at else a for a, b in wires if at in (a, b)]
+        assert len(ends) == 1 and ends[0][1] == at[1], f"{item[1]}: {ends}"

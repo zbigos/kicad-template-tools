@@ -90,7 +90,7 @@ def draw_inputs(d: "Ldo", s: Sheet, left: float, ic_y: float) -> float:
     # Supply of the output stage. The divider hangs off it unless VDDQ is another rail
     s.wire((caps_x[0], rails), (caps_x[0], ldoin))
     s.rail(d.ldoin_rail, caps_x[0], rails)
-    bank(s, d.cin, d.ref_c + 2, caps_x, ldoin, ic_y - 2.54)
+    bank(s, d.cin, d.ref_c + 2, caps_x, ldoin, ic_y - 1.27)
     if d.vddq_rail == d.ldoin_rail:
         s.wire((caps_x[-1], ldoin), (div_x, ldoin), (lx, ldoin))
         s.junction(div_x, ldoin)
