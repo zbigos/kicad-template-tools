@@ -41,7 +41,7 @@ Layout:
 - Large banks (an FPGA rail) are a ladder between a supply bus and a GND bus, with a title that says what is on it. The power symbol goes straight up from the last capacitor and GND straight down from the first, without a detour to the side.
 - The capacitors of a microcontroller stand to the left of its supply pins, on the wire that joins the pins. One power symbol serves both.
 - Put parts next to the pin they serve. Stagger the capacitors of a bank so they can sit closer together.
-- No text on top of wires, parts or other text. Check this with long net names, more capacitors and every optional part, not only with the default.
+- No text on top of wires, parts or other text. Check this with `python tests/overlap.py`, which draws each template with random options: long net names, more capacitors, every optional part. Add the options of a new template to `CHOICES` in `tests/fuzz.py`.
 
 Text:
 
@@ -84,8 +84,16 @@ mypy && pytest          # needs GIGALIB_DIR, or gigalib cloned next to this repo
 
 1. Regenerate the example in every template folder the change can reach, by running its script there without options.
 2. `git diff` on the examples should show only what you meant to change. Output is deterministic, so a pure refactor gives no diff.
-3. If the drawing changed, open the example in KiCad 10, look at it, check its connections, and replace the `.png`.
-4. If options, defaults or limits changed, update the README in that folder.
-5. Run `mypy` and `pytest`.
+3. If the drawing changed, run the overlap checker on the template, and fix what it finds:
+
+   ```sh
+   python tests/overlap.py --only DiffClock     # its class or script; -n 500 for more variants, --seed 2 for others
+   python tests/overlap.py my.kicad_sch         # or any schematic
+   ```
+
+   Without arguments it goes through every template, which takes a few minutes. The older ones still have overlaps with some options, mostly long net names; `NOT_YET` in `tests/test_overlap.py` lists them. Don't add to that list. CI runs a few variants of all the others.
+4. If the drawing changed, also open the example in KiCad 10, look at it, check its connections, and replace the `.png`.
+5. If options, defaults or limits changed, update the README in that folder.
+6. Run `mypy` and `pytest`.
 
 gigalib is an input too: a newer version can change the examples without any change here. CI uses the commit named in `.github/workflows/tests.yml`; when you move it, regenerate the examples in the same commit.

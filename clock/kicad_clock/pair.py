@@ -5,7 +5,7 @@ The others stand above or below the pair, and the wire to the far line crosses t
 import math
 from collections.abc import Sequence
 
-from kicad_blocks import Cap, Resistor, Sheet, Text
+from kicad_blocks import Cap, Resistor, Sheet, Text, fmt_ohms
 from kicad_blocks.sheet import LEFT, RIGHT, value_only
 from kicad_blocks.signals import box, netclass
 
@@ -91,8 +91,9 @@ class Pair:
             self.c += 2
         else:
             self.r += 2
-        self.x, self.room, self.skip = x + 5.08, 0, 0
-        self.stops = {self.up: [self.x], self.down: [self.x]}
+        self.stops = {self.up: [x + 5.08], self.down: [x + 5.08]}
+        long = isinstance(part, Resistor) and len(fmt_ohms(part.ohms)) > 4      # 49.9R goes on past the pin
+        self.x, self.room, self.skip = x + (6.35 if long else 5.08), 0, 0
         return [first, first + 1]
 
     # -- beside the lines
