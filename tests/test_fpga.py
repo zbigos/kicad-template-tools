@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 from helpers import ARTIX7
 
+from artix7_drawing import groups
 from artix7_gen import LIBRARY, Supplies, library_text
 from kicad_blocks import DesignError, library_pins, library_symbol, main
 from kicad_blocks.sexpr import parse
@@ -108,6 +109,23 @@ def test_rails_can_be_shared_and_split() -> None:
     assert d.cfgbvs == "GND"
 
 
+def test_gtp_supplies() -> None:
+    assert Supplies().rref == "to GND"
+    d = supplies("XC7A200T-FBG676", mgtavcc_net="+1V0_MGT", mgtavtt_net="+1V2_MGT")      # two groups
+    assert counts(d)["+1V0_MGT"] == counts(d)["+1V2_MGT"] == {"4.7uF": 2, "100nF": 4}
+    assert "GND" not in {d.net_of(p.name) for p in d.pins if p.name.startswith("MGTAV")}
+    assert "shares +1V0" in Supplies(mgtavcc_net="+1V0", mgtavtt_net="+1V2").warnings[0]
+
+
+def test_long_rails_continue_on_the_next_line() -> None:
+    d = supplies("XC7A200T-FBG676", extra=1.0, io_units=True)
+    rows = {g.net: [len(row) for row in g.rows] for g in groups(d)}
+    assert rows["+1V0"] == [24, 26, 12] and sum(rows["+1V0"]) == len(d.rails["+1V0"].caps)
+    assert set(ball_nets(d).values()) == {*d.rails, "GND", "open"}
+    refs = re.findall(r'\(reference "C(\d+)"\)', d.schematic())
+    assert sorted(map(int, refs)) == list(range(1, sum(map(sum, rows.values())) + 1))
+
+
 @pytest.mark.parametrize("options, message", [
     ({"part": "XC7K325T-2FFG900C"}, "not an Artix-7"),
     ({"part": "XC7A25T-1CSG325C"}, "KiCad has no symbol XC7A25T-CSG325"),
@@ -116,6 +134,7 @@ def test_rails_can_be_shared_and_split() -> None:
     ({"vcco": ["0,13,14,15,16,34=3.3", "34,35=1.35"]}, "bank 34 is given twice"),
     ({"vcco": ["0,13,14,15,16,34,35=3.0"]}, "VCCO_0=3 V: use one of"),
     ({"vcco": ["0,13,14,15,16=3.3", "34,35=1.35@+3V3"]}, "used for 3.3 V and for 1.35 V"),
+    ({"mgtavcc_net": "+1V0_MGT"}, "together, or neither"),
     ({"cap_330u": "6TPE100MPB"}, "at least 330 uF"),
     ({"cap_47u": "4TPE330M", "vcco": ["0,13,14,15,16,34,35=3.3"], "cap_4u7": "4TPE330M",
       "vccaux": 5}, "rated 4 V, but [+]5V is 5 V")])

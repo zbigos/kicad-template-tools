@@ -32,7 +32,7 @@ Layout:
 - Power symbols point up and share one line. GND symbols point down and share one line.
 - Supplies and reference voltages are power symbols, not global labels.
 - Let one column do several jobs: a pull-up can share the rail of the capacitor next to it, and EN can be tied to VIN at the VIN capacitor.
-- Large banks (an FPGA rail) are a ladder between a supply bus and a GND bus, with one power symbol and a title that says what is on it.
+- Large banks (an FPGA rail) are a ladder between a supply bus and a GND bus, with a title that says what is on it. The power symbol goes straight up from the last capacitor and GND straight down from the first, without a detour to the side.
 - Put parts next to the pin they serve. Stagger the capacitors of a bank so they can sit closer together.
 - No text on top of wires, parts or other text. Check this with long net names, more capacitors and every optional part, not only with the default.
 

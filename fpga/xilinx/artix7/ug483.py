@@ -1,7 +1,8 @@
-"""Decoupling capacitor counts from UG483, 7 Series FPGAs PCB Design Guide, v1.14.
+"""Decoupling capacitor counts from UG483, 7 Series FPGAs PCB Design Guide, v1.14, and for the
+GTP transceivers from UG482, 7 Series FPGAs GTP Transceivers User Guide, v1.9.
 
 Table 2-2 (Artix-7) for the counts, Table 2-5 for the capacitors. The guide's counts assume a
-heavily used device. They leave out the GTP supplies, which UG482 covers.
+heavily used device. UG482 Table 5-14 has the GTP supplies.
 """
 import math
 from collections import Counter
@@ -17,7 +18,8 @@ class Kind(NamedTuple):
 
 KINDS = (Kind("680u", 680e-6, (0.005, 0.040)), Kind("330u", 330e-6, (0.005, 0.040)),
          Kind("100u", 100e-6, (0.001, 0.040)), Kind("47u", 47e-6, None),
-         Kind("4u7", 4.7e-6, None), Kind("0u47", 0.47e-6, None))
+         Kind("4u7", 4.7e-6, None), Kind("0u47", 0.47e-6, None),
+         Kind("0u1", 0.1e-6, None))
 
 Counts = Counter[str]       # Kind.name -> number of capacitors
 
@@ -72,6 +74,11 @@ def vcco(banks: list[int]) -> Counts:
     """Banks on one supply. One 47 uF serves up to four banks; bank 0 needs only its own 47 uF."""
     io = len([b for b in banks if b != 0])
     return _counts(c47u=math.ceil(io / 4) + (0 in banks), c4u7=2 * io, c0u47=4 * io)
+
+
+def mgt(groups: int) -> Counts:
+    """MGTAVCC or MGTAVTT, per power supply group of the package."""
+    return _counts(c4u7=groups, c0u1=2 * groups)
 
 
 def more(counts: Counts, extra: float) -> Counts:

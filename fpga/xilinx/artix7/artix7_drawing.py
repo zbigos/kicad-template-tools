@@ -78,7 +78,8 @@ def draw(d: "Supplies", s: Sheet) -> None:
     pins_x = x + HALF + PIN
     s.note(f"Decoupling: UG483 v1.14 Table 2-2, {d.device} in {d.package}"
            + (f", plus {100 * d.extra:g} %" if d.extra else "")
-           + f". Tie CFGBVS to {d.cfgbvs}.", pins_x + 12.7, TOP - 10.16, 1.27)
+           + ("; UG482 v1.9 Table 5-14 for the GTPs" if d.mgtavcc_net and d.rref else "")
+           + f". Tie CFGBVS to {d.cfgbvs}" + (f", MGTRREF {d.rref}." if d.rref else "."), pins_x + 12.7, TOP - 10.16, 1.27)
     ref = d.ref_c
     for g in groups(d):
         ref = draw_group(s, g, pins_x, TOP + g.y, ref)
@@ -110,20 +111,20 @@ def draw_group(s: Sheet, g: Group, x: float, y: float, ref: int) -> int:
             s.wire((bus, y), (bus + 5.08, y))
             s.rail(g.net, bus + 5.08, y)
         return ref
-    s.note(describe(g.rail), bus + 5.08, y - 1.27, 1.27)
+    s.note(describe(g.rail), title_x(g, bus), y - 1.27, 1.27)
     for i, at in enumerate(rows):
         ref = draw_row(s, g, i, bus, at, ref)
     return ref
 
 
 def draw_row(s: Sheet, g: Group, row: int, bus: float, y: float, ref: int) -> int:
+    """GND goes down from the first capacitor, and on the first row the rail up from the last."""
     caps, offsets = zip(*g.rows[row])
-    xs = [snap(bus + 10.16 + x) for x in offsets]
+    xs = [snap(bus + 7.62 + x) for x in offsets]
     ground = y + 10.16
-    end = [xs[-1] + 5.08] if row == 0 else []               # one power symbol per rail
-    for a, b in pairwise([bus, *xs, *end]):
+    for a, b in pairwise([bus, *xs]):
         s.wire((a, y), (b, y))
-    for a, b in pairwise([bus + 5.08, *xs]):
+    for a, b in pairwise(xs):
         s.wire((a, ground), (b, ground))
     for i, (c, x) in enumerate(zip(caps, xs)):
         s.wire((x, y), (x, y + 2.54))
@@ -131,14 +132,22 @@ def draw_row(s: Sheet, g: Group, row: int, bus: float, y: float, ref: int) -> in
         s.wire((x, y + 7.62), (x, ground))
         if x < xs[-1]:
             s.junction(x, ground)
-        if x < xs[-1] or end:
+        if x < xs[-1] or row == 0:
             s.junction(x, y)
-    s.rail("GND", bus + 5.08, ground)
-    if end:
-        s.rail(g.net, end[0], y)
-    s.xs.append(xs[-1] + 12.7)
+    s.rail("GND", xs[0], ground)
+    if row == 0:
+        s.rail(g.net, xs[-1], y)
+    s.xs.append(xs[-1] + 7.62)
     s.ys.append(ground + 5.08)
     return ref + len(caps)
+
+
+def title_x(g: Group, bus: float) -> float:
+    """Above the first capacitors, or to the right of the power symbol if that is in the way."""
+    assert g.rail
+    left, last = bus + 5.08, bus + 7.62 + g.rows[0][-1][1]
+    half = 0.65 * len(g.net)
+    return left if left + 1.1 * len(describe(g.rail)) < last - half else snap(last + half + 2.54)
 
 
 # ---------------------------------------------------------------- the FPGA

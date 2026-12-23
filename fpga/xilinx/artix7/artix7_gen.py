@@ -29,6 +29,7 @@ from kicad_blocks import (Block, Cap, DesignError, Node, Sheet, any_cap, library
 LIBRARY = "FPGA_Xilinx_Artix7"
 VCCO = (1.2, 1.35, 1.5, 1.8, 2.5, 3.3)          # V, HR banks (Artix-7 has no others)
 VCCO_0 = (1.5, 1.8, 2.5, 3.3)                   # V, configuration bank
+MGTAVCC, MGTAVTT = 1.0, 1.2                    # V, nominal
 CONFIG_BANKS = (14, 15)                         # share CFGBVS with bank 0 during configuration
 
 
@@ -66,6 +67,7 @@ class Supplies(Block):
     cap_47u: str = "GRM32ER70J476KE20L"
     cap_4u7: str = "GRM188Z71A475KE15D"
     cap_0u47: str = "GRM155R71A474KE01D"
+    cap_0u1: str = "GRM155R71C104KA88D"     # GTP supplies
     io_units: bool = False          # also place the units with the I/O, GTP and configuration pins
     symbol_lib: str | None = None   # KiCad's FPGA_Xilinx_Artix7 library; default: the copy here
     footprint: str | None = None
@@ -164,10 +166,23 @@ class Supplies(Block):
                 f"Bank 0 is at {self.banks[0][0]:g} V but bank {' and '.join(map(str, odd))} is on the "
                 f"other side of the CFGBVS limit (2.5 V and up, or 1.8 V and down). Don't use "
                 f"{'it' if len(odd) == 1 else 'them'} for configuration.")
-        for name, mgt in (("MGTAVCC", self.mgtavcc_net), ("MGTAVTT", self.mgtavtt_net)):
-            if mgt and any(p.name.startswith(name) for p in self.pins):
-                self.warnings.append(f"{name} is on {mgt}, but its capacitors are not included. "
-                                     f"Take them from UG482.")
+        self.build_mgt()
+
+    def build_mgt(self) -> None:
+        """The GTP supplies, unless they are tied to GND because no transceiver is used."""
+        self.rref = ""
+        if not any(p.name.startswith("MGTRREF") for p in self.pins):
+            return
+        if bool(self.mgtavcc_net) != bool(self.mgtavtt_net):
+            self.errors.append("Set mgtavcc_net and mgtavtt_net together, or neither.")
+        self.rref = f"through 100 Ohm 1 % to {self.mgtavtt_net}" if self.mgtavtt_net else "to GND"
+        for name, volts, net in (("MGTAVCC", MGTAVCC, self.mgtavcc_net), ("MGTAVTT", MGTAVTT, self.mgtavtt_net)):
+            if net:
+                if net in self.rails:
+                    self.warnings.append(f"{name} shares {net} with other loads. UG482 asks for a supply "
+                                         f"of its own, with less than 10 mVpp of noise.")
+                groups = len({p.name for p in self.pins if p.name.startswith(name)})
+                self.add(net, volts, name, ug483.mgt(groups))
 
     def add(self, net: str | None, volts: float, supply: str, counts: ug483.Counts) -> str:
         net = net or rail_name(volts)
@@ -217,7 +232,7 @@ class Supplies(Block):
         lines = [f"{self.part}: symbol {self.lib_id}, unit {units[-1]} has all supply pins"
                  + ("" if self.io_units else f"; place units {units[0]} to {units[-2]} yourself")]
         lines += [f"  {drawing.describe(r)}" for r in self.rails.values()]
-        lines.append(f"  Tie CFGBVS to {self.cfgbvs}")
+        lines.append(f"  Tie CFGBVS to {self.cfgbvs}" + (f", MGTRREF {self.rref}" if self.rref else ""))
         return "\n".join(lines + [f"  WARNING: {w}" for w in self.warnings])
 
     # -- drawing
