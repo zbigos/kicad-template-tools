@@ -2085,7 +2085,7 @@
 		(dnp no)
 		(uuid "98f52b8f-fe8a-5db5-aaf4-6701d364cf41")
 		(property "Reference" "R1"
-			(at 69.85 86.7 0)
+			(at 69.85 87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2139,13 +2139,14 @@
 			)
 		)
 		(property "Spec" "33R"
-			(at 69.85 90.8 0)
+			(at 71.95 89.662 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
@@ -2285,7 +2286,7 @@
 	)
 	(text "Put R1 next to the oscillator\nLoad: 15 pF max"
 		(exclude_from_sim no)
-		(at 67.31 96.52 0)
+		(at 67.31 93.98 0)
 		(effects
 			(font
 				(size 0.635 0.635)

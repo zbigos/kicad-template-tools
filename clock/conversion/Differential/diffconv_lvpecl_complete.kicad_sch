@@ -900,7 +900,7 @@
 		)
 	)
 	(label "CLK_IN_P"
-		(at 25.4 83.82 0)
+		(at 25.4 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -910,7 +910,7 @@
 		(uuid "d5a97686-d976-50ab-8878-e62db4817022")
 	)
 	(label "CLK_IN_N"
-		(at 25.4 93.98 0)
+		(at 25.4 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -921,7 +921,7 @@
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF1500X")
-		(at 40.64 88.9 270)
+		(at 39.37 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -931,18 +931,18 @@
 		(dnp no)
 		(uuid "06900080-9eba-5571-a8a2-3517a895d3bd")
 		(property "Reference" "R1"
-			(at 42.64 87.63 90)
+			(at 38.1 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "ERJ2RKF1500X"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -953,7 +953,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -964,7 +964,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -975,7 +975,7 @@
 			)
 		)
 		(property "Description" "150Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -986,18 +986,18 @@
 			)
 		)
 		(property "Spec" "150R"
-			(at 42.64 90.17 90)
+			(at 38.1 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1008,7 +1008,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF1500X"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1019,7 +1019,7 @@
 			)
 		)
 		(property "Resistance" "150Ohm"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1030,7 +1030,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1041,7 +1041,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1052,7 +1052,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1063,7 +1063,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1074,7 +1074,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1085,7 +1085,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 40.64 88.9 0)
+			(at 39.37 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1112,8 +1112,8 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 83.82)
-			(xy 40.64 86.36)
+			(xy 39.37 88.9)
+			(xy 39.37 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1123,8 +1123,8 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 91.44)
-			(xy 40.64 104.14)
+			(xy 39.37 99.06)
+			(xy 39.37 101.6)
 		)
 		(stroke
 			(width 0)
@@ -1134,7 +1134,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 40.64 104.14 0)
+		(at 39.37 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1144,7 +1144,7 @@
 		(dnp no)
 		(uuid "95f458c5-b9c2-5853-87c1-379670937c3e")
 		(property "Reference" "#PWR0101"
-			(at 40.64 104.14 0)
+			(at 39.37 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1155,7 +1155,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 40.64 108.74 0)
+			(at 39.37 106.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1165,7 +1165,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40.64 104.14 0)
+			(at 39.37 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1176,7 +1176,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 104.14 0)
+			(at 39.37 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1187,7 +1187,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 40.64 104.14 0)
+			(at 39.37 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1209,15 +1209,9 @@
 			)
 		)
 	)
-	(junction
-		(at 40.64 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "570c0dcc-5ddb-5ae2-9013-5ac01e81147e")
-	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF1500X")
-		(at 48.26 99.06 270)
+		(at 44.45 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1225,9 +1219,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5f8eba5c-e963-58eb-ba19-2fd580fd64c7")
+		(uuid "570c0dcc-5ddb-5ae2-9013-5ac01e81147e")
 		(property "Reference" "R2"
-			(at 50.26 97.79 90)
+			(at 46.45 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1238,7 +1232,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF1500X"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1249,7 +1243,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1260,7 +1254,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1271,7 +1265,7 @@
 			)
 		)
 		(property "Description" "150Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1282,7 +1276,7 @@
 			)
 		)
 		(property "Spec" "150R"
-			(at 50.26 100.33 90)
+			(at 46.45 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1293,7 +1287,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1304,7 +1298,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF1500X"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1315,7 +1309,7 @@
 			)
 		)
 		(property "Resistance" "150Ohm"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1326,7 +1320,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1337,7 +1331,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1348,7 +1342,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1359,7 +1353,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1370,7 +1364,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1381,7 +1375,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 48.26 99.06 0)
+			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1392,10 +1386,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "558df0a8-1110-52cc-9632-ff0fff8fab4f")
+			(uuid "ceaade17-9236-572d-bd64-a2482a6564da")
 		)
 		(pin "2"
-			(uuid "6d4ca737-f685-5f16-be46-88b811f0085a")
+			(uuid "4b2f0e50-bdc0-5b93-a968-d701d1d216de")
 		)
 		(instances
 			(project "diffconv_lvpecl_complete"
@@ -1408,8 +1402,19 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 93.98)
-			(xy 48.26 96.52)
+			(xy 44.45 92.71)
+			(xy 44.45 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d4ca737-f685-5f16-be46-88b811f0085a")
+	)
+	(wire
+		(pts
+			(xy 44.45 99.06)
+			(xy 44.45 101.6)
 		)
 		(stroke
 			(width 0)
@@ -1417,20 +1422,9 @@
 		)
 		(uuid "6e36c61d-6a7d-5360-b6c3-90a1645c01fc")
 	)
-	(wire
-		(pts
-			(xy 48.26 101.6)
-			(xy 48.26 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c539acf-ba64-5454-bc6f-a243057464ad")
-	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 48.26 104.14 0)
+		(at 44.45 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1438,9 +1432,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8b2b224c-73a1-551e-9771-d93c04f53045")
+		(uuid "8c539acf-ba64-5454-bc6f-a243057464ad")
 		(property "Reference" "#PWR0102"
-			(at 48.26 104.14 0)
+			(at 44.45 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1451,7 +1445,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 48.26 108.74 0)
+			(at 44.45 106.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1461,7 +1455,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 104.14 0)
+			(at 44.45 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1472,7 +1466,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 104.14 0)
+			(at 44.45 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1483,7 +1477,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 48.26 104.14 0)
+			(at 44.45 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1494,7 +1488,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d3de501-2fac-5f11-863d-41556dd68eda")
+			(uuid "e8d2d9a3-3782-5699-b7c9-5d3915aff4d0")
 		)
 		(instances
 			(project "diffconv_lvpecl_complete"
@@ -1506,68 +1500,30 @@
 		)
 	)
 	(junction
-		(at 48.26 93.98)
+		(at 39.37 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8d3de501-2fac-5f11-863d-41556dd68eda")
+	)
+	(junction
+		(at 44.45 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "668960e5-876e-50e2-a25e-3796370db0ab")
 	)
-	(wire
-		(pts
-			(xy 25.4 83.82)
-			(xy 40.64 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "470bb6ec-c30c-5345-b059-d5e4a2203f5c")
-	)
-	(wire
-		(pts
-			(xy 40.64 83.82)
-			(xy 59.69 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f551aea2-b857-5ac8-bb17-604c48eeecae")
-	)
-	(wire
-		(pts
-			(xy 25.4 93.98)
-			(xy 48.26 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ba2e845-ca8b-5436-945a-2c22ac8ff9c3")
-	)
-	(wire
-		(pts
-			(xy 48.26 93.98)
-			(xy 59.69 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6159a74c-aa6b-53bb-8806-51613c68b442")
-	)
 	(netclass_flag ""
 		(length 1.27)
 		(shape round)
-		(at 57.15 83.82 0)
+		(at 46.99 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "31334203-1761-520a-ae49-8507f35c4e78")
+		(uuid "470bb6ec-c30c-5345-b059-d5e4a2203f5c")
 		(property "Netclass" "DIFF_100R"
-			(at 57.75 83.37 0)
+			(at 47.59 88.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1580,9 +1536,78 @@
 			)
 		)
 	)
+	(netclass_flag ""
+		(length 1.27)
+		(shape round)
+		(at 46.99 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f551aea2-b857-5ac8-bb17-604c48eeecae")
+		(property "Netclass" "DIFF_100R"
+			(at 47.59 92.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+					(italic yes)
+				)
+				(justify left bottom)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 25.4 88.9)
+			(xy 39.37 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ba2e845-ca8b-5436-945a-2c22ac8ff9c3")
+	)
+	(wire
+		(pts
+			(xy 39.37 88.9)
+			(xy 49.53 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6159a74c-aa6b-53bb-8806-51613c68b442")
+	)
+	(wire
+		(pts
+			(xy 25.4 92.71)
+			(xy 44.45 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31334203-1761-520a-ae49-8507f35c4e78")
+	)
+	(wire
+		(pts
+			(xy 44.45 92.71)
+			(xy 49.53 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bece9bcb-5493-5e7f-bce2-7dcbeb387f33")
+	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF62R0X")
-		(at 62.23 83.82 180)
+		(at 52.07 88.9 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1590,9 +1615,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bece9bcb-5493-5e7f-bce2-7dcbeb387f33")
+		(uuid "2fe98524-c9fa-5fd5-9a61-3f093aee5eef")
 		(property "Reference" "R3"
-			(at 62.23 81.62 0)
+			(at 52.07 87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1602,7 +1627,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF62R0X"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1613,7 +1638,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1624,7 +1649,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1635,7 +1660,7 @@
 			)
 		)
 		(property "Description" "62Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1646,17 +1671,18 @@
 			)
 		)
 		(property "Spec" "62R"
-			(at 62.23 85.72 0)
+			(at 54.17 89.662 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1667,7 +1693,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF62R0X"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1678,7 +1704,7 @@
 			)
 		)
 		(property "Resistance" "62Ohm"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1689,7 +1715,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1700,7 +1726,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1711,7 +1737,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1722,7 +1748,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1733,7 +1759,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1744,7 +1770,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 62.23 83.82 0)
+			(at 52.07 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1755,10 +1781,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b2ab3fe-2b65-5345-b621-299b0e382925")
+			(uuid "bbddf0a4-2308-58e6-b66f-6dd5bdd28078")
 		)
 		(pin "2"
-			(uuid "3ff6a994-667d-5bbd-b561-61709b2956ab")
+			(uuid "3ec8dca2-3b56-59e1-86a9-53e2e5cd521c")
 		)
 		(instances
 			(project "diffconv_lvpecl_complete"
@@ -1769,34 +1795,9 @@
 			)
 		)
 	)
-	(netclass_flag ""
-		(length 1.27)
-		(shape round)
-		(at 57.15 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3ec8dca2-3b56-59e1-86a9-53e2e5cd521c")
-		(property "Netclass" "DIFF_100R"
-			(at 57.75 93.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9 0.9)
-					(italic yes)
-				)
-				(justify left bottom)
-			)
-		)
-	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF62R0X")
-		(at 62.23 93.98 180)
+		(at 52.07 92.71 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1806,7 +1807,7 @@
 		(dnp no)
 		(uuid "13798557-3905-5d68-abf8-c0ee6369dacc")
 		(property "Reference" "R4"
-			(at 62.23 91.78 0)
+			(at 52.07 90.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1816,7 +1817,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF62R0X"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1827,7 +1828,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1838,7 +1839,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1849,7 +1850,7 @@
 			)
 		)
 		(property "Description" "62Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1860,17 +1861,18 @@
 			)
 		)
 		(property "Spec" "62R"
-			(at 62.23 95.88 0)
+			(at 54.17 93.472 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1881,7 +1883,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF62R0X"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1892,7 +1894,7 @@
 			)
 		)
 		(property "Resistance" "62Ohm"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1903,7 +1905,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1914,7 +1916,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1925,7 +1927,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1936,7 +1938,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1947,7 +1949,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1958,7 +1960,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 62.23 93.98 0)
+			(at 52.07 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1983,41 +1985,44 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 64.77 83.82)
-			(xy 77.47 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "834fd894-a6d1-5d15-b649-d2653fbff283")
-	)
-	(wire
-		(pts
-			(xy 64.77 93.98)
-			(xy 77.47 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "41c6eb16-c3c2-5e11-addb-1ba894597afd")
-	)
 	(netclass_flag ""
 		(length 1.27)
 		(shape round)
-		(at 66.04 83.82 0)
+		(at 55.88 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "2810e3f5-6303-5619-88a5-8556ea8303dd")
+		(uuid "834fd894-a6d1-5d15-b649-d2653fbff283")
 		(property "Netclass" "DIFF_100R"
-			(at 66.64 83.37 0)
+			(at 56.48 88.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+					(italic yes)
+				)
+				(justify left bottom)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 1.27)
+		(shape round)
+		(at 55.88 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "41c6eb16-c3c2-5e11-addb-1ba894597afd")
+		(property "Netclass" "DIFF_100R"
+			(at 56.48 92.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2031,7 +2036,17 @@
 		)
 	)
 	(label "CLK_OUT_A_P"
-		(at 68.58 83.82 0)
+		(at 58.42 88.9 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+			)
+			(justify left bottom)
+		)
+		(uuid "2810e3f5-6303-5619-88a5-8556ea8303dd")
+	)
+	(label "CLK_OUT_A_N"
+		(at 58.42 92.71 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2040,9 +2055,31 @@
 		)
 		(uuid "60d36160-7621-5e6b-8638-de756de2b903")
 	)
+	(wire
+		(pts
+			(xy 54.61 88.9)
+			(xy 69.85 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fc2ae15-023a-57cf-95d7-4d491a3d8fcd")
+	)
+	(wire
+		(pts
+			(xy 54.61 92.71)
+			(xy 69.85 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a567023e-33fb-5db2-aa9d-e3b7e00d8b7f")
+	)
 	(symbol
 		(lib_id "Murata_GRM_0402:GRM155R71C104KA88D")
-		(at 80.01 83.82 0)
+		(at 72.39 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2050,19 +2087,20 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0fc2ae15-023a-57cf-95d7-4d491a3d8fcd")
+		(uuid "8f03327a-cc51-595d-b779-b6aa977866e3")
 		(property "Reference" "C1"
-			(at 80.01 81.32 0)
+			(at 71.44 87.884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "GRM155R71C104KA88D"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2073,7 +2111,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X7R"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2084,7 +2122,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R71C104KA88"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2095,7 +2133,7 @@
 			)
 		)
 		(property "Description" "100nF ±10% 16 V X7R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2106,7 +2144,7 @@
 			)
 		)
 		(property "Spec" "100nF 16V X7R"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2117,7 +2155,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2128,7 +2166,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71C104KA88D"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2139,17 +2177,18 @@
 			)
 		)
 		(property "Capacitance" "100nF"
-			(at 80.01 86.22 0)
+			(at 73.34 89.662 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify left)
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2160,27 +2199,29 @@
 			)
 		)
 		(property "Voltage" "16 V"
-			(at 80.01 87.27 0)
+			(at 73.34 90.678 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify left)
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 80.01 88.32 0)
+			(at 73.34 91.694 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify left)
 			)
 		)
 		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2191,7 +2232,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2202,7 +2243,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2213,7 +2254,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 80.01 83.82 0)
+			(at 72.39 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2224,10 +2265,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "db82e504-c906-5f2d-a10b-1d6a9d965b6d")
+			(uuid "40569cfe-500c-5ef2-a6b7-3e6c455f7afe")
 		)
 		(pin "2"
-			(uuid "2f3ccb87-5c97-5830-85cc-291217531d8e")
+			(uuid "6197a692-3385-59fc-ba31-e1df5f9e2b5a")
 		)
 		(instances
 			(project "diffconv_lvpecl_complete"
@@ -2238,44 +2279,9 @@
 			)
 		)
 	)
-	(netclass_flag ""
-		(length 1.27)
-		(shape round)
-		(at 66.04 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0cef18fb-ae7d-59f7-afe7-eaf53b0e1e44")
-		(property "Netclass" "DIFF_100R"
-			(at 66.64 93.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9 0.9)
-					(italic yes)
-				)
-				(justify left bottom)
-			)
-		)
-	)
-	(label "CLK_OUT_A_N"
-		(at 68.58 93.98 0)
-		(effects
-			(font
-				(size 0.635 0.635)
-			)
-			(justify left bottom)
-		)
-		(uuid "6197a692-3385-59fc-ba31-e1df5f9e2b5a")
-	)
 	(symbol
 		(lib_id "Murata_GRM_0402:GRM155R71C104KA88D")
-		(at 80.01 93.98 0)
+		(at 72.39 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2285,17 +2291,18 @@
 		(dnp no)
 		(uuid "53091a41-f3b5-530e-9c26-f715e037dfc2")
 		(property "Reference" "C2"
-			(at 80.01 91.48 0)
+			(at 71.44 91.694 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "GRM155R71C104KA88D"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2306,7 +2313,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X7R"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2317,7 +2324,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R71C104KA88"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2328,7 +2335,7 @@
 			)
 		)
 		(property "Description" "100nF ±10% 16 V X7R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2339,7 +2346,7 @@
 			)
 		)
 		(property "Spec" "100nF 16V X7R"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2350,7 +2357,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2361,7 +2368,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71C104KA88D"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2372,17 +2379,18 @@
 			)
 		)
 		(property "Capacitance" "100nF"
-			(at 80.01 96.38 0)
+			(at 73.34 93.472 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify left)
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2393,27 +2401,29 @@
 			)
 		)
 		(property "Voltage" "16 V"
-			(at 80.01 97.43 0)
+			(at 73.34 94.488 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify left)
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 80.01 98.48 0)
+			(at 73.34 95.504 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify left)
 			)
 		)
 		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2424,7 +2434,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2435,7 +2445,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2446,7 +2456,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 80.01 93.98 0)
+			(at 72.39 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2473,8 +2483,8 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 83.82)
-			(xy 85.09 83.82)
+			(xy 74.93 88.9)
+			(xy 80.01 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2484,8 +2494,8 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 93.98)
-			(xy 85.09 93.98)
+			(xy 74.93 92.71)
+			(xy 80.01 92.71)
 		)
 		(stroke
 			(width 0)
@@ -2495,8 +2505,8 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 83.82)
-			(xy 99.06 83.82)
+			(xy 80.01 88.9)
+			(xy 93.98 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2505,7 +2515,7 @@
 		(uuid "a261b5d3-4aeb-5bb1-9c51-83e9f151c0d1")
 	)
 	(label "CLK_OUT_P"
-		(at 86.36 83.82 0)
+		(at 81.28 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2516,8 +2526,8 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 93.98)
-			(xy 99.06 93.98)
+			(xy 80.01 92.71)
+			(xy 93.98 92.71)
 		)
 		(stroke
 			(width 0)
@@ -2526,7 +2536,7 @@
 		(uuid "8b19a5f3-321c-5aac-8d5f-565bcd7e7f5d")
 	)
 	(label "CLK_OUT_N"
-		(at 86.36 93.98 0)
+		(at 81.28 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2538,7 +2548,7 @@
 	(netclass_flag ""
 		(length 1.27)
 		(shape round)
-		(at 83.82 83.82 0)
+		(at 78.74 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2547,7 +2557,7 @@
 		)
 		(uuid "8dfbd8e6-969a-5fd8-8d61-561c822265bf")
 		(property "Netclass" "DIFF_100R"
-			(at 84.42 83.37 0)
+			(at 79.34 88.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2563,7 +2573,7 @@
 	(netclass_flag ""
 		(length 1.27)
 		(shape round)
-		(at 83.82 93.98 0)
+		(at 78.74 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2572,7 +2582,7 @@
 		)
 		(uuid "b5d2dfb5-f9ec-5baa-a870-f59cf201570b")
 		(property "Netclass" "DIFF_100R"
-			(at 84.42 93.53 0)
+			(at 79.34 92.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2586,8 +2596,8 @@
 		)
 	)
 	(rectangle
-		(start 82.55 80.01)
-		(end 100.33 96.52)
+		(start 77.47 85.09)
+		(end 95.25 95.25)
 		(stroke
 			(width 0.3)
 			(type dash)
@@ -2600,7 +2610,7 @@
 	)
 	(text_box "DIFF_100R"
 		(exclude_from_sim no)
-		(at 82.55 78.01 0)
+		(at 77.47 83.09 0)
 		(size 9.9 2)
 		(margins 0.9 0.5 0.9 0.5)
 		(stroke
@@ -2623,7 +2633,7 @@
 	)
 	(text "R1 to R4 next to the driver\nTermination and bias are inside the receiver"
 		(exclude_from_sim no)
-		(at 82.55 101.16 0)
+		(at 77.47 98.62 0)
 		(effects
 			(font
 				(size 0.635 0.635)

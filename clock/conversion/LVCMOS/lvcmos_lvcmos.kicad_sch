@@ -656,7 +656,7 @@
 		(dnp no)
 		(uuid "3de5d6bc-81e5-5025-a89a-98833a2ed6aa")
 		(property "Reference" "R1"
-			(at 36.83 86.7 0)
+			(at 36.83 87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -710,13 +710,14 @@
 			)
 		)
 		(property "Spec" "34.8R"
-			(at 36.83 90.8 0)
+			(at 38.93 89.662 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
@@ -836,7 +837,7 @@
 	(wire
 		(pts
 			(xy 39.37 88.9)
-			(xy 44.45 88.9)
+			(xy 43.18 88.9)
 		)
 		(stroke
 			(width 0)
@@ -845,14 +846,14 @@
 		(uuid "1844616a-51de-5cd4-9e03-42cc48c82df3")
 	)
 	(junction
-		(at 44.45 88.9)
+		(at 43.18 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f7212205-e0b8-5e20-9778-453a7109f72e")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF49R9X")
-		(at 44.45 93.98 270)
+		(at 43.18 92.71 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -862,7 +863,7 @@
 		(dnp no)
 		(uuid "b60aa6f3-399b-5fa0-82fb-d94997e00fc3")
 		(property "Reference" "R2"
-			(at 46.45 92.71 90)
+			(at 45.18 91.44 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -873,7 +874,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF49R9X"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -884,7 +885,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -895,7 +896,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -906,7 +907,7 @@
 			)
 		)
 		(property "Description" "49.9Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -917,7 +918,7 @@
 			)
 		)
 		(property "Spec" "49.9R"
-			(at 46.45 95.25 90)
+			(at 45.18 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -928,7 +929,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -939,7 +940,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF49R9X"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -950,7 +951,7 @@
 			)
 		)
 		(property "Resistance" "49.9Ohm"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -961,7 +962,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -972,7 +973,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -983,7 +984,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -994,7 +995,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1005,7 +1006,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1016,7 +1017,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 44.45 93.98 0)
+			(at 43.18 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1043,8 +1044,8 @@
 	)
 	(wire
 		(pts
-			(xy 44.45 88.9)
-			(xy 44.45 91.44)
+			(xy 43.18 88.9)
+			(xy 43.18 90.17)
 		)
 		(stroke
 			(width 0)
@@ -1054,8 +1055,8 @@
 	)
 	(wire
 		(pts
-			(xy 44.45 96.52)
-			(xy 44.45 99.06)
+			(xy 43.18 95.25)
+			(xy 43.18 97.79)
 		)
 		(stroke
 			(width 0)
@@ -1065,7 +1066,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 44.45 99.06 0)
+		(at 43.18 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1075,7 +1076,7 @@
 		(dnp no)
 		(uuid "40e2ef58-2403-51f5-8076-0b9a7d6b8ba7")
 		(property "Reference" "#PWR0101"
-			(at 44.45 99.06 0)
+			(at 43.18 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1086,7 +1087,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 44.45 103.66 0)
+			(at 43.18 102.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1096,7 +1097,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 44.45 99.06 0)
+			(at 43.18 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1107,7 +1108,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 44.45 99.06 0)
+			(at 43.18 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1118,7 +1119,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 44.45 99.06 0)
+			(at 43.18 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1142,8 +1143,8 @@
 	)
 	(wire
 		(pts
-			(xy 44.45 88.9)
-			(xy 53.34 88.9)
+			(xy 43.18 88.9)
+			(xy 54.61 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1151,37 +1152,26 @@
 		)
 		(uuid "e9c72868-4ceb-5446-8522-feabc8d31d9b")
 	)
-	(wire
-		(pts
-			(xy 53.34 88.9)
-			(xy 64.77 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2422e61-09fc-5aec-a8e1-0e461ebcd0f3")
-	)
 	(label "CLK_OUT"
-		(at 54.61 88.9 0)
+		(at 44.45 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "cd87d9da-15ea-5722-aaa6-ca091cd3f7c8")
+		(uuid "e2422e61-09fc-5aec-a8e1-0e461ebcd0f3")
 	)
 	(text "R1 next to the driver\nR2 next to the receiver\nHigh level 1.80 V, 36 mA"
 		(exclude_from_sim no)
-		(at 59.69 97.13 0)
+		(at 52.07 95.86 0)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
 			(justify left bottom)
 		)
-		(uuid "43f1db81-c93b-54bf-a04f-c1a35e8f0605")
+		(uuid "cd87d9da-15ea-5722-aaa6-ca091cd3f7c8")
 	)
 	(sheet_instances
 		(path "/"

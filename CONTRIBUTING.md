@@ -36,6 +36,7 @@ Layout:
 - Signals that belong together leave the block as one bus label, such as `CH0{DDR3}`, a group bus with a bus alias. Whether it is local, hierarchical or global is an option. Every wire into the bus has its own net name, the names line up at the bus, and the bus turns at 45 degrees.
 - Several equal chips stand side by side and share one bus above them. The decoupling capacitors go above their chip.
 - Nets with length or impedance rules carry a net class directive on every wire, in a dashed box with the name of the class. Smaller groups inside, such as DQS, get a second box.
+- Differential pairs run straight from the pins, close together: 5.08 mm where the pins say so or a resistor goes from P to N, otherwise 3.81 mm. That resistor lies flat between the lines and nothing else does. Other resistors stand above or below the pair, side by side at one height, and the wire to the far line crosses the near one. For the upper line a GND symbol may point up, level with the rails. `Pair` in `clock/kicad_clock/` does all this.
 - Let one column do several jobs: a pull-up can share the rail of the capacitor next to it, and EN can be tied to VIN at the VIN capacitor.
 - Large banks (an FPGA rail) are a ladder between a supply bus and a GND bus, with a title that says what is on it. The power symbol goes straight up from the last capacitor and GND straight down from the first, without a detour to the side.
 - The capacitors of a microcontroller stand to the left of its supply pins, on the wire that joins the pins. One power symbol serves both.

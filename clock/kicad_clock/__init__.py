@@ -8,6 +8,7 @@ pair        a differential pair with its terminations, coupling capacitors and n
 from .drawing import draw_oscillator
 from .labels import draw_input, draw_label, short_mhz, width
 from .oscillator import Oscillator
-from .pair import Pair, between
+from .pair import GAP, RAIL, REACH, WIDE, Pair, between, part_flat
 
-__all__ = ["Oscillator", "Pair", "between", "draw_input", "draw_label", "draw_oscillator", "short_mhz", "width"]
+__all__ = ["GAP", "RAIL", "REACH", "WIDE", "Oscillator", "Pair", "between", "draw_input", "draw_label", "draw_oscillator",
+           "part_flat", "short_mhz", "width"]
