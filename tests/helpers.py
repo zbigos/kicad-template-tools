@@ -10,7 +10,11 @@ TPS51200 = ROOT / "power" / "linear" / "TPS51200DRC"
 ARTIX7 = ROOT / "fpga" / "xilinx" / "artix7"
 ARTIX7_IO = ROOT / "fpga" / "xilinx" / "artix7_io"
 DDR3 = ROOT / "memory" / "dram" / "ddr3_x8"
+QSPI_FLASH = ROOT / "memory" / "flash" / "qspi_flash"
+RASPBERRY_PI = ROOT / "mcu" / "raspberry-pi"
+RP2040, RP2350 = RASPBERRY_PI / "rp2040", RASPBERRY_PI / "rp2350"
 
-for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200, ARTIX7, ARTIX7_IO, DDR3):
+for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200, ARTIX7, ARTIX7_IO, DDR3, QSPI_FLASH,
+               RASPBERRY_PI, RP2040, RP2350):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))

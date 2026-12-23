@@ -44,6 +44,7 @@ class Sheet:
         self.paper = ""                 # page size, if the drawing picks its own
         self.nets: set[str] = set()
         self.parts: set[str] = set()
+        self.symbols: list[Node] = []   # library symbols besides the IC, of parts that gigalib lacks
         self.count, self.pwr = 0, first_pwr
         self.bus = self.gnd = 0.0
 
@@ -51,7 +52,7 @@ class Sheet:
         """The embedded library symbols, then everything placed."""
         nets = [*sorted(self.nets - {"GND"}), "GND"]
         return [["lib_symbols", *(gigalib_symbol(p) for p in sorted(self.parts)),
-                 *(power_symbol(n) for n in nets), ic], *self.items]
+                 *(power_symbol(n) for n in nets), ic, *self.symbols], *self.items]
 
     def uid(self) -> Node:
         u = uuid.uuid5(self.seed, f"{len(self.items)}/{self.count}")

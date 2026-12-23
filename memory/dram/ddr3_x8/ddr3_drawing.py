@@ -3,7 +3,8 @@ import math
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from kicad_blocks import Cap, Field, Node, Pin, Sheet, Text, lib_symbol, style
+from kicad_blocks import Field, Node, Pin, Sheet, Text, lib_symbol, style
+from kicad_blocks.banks import CAP_PITCH, decoupling_row
 from kicad_blocks.sexpr import Point
 from kicad_blocks.signals import CONTROL_NETS, bus_label, byte_signals, collect, width
 
@@ -44,7 +45,6 @@ RIGHT_ROWS = ({f"DQ{i}": i for i in range(8)}
                  "VREFCA": 23, "VREFDQ": 24, "ZQ": 25, "VSSQ": 26, "VSS": 27})
 KIND = {"VDD": "power_in", "VDDQ": "power_in", "VSS": "power_in", "VSSQ": "power_in", "NC": "no_connect",
         "NF/TDQS#": "no_connect", "VREFCA": "passive", "VREFDQ": "passive", "ZQ": "passive"}
-CAP_PITCH, STAGGER = 5.08, 5.08
 LEFT, TOP = 25.4, 55.88                     # first chip
 # Above the first pins: bus labels, GND wire of the capacitors
 DQ_LABEL, BUS_LABEL, BANK = -7.62, -11.43, -22.86
@@ -164,36 +164,8 @@ def draw_supplies(d: "Ddr3", s: Sheet, index: int, rx: float, y: float) -> None:
 
 def draw_decoupling(d: "Ddr3", s: Sheet, index: int, x: float, y: float) -> None:
     """The capacitors of VDD and VDDQ in a row above the chip, centred on it."""
-    span = CAP_PITCH * (len(d.c_vdd) - 1)
-    left = x - round(span / 2 / 1.27) * 1.27
-    xs = [left + CAP_PITCH * i for i in range(len(d.c_vdd))]
-    gnd = y + BANK
-    bus = gnd - 8.89 - STAGGER
-    ladder(s, d.c_vdd, first_ref(d, index) + len(d.c_vref), xs, bus, [bus + 3.81, bus + 3.81 + STAGGER], gnd)
-    if len(xs) > 1:
-        s.junction(xs[-1], bus)
-        s.junction(xs[0], gnd)
-    s.wire((xs[-1], bus), (xs[-1], bus - 2.54))
-    s.rail(d.rail, xs[-1], bus - 2.54)
-    s.wire((xs[0], gnd), (xs[0], gnd + 2.54))
-    s.rail("GND", xs[0], gnd + 2.54)
-    s.xs.append(xs[-1] + 7.62)
+    decoupling_row(s, d.rail, d.c_vdd, first_ref(d, index) + len(d.c_vref), x, y + BANK)
 
 
 def first_ref(d: "Ddr3", index: int) -> int:
     return d.ref_c + index * (len(d.c_vref) + len(d.c_vdd))
-
-
-def ladder(s: Sheet, caps: list[Cap], ref: int, xs: list[float], top: float, heights: list[float],
-           gnd: float) -> None:
-    """Capacitors between a supply wire and a GND wire. The caller does the junctions at both ends."""
-    for (a, b), y in ((pair, y) for y in (top, gnd) for pair in pairwise(xs)):
-        s.wire((a, y), (b, y))
-    for i, (c, x) in enumerate(zip(caps, xs)):
-        middle = heights[i % len(heights)]
-        s.wire((x, top), (x, middle - 2.54))
-        s.cap(c, ref + i, x, middle, tight=True)
-        s.wire((x, middle + 2.54), (x, gnd))
-        if 0 < i < len(xs) - 1:
-            s.junction(x, top)
-            s.junction(x, gnd)

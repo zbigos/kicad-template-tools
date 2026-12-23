@@ -13,6 +13,9 @@ from ddr3_gen import Ddr3
 from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
+from qspi_flash_gen import QspiFlash
+from rp2040_gen import Rp2040
+from rp2350_gen import Rp2350
 from tps51200_gen import Ldo
 
 DESIGNS: dict[str, Block] = {
@@ -24,6 +27,10 @@ DESIGNS: dict[str, Block] = {
     "ddr3 small": Ddr3(dq=["8-15"], vdd_caps=["GRM155R61C105KA12D"], vref_caps=["GRM155R71C104KA88D"]),
     "artix7": Supplies(), "artix7 gtp": Supplies(mgtavcc_net="+1V0_MGT", mgtavtt_net="+1V2_MGT", extra=1.0),
     "artix7 io": Pins(), "artix7 io local": Pins(label="local"), "artix7 io sheet": Pins(label="hierarchical", banks=["14", "35"]),
+    "rp2040": Rp2040(), "rp2040 bare": Rp2040(run_tied=True, no_usb=True, no_swd_header=True, label="hierarchical"),
+    "rp2040 gpio": Rp2040(gpio=["0-3=A", "4-7=SPI:RX,CS,SCK,TX", "9=LED"], qspi_type="global", usb_type="local"),
+    "rp2350": Rp2350(), "rp2350 b": Rp2350(part="RP2350B", gpio=["0-7=A", "8-15=B", "40-47=ADC"], label="local", run_tied=True),
+    "qspi flash": QspiFlash(), "qspi flash pull-up": QspiFlash(part="W25Q128JVPIQ", r_cs="10k", label="global"),
     "artix7 battery": Supplies(vccbatt_net="+1V8_BATT")}
 
 
