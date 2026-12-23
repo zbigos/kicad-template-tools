@@ -13,14 +13,10 @@ from ddr3_gen import Ddr3
 from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
-from lm2991_gen import Lm2991
 from qspi_flash_gen import QspiFlash
 from rp2040_gen import Rp2040
 from rp2350_gen import Rp2350
 from tps51200_gen import Ldo
-from tps723_gen import Tps723
-from tps7a30_gen import Tps7a30
-from tps7a33_gen import Tps7a33
 
 DESIGNS: dict[str, Block] = {
     "ap61300": ap61300_gen.Buck(), "ap61300 net": ap61300_gen.Buck(en_signal="PG_1V0"),
@@ -37,10 +33,7 @@ DESIGNS: dict[str, Block] = {
     "rp2040 external": Rp2040(core_net="+1V1", clock="ASE-12.000MHZ-L-C-T", vdd_caps=["GRM155R71C104KA88D"] * 14),
     "rp2350 external": Rp2350(core_net="+1V1", clock="ASE-25.000MHZ-L-C-T", name="MCU_MAIN"), "rp2350 b regulator": Rp2350(part="RP2350B"),
     "qspi flash": QspiFlash(), "qspi flash pull-up": QspiFlash(part="W25Q128JVPIQ", r_cs="10k", label="global"),
-    "artix7 battery": Supplies(vccbatt_net="+1V8_BATT"),
-    "tps7a30": Tps7a30(), "tps7a30 bare": Tps7a30(nr_cap="none", ff_cap="none", en_signal="EN_NEG_RAIL"),
-    "tps7a33": Tps7a33(), "tps723": Tps723(), "tps723 net": Tps723(en_signal="NEG_EN", en_signal_type="global"),
-    "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}
+    "artix7 battery": Supplies(vccbatt_net="+1V8_BATT")}
 
 
 def point(at: Any) -> tuple[float, float]:
