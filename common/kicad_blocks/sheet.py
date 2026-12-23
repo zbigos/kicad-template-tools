@@ -38,6 +38,7 @@ class Sheet:
         self.seed = uuid.uuid5(uuid.NAMESPACE_URL, seed)
         self.project, self.path = project, path
         self.items: list[Node] = []
+        self.aliases: dict[str, list[str]] = {}         # bus alias -> members
         self.xs: list[float] = []
         self.ys: list[float] = []
         self.nets: set[str] = set()
@@ -82,9 +83,10 @@ class Sheet:
     def no_connect(self, x: float, y: float) -> None:
         self.items.append(["no_connect", ["at", x, y], self.uid()])
 
-    def label(self, name: str, x: float, y: float, size: float = 1.27) -> None:
-        self.items.append(["label", Q(name), ["at", x, y, 0], effects(size, "left", "bottom"),
-                           self.uid()])
+    def label(self, name: str, x: float, y: float, size: float = 1.27, end: bool = False) -> None:
+        """On a wire, starting at x, or ending there with `end`."""
+        self.items.append(["label", Q(name), ["at", x, y, 180 if end else 0],
+                           effects(size, "right" if end else "left", "bottom"), self.uid()])
 
     def small_net(self, name: str, x: float, y: float) -> None:
         """Name a net that stays inside the block, such as the switch node. 25 mil."""
@@ -156,12 +158,14 @@ class Sheet:
         self.wire((x, y), (x, self.gnd))
         self.rail("GND", x, self.gnd)
 
-    def cap(self, c: Cap, ref: int, x: float, y: float) -> None:
-        """Upright, pin 1 on top. Tantalums also show their part number."""
-        texts = {"Reference": Text(x + 2.1, y - 0.4, 1, LEFT)}
+    def cap(self, c: Cap, ref: int, x: float, y: float, tight: bool = False) -> None:
+        """Upright, pin 1 on top. Tantalums also show their part number. `tight` puts the text
+        above and below the plates instead of beside them, for a pitch of 5.08 mm."""
+        side, up, down = (0.6, 1.6, 1.55) if tight else (2.1, 0.4, 1.2)
+        texts = {"Reference": Text(x + side, y - up, 1, LEFT)}
         shown = ("Capacitance", "Voltage", "Value" if c.esr else "Dielectric")
         for i, key in enumerate(shown):
-            texts[key] = Text(x + 2.1, y + 1.2 + 1.05 * i, justify=LEFT)
+            texts[key] = Text(x + side, y + down + 1.05 * i, justify=LEFT)
         self.part(c, f"C{ref}", x, y, 270, texts)
 
     def cap_to_ground(self, c: Cap, ref: int, x: float, y_from: float, y: float) -> None:

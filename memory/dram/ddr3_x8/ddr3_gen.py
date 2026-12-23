@@ -2,7 +2,7 @@
 """Generate one to four DDR3 x8 chips on one channel as a KiCad 10 schematic.
 
     python3 ddr3_gen.py                                     # 16 bits: DQ0-7 and DQ8-15
-    python3 ddr3_gen.py --dq 0-7 8-15 16-23 24-31 --address-type hierarchical -o ddr3_x32.kicad_sch
+    python3 ddr3_gen.py --dq 0-7 8-15 16-23 24-31 --bus-type hierarchical -o ddr3_x32.kicad_sch
 
 or, as a library:
 
@@ -43,9 +43,9 @@ class Ddr3(Block):
     channel: str = "CH0"            # start of every signal name
     address_bits: int = 16
     # labels: "local", "hierarchical" or "global"
-    address_type: str = "global"    # the A and BA buses
-    control_type: str = "global"    # clock, commands, CKE, CS, ODT, reset
-    dq_type: str = "local"          # DQ, DQS, DM
+    bus_type: str = "global"        # the bus of address, clock and control
+    dq_type: str = "local"          # the bus of DQ, DQS and DM, one per chip
+    bus_alias: str = "DDR3"         # short name for the members of a bus; "" writes them out in the label
     vdd: float = 1.35
     vdd_net: str | None = None
     vref_net: str | None = None
@@ -96,13 +96,14 @@ class Ddr3(Block):
             self.errors.append(f"VDD={self.vdd:g} V: use 1.35 V (DDR3L) or 1.5 V.")
         if self.address_bits not in ADDRESS_BITS:
             self.errors.append(f"address_bits={self.address_bits}: use 14 (1 Gb), 15 (2 Gb) or 16 (4 and 8 Gb).")
-        for name in ("address_type", "control_type", "dq_type"):
+        for name in ("bus_type", "dq_type"):
             if getattr(self, name) not in PORTS:
                 self.errors.append(f"{name}={getattr(self, name)!r}: use {', '.join(PORTS)}.")
         if len({self.rail, self.vref, "GND"}) < 3:
             self.errors.append(f"VDD ({self.rail}), VREF ({self.vref}) and GND need different names.")
-        if not re.fullmatch(r"\w+", self.channel):
-            self.errors.append(f"channel={self.channel!r}: use letters, digits and underscores only.")
+        for name, pattern in (("channel", r"\w+"), ("bus_alias", r"\w*")):
+            if not re.fullmatch(pattern, getattr(self, name)):
+                self.errors.append(f"{name}={getattr(self, name)!r}: use letters, digits and underscores only.")
 
     def check_parts(self) -> None:
         self.c_vdd, self.c_vref = [cap(c) for c in self.vdd_caps], [cap(c) for c in self.vref_caps]
@@ -120,16 +121,39 @@ class Ddr3(Block):
             self.warnings.append(f"{self.vref} has {self.vref_total * 1e9:.0f} nF at the chips. A TPS51200 allows "
                                  f"less than {VREF_ROOM * 1e9:.0f} nF there. Use smaller vref_caps with it.")
 
-    def net(self, name: str) -> str:
-        return f"{self.channel}_{name}"
+    def member(self, name: str) -> str:
+        """A net in the bus, as KiCad names it."""
+        return f"{self.channel}.{name}"
+
+    def bus_members(self) -> list[str]:
+        """Address, clock and control. An alias serves chips of every size, so it has all of A."""
+        top = max(ADDRESS_BITS) if self.bus_alias else self.address_bits
+        return [f"A[0..{top - 1}]", "BA[0..2]", *drawing.CONTROL.values()]
+
+    def dq_members(self, lane: int) -> list[str]:
+        return [f"DQ[{8 * lane}..{8 * lane + 7}]", f"DQS{lane}_P", f"DQS{lane}_N", f"DM{lane}"]
+
+    def buses(self) -> dict[str, list[str]]:
+        """Alias -> members: the shared bus, then the one of each chip."""
+        return {self.bus_alias: self.bus_members(),
+                **{f"{self.bus_alias}_B{lane}": self.dq_members(lane) for lane in self.lanes}}
+
+    def bus(self, lane: int | None = None) -> str:
+        """The label of the shared bus or of a byte's, a KiCad group: CH0{DDR3} or CH0{A[0..15] BA[0..2] ...}"""
+        members = self.bus_members() if lane is None else self.dq_members(lane)
+        alias = self.bus_alias + ("" if lane is None else f"_B{lane}")
+        return f"{self.channel}{{{alias if self.bus_alias else ' '.join(members)}}}"
 
     def summary(self) -> str:
         def count(caps: list[Cap]) -> str:
             return ", ".join(f"{n}x {v}" for v, n in Counter(c.fields["Capacitance"] for c in caps).items())
         chips = [f"U{self.ref_u + i} DQ{8 * lane}-{8 * lane + 7}" for i, lane in enumerate(self.lanes)]
         lines = [f"{self.PART}, {self.part}: {', '.join(chips)}",
-                 f"  Address  {self.net('A')}[0..{self.address_bits - 1}], {self.net('BA')}[0..2] "
-                 f"({self.address_type} bus labels)",
+                 f"  Shared   {self.bus()} ({self.bus_type}); its nets are {self.member('A0')} and so on",
+                 f"  Per chip {', '.join(self.bus(lane) for lane in self.lanes)} ({self.dq_type})",
+                 *(["  Aliases  After pasting, add them under Schematic Setup > Bus Alias Definitions, once per "
+                    "project:", *(f"           {name} = {' '.join(m)}" for name, m in self.buses().items())]
+                   if self.bus_alias else []),
                  f"  Per chip {self.rail}: {count(self.c_vdd)}; {self.vref}: {count(self.c_vref)}; "
                  f"ZQ {self.r_zq.mpn}",
                  "  Not included: termination of clock, address and control to VTT after the last chip"]

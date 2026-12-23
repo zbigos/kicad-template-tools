@@ -59,11 +59,14 @@ class Block(ABC):
                      ["generator_version", Q("1.0")], ["uuid", Q(root)],
                      ["paper", Q(self.paper(sheet))],
                      *sheet.body(self.library_symbol()),
+                     *(["bus_alias", Q(name), ["members", *map(Q, members)]]
+                       for name, members in sheet.aliases.items()),
                      ["sheet_instances", ["path", Q("/"), ["page", Q("1")]]],
                      ["embedded_fonts", "no"]]) + "\n"
 
     def clipboard(self, project: str = "a7_board") -> str:
-        """Bare fragment: paste it straight into an open KiCad schematic."""
+        """Bare fragment: paste it straight into an open KiCad schematic. Bus aliases belong to
+        the project in KiCad 10, so they are not in it."""
         body = self._sheet(project, "").body(self.library_symbol())
         return "\n".join(dump(n) for n in body) + "\n"
 

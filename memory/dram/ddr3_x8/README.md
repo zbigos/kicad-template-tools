@@ -1,13 +1,13 @@
 # DDR3 x8
 
-One to four DDR3 or DDR3L x8 chips (78 balls) on one channel. The chips share clock, address and control. Each has its own byte of DQ, with DQS and DM. The default is a 16-bit channel: U2 on DQ0-7 and U3 on DQ8-15.
+One to four DDR3 or DDR3L x8 chips (78 balls) on one channel. The chips stand side by side and share one bus of clock, address and control. Each has a bus of its own for one byte of DQ, with DQS and DM. The default is a 16-bit channel: U2 on DQ0-7 and U3 on DQ8-15.
 
 ![Default schematic](ddr3_memory.png)
 
 ```sh
 python3 ddr3_gen.py                                                # the example in this folder
 python3 ddr3_gen.py --dq 8-15 -o ddr3.kicad_sch                    # one chip, on the second byte
-python3 ddr3_gen.py --dq 0-7 8-15 16-23 24-31 --address-type hierarchical -o ddr3_x32.kicad_sch
+python3 ddr3_gen.py --dq 0-7 8-15 16-23 24-31 --bus-type hierarchical -o ddr3_x32.kicad_sch
 ```
 
 ```python
@@ -25,11 +25,11 @@ This is the complete list. In Python the same names are fields of `Ddr3`, with u
 |---|---|---|
 | `--dq` | `0-7 8-15` | one range per chip, for 1 to 4 chips. Each is a whole byte: 0-7, 8-15, 16-23, ... Any order, gaps allowed. DQS and DM get the number of the byte |
 | `--part` | MT41K512M8DA-107:P (4Gb x8 DDR3L) | text shown as the part number |
-| `--channel` | CH0 | start of every signal name |
+| `--channel` | CH0 | name of the buses and start of every signal name |
 | `--address-bits` | 16 | 16 for 4 and 8 Gb, 15 for 2 Gb, 14 for 1 Gb. The other pins are left open |
-| `--address-type` | global | label of the A and BA buses: `local`, `hierarchical` or `global` |
-| `--control-type` | global | the same for clock, commands, CKE, CS, ODT and reset |
-| `--dq-type` | local | the same for DQ, DQS and DM |
+| `--bus-type` | global | label of the shared bus: `local`, `hierarchical` or `global` |
+| `--dq-type` | local | the same for the DQ bus of each chip |
+| `--bus-alias` | DDR3 | short name for the members of the shared bus. A chip's DQ bus adds its byte: `DDR3_B0`. With `""` the labels list all members and no alias is needed |
 | `--vdd` | 1.35 | V. 1.35 for DDR3L, 1.5 for DDR3 |
 | `--vdd-net` | from `--vdd` (`+1V35`) | supply of VDD and VDDQ |
 | `--vref-net` | from `--vdd` (`VREF_0V675`) | reference, the same name as in the TPS51200 template |
@@ -53,22 +53,33 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 
 ## Nets
 
-Names start with `--channel`.
+Buses are KiCad group buses, so their nets are named `CH0.A0`, with a dot.
 
 | Net | Kind | Direction | Notes |
 |---|---|---|---|
-| `CH0_A[0..15]`, `CH0_BA[0..2]` | bus label, `--address-type` | in | members are `CH0_A0`, `CH0_A1`, ... |
-| `CH0_CK_P`, `CH0_CK_N`, `CH0_CKE`, `CH0_CS_N`, `CH0_ODT`, `CH0_RAS_N`, `CH0_CAS_N`, `CH0_WE_N`, `CH0_RESET_N` | label, `--control-type` | in | shared by all chips |
-| `CH0_DQ0` ..., `CH0_DQS0_P`, `CH0_DQS0_N`, `CH0_DM0` | label, `--dq-type` | both | one byte per chip |
+| `CH0{DDR3}` | bus label, `--bus-type` | in | `CH0.A0` ..., `CH0.BA0` ..., `CH0.CK_P`, `CH0.CK_N`, `CH0.CKE`, `CH0.CS_N`, `CH0.ODT`, `CH0.RAS_N`, `CH0.CAS_N`, `CH0.WE_N`, `CH0.RESET_N`. Shared by all chips |
+| `CH0{DDR3_B0}` ... | bus label, `--dq-type` | both | one per chip. Byte 0: `CH0.DQ0` to `CH0.DQ7`, `CH0.DQS0_P`, `CH0.DQS0_N`, `CH0.DM0` |
 | `+1V35` | power symbol | in | `--vdd-net` |
 | `VREF_0V675` | power symbol | in | `--vref-net` |
 | `GND` | power symbol | | |
 | `U2_ZQ` | local label | inner | |
 
+**Bus aliases.** `DDR3` and `DDR3_B0` stand for lists of members. KiCad 10 keeps them in the project, so a pasted block (`--paste`) comes without them, and its buses then don't connect to other sheets. Add them once per project, under Schematic Setup > Bus Alias Definitions. All channels use the same ones:
+
+| Alias | Members |
+|---|---|
+| `DDR3` | `A[0..15] BA[0..2] CK_P CK_N CKE CS_N ODT RAS_N CAS_N WE_N RESET_N` |
+| `DDR3_B0` | `DQ[0..7] DQS0_P DQS0_N DM0` |
+| `DDR3_B1` | `DQ[8..15] DQS1_P DQS1_N DM1` |
+| `DDR3_B2` | `DQ[16..23] DQS2_P DQS2_N DM2` |
+| `DDR3_B3` | `DQ[24..31] DQS3_P DQS3_N DM3` |
+
+The summary prints the ones a design needs. A written `.kicad_sch` includes them.
+
 How the bus labels connect to other sheets:
 
-- **global:** also connects to single global labels. `CH0_A[0..15]` here and `CH0_A0` on the FPGA's sheet are one net.
-- **hierarchical:** add the sheet pin `CH0_A[0..15]`, and give the bus between the sheets a label in the parent sheet.
+- **global:** also connects to single global labels. `CH0{DDR3}` here and `CH0.A0` on the FPGA's sheet are one net.
+- **hierarchical:** add the sheet pin `CH0{DDR3}`, and give the bus between the sheets a label in the parent sheet.
 - **local:** only on the same sheet.
 
 ## Checks

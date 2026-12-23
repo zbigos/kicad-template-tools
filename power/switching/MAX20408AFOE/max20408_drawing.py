@@ -11,7 +11,7 @@ FOOTPRINT = "libs:Maxim_FC2QFN-17_3.5x3.75mm_F173A3FY-4"
 VALUE = "MAX20408AFOE/VY+ (8A, 2.1MHz)"
 
 # In pin order: type, side (-1 left, 1 right), y, name. Repeated names are stacked and hidden.
-PINS = (("input", -1, 5.08, "EN"), ("passive", 1, 5.08, "BST"), ("power_in", -1, 10.16, "SUP"),
+PINS = (("input", -1, 5.08, "EN"), ("passive", 1, 2.54, "BST"), ("power_in", -1, 10.16, "SUP"),
         ("power_in", -1, -10.16, "PGND"), ("passive", -1, -10.16, "PGND"),
         ("power_out", 1, 10.16, "LX"), ("passive", -1, -10.16, "PGND"),
         ("passive", -1, -10.16, "PGND"), ("passive", -1, 10.16, "SUP"),
@@ -69,7 +69,7 @@ def draw(d: "Buck", s: Sheet) -> None:
         s.wire((x, ic_y - 2.54), (x, ic_y + 7.62))  # crosses BIAS, no junction
         s.wire((lx, bias), (bias_x, bias))
         s.junction(x, ic_y + 7.62)
-    s.cap_to_ground(d.bias, c_bias, bias_x, bias, bias + 2.54)
+    s.cap_to_ground(d.bias, c_bias, bias_x, bias, bias + 3.81)
     s.small_net(d.inner_net("BIAS"), bias_x + 0.254, bias)
     s.wire((lx, ic_y + 7.62), (x, ic_y + 7.62), (x, ic_y + 10.16))
     s.wire((lx, ic_y + 10.16), (x, ic_y + 10.16))
@@ -90,9 +90,10 @@ def draw(d: "Buck", s: Sheet) -> None:
     s.wire((rx, s.bus), (boot_x, s.bus), (coil_x - 2.54, s.bus))
     s.small_net(d.inner_net("SW"), rx + 0.254, s.bus)
     s.junction(boot_x, s.bus)
-    s.cap(d.boot, d.ref_c, boot_x, s.bus + 2.54)
-    s.wire((rx, ic_y - 5.08), (boot_x, ic_y - 5.08))
-    s.small_net(d.inner_net("BST"), rx + 0.254, ic_y - 5.08)
+    s.cap(d.boot, d.ref_c, boot_x, s.bus + 3.81)
+    s.wire((boot_x, s.bus), (boot_x, s.bus + 1.27))
+    s.wire((rx, ic_y - 2.54), (boot_x, ic_y - 2.54), (boot_x, ic_y - 3.81))
+    s.small_net(d.inner_net("BST"), rx + 0.254, ic_y - 2.54)
     s.coil(d.coil, d.ref_l, coil_x, s.bus)
     s.wire((coil_x + 2.54, s.bus), (fb_x, s.bus))
     s.junction(fb_x, s.bus)
