@@ -15,6 +15,10 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`memory/dram/ddr3_x8`](memory/dram/ddr3_x8/) | one to four DDR3 x8 chips on a channel | DQ range of each chip | chips wired, address as buses |
 | [`memory/flash/qspi_flash`](memory/flash/qspi_flash/) | quad SPI flash, 8 pins | part number (Winbond, GigaDevice, ISSI, Macronix) | flash on a bus with its capacitor |
 | [`power/linear/TPS51200DRC`](power/linear/TPS51200DRC/) | DDR termination (VTT, VREF), sinks and sources 3 A | 1.1 to 3.5 V, plus 3.3 V | 0.5 to 1.8 V |
+| [`power/linear/TPS7A3001DGN`](power/linear/TPS7A3001DGN/) | negative LDO, 200 mA, low noise | -3 to -35 V | -1.18 to -33 V |
+| [`power/linear/TPS7A3301RGW`](power/linear/TPS7A3301RGW/) | negative LDO, 1 A, low noise | -3 to -35 V | -1.18 to -33.2 V |
+| [`power/linear/TPS72301DBV`](power/linear/TPS72301DBV/) | negative LDO, 200 mA | -2.7 to -10 V | -1.186 to -10 V |
+| [`power/linear/LM2991S`](power/linear/LM2991S/) | negative LDO, 1 A, ON/OFF | -4 to -26 V | -3 to -24 V |
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
 
