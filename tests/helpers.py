@@ -7,7 +7,8 @@ SWITCHING = ROOT / "power" / "switching"
 AP61300 = SWITCHING / "AP61300Z6-7"
 MAX20408 = SWITCHING / "MAX20408AFOE"
 TPS51200 = ROOT / "power" / "linear" / "TPS51200DRC"
+ARTIX7 = ROOT / "fpga" / "xilinx" / "artix7"
 
-for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200):
+for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200, ARTIX7):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))

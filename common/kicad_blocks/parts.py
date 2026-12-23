@@ -43,6 +43,7 @@ class Part:
 class Cap(Part):
     farads: float
     volts: float            # rated voltage
+    esr: float | None = None    # ohm; None for ceramics
 
 
 @dataclass(frozen=True)
@@ -118,6 +119,16 @@ def _number(row: Row, key: str, unit: str) -> float:
 def cap(mpn: str) -> Cap:
     r = _row(mpn, "capacitor")
     return Cap(*_base(r), farads=_number(r, "Capacitance", "F"), volts=_number(r, "Voltage", "V"))
+
+
+def any_cap(mpn: str) -> Cap:
+    """A ceramic, or a tantalum or other polarized capacitor (these have an ESR)."""
+    found = gigalib().db.get(mpn)
+    if not found or found["category"] != "polarized_capacitor":
+        return cap(mpn)
+    r = _row(mpn, "polarized_capacitor")
+    return Cap(*_base(r), farads=_number(r, "Capacitance", "F"), volts=_number(r, "Voltage", "V"),
+               esr=_number(r, "ESR", "Ohm"))
 
 
 def inductor(mpn: str) -> Inductor:

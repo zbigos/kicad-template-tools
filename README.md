@@ -8,6 +8,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 
 | Path | Template | Input | Output |
 |---|---|---|---|
+| [`fpga/xilinx/artix7`](fpga/xilinx/artix7/) | Artix-7 supply pins and decoupling | device, VCCO of each bank | rails wired, UG483 capacitors |
 | [`power/linear/TPS51200DRC`](power/linear/TPS51200DRC/) | DDR termination (VTT, VREF), sinks and sources 3 A | 1.1 to 3.5 V, plus 3.3 V | 0.5 to 1.8 V |
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |

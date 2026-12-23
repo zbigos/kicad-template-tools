@@ -1,5 +1,6 @@
 """Library symbols as KiCad embeds them in a schematic."""
 import functools
+import re
 from collections.abc import Sequence
 from typing import NamedTuple
 
@@ -34,7 +35,7 @@ def lib_symbol(name: str, reference: Field, value: Field, others: Sequence[Field
     short = name.split(":")[1]
     blank = [Field(k, "", hidden=True) for k in FIELD_ORDER[:3] if k not in {f.key for f in others}]
     fields = [reference, value, *sorted([*others, *blank], key=lambda f: FIELD_ORDER.index(f.key))]
-    bodies: list[Node] = [["symbol", Q(f"{short}_{i}_1"), *shapes, *(_pin(p, power) for p in own)]
+    bodies: list[Node] = [["symbol", Q(f"{short}_{i}_1"), *shapes, *(pin_node(p, power) for p in own)]
                           for i, shapes, own in ((i, shapes, pins if i == 1 else ())
                                                  for i, shapes in enumerate(units, 2 - len(units)))]
     kind: list[Node] = [["power", "global"]] if power else []
@@ -50,7 +51,7 @@ def _field(f: Field) -> Node:
             ["do_not_autoplace", "no"], *hide, effects()]
 
 
-def _pin(p: Pin, power: bool) -> Node:
+def pin_node(p: Pin, power: bool = False) -> Node:
     hide = [HIDE] if power or p.hidden else []
     return ["pin", p.type, "line", ["at", *p.at], ["length", p.length], *hide,
             ["name", Q(p.name), effects()], ["number", Q(p.number), effects()]]
@@ -77,10 +78,27 @@ def power_symbol(net: str) -> Node:
                       power=True)
 
 
-# ---------------------------------------------------------------- from gigalib
+# ---------------------------------------------------------------- from library files
+class LibraryPin(NamedTuple):
+    number: str
+    name: str
+    unit: int
+    x: float                # where a wire connects; y points up, as in the symbol
+    y: float
+    angle: int              # the way the pin points towards the body: 0 right, 90 up, ...
+
+
 def _block(text: str, name: str) -> list[Node]:
-    i = text.index(f'\t(symbol "{name}"\n')
-    return parse(text[i:text.index("\n\t)\n", i) + 3])
+    """The symbol `name` out of a library file, without parsing the rest of it."""
+    start = text.find(f'(symbol "{name}"')
+    if start < 0:
+        raise KeyError(name)
+    depth = 0
+    for m in re.compile(r'"(?:\\.|[^"\\])*"|[()]').finditer(text, start):
+        depth += {"(": 1, ")": -1}.get(m[0], 0)
+        if depth == 0:
+            return parse(text[start:m.end()])
+    raise ValueError(f"symbol {name} is not closed")
 
 
 def _head(node: Node) -> str:
@@ -89,7 +107,7 @@ def _head(node: Node) -> str:
 
 
 def _modern(node: Node, name: str, base: str) -> Node:
-    """KiCad 8 library syntax -> KiCad 10, renaming the units from base to name."""
+    """KiCad 7 or 8 library syntax -> KiCad 10, renaming the units from base to name."""
     if not isinstance(node, list):
         return node
     out = [_modern(c, name, base) for c in node if c != "hide"]
@@ -97,25 +115,49 @@ def _modern(node: Node, name: str, base: str) -> Node:
         out[1] = Q(name + str(node[1])[len(base):])
     elif _head(node) == "property":
         hidden = any("hide" in c for c in node if isinstance(c, list) and _head(c) == "effects")
-        out[4:4] = [["show_name", "no"], ["do_not_autoplace", "no"], *([HIDE] if hidden else [])]
+        extra: list[Node] = [["show_name", "no"], ["do_not_autoplace", "no"], *([HIDE] if hidden else [])]
+        out[4:4] = [e for e in extra if not any(_head(e) == _head(c) for c in out)]
     elif "hide" in node and _head(node) != "effects":
         out.insert(next((i + 1 for i, c in enumerate(out) if _head(c) == "length"), len(out)), HIDE)
     return out
 
 
-@functools.lru_cache(None)
-def gigalib_symbol(symbol: str) -> Node:
-    """A gigalib part's "Library:MPN" symbol with `extends` resolved."""
-    library, name = symbol.split(":")
-    path = next(gigalib().root.glob(f"parts/*/*/symbols/{library}.kicad_sym"))
-    text = path.read_text(encoding="utf-8")
+def library_symbol(text: str, symbol: str) -> list[Node]:
+    """"Library:Name" from the text of its library file, as KiCad 10 embeds it in a schematic,
+    with `extends` resolved."""
+    name = symbol.split(":")[1]
     child = _block(text, name)
-    base_name = next(str(c[1]) for c in child if isinstance(c, list) and _head(c) == "extends")
+    base_name = next((str(c[1]) for c in child if isinstance(c, list) and _head(c) == "extends"), name)
     base = _block(text, base_name)
-    fields = {str(c[1]): c for c in [*base, *child] if isinstance(c, list) and _head(c) == "property"}
-    flags = [c for c in base[2:] if _head(c) not in ("property", "symbol")]
+    fields: dict[str, list[Node]] = {}
+    for c in [*base, *child]:
+        if isinstance(c, list) and _head(c) == "property":
+            key = {"ki_description": "Description"}.get(str(c[1]), str(c[1]))   # renamed in KiCad 8
+            fields[key] = [c[0], Q(key), *c[2:]]
+    flags = [c for c in base[2:] if _head(c) not in ("property", "symbol", "embedded_fonts")]
     units = [c for c in base[2:] if _head(c) == "symbol"]
+    added: list[Node] = [["exclude_from_sim", "no"], ["in_pos_files", "yes"],
+                         ["duplicate_pin_numbers_are_jumpers", "no"]]
     return ["symbol", Q(symbol), *(_modern(c, name, base_name) for c in flags),
-            ["in_pos_files", "yes"], ["duplicate_pin_numbers_are_jumpers", "no"],
+            *(a for a in added if not any(_head(a) == _head(c) for c in flags)),
             *(_modern(c, name, base_name) for c in fields.values()),
             *(_modern(c, name, base_name) for c in units), ["embedded_fonts", "no"]]
+
+
+def library_pins(symbol: list[Node]) -> list[LibraryPin]:
+    """Every pin of a symbol made by library_symbol()."""
+    pins = []
+    for unit in (c for c in symbol if isinstance(c, list) and _head(c) == "symbol"):
+        number = int(str(unit[1]).rsplit("_", 2)[1])
+        for pin in (c for c in unit if isinstance(c, list) and _head(c) == "pin"):
+            part = {_head(c): c for c in pin if isinstance(c, list)}
+            _, x, y, angle = (float(str(v)) if i else 0.0 for i, v in enumerate(part["at"]))
+            pins.append(LibraryPin(str(part["number"][1]), str(part["name"][1]), number, x, y, int(angle)))
+    return pins
+
+
+@functools.lru_cache(None)
+def gigalib_symbol(symbol: str) -> Node:
+    """A gigalib part's "Library:MPN" symbol."""
+    path = next(gigalib().root.glob(f"parts/*/*/symbols/{symbol.split(':')[0]}.kicad_sym"))
+    return library_symbol(path.read_text(encoding="utf-8"), symbol)

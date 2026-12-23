@@ -20,7 +20,7 @@ To add a block to an existing schematic, use `--paste <file>` and have the user 
 
 - **Do not hand-edit generated `.kicad_sch` files.** Change the options or the script and regenerate.
 - **Do not work around a `DesignError`** by loosening a limit or tolerance. Change the design, or ask the user.
-- **Never invent a part number or a datasheet limit.** Find parts with gigalib's search. Every limit in a script comes from the converter's datasheet; if you can't read the datasheet, say so.
+- **Never invent a part number or a datasheet limit.** Find parts with gigalib's search. Every limit in a script comes from the vendor's datasheet or design guide; if you can't read it, say so.
 - **Do what was asked.** No extra tools, templates or refactors.
 
 ## Finding parts
@@ -33,7 +33,7 @@ db = PartsDB()
 db.search(category="capacitor", filters={"Capacitance": "22uF", "Voltage": ">=10V", "package": "0805"})
 ```
 
-Categories used here: `capacitor`, `resistor`, `inductor`.
+Categories used here: `capacitor`, `polarized_capacitor` (tantalum), `resistor`, `inductor`.
 
 ## Changing this repository
 

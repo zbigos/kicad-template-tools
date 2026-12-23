@@ -4,8 +4,9 @@
 
 | You need | Use |
 |---|---|
-| a part from gigalib, with its ratings | `cap()`, `inductor()`, `resistor()` |
-| a symbol for an IC | `lib_symbol()` |
+| a part from gigalib, with its ratings | `cap()`, `any_cap()` (also tantalums), `inductor()`, `resistor()` |
+| a symbol from a KiCad library file | `library_symbol()`, and `library_pins()` for its pins |
+| a symbol of our own | `lib_symbol()` |
 | to place symbols and wires | `Sheet` |
 | a new regulator | subclass `Regulator`: net names, dividers, voltage and thermal checks |
 | any other template | subclass `Block`: summary, schematic, clipboard, files |

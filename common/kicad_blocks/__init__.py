@@ -3,7 +3,7 @@
 values      E-series, reading and printing resistances, rail names, DesignError
 parts       resistors, capacitors and inductors from gigalib
 sexpr       KiCad's file format: parse, dump and common nodes
-symbols     library symbols: from gigalib, power rails, ICs
+symbols     library symbols: from library files, power rails, ICs
 sheet       places symbols and wires
 block       base class of the templates: summary, schematic, clipboard, write
 regulator   what regulators add to it: net names, dividers, voltage and thermal checks
@@ -15,13 +15,13 @@ next to this repository.
 """
 from .block import Block
 from .cli import main
-from .parts import Cap, Divider, Inductor, Part, Resistor, biased, cap, inductor, resistor
+from .parts import Cap, Divider, Inductor, Part, Resistor, any_cap, biased, cap, inductor, resistor
 from .regulator import Regulator
 from .sexpr import Node, Q, effects
 from .sheet import PORTS, Sheet, Text
-from .symbols import Field, Pin, lib_symbol, style
+from .symbols import Field, LibraryPin, Pin, lib_symbol, library_pins, library_symbol, style
 from .values import DesignError, fmt_ohms, rail_name
 
-__all__ = ["Block", "Cap", "DesignError", "Divider", "Field", "Inductor", "Node", "PORTS", "Part", "Pin",
-           "Q", "Regulator", "Resistor", "Sheet", "Text", "biased", "cap", "effects", "fmt_ohms",
-           "inductor", "lib_symbol", "main", "rail_name", "resistor", "style"]
+__all__ = ["Block", "Cap", "DesignError", "Divider", "Field", "Inductor", "LibraryPin", "Node", "PORTS", "Part", "Pin",
+           "Q", "Regulator", "Resistor", "Sheet", "Text", "any_cap", "biased", "cap", "effects", "fmt_ohms",
+           "inductor", "lib_symbol", "library_pins", "library_symbol", "main", "rail_name", "resistor", "style"]

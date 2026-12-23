@@ -1,6 +1,6 @@
 """Places symbols, wires and text. Coordinates are mm, y pointing down."""
 import uuid
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import replace
 from itertools import pairwise
 from typing import NamedTuple
@@ -39,6 +39,7 @@ class Sheet:
         self.project, self.path = project, path
         self.items: list[Node] = []
         self.xs: list[float] = []
+        self.ys: list[float] = []
         self.nets: set[str] = set()
         self.parts: set[str] = set()
         self.count, self.pwr = 0, first_pwr
@@ -89,13 +90,13 @@ class Sheet:
                            ["at", x, y, 0 if output else 180],
                            effects(1.27, "left" if output else "right"), self.uid()])
 
-    def note(self, text: str, x: float, y: float) -> None:
+    def note(self, text: str, x: float, y: float, size: float = VALUE_SIZE) -> None:
         self.items.append(["text", Q(text), ["exclude_from_sim", "no"], ["at", x, y, 0],
-                           effects(VALUE_SIZE, "left", "bottom"), self.uid()])
+                           effects(size, "left", "bottom"), self.uid()])
 
     # -- symbols
-    def symbol(self, lib_id: str, x: float, y: float, ref: str, pins: int, fields: Mapping[str, str],
-               texts: Mapping[str, Text], rot: int = 0) -> None:
+    def symbol(self, lib_id: str, x: float, y: float, ref: str, pins: Iterable[str],
+               fields: Mapping[str, str], texts: Mapping[str, Text], rot: int = 0, unit: int = 1) -> None:
         """Every field is stored; the ones in `texts` are shown."""
         power = ref.startswith("#")
 
@@ -106,19 +107,20 @@ class Sheet:
             angle = 90 if rot in (90, 270) else 0       # relative to the symbol
             return prop(key, value, (t.x, t.y, angle), False, t.size, *t.justify)
         self.items.append([
-            "symbol", ["lib_id", Q(lib_id)], ["at", x, y, rot], ["unit", 1], ["body_style", 1],
+            "symbol", ["lib_id", Q(lib_id)], ["at", x, y, rot], ["unit", unit], ["body_style", 1],
             ["exclude_from_sim", "no"], ["in_bom", "no" if power else "yes"],
             ["on_board", "no" if power else "yes"], ["in_pos_files", "yes"], ["dnp", "no"],
             self.uid(),
             *(placed(k, v) for k, v in {"Reference": ref, **fields}.items()),
-            *[["pin", Q(str(i)), self.uid()] for i in range(1, pins + 1)],
+            *[["pin", Q(number), self.uid()] for number in pins],
             ["instances", ["project", Q(self.project),
-                           ["path", Q(self.path), ["reference", Q(ref)], ["unit", 1]]]]])
+                           ["path", Q(self.path), ["reference", Q(ref)], ["unit", unit]]]]])
         self.xs.append(x)
+        self.ys.append(y)
 
     def ic(self, lib_id: str, x: float, y: float, ref: str, value: str, footprint: str, pins: int,
            ref_y: float) -> None:
-        self.symbol(lib_id, x, y, ref, pins,
+        self.symbol(lib_id, x, y, ref, map(str, range(1, pins + 1)),
                     {"Value": value, "Footprint": footprint, "Datasheet": "", "Description": ""},
                     {"Reference": Text(x, ref_y, 1.27), "Value": Text(x, ref_y + 2.3, 1.27)})
 
@@ -126,7 +128,7 @@ class Sheet:
         """Place a gigalib part with all its fields. Its Value is the part number, which
         stays hidden unless `texts` places it (only the inductor does)."""
         self.parts.add(p.symbol)
-        self.symbol(p.symbol, x, y, ref, 2, {"Value": p.mpn, **p.fields}, texts, rot)
+        self.symbol(p.symbol, x, y, ref, "12", {"Value": p.mpn, **p.fields}, texts, rot)
 
     def rail(self, net: str, x: float, y: float, rot: int = 0) -> None:
         # Power symbols keep KiCad's standard 50 mil net name.
@@ -134,7 +136,7 @@ class Sheet:
         ref = f"#PWR{self.pwr:04d}"
         self.pwr += 1
         self.nets.add(net)
-        self.symbol(f"a7_board:{net}", x, y, ref, 1,
+        self.symbol(f"a7_board:{net}", x, y, ref, "1",
                     {"Value": net, "Footprint": "", "Datasheet": "", "Description": ""},
                     {"Value": Text(tx, ty, 1.27)}, rot)
 
@@ -143,9 +145,10 @@ class Sheet:
         self.rail("GND", x, self.gnd)
 
     def cap(self, c: Cap, ref: int, x: float, y: float) -> None:
-        """Upright, pin 1 on top."""
+        """Upright, pin 1 on top. Tantalums also show their part number."""
         texts = {"Reference": Text(x + 2.1, y - 0.4, 1, LEFT)}
-        for i, key in enumerate(("Capacitance", "Voltage", "Dielectric")):
+        shown = ("Capacitance", "Voltage", "Value" if c.esr else "Dielectric")
+        for i, key in enumerate(shown):
             texts[key] = Text(x + 2.1, y + 1.2 + 1.05 * i, justify=LEFT)
         self.part(c, f"C{ref}", x, y, 270, texts)
 
