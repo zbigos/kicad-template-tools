@@ -30,10 +30,13 @@ class Regulator(Block):
         return f"U{self.ref_u}_{self.net(name)}"
 
     def divider(self, what: str, vref: float, target: float, tol: float, top: str | float | None,
-                bottom: str | float | None, default_bottom: str, fixed_top: bool = False) -> Divider:
+                bottom: str | float | None, default_bottom: str, fixed_top: bool = False,
+                names: tuple[str, str] = ("Rtop", "Rbot"), least: float = 1e3) -> Divider:
         """Complete and verify a divider that puts vref on its tap at `target` volts.
 
-        `fixed_top` says which side is given, for the message: the target or the tap."""
+        `fixed_top` says which side is given, for the message: the target or the tap.
+        `names` are for the messages too. Swap them if vref is across the upper resistor.
+        `least` is the smallest resistor, in ohm, that isn't taken for a mistake."""
         def error(t: Resistor, b: Resistor) -> float:
             return abs(vref * Divider(t, b).gain / target - 1)
         ratio = target / vref - 1
@@ -48,13 +51,13 @@ class Regulator(Block):
         if error(high, low) > tol:
             got, wanted = (target / d.gain, vref) if fixed_top else (vref * d.gain, target)
             self.errors.append(
-                f"{what}: Rtop={high}, Rbot={low} gives {got:.3f} V, wanted {wanted:.3f} V "
-                f"({100 * (got / wanted - 1):+.1f} %, limit {100 * tol:.1f} %). With that Rbot use "
-                f"Rtop={fmt_ohms(nearest(E96, low.ohms * ratio))}.")
-        for name, r in (("Rtop", high), ("Rbot", low)):
-            if not 1e3 <= r.ohms <= 10e6:
+                f"{what}: {names[0]}={high}, {names[1]}={low} gives {got:.3f} V, wanted {wanted:.3f} V "
+                f"({100 * (got / wanted - 1):+.1f} %, limit {100 * tol:.1f} %). With that {names[1]} use "
+                f"{names[0]}={fmt_ohms(nearest(E96, low.ohms * ratio))}.")
+        for name, r in zip(names, (high, low)):
+            if not least <= r.ohms <= 10e6:
                 self.errors.append(f"{what}: {name}={fmt_ohms(r.ohms)} is outside the sane "
-                                   f"1k..10M range.")
+                                   f"{fmt_ohms(least).removesuffix('R')}..10M range.")
         return d
 
     def check_cap_voltage(self, what: str, c: Cap, vmax: float) -> None:

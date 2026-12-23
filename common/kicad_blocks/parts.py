@@ -112,6 +112,11 @@ def _base(row: Row) -> tuple[str, str, str, str, dict[str, str]]:
     return row["mpn"], row["symbol"], row["footprint"], row["spec"], row["fields"]
 
 
+def library_part(mpn: str, category: str) -> Part:
+    """A part of any other category, such as "ldo". Its data are in `fields`."""
+    return Part(*_base(_row(mpn, category)))
+
+
 def _number(row: Row, key: str, unit: str) -> float:
     return gigalib().quantity(row["fields"][key], unit)
 
