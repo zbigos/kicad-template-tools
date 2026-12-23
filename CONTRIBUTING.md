@@ -32,6 +32,7 @@ Layout:
 - **Power symbols never touch a part or a junction.** Each one, GND included, hangs on the end of its own piece of wire, 2.54 mm or longer. `tests/test_drawing.py` checks this; add new templates to it.
 - Power symbols point up and share one line. GND symbols point down and share one line.
 - Supplies and reference voltages are power symbols, not global labels.
+- Groups of numbered signals, such as an address, leave the block as one bus label. Whether that is local, hierarchical or global is an option. Every wire into the bus has its own net name.
 - Let one column do several jobs: a pull-up can share the rail of the capacitor next to it, and EN can be tied to VIN at the VIN capacitor.
 - Large banks (an FPGA rail) are a ladder between a supply bus and a GND bus, with a title that says what is on it. The power symbol goes straight up from the last capacitor and GND straight down from the first, without a detour to the side.
 - Put parts next to the pin they serve. Stagger the capacitors of a bank so they can sit closer together.

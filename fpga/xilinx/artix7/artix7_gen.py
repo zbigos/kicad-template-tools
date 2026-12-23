@@ -24,7 +24,7 @@ import artix7_drawing as drawing  # noqa: E402
 import artix7_symbol  # noqa: E402
 import ug483  # noqa: E402
 from kicad_blocks import (Block, Cap, DesignError, Node, Sheet, any_cap, library_pins,  # noqa: E402
-                          library_symbol, main, rail_name)
+                          library_symbol, main, rail_name, smallest_paper)
 
 LIBRARY = "FPGA_Xilinx_Artix7"
 VCCO = (1.2, 1.35, 1.5, 1.8, 2.5, 3.3)          # V, HR banks (Artix-7 has no others)
@@ -246,10 +246,7 @@ class Supplies(Block):
         return f"{self.KEY}/{project}/{self.part}/U{self.ref_u}"
 
     def paper(self, sheet: Sheet) -> str:
-        for name, width, height in (("A4", 297, 210), ("A3", 420, 297), ("A2", 594, 420), ("A1", 841, 594), ("A0", 1189, 841)):
-            if max(sheet.xs) < width - 12 and max(sheet.ys) < height - 12:
-                return name
-        raise DesignError(["The drawing does not fit on A0."])
+        return smallest_paper(sheet)
 
 
 def library_text(path: Path) -> str:

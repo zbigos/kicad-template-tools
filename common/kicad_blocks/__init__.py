@@ -13,7 +13,7 @@ Every R, L and C is a part number in https://github.com/zbigos/kicad-gigalib. Po
 GIGALIB_DIR (the variable KiCad uses for the 3D models) at a clone of it, or clone it
 next to this repository.
 """
-from .block import Block
+from .block import Block, smallest_paper
 from .cli import main
 from .parts import Cap, Divider, Inductor, Part, Resistor, any_cap, biased, cap, inductor, resistor
 from .regulator import Regulator
@@ -24,4 +24,4 @@ from .values import DesignError, fmt_ohms, rail_name
 
 __all__ = ["Block", "Cap", "DesignError", "Divider", "Field", "Inductor", "LibraryPin", "Node", "PORTS", "Part", "Pin",
            "Q", "Regulator", "Resistor", "Sheet", "Text", "any_cap", "biased", "cap", "effects", "fmt_ohms",
-           "inductor", "lib_symbol", "library_pins", "library_symbol", "main", "rail_name", "resistor", "style"]
+           "inductor", "lib_symbol", "library_pins", "library_symbol", "main", "rail_name", "resistor", "smallest_paper", "style"]

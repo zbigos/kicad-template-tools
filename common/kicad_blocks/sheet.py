@@ -65,6 +65,16 @@ class Sheet:
             self.items.append(["wire", ["pts", ["xy", *a], ["xy", *b]],
                                ["stroke", ["width", 0], ["type", "default"]], self.uid()])
 
+    def bus_wire(self, *points: Point) -> None:
+        for a, b in pairwise(points):
+            self.items.append(["bus", ["pts", ["xy", *a], ["xy", *b]],
+                               ["stroke", ["width", 0], ["type", "default"]], self.uid()])
+
+    def bus_entry(self, x: float, y: float, dx: float, dy: float) -> None:
+        """From the end of a wire at x, y to a bus at x + dx, y + dy. The wire needs a label."""
+        self.items.append(["bus_entry", ["at", x, y], ["size", dx, dy],
+                           ["stroke", ["width", 0], ["type", "default"]], self.uid()])
+
     def junction(self, x: float, y: float) -> None:
         self.items.append(["junction", ["at", x, y], ["diameter", 0], ["color", 0, 0, 0, 0],
                            self.uid()])
@@ -80,13 +90,15 @@ class Sheet:
         """Name a net that stays inside the block, such as the switch node. 25 mil."""
         self.label(name, x, y, VALUE_SIZE)
 
-    def port(self, name: str, kind: str, x: float, y: float, output: bool = False) -> None:
+    def port(self, name: str, kind: str, x: float, y: float, output: bool = False,
+             shape: str | None = None) -> None:
         """A local, hierarchical or global label: an input at the left end of a wire or an
-        output at its right end. A local one lies on the wire, to the right of x."""
+        output at its right end. A local one lies on the wire, to the right of x. The name of
+        a bus, such as A[0..15], makes it a bus label."""
         if kind == "local":
             self.label(name, x, y)
             return
-        self.items.append([PORTS[kind], Q(name), ["shape", "output" if output else "input"],
+        self.items.append([PORTS[kind], Q(name), ["shape", shape or ("output" if output else "input")],
                            ["at", x, y, 0 if output else 180],
                            effects(1.27, "left" if output else "right"), self.uid()])
 

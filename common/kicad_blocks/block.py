@@ -5,6 +5,16 @@ from pathlib import Path
 
 from .sexpr import Node, Q, dump
 from .sheet import Sheet
+from .values import DesignError
+
+
+def smallest_paper(sheet: Sheet) -> str:
+    """The first page size, landscape, that holds the drawing. Uses sheet.xs and sheet.ys."""
+    for name, width, height in (("A4", 297, 210), ("A3", 420, 297), ("A2", 594, 420), ("A1", 841, 594),
+                                ("A0", 1189, 841)):
+        if max(sheet.xs) < width - 12 and max(sheet.ys) < height - 12:
+            return name
+    raise DesignError(["The drawing does not fit on A0."])
 
 
 class Block(ABC):
