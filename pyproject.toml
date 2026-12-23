@@ -1,0 +1,19 @@
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["power", "tests"]
+explicit_package_bases = true
+# one entry per template folder: the scripts there are not packages
+mypy_path = [
+    "power/switching",
+    "power/switching/AP61300Z6-7",
+    "power/switching/MAX20408AFOE",
+    "tests",
+]
+
+[[tool.mypy.overrides]]
+module = ["partsdb"]        # gigalib's lookup tool, found at run time
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

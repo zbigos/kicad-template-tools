@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+# KiCad working files
+*.kicad_prl
+*-backups/
+fp-info-cache
+~*.lck
+.mypy_cache/
+.pytest_cache/
+# gigalib, when cloned in here
+/kicad-gigalib/

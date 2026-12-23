@@ -1,0 +1,28 @@
+name: tests
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {python: ["3.11", "3.13"]}
+    env: {GIGALIB_DIR: "${{ github.workspace }}/kicad-gigalib"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5         # only what the parts lookup reads, not the 600 MB
+        with:
+          repository: zbigos/kicad-gigalib
+          ref: a5ede334d2d4156631255a585efaf7064d92cce1
+          path: kicad-gigalib
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/parts_mcp/
+            *.kicad_sym
+            *.kicad_mod
+      - uses: actions/setup-python@v6
+        with: {python-version: "${{ matrix.python }}"}
+      - run: pip install -r requirements-dev.txt
+      - run: mypy
+      - run: pytest

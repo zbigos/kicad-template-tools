@@ -1,0 +1,34 @@
+# kicad-template-tools
+
+Scripts that generate ready-made KiCad 10 schematic blocks. You give the requirements (voltage, current, parts); a script checks them against the datasheet and writes a schematic, or explains why the design is not valid.
+
+Resistors, capacitors and inductors are real part numbers from [gigalib](https://github.com/zbigos/kicad-gigalib). Ratings, footprints and symbols are read from there.
+
+## Find a template
+
+| Path | Template | Input | Output |
+|---|---|---|---|
+| [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
+| [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
+
+## Quick start
+
+Python 3.11 or newer, no packages to install. Clone gigalib next to this repository, or set `GIGALIB_DIR` to an existing clone.
+
+```sh
+git clone https://github.com/zbigos/kicad-gigalib
+cd kicad-template-tools
+python3 power/switching/AP61300Z6-7/ap61300_gen.py --vout 1.8 -o buck_1v8.kicad_sch
+```
+
+In KiCad, install gigalib's footprint libraries under their folder names. Its README explains how. The symbols are embedded in the generated schematic.
+
+## Layout
+
+```
+<domain>/<type>/<part number>/    one template: script, README, example schematic and picture
+<domain>/<type>/<package>/        code shared by the templates of that type
+tests/                            checks that CI runs
+```
+
+Every level has a README. AI agents: read [AGENTS.md](AGENTS.md) first.

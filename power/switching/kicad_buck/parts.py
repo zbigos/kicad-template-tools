@@ -1,0 +1,167 @@
+"""Resistors, capacitors and inductors, read from gigalib with its own lookup tool."""
+import functools
+import os
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, NamedTuple, Protocol
+
+from .values import E12, E24, E96, DesignError, fmt_ohms, nearest, parse_ohms
+
+Row = dict[str, Any]        # one part as the lookup tool returns it
+
+
+class Database(Protocol):
+    """What is used of gigalib's PartsDB."""
+
+    def get(self, mpn: str) -> Row | None: ...
+
+    def search(self, query: str = "", category: str = "", filters: dict[str, str] | None = None,
+               manufacturer: str = "", limit: int = 20) -> Row: ...
+
+
+class Gigalib(NamedTuple):
+    db: Database
+    root: Path
+    quantity: Callable[[str, str], float]       # ("4.7uF", "F") -> 4.7e-6
+
+
+@dataclass(frozen=True)
+class Part:
+    mpn: str
+    symbol: str             # "Library:MPN"
+    footprint: str
+    spec: str
+    fields: dict[str, str] = field(compare=False, repr=False)
+
+    def __str__(self) -> str:
+        return f"{self.mpn} ({self.spec})"
+
+
+@dataclass(frozen=True)
+class Cap(Part):
+    farads: float
+    volts: float            # rated voltage
+
+
+@dataclass(frozen=True)
+class Inductor(Part):
+    henries: float
+    tol: float
+    isat: float
+    irms: float
+    dcr: float              # max, ohm
+
+
+@dataclass(frozen=True)
+class Resistor(Part):
+    ohms: float
+    tol: float
+
+
+class Divider(NamedTuple):
+    top: Resistor
+    bottom: Resistor
+
+    @property
+    def gain(self) -> float:
+        """Voltage across both resistors, relative to the tap."""
+        return 1 + self.top.ohms / self.bottom.ohms
+
+
+def biased(c: Cap, volts: float) -> float:
+    """Rough ceramic capacitance left under DC bias. An ASSUMPTION, not vendor data."""
+    return c.farads * max(0.2, 1 - 0.9 * volts / c.volts)
+
+
+@functools.lru_cache(None)
+def gigalib() -> Gigalib:
+    beside_this_repo = Path(__file__).resolve().parents[4] / "kicad-gigalib"
+    root = Path(os.environ.get("GIGALIB_DIR") or beside_this_repo)
+    tool = root / "tools" / "parts_mcp"
+    if not (tool / "partsdb.py").exists():
+        raise FileNotFoundError(
+            f"gigalib not found at {root}. Clone https://github.com/zbigos/kicad-gigalib and "
+            f"set GIGALIB_DIR to it (or use --gigalib).")
+    sys.path.insert(0, str(tool))
+    from partsdb import PartsDB, quantity
+    return Gigalib(PartsDB(root), root, quantity)
+
+
+@functools.lru_cache(None)
+def _row(mpn: str, category: str) -> Row:
+    db = gigalib().db
+    row = db.get(mpn)
+    # get() also matches prefixes; accept only a missing packaging letter
+    if row and len(row["mpn"]) - len(mpn) <= 1:
+        if row["category"] != category:
+            raise ValueError(f"{mpn} is in gigalib as: {row['category']}. Expected: {category}.")
+        return row
+    near: list[str] = []
+    for n in range(len(mpn) - 1, 5, -1):
+        near = [r["mpn"] for r in db.search(mpn[:n], limit=3)["results"]]
+        if near:
+            break
+    raise ValueError(f"{mpn} is not in gigalib." +
+                     (f" Closest part numbers: {', '.join(near)}." if near else ""))
+
+
+def _base(row: Row) -> tuple[str, str, str, str, dict[str, str]]:
+    return row["mpn"], row["symbol"], row["footprint"], row["spec"], row["fields"]
+
+
+def _number(row: Row, key: str, unit: str) -> float:
+    return gigalib().quantity(row["fields"][key], unit)
+
+
+def cap(mpn: str) -> Cap:
+    r = _row(mpn, "capacitor")
+    return Cap(*_base(r), farads=_number(r, "Capacitance", "F"), volts=_number(r, "Voltage", "V"))
+
+
+def inductor(mpn: str) -> Inductor:
+    r = _row(mpn, "inductor")
+    return Inductor(*_base(r), henries=_number(r, "Inductance", "H"),
+                    tol=_number(r, "Tolerance", "%") / 100, isat=_number(r, "Isat", "A"),
+                    irms=_number(r, "Iheat", "A"), dcr=_number(r, "DCR max", "Ohm"))
+
+
+def _resistor(mpn: str) -> Resistor:
+    r = _row(mpn, "resistor")
+    return Resistor(*_base(r), ohms=_number(r, "Resistance", "Ohm"),
+                    tol=_number(r, "Tolerance", "%") / 100)
+
+
+@functools.lru_cache(None)
+def find_resistor(ohms: float, case: str) -> Resistor | None:
+    """The 1 % resistor of this value and case size, if there is one."""
+    hits = gigalib().db.search(category="resistor", limit=200, filters={
+        "Resistance": f"{ohms:.10g}Ohm", "Tolerance": "1%", "package": case})["results"]
+    mpns = [h["mpn"] for h in hits if h["params"]["Case"].startswith(case + " ")]
+    return _resistor(mpns[0]) if mpns else None
+
+
+def resistor(spec: str | float, case: str) -> Resistor:
+    """A part number, or a value ('453k', 453e3) looked up as 1 % in `case`."""
+    try:
+        ohms = parse_ohms(spec)
+    except ValueError:
+        return _resistor(str(spec))
+    found = find_resistor(ohms, case)
+    if not found:
+        raise ValueError(f"gigalib has no 1 % {case} resistor of {fmt_ohms(ohms)}.")
+    return found
+
+
+def pick_resistor(ideal: float, error_of: Callable[[Resistor], float], tol: float,
+                  case: str) -> Resistor:
+    """The most common value (E12, E24, then E96) landing within tol/2."""
+    found: Resistor | None = None
+    for series in (E12, E24, E96):
+        found = find_resistor(nearest(series, ideal), case)
+        if found and error_of(found) <= tol / 2:
+            return found
+    if not found:
+        raise DesignError([f"gigalib has no 1 % {case} resistor near {fmt_ohms(ideal)}."])
+    return found
