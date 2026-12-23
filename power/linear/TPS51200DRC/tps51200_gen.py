@@ -76,7 +76,7 @@ class Ldo(Regulator):
     vldoin_net: str | None = None
     vout_net: str | None = None
     refout_net: str | None = None
-    refout_type: str = "global"     # "local", "hierarchical" or "global"
+    refout_type: str = "power"      # or a label: "local", "hierarchical", "global"
     # first reference designators
     ref_u: int = 5
     ref_r: int = 17                 # Rtop, Rbot, PGOOD
@@ -143,9 +143,12 @@ class Ldo(Regulator):
         if self.out_rail in volts_of:
             self.errors.append(f"The output and an input are both called {self.out_rail}; "
                                f"they would be shorted.")
-        for option, kind in (("en_signal_type", self.en_signal_type), ("refout_type", self.refout_type)):
-            if kind not in PORTS:
-                self.errors.append(f"{option}={kind!r}: use {', '.join(PORTS)}.")
+        if self.refout in (*volts_of, self.out_rail):
+            self.errors.append(f"VREF and a supply are both called {self.refout}; they would be shorted.")
+        for option, kind, allowed in (("en_signal_type", self.en_signal_type, [*PORTS]),
+                                      ("refout_type", self.refout_type, ["power", *PORTS])):
+            if kind not in allowed:
+                self.errors.append(f"{option}={kind!r}: use {', '.join(allowed)}.")
         if not self.input_caps or not self.output_caps:
             self.errors.append("input_caps and output_caps each need at least one part.")
 

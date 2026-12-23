@@ -47,7 +47,7 @@ This is the complete list. In Python the same names are fields of `Ldo`, with un
 | `--vldoin-net` | same rail as VDDQ if the voltage is the same, else from `--vldoin` | |
 | `--vout-net` | from `--vout` (`+0V675_VTT`) | also the ending of the block's net names |
 | `--refout-net` | from `--vout` (`VREF_0V675`) | reference output |
-| `--refout-type` | global | label type: `local`, `hierarchical` or `global` |
+| `--refout-type` | power | `power` for a power symbol, or a label: `local`, `hierarchical`, `global` |
 | `--strict` | off | warnings become errors |
 | `--ref-u` | 5 | designator of the IC. Also starts the names of the inner nets |
 | `--ref-r` | 17 | Rtop, then Rbot, PGOOD pull-up |
@@ -70,7 +70,7 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 | `+3V3` | power symbol | in | `--vin-net` |
 | `+0V675_VTT` | power symbol | out | `--vout-net` |
 | `GND` | power symbol | | |
-| `VREF_0V675` | `--refout-type` label | out | `--refout-net`. Reference for the memory and the controller |
+| `VREF_0V675` | power symbol, or the label of `--refout-type` | out | `--refout-net`. Reference for the memory and the controller |
 | name given with `--en-signal` | `--en-signal-type` label | in | low turns VTT off; VREF stays on |
 | `PG_0V675_VTT` | local label | out | only with `--pg` |
 | `U5_REFIN_0V675_VTT` | local label | inner | divider tap |

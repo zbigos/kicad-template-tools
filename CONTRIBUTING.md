@@ -1,0 +1,80 @@
+# Contributing
+
+How templates in this repository are designed, drawn and documented. For using a template, see [README.md](README.md) and [AGENTS.md](AGENTS.md).
+
+## What a template does
+
+- It generates one block from requirements, checks it, and explains in plain words what is wrong if the design is not valid. All problems are reported at once.
+- Every choice a user could reasonably want to make is an option with a working default: voltages, capacitors, inductor, resistors, net names, designators.
+- **Capacitor banks are lists of parts.** The drawing follows the length of the list.
+- **Dividers complete themselves.** With no resistor given, the bottom one takes its default and the top one is picked. With one given, the other is picked. With both given, the result is checked.
+- **Control pins can be wired more than one way.** Enable comes from a divider or rail, or from a net (local, hierarchical or global). Power-good can be brought out with a pull-up.
+- Limits come from the vendor's datasheet, are constants at the top of the script, and name the document and revision. Mark typical values as such.
+- Do what was asked. No extra tools, templates or refactors.
+
+## Parts
+
+- Resistors, capacitors and inductors come from [gigalib](https://github.com/zbigos/kicad-gigalib). Find them with its lookup tool, and never make up a part number.
+- Check ratings against the values gigalib gives, not against numbers typed into the script.
+- **IC symbols:** if KiCad has a symbol for the part, compare every pin number and name with it and with the datasheet. A symbol of our own is fine when it gives a better drawing. Don't change a KiCad symbol and keep its name.
+
+## Drawing
+
+Symbols:
+
+- Inputs on the left, outputs on the right, grounds at the bottom. Put pins next to each other when their parts belong together, and leave room between them for those parts.
+- No title inside the body. The part number above it is enough.
+
+Layout:
+
+- Keep it tight. Crossing wires are fine if that makes the block smaller, but a crossing must never look like a connection.
+- Power symbols point up and share one line. GND symbols point down and share one line.
+- Supplies and reference voltages are power symbols, not global labels.
+- Put parts next to the pin they serve. Stagger the capacitors of a bank so they can sit closer together.
+- No text on top of wires, parts or other text. Check this with long net names, more capacitors and every optional part, not only with the default.
+
+Text:
+
+| What | Size |
+|---|---|
+| IC designator and part number | 50 mil |
+| rail names, and nets that connect to other blocks (`EN_3V3`, `PG_1V0`) | 50 mil |
+| values and ratings of R, L and C, inductor part number, notes | 25 mil |
+| nets that stay inside the block (`U12_SW_3V3`) | 25 mil |
+
+- Only ICs and inductors show their part number. For resistors and capacitors it is in the hidden `Value` and `MPN` fields.
+- Every net has a name. Nets inside the block start with the IC's designator, which the caller gives with `--ref-u`.
+- Notes are worked out from the design, so they stay right when an option changes.
+
+`Sheet` in [`common/`](common/) already applies the sizes. KiCad 10 coordinates are in mm, with y pointing down, on a 1.27 mm grid. A junction only connects where wires end, so end a wire at every junction.
+
+## Documentation
+
+- Every level down to a template folder has a README.
+- A template's README is complete enough for an agent to combine blocks without reading the script: every option with its default, every net with its kind and direction, the checks, what is not checked, and the sources.
+- Each folder has the example that the script makes without options, and a picture of it.
+
+## Code
+
+CI enforces these:
+
+- No Python file over 350 lines, tests included; aim for 250. When a file outgrows it, split it by subject rather than squeezing lines.
+- Type hints everywhere: `mypy` runs in strict mode.
+- The README, documentation and example rules above.
+
+Code that a second template needs moves to a shared package: `common/` for all of them, or one in the type's folder such as `power/switching/kicad_buck/`.
+
+```sh
+pip install -r requirements-dev.txt
+mypy && pytest          # needs GIGALIB_DIR, or gigalib cloned next to this repository
+```
+
+## Before you commit
+
+1. Regenerate the example in every template folder the change can reach, by running its script there without options.
+2. `git diff` on the examples should show only what you meant to change. Output is deterministic, so a pure refactor gives no diff.
+3. If the drawing changed, open the example in KiCad 10, look at it, check its connections, and replace the `.png`.
+4. If options, defaults or limits changed, update the README in that folder.
+5. Run `mypy` and `pytest`.
+
+gigalib is an input too: a newer version can change the examples without any change here. CI uses the commit named in `.github/workflows/tests.yml`; when you move it, regenerate the examples in the same commit.

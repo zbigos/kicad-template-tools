@@ -35,7 +35,7 @@ def width(name: str, size: float = 1.27) -> float:
 def draw(d: "Ldo", s: Sheet) -> None:
     s.gnd = 101.6
     ic_y = 88.9
-    lx = draw_inputs(d, s, 25.4, ic_y)          # pin ends, left and right
+    lx = draw_inputs(d, s, 50.8, ic_y)          # pin ends, left and right
     ic_x, rx = lx + 12.7, lx + 25.4
     s.ic(SYMBOL, ic_x, ic_y, f"U{d.ref_u}", VALUE, FOOTPRINT, 11, ic_y - 17.2)
     enable = f"EN follows {d.in_rail}" if d.en_signal is None else f"{d.en_signal} low: VTT off, VREF stays on"
@@ -45,65 +45,72 @@ def draw(d: "Ldo", s: Sheet) -> None:
     draw_outputs(d, s, rx, ic_y)
 
 
-def draw_inputs(d: "Ldo", s: Sheet, vin_x: float, ic_y: float) -> float:
-    """From left to right: VIN cap, VLDOIN bank, reference divider and its filter, PGOOD. The
-    lower a pin, the closer its parts are to the IC, so no wires cross. Returns the x of the pins."""
+def draw_inputs(d: "Ldo", s: Sheet, left: float, ic_y: float) -> float:
+    """From left to right: VLDOIN bank, reference divider and its filter, VIN cap, PGOOD pull-up.
+    Returns the x of the pins."""
     vin, en, ldoin, refin, pg = (ic_y + y for y in (-10.16, -7.62, -5.08, 2.54, 7.62))
+    rails, upper = vin - 2.54, ic_y - 1.27      # all rails on one line; parts between VLDOIN and REFIN
     refin_net = d.inner_net("REFIN")
-    shared = d.vddq_rail == d.ldoin_rail        # the divider hangs off the VLDOIN wire
-    pg_wire = width(d.net("PG"))
-    rail_x = vin_x + 7.62 + 3.81 + width(d.ldoin_rail)
-    caps_x = [rail_x + 2.54 + PITCH * i for i in range(len(d.cin))]
-    div_x = caps_x[-1] + 8.89 + (0 if shared else 3.81 + width(d.vddq_rail))
+    caps_x = [left + PITCH * i for i in range(len(d.cin))]
+    div_x = caps_x[-1] + 7.62
     filter_x = div_x + 10.16
-    lx = filter_x + max(11.43, width(refin_net, 0.635) + 2.54,
-                        pg_wire + 17.78 + width(d.pull_rail) if d.pg else 0)
+    vin_x = filter_x + max(8.89, width(refin_net, 0.635) + 1.27)
+    # Labels sit next to the pins, clear of the upright wires
+    labels = [10.16]
+    if d.en_signal:
+        labels.append(width(d.en_signal) + (0 if d.en_signal_type == "local" else 6.35))
+    if d.pg:
+        labels.append(width(d.net("PG")))
+    pg_x = vin_x + 8.89
+    lx = (pg_x if d.pg else vin_x) + max(labels)
 
     # VIN, with EN tied to it or driven by a net
-    tie = lx - 2.54
-    s.wire((vin_x, vin - 2.54), (vin_x, vin))
-    s.rail(d.in_rail, vin_x, vin - 2.54)
-    s.junction(vin_x, vin)
-    s.cap_to_ground(d.c_vin, d.ref_c + 1, vin_x, vin, ic_y + 2.54)
+    stops = [vin_x, *([pg_x] if d.pg and d.pull_rail == d.in_rail else []),
+             *([] if d.en_signal else [lx - 2.54]), lx]
+    s.wire(*((x, vin) for x in stops))
+    s.wire((vin_x, rails), (vin_x, vin))
+    s.rail(d.in_rail, vin_x, rails)
+    for x in stops[:-1]:
+        s.junction(x, vin)
+    s.cap_to_ground(d.c_vin, d.ref_c + 1, vin_x, vin, upper)
     if d.en_signal:
-        s.wire((vin_x, vin), (lx, vin))
-        x = lx - width(d.en_signal) if d.en_signal_type == "local" else tie
+        x = lx - (width(d.en_signal) if d.en_signal_type == "local" else 2.54)
         s.wire((lx, en), (x, en))
         s.port(d.en_signal, d.en_signal_type, x, en)
     else:
-        s.wire((vin_x, vin), (tie, vin), (lx, vin))
-        s.wire((lx, en), (tie, en), (tie, vin))
-        s.junction(tie, vin)
+        s.wire((lx, en), (lx - 2.54, en), (lx - 2.54, vin))
 
-    # Supply of the output stage
-    s.rail(d.ldoin_rail, rail_x, ldoin, 90)
-    s.wire((rail_x, ldoin), (caps_x[0], ldoin))
+    # Supply of the output stage. The divider hangs off it unless VDDQ is another rail
+    s.wire((caps_x[0], rails), (caps_x[0], ldoin))
+    s.rail(d.ldoin_rail, caps_x[0], rails)
     bank(s, d.cin, d.ref_c + 2, caps_x, ldoin, ic_y - 2.54)
-    if shared:
+    if d.vddq_rail == d.ldoin_rail:
         s.wire((caps_x[-1], ldoin), (div_x, ldoin), (lx, ldoin))
         s.junction(div_x, ldoin)
+        top = ldoin
     else:
         s.wire((caps_x[-1], ldoin), (lx, ldoin))
-        s.rail(d.vddq_rail, div_x, ldoin + 2.54, 90)
+        s.rail(d.vddq_rail, div_x, rails)
+        top = rails
 
     # Reference divider and its filter
-    top, middle = (ldoin, refin - 3.81) if shared else (ldoin + 2.54, refin - 2.54)
-    s.resistor(d.fb.top, d.ref_r, div_x, top, middle, refin)
+    s.resistor(d.fb.top, d.ref_r, div_x, top, upper, refin)
     s.resistor(d.fb.bottom, d.ref_r + 1, div_x, refin, refin + 5.08, s.gnd)
     s.rail("GND", div_x, s.gnd)
     s.junction(div_x, refin)
     s.wire((div_x, refin), (filter_x, refin), (lx, refin))
     s.junction(filter_x, refin)
     s.cap_to_ground(d.c_refin, d.ref_c, filter_x, refin, refin + 5.08)
-    s.small_net(refin_net, lx - width(refin_net, 0.635), refin)
+    s.small_net(refin_net, filter_x + 0.635, refin)
 
-    # PGOOD, with its pull-up in line
+    # PGOOD, pulled up to VIN or to a rail of its own
     if d.pg:
-        x = lx - pg_wire
-        s.wire((lx, pg), (x, pg))
-        s.label(d.net("PG"), x, pg)
-        s.resistor_flat(d.r_pg, d.ref_r + 2, x - 2.54, pg)
-        s.rail(d.pull_rail, x - 5.08, pg, 90)
+        own = d.pull_rail != d.in_rail
+        s.resistor(d.r_pg, d.ref_r + 2, pg_x, rails if own else vin, upper, pg)
+        if own:
+            s.rail(d.pull_rail, pg_x, rails)
+        s.wire((pg_x, pg), (lx, pg))
+        s.label(d.net("PG"), lx - width(d.net("PG")) + 0.635, pg)
     else:
         s.no_connect(lx, pg)
     return lx
@@ -127,16 +134,24 @@ def draw_outputs(d: "Ldo", s: Sheet, rx: float, ic_y: float) -> None:
     s.wire((rx, refout), (cap_x, refout))
     s.junction(cap_x, refout)
     s.cap_to_ground(d.c_refout, first + len(d.cout), cap_x, refout, refout + 5.08)
-    local = d.refout_type == "local"
-    end = cap_x + (width(d.refout) if local else 2.54)
-    s.wire((cap_x, refout), (end, refout))
-    s.port(d.refout, d.refout_type, cap_x + 0.635 if local else end, refout, output=True)
-    end += 0 if local else width(d.refout) + 3.81
+    bank_x = cap_x + 7.62
+    if d.refout_type == "power":
+        s.wire((cap_x, refout), (cap_x, vo - 2.54))         # crosses VO
+        s.rail(d.refout, cap_x, vo - 2.54)
+        # room for both names, which are centred on their wires
+        bank_x = max(bank_x, cap_x + (width(d.refout) + width(d.out_rail)) / 2 // 1.27 * 1.27 + 2.54
+                     - PITCH * (len(d.cout) - 1))
+    else:
+        local = d.refout_type == "local"
+        end = cap_x + (width(d.refout) if local else 2.54)
+        s.wire((cap_x, refout), (end, refout))
+        s.port(d.refout, d.refout_type, cap_x + 0.635 if local else end, refout, output=True)
+        bank_x = end + (0 if local else width(d.refout) + 2.54) + 2.54
 
     # Output bank
     s.wire((rx, sense), (gx, sense), (gx, vo))
     s.junction(gx, vo)
-    xs = [max(end, rx + 17.78) + 3.81 + PITCH * i for i in range(len(d.cout))]
+    xs = [bank_x + PITCH * i for i in range(len(d.cout))]
     s.wire((rx, vo), (gx, vo), (xs[0], vo))
     bank(s, d.cout, first, xs, vo, ic_y - 2.54)
     s.wire((xs[-1], vo - 2.54), (xs[-1], vo))

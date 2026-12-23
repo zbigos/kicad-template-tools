@@ -35,24 +35,6 @@ db.search(category="capacitor", filters={"Capacitance": "22uF", "Voltage": ">=10
 
 Categories used here: `capacitor`, `resistor`, `inductor`.
 
-## Code rules (enforced by CI)
+## Changing this repository
 
-- No Python file over 350 lines, tests included; aim for 250. When a file outgrows it, split it by subject rather than squeezing lines.
-- Type hints everywhere: `mypy` runs in strict mode.
-- Every level down to a template folder has a README, and every option is documented in one.
-- The committed examples match what the scripts generate.
-
-```sh
-pip install -r requirements-dev.txt
-mypy && pytest          # needs GIGALIB_DIR, or gigalib cloned next to this repository
-```
-
-## Before you commit a change
-
-1. Regenerate the example in every template folder the change can reach, by running its script there without options.
-2. `git diff` on the examples should show only what you meant to change. Output is deterministic, so a pure refactor gives no diff.
-3. If the drawing changed, open the example in KiCad 10, look at it, and replace the `.png`.
-4. If options, defaults or limits changed, update the README in that folder.
-5. Run `mypy` and `pytest`.
-
-gigalib is an input too: a newer version can change the examples without any change here. CI uses the commit named in `.github/workflows/tests.yml`; when you move it, regenerate the examples in the same commit.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md): how templates are designed, drawn and documented, the code rules, and what to do before a commit.

@@ -59,7 +59,8 @@ def test_control_pins() -> None:
     ({"vout_net": "+3V3"}, "would be shorted"),
     ({"pg_net": "+1V8", "pg_rail": 1.8}, "need pg"),
     ({"pg": True, "pg_net": "+5V", "pg_rail": 5.0}, "pulled up to 5 V"),
-    ({"refout_type": "sheet"}, "use local, hierarchical, global")])
+    ({"refout_type": "sheet"}, "use power, local, hierarchical, global"),
+    ({"refout_net": "+3V3"}, "VREF and a supply are both called")])
 def test_wrong_input_is_refused(options: dict[str, Any], message: str) -> None:
     with pytest.raises(DesignError, match=message):
         Ldo(**options)

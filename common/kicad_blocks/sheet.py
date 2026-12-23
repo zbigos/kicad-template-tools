@@ -113,7 +113,7 @@ class Sheet:
            ref_y: float) -> None:
         self.symbol(lib_id, x, y, ref, pins,
                     {"Value": value, "Footprint": footprint, "Datasheet": "", "Description": ""},
-                    {"Reference": Text(x, ref_y, 1.27), "Value": Text(x, ref_y + 2.3)})
+                    {"Reference": Text(x, ref_y, 1.27), "Value": Text(x, ref_y + 2.3, 1.27)})
 
     def part(self, p: Part, ref: str, x: float, y: float, rot: int, texts: Mapping[str, Text]) -> None:
         """Place a gigalib part with all its fields. Its Value is the part number, which
@@ -122,12 +122,8 @@ class Sheet:
         self.symbol(p.symbol, x, y, ref, 2, {"Value": p.mpn, **p.fields}, texts, rot)
 
     def rail(self, net: str, x: float, y: float, rot: int = 0) -> None:
-        """A power symbol, pointing up (GND: down), or left with rot=90, or right with rot=270."""
         # Power symbols keep KiCad's standard 50 mil net name.
-        tx, ty = (x, y + 4.6) if net == "GND" else (x, y - 4.3)
-        if rot:
-            away = max(6.08, 2.8 + 0.62 * len(net))
-            tx, ty = (x + away if rot == 270 else x - away), y
+        tx, ty = (x, y + 4.6) if net == "GND" else (x + 6.08, y) if rot else (x, y - 4.3)
         ref = f"#PWR{self.pwr:04d}"
         self.pwr += 1
         self.nets.add(net)

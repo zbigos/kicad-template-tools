@@ -33,4 +33,4 @@ common/                           code shared by all templates
 tests/                            checks that CI runs
 ```
 
-Every level has a README. AI agents: read [AGENTS.md](AGENTS.md) first.
+Every level has a README. AI agents: read [AGENTS.md](AGENTS.md) first. To add or change a template, see [CONTRIBUTING.md](CONTRIBUTING.md).
