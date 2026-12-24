@@ -7,7 +7,7 @@ from typing import NamedTuple
 
 from .parts import Cap, Inductor, Part, Resistor
 from .sexpr import Node, Point, Q, effects, prop
-from .symbols import gigalib_symbol, power_symbol
+from .symbols import is_ground, gigalib_symbol, power_symbol
 from .values import fmt_ohms
 
 VALUE_SIZE = 0.635      # 25 mil, all component values
@@ -153,11 +153,11 @@ class Sheet:
         180 up. `beside` puts the name to the right of the arrow, where there is no room above it."""
         # Power symbols keep KiCad's standard 50 mil net name.
         side = max(6.08, 0.55 * len(net) + 2.5) if rot != 90 else -max(6.08, 0.55 * len(net) + 3.8)     # lying down: beyond the arrow
-        tx, ty = (x, y + 4.6) if net == "GND" else (x + side, y) if rot else (x, y - 4.3)
+        tx, ty = (x, y + 4.6) if is_ground(net) else (x + side, y) if rot else (x, y - 4.3)
         text = Text(tx, ty, 1.27)
-        if net == "GND" and rot == 180:
+        if is_ground(net) and rot == 180:
             text = Text(x, y - 4.6, 1.27)
-        elif net == "GND" and rot:
+        elif is_ground(net) and rot:
             text = Text(x + (4.6 if rot == 90 else -4.6), y, 1.27, upright=True)
         elif beside:
             text = Text(x + 1.27, y - 1.27, 1.27, LEFT)

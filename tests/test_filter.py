@@ -13,10 +13,11 @@ from helpers import FILTER
 import filter_calc
 from filter_gen import RailFilter
 from kicad_filter.model import Section, capacitor, coil, damping, gain_db, res, response, roots
-from kicad_filter.parts import bead, parse
+from kicad_filter.parts import bead, choke, parse
 from kicad_filter.plot import plot
 from kicad_filter.presets import PRESETS
 from filter_search.need import Need
+from filter_search.pool import coils
 from filter_search.find import find
 from filter_search.topologies import TOPOLOGIES
 from kicad_blocks import DesignError
@@ -131,6 +132,32 @@ def test_a_second_frequency() -> None:
     assert find(need, "rc-rc") and not find(replace(need, freq2=3e7, atten2=50), "rc-rc")
     found = find(replace(need, freq2=3e7, atten2=50), "lc-rcd")
     assert found and found.design.attenuation_at(3e7)[1] >= 50 and "needed: \u221250 dB" in plot(found.design)
+
+
+def test_a_common_mode_choke() -> None:
+    d = RailFilter(preset="cm-12v-2a")
+    assert d.choke and d.drop > RailFilter(preset="cm-12v-2a", cm_choke="none").drop
+    assert "GND on both sides" in problems(UNDAMPED, min_damping=0, cm_choke="744273501", gnd_in_net="GND")
+    assert "rated 5 A" in problems(UNDAMPED, iout=5.5, min_damping=0, cm_choke="744273501")
+    assert "not made for 105 C" in problems(UNDAMPED, ambient=105, min_damping=0, cm_choke="ACM7060-701-2PL-TL01")
+    v = choke("ACM70V-701-2PL-TL00")
+    assert [v.amps(t) for t in (25, 85, 86, 125, 126)] == [5.5, 5.5, 4.8, 4.0, 0]
+
+
+def test_the_leakage_of_the_choke_is_damped() -> None:
+    """The input capacitor is in front of the choke, so its leakage adds to L and shows in the damping factor."""
+    stage = "L=IHLP1008ABEZ2R2M5A C=GRM21BR61E226ME44L RD=0R39 CD=3xGRM21BR61E226ME44L"
+    d = RailFilter(stages=[stage], vin=12, iout=2, cm_choke="744273501")
+    assert d.choke and d.choke.leakage == pytest.approx(570e-9)
+    section = d.chain[0].section(12, 2, False)
+    longer = Section(coil(570e-9, 0.011).plus(section.series), section.shunt)
+    assert d.damping_factor == pytest.approx(damping(res(0), [longer])) and d.curve.peak[0] < 2
+
+
+def test_every_step_of_inductance_is_tried() -> None:
+    """A smaller part of more inductance must not hide the others."""
+    found = coils(0.1, 1.5)
+    assert len(found) > 12 and len({round(6 * math.log10(c.henries)) for c in found}) == len(found)
 
 
 def test_a_stage_reads_back() -> None:

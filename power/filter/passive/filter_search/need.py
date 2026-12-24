@@ -4,7 +4,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 
 from kicad_filter.model import damping, gain_db, res, si
-from kicad_filter.parts import BEAD_H_PER_OHM, Stage, area, corners, farads, sections
+from kicad_filter.parts import BEAD_H_PER_OHM, Choke, Stage, area, corners, farads, sections
 from .pool import Bank, banks, near
 
 from kicad_blocks import Inductor
@@ -25,10 +25,12 @@ class Need:
     r_case: str = "0603"
     freq2: float | None = None
     atten2: float | None = None
+    choke: Choke | None = None          # in front of the filter
 
     @property
     def max_ohms(self) -> float:
-        return self.max_drop / 100 * self.vin / self.iout
+        """What the choke leaves."""
+        return self.max_drop / 100 * self.vin / self.iout - (self.choke.dcr if self.choke else 0)
 
     @property
     def targets(self) -> str:
@@ -44,14 +46,14 @@ def filters_enough(n: Need, stages: list[Stage]) -> bool:
     """At both frequencies, in the worst case, as RailFilter works it out."""
     wanted = [(n.freq, n.atten)] + ([(n.freq2, n.atten2)] if n.freq2 and n.atten2 is not None else [])
     for side in corners(stages):
-        model = sections(stages, n.vin, n.iout, True, side)
+        model = sections(stages, n.vin, n.iout, True, side, n.choke)
         if any(-gain_db(GND, model, f) < db for f, db in wanted):
             return False
     return True
 
 
 def factor(n: Need, stages: list[Stage]) -> float:
-    return damping(GND, [s.section(n.vin, n.iout, False) for s in stages])
+    return damping(GND, sections(stages, n.vin, n.iout, False, ch=n.choke))
 
 
 def r0(n: Need, s: Stage) -> float:

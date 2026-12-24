@@ -4,6 +4,7 @@
     python3 filter_calc.py --vin 5 --iout 1 --atten 40 --freq 500k
     python3 filter_calc.py --vin 3.3 --iout 0.3 --ripple-in 30m --ripple-out 100u --freq 2.2M --vout-net +3V3A
     python3 filter_calc.py --vin 12 --iout 2 --atten 50 --freq 400k --load switching --topology lc-esr
+    python3 filter_calc.py --vin 12 --iout 2 --atten 40 --cm-ohms 500                    # board input, with a common mode choke
     python3 filter_calc.py --vin 5 --iout 1 --atten 40 --json
 
 It tries every topology, prints the smallest filter of each that meets all requirements, and writes the best
@@ -25,10 +26,13 @@ sys.path[:0] = [str(HERE.parent), str(HERE.parents[3] / "common")]
 from filter_gen import RailFilter  # noqa: E402
 from filter_search.find import Found, find  # noqa: E402
 from filter_search.need import Need  # noqa: E402
+from filter_search.pool import smallest_choke  # noqa: E402
 from filter_search.topologies import TOPOLOGIES  # noqa: E402
 from kicad_filter.checks import LOADS  # noqa: E402
 from kicad_filter.model import si  # noqa: E402
+from kicad_filter.parts import choke  # noqa: E402
 
+CM_DROP = 0.6                           # share of the voltage drop that the choke may take
 PREFIX = {"": 1.0, "u": 1e-6, "m": 1e-3, "k": 1e3, "M": 1e6}
 
 
@@ -51,14 +55,14 @@ def command(design: RailFilter) -> str:
     stages = " ".join(shlex.quote(s) for s in design.stages)
     options = {"vin": design.volts, "iout": design.amps, "freq": design.freq, "atten": design.atten, "freq2": design.freq2, "atten2": design.atten2, "max-drop": design.max_drop,
                "min-damping": design.min_damping, "load": design.load, "ambient": design.ambient,
-               "vin-net": design.vin_net, "vout-net": design.vout_net}
+               "cm-choke": design.choke and design.choke.mpn, "vin-net": design.vin_net, "vout-net": design.vout_net}
     return f"python3 filter_gen.py --stages {stages} " + " ".join(f"--{k} {v:g}" if isinstance(v, float) else f"--{k} {v}" for k, v in options.items() if v is not None)
 
 
 def as_data(f: Found) -> dict[str, Any]:
     d = f.design
     (peak, at), (nominal, worst), (z, z_at) = d.curve.peak, d.attenuation, d.curve.peak_zout
-    return {"topology": f.topology, "input_caps": [c.mpn for c in d.cin], "stages": d.stages, "area_mm2": round(f.area, 1), "drop_v": d.drop, "corner_hz": d.curve.corner,
+    return {"topology": f.topology, "cm_choke": d.choke and d.choke.mpn, "input_caps": [c.mpn for c in d.cin], "stages": d.stages, "area_mm2": round(f.area, 1), "drop_v": d.drop, "corner_hz": d.curve.corner,
             "attenuation_db": round(nominal, 1), "attenuation_worst_db": round(worst, 1),
             **({"attenuation2_worst_db": round(d.attenuation_at(d.freq2)[1], 1)} if d.freq2 else {}),
             "damping_factor": round(d.damping_factor, 3),
@@ -72,7 +76,7 @@ def table(found: Sequence[Found]) -> str:
         d = f.design
         rows.append((f.topology, f"{f.area:.0f} mm2", si(d.drop, "V"), f"{-d.attenuation[1]:.0f} dB" + (f", {-d.attenuation_at(d.freq2)[1]:.0f} dB" if d.freq2 else ""), si(d.curve.corner, "Hz"),
                      f"{d.damping_factor:.2f}", f"{max(0.0, d.curve.peak[0]):.1f} dB", si(d.curve.peak_zout[0], "Ohm"),
-                     f"{len(d.cin) + sum(len(s.parts) for s in d.chain)}" + (", bead estimated" if f.rank[0] else "") + (", warnings" if d.warnings else "")))
+                     f"{len(d.cin) + bool(d.choke) + sum(len(s.parts) for s in d.chain)}" + (", bead estimated" if f.rank[0] else "") + (", warnings" if d.warnings else "")))
     widths = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
     return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(r, widths)).rstrip() for r in rows)
 
@@ -89,6 +93,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--ripple-out", type=number, help="V")
     p.add_argument("--damping", type=number, default=0.7, help="lowest damping factor, up to 1; default: 0.7")
     p.add_argument("--max-drop", type=number, default=3.0, help="%% of --vin; default: 3")
+    p.add_argument("--cm-ohms", type=number, help="also a common mode choke, with at least this impedance at 100 MHz, such as 500")
+    p.add_argument("--cm-choke", metavar="MPN", help="this choke instead")
     p.add_argument("--load", choices=LOADS, default="linear", help="switching: also keep a converter behind the filter stable")
     p.add_argument("--topology", nargs="+", choices=TOPOLOGIES, default=[], metavar="NAME",
                    help="only these: " + ", ".join(f"{k} ({v[0]})" for k, v in TOPOLOGIES.items()))
@@ -96,7 +102,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--r-case", default="0603", help="smallest case of the resistors; default: 0603")
     p.add_argument("--vin-net", help="default: from --vin")
     p.add_argument("--vout-net", help="default: --vin-net with _FILT")
-    for kind, name in (("l", "inductor"), ("fb", "bead"), ("r", "resistor"), ("c", "capacitor")):
+    p.add_argument("--gnd-in-net", default="GND_IN", help="the return in front of the choke; default: GND_IN")
+    for kind, name in (("l", "inductor"), ("fb", "bead"), ("fl", "choke"), ("r", "resistor"), ("c", "capacitor")):
         p.add_argument(f"--ref-{kind}", type=int, default=1, help=f"first {name}; default: 1")
     p.add_argument("-o", "--output", default="filter_supply.kicad_sch", help="the plot goes next to it, as .svg")
     p.add_argument("--paste", metavar="FILE", help="also write a fragment to paste into a schematic")
@@ -117,7 +124,15 @@ def _need(p: argparse.ArgumentParser, a: argparse.Namespace) -> Need:
         if not 0 < a.ripple_out < a.ripple_in:
             p.error("--ripple-out must be below --ripple-in")
         atten = round(20 * math.log10(a.ripple_in / a.ripple_out), 1)
-    return Need(a.vin, a.iout, atten, a.freq, a.damping, a.max_drop, a.load, a.ambient, a.r_case, a.freq2, a.atten2)
+    picked = None
+    if a.cm_choke:
+        picked = choke(a.cm_choke)
+    elif a.cm_ohms:
+        picked = smallest_choke(a.cm_ohms, a.iout, a.vin, a.ambient, CM_DROP * a.max_drop / 100 * a.vin / a.iout)
+        if not picked:
+            raise ValueError(f"no common mode choke has {a.cm_ohms:g} Ohm at 100 MHz, carries {a.iout:g} A at {a.ambient:g} C and leaves "
+                             f"enough of the voltage drop for the filter. Loosen one of them, or name a choke with --cm-choke.")
+    return Need(a.vin, a.iout, atten, a.freq, a.damping, a.max_drop, a.load, a.ambient, a.r_case, a.freq2, a.atten2, picked)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -136,8 +151,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             print(json.dumps([as_data(f) for f in found], indent=2))
             return
         best = found[0].design
-        names = {"vin_net": a.vin_net, "vout_net": a.vout_net}
-        refs = {f"ref_{k}": getattr(a, f"ref_{k}") for k in ("l", "fb", "r", "c")}
+        names = {"vin_net": a.vin_net, "vout_net": a.vout_net, "gnd_in_net": a.gnd_in_net, "cm_choke": best.cm_choke}
+        refs = {f"ref_{k}": getattr(a, f"ref_{k}") for k in ("l", "fb", "fl", "r", "c")}
         design = RailFilter(stages=best.stages, vin=best.vin, iout=best.iout, freq=best.freq, atten=best.atten, freq2=best.freq2, atten2=best.atten2,
                             max_drop=best.max_drop,
                             min_damping=best.min_damping, load=best.load, ambient=best.ambient, r_case=best.r_case, **names, **refs)
@@ -146,7 +161,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             Path(a.paste).write_text(design.clipboard(), encoding="utf-8")
     except (ValueError, OSError) as e:
         sys.exit(f"error: {e}")
-    print(f"Needed: {need.targets}, damping factor {need.damping:g}, at most {need.max_drop:g} % drop\n")
+    print(f"Needed: {need.targets}, damping factor {need.damping:g}, at most {need.max_drop:g} % drop"
+          + (f", common mode choke {need.choke}" if need.choke else "") + "\n")
     print(table(found) + f"\n\nBest: {found[0].topology}, {TOPOLOGIES[found[0].topology][0]}\n")
     print(design.summary() + f"\n  Again: {command(design)}")
     print(f"wrote {out}" + (f" and {a.paste}" if a.paste else ""))

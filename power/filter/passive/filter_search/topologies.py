@@ -7,7 +7,7 @@ from itertools import product
 from kicad_filter.checks import BEAD_LEFT
 from .need import Need, damp_rcd, enough, factor, filters_enough, r0, size
 from kicad_filter.parts import Bead, Stage, farads
-from .pool import Bank, banks, beads, coils, every_value, for_power, near, polarized, trap
+from .pool import Bank, banks, beads, coils, for_power, near, polarized, trap
 
 from kicad_blocks import Inductor, any_cap
 
@@ -108,7 +108,7 @@ def two_lc(n: Need) -> Options:
 def with_rl(n: Need) -> Options:
     """A resistor and a small coil across the coil. No large capacitor, but the small coil lets more through."""
     best = math.inf
-    small = every_value(0.2 * n.iout)
+    small = coils(0.2 * n.iout, math.inf)
     for c in coils(n.iout, n.max_ohms):
         helpers = [h for h in small if 0.1 < h.henries / c.henries < 1.2]
         for bank in banks(n.vin):
@@ -164,7 +164,7 @@ def _second(n: Need, first: Stage, make: Callable[[Bank], Stage]) -> Options:
 def uneven(n: Need) -> Options:
     """Two LC stages of different size."""
     tried: list[list[Stage]] = []
-    all_coils = _coils(n, False, 0.8)
+    all_coils = coils(n.iout, 0.8 * n.max_ohms, 3)
     for c1 in all_coils:
         for c2 in all_coils:
             if c1.dcr + c2.dcr > n.max_ohms:

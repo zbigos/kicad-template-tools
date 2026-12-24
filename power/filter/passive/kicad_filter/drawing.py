@@ -3,7 +3,7 @@ import math
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from .parts import Bead, Stage
+from .parts import Bead, Choke, Stage
 
 from kicad_blocks import Cap, Part, Resistor, Sheet, Text
 from kicad_blocks.banks import CAP_PITCH
@@ -55,12 +55,14 @@ def draw(d: "RailFilter", s: Sheet) -> None:
     s.wire((x, ROW - 2.54), (x, ROW))
     s.rail(d.in_rail, x, ROW - 2.54)
     if d.cin:
-        x, free = shunt(s, pen, tuple(d.cin), None, (), "", x)
+        x, free = shunt(s, pen, tuple(d.cin), None, (), "", x, d.gnd_in_net if d.choke else "GND")
         first = d.chain[0]
-        wires_below = not first.r and (first.rp or first.cn)
+        wires_below = d.choke or not first.r and (first.rp or first.cn)
         start = free if d.cin[-1].esr is not None or wires_below else x + 2.54      # clear of the capacitor's text
         s.wire((x, ROW), (start, ROW))
         x = start
+    if d.choke:
+        x = choke(d, s, d.choke, x)
     for i, stage in enumerate(d.chain, 1):
         end = i == len(d.chain)
         x = series(d, s, pen, stage, i, x)
@@ -82,6 +84,23 @@ def draw(d: "RailFilter", s: Sheet) -> None:
             s.wire((x, ROW), (start, ROW))
             x = start
     s.ys.append(ROW + DEEP + 10)
+
+
+def choke(d: "RailFilter", s: Sheet, c: Choke, x: float) -> float:
+    """The supply through one winding, its return through the other. Behind it the ground is GND."""
+    middle, low = x + (10.16 if x == LEFT else 7.62), ROW + 5.08       # clear of the rail's arrow at the input
+    s.wire((x, ROW), (middle - 5.08, ROW))
+    # The text stays above the pin numbers.
+    s.part(c, f"FL{d.ref_fl}", middle, ROW + 2.54, 0,
+           {"Reference": Text(middle, ROW - 5.5, 1), "Spec": Text(middle, ROW - 4), "Value": Text(middle, ROW - 2.95)})
+    for pin, side, net in ((middle - 5.08, x, d.gnd_in_net), (middle + 5.08, middle + 7.62, "GND")):
+        s.wire((pin, low), (side, low), (side, s.gnd))
+        s.rail(net, side, s.gnd)
+    name, out = d.inner_net("CM"), middle + 5.08
+    s.small_net(name, out + 0.635, ROW)
+    end = max(out + small(name), middle + 12.7)
+    s.wire((out, ROW), (end, ROW))
+    return end
 
 
 def series(d: "RailFilter", s: Sheet, pen: Pen, stage: Stage, number: int, x: float) -> float:
@@ -151,7 +170,7 @@ def inductor(s: Sheet, pen: Pen, p: Part, x: float, y: float) -> None:
 
 
 def shunt(s: Sheet, pen: Pen, caps: tuple[Cap, ...], rd: Resistor | None, cd: tuple[Cap, ...], node: str,
-          x: float) -> tuple[float, float]:
+          x: float, net: str = "GND") -> tuple[float, float]:
     """Capacitors from the wire to GND, then the damping branch. Returns the x of the last column on the wire,
     and the first x to the right of everything."""
     gnd = s.gnd
@@ -162,7 +181,7 @@ def shunt(s: Sheet, pen: Pen, caps: tuple[Cap, ...], rd: Resistor | None, cd: tu
         if i:
             s.wire((columns[-1], ROW), (free, ROW))
         columns.append(free)
-        free += width(c)
+        free += width(c) if net == "GND" else max(grid(1.12 * len(net) + 0.9), width(c))     # room for its name
         middle = ROW + HEIGHTS[i % 2]
         s.junction(columns[-1], ROW)
         s.wire((columns[-1], ROW), (columns[-1], middle - 2.54))
@@ -173,7 +192,7 @@ def shunt(s: Sheet, pen: Pen, caps: tuple[Cap, ...], rd: Resistor | None, cd: tu
         s.wire((last, ROW), (free, ROW))
         last = free
         free = damping_branch(s, pen, rd, cd, node, last, columns)
-    ground(s, columns, gnd)
+    ground(s, columns, gnd, net)
     return last, free
 
 
@@ -200,15 +219,15 @@ def damping_branch(s: Sheet, pen: Pen, rd: Resistor, cd: tuple[Cap, ...], node: 
     return max(column, end + small(node))
 
 
-def ground(s: Sheet, columns: list[float], y: float) -> None:
+def ground(s: Sheet, columns: list[float], y: float, net: str) -> None:
     """A symbol for each capacitor, or one for all when there are more than OWN_GND."""
     if len(columns) <= OWN_GND:
         for x in columns:
-            s.rail("GND", x, y)
+            s.rail(net, x, y)
         return
     for a, b in pairwise(columns):
         s.wire((a, y), (b, y))
     for x in columns[:-1]:
         s.junction(x, y)
     s.wire((columns[0], y), (columns[0], y + 1.27))
-    s.rail("GND", columns[0], y + 1.27)
+    s.rail(net, columns[0], y + 1.27)

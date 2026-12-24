@@ -41,6 +41,37 @@ def bead(mpn: str) -> Bead:
                 q(f["Rated current 125C"], "A") if "Rated current 125C" in f else amps, q(f["DCR max"], "Ohm"))
 
 
+@dataclass(frozen=True)
+class Choke(Part):
+    """A common mode choke: one winding in the supply, one in its return."""
+    ohms: float                         # common mode, at 100 MHz; 0 where there is only a peak value
+    volts: float
+    dcr: float                          # max, both windings
+    leakage: float | None               # H, what the ripple between supply and return sees; None if not given
+
+    @property
+    def impedance(self) -> str:
+        return self.fields.get("Impedance") or self.fields["Peak impedance"] + " peak"
+
+    def amps(self, ambient: float) -> float:
+        """The rating at this temperature, as far as the vendor gives it by temperature. 0 above the operating range."""
+        q, f = gigalib().quantity, self.fields
+        highest = re.search(r"to \+?(\d+) C", f.get("Operating temperature", ""))
+        if highest and ambient > float(highest[1]):
+            return 0
+        steps = (("Rated current", 60 if "Rated current 85C" in f else 85), ("Rated current 85C", 85), ("Rated current 105C", 105),
+                 ("Rated current 125C", 125))
+        given = [(q(f[key], "A"), top) for key, top in steps if key in f]
+        return next((amps for amps, top in given if ambient <= top), given[-1][0])
+
+
+def choke(mpn: str) -> Choke:
+    p = any_part(mpn, "common_mode_choke")
+    q, f = gigalib().quantity, p.fields
+    return Choke(p.mpn, p.symbol, p.footprint, p.spec, f, q(f["Impedance"], "Ohm") if "Impedance" in f else 0, q(f["Voltage"], "V"),
+                 2 * q(f["DCR max"], "Ohm"), q(f["Leakage inductance"], "H") if "Leakage inductance" in f else None)
+
+
 def esl(c: Cap) -> float:
     size = c.fields.get("Size", "")
     return ESL_CASE.get(size.split(" ")[0], ESL_CAN if size.startswith("D") else ESL_OTHER)
@@ -153,16 +184,32 @@ class Stage:
         return res(b.dcr).plus(coil(k * left * b.ohms * BEAD_H_PER_OHM).beside(res(left * b.ohms)))
 
 
+def input_caps(chain: Sequence[Stage], ch: Choke | None) -> list[Cap]:
+    """In front of the first coil or choke: one like the first ceramic. It keeps the ripple current in a short loop,
+    and the inductance of the supply's wiring out of the filter."""
+    caps = chain[0].caps
+    return [next((c for c in caps if c.esr is None), caps[0])] if chain[0].coil or ch else []
+
+
+def front(cin: Sequence[Cap], volts: float, parasitics: bool = True) -> Section:
+    """Input capacitors, as a stage without anything in series."""
+    return Stage(None, None, None, tuple(cin), None, ()).section(volts, 0, parasitics)
+
+
 Side = tuple[int, int]                  # of the tolerances of all L and of all C: -1, 0 or 1
 
 
-def sections(chain: Sequence[Stage], volts: float, amps: float, parasitics: bool = True, side: Side = (0, 0)) -> list[Section]:
-    """For the model, with every L and every C at one side of its tolerance."""
+def sections(chain: Sequence[Stage], volts: float, amps: float, parasitics: bool = True, side: Side = (0, 0),
+             ch: Choke | None = None) -> list[Section]:
+    """For the model, with every L and every C at one side of its tolerance. The choke counts with its leakage
+    inductance and resistance, in series with the first stage: so what damps that stage damps the leakage too."""
     out = []
     for s in chain:
         tol_l = max(((c.tol if isinstance(c, Inductor) else 0.25) for c in (s.coil, s.lp) if c), default=0)
         tol_c = max(map(tolerance, (*s.caps, *s.cd)))
         out.append(s.section(volts, amps, parasitics, 1 + side[0] * tol_l, 1 + side[1] * tol_c))
+    if ch:
+        out[0] = Section(coil(ch.leakage or 0, ch.dcr).plus(out[0].series), out[0].shunt)
     return out
 
 

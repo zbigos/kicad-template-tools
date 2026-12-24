@@ -20,7 +20,7 @@ LOADS = ("linear", "switching")
 
 def ranges(d: "RailFilter") -> None:
     if d.volts <= 0 or d.amps <= 0 or d.freq <= 0:
-        d.errors.append("vin, iout and freq must be above 0. For a negative rail, turn the polarized capacitors yourd.")
+        d.errors.append("vin, iout and freq must be above 0. For a negative rail, turn the polarized capacitors yourself.")
     if (d.freq2 is None) != (d.atten2 is None) or (d.freq2 is not None and d.freq2 <= 0):
         d.errors.append("freq2 and atten2 belong together, and freq2 must be above 0.")
     if d.source_r < 0 or d.source_l < 0:
@@ -29,6 +29,20 @@ def ranges(d: "RailFilter") -> None:
         d.errors.append(f"load={d.load!r}: use {' or '.join(LOADS)}.")
     if d.in_rail == d.out_rail:
         d.errors.append(f"Input and output rails are both called {d.in_rail}; the filter would be shorted.")
+
+
+def common_mode(d: "RailFilter") -> None:
+    c = d.choke
+    if not c:
+        return
+    if (rated := c.amps(d.ambient)) < d.amps:
+        d.errors.append(f"{c}: " + (f"rated {rated:g} A at {d.ambient:g} C, the rail draws {d.amps:g} A." if rated else f"not made for {d.ambient:g} C."))
+    if c.volts < d.volts:
+        d.errors.append(f"{c}: rated {c.volts:g} V, the rail is {d.volts:g} V.")
+    if d.gnd_in_net == "GND":
+        d.errors.append("gnd_in_net: GND on both sides shorts one winding of the choke. Give the return in front of it a name of its own.")
+    elif not d.gnd_in_net.startswith("GND_"):
+        d.errors.append(f"gnd_in_net={d.gnd_in_net!r}: start it with GND_, so that it gets a ground symbol.")
 
 
 def one_stage(d: "RailFilter", stage: Stage, where: str) -> None:
