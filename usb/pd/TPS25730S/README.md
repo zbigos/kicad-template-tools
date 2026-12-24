@@ -7,8 +7,8 @@ Asks a USB-C adapter for up to 20 V and 5 A and switches it to the board. Everyt
 ```sh
 python3 tps25730_gen.py                                     # the example in this folder: 20 V, needs 1.5 A
 python3 tps25730_gen.py --i-op 3 --i-max 3 --ref-u 7 -o pd.kicad_sch
-python3 tps25730_gen.py --vmin 9 --vmax 15 --sink-en PD_ON_N --cap-mis PD_WEAK_N
-python3 tps25730_gen.py --vbus-good VBUS_GOOD -o pd.kicad_sch        # for the FT232H template
+python3 tps25730_gen.py --vmin 9 --vmax 15 --signals SINK_EN_N CAP_MIS
+python3 tps25730_gen.py --signals VBUS_GOOD -o pd.kicad_sch          # for the FT232H template
 ```
 
 ```python
@@ -18,7 +18,24 @@ print(pd.summary())
 pd.write("pd.kicad_sch")
 ```
 
-**The output is not always 20 V.** It has 5 V first, then the voltage that was agreed. An adapter without 20 V gives less, and the chip still switches it on. `--cap-mis` brings out a pin that toggles when this happens.
+**The output is not always 20 V.** It has 5 V first, then the voltage that was agreed. An adapter without 20 V gives less, and the chip still switches it on. The signal `CAP_MIS` toggles when this happens.
+
+## Signals
+
+`--signals` takes any of these, and they leave the block as one bus. What is not named stays out of it.
+
+| Signal | Direction | Meaning | Without it |
+|---|---|---|---|
+| `VBUS_GOOD` | out | 3.4 V while VBUS is there. It is the net of LDO_3V3, so draw little from it. Not together with `--vin-3v3-net` | LDO_3V3 stays inside |
+| `SINK_EN_N` | out, open drain | low while the switch is on | open |
+| `CAP_MIS` | out, open drain | **toggles** when the adapter can't give what was asked for. It is not a level | open |
+| `DBG_ACC` | out, open drain | high while a debug accessory is plugged in | open |
+| `PLUG_EVENT` | out, open drain | high while something is plugged in | open |
+| `PLUG_FLIP` | out, open drain | high when the plug is in upside down (CC2) | open |
+| `FAULT_IN_N` | in | low disconnects | tied to LDO_3V3 |
+| `SCL`, `SDA` | in, both | I2C, always both | tied to GND |
+
+Each open-drain signal, and SCL and SDA, need a pull-up where they are read. There is none in the block.
 
 ## Options
 
@@ -33,18 +50,11 @@ This is the complete list. In Python the same names are fields of `PdSink`, with
 | `--vbus-net` | VBUS | from the receptacle |
 | `--vout-net` | from `--vmax` (`+20V`) | behind the switch |
 | `--vin-3v3-net` | none | a 3.3 V supply of the board for the chip. Without one it runs from VBUS |
-| `--vbus-good` | none | net name that brings LDO_3V3 out: 3.4 V while VBUS is there. Not together with `--vin-3v3-net` |
-| `--vbus-good-type` | global | its label: `local`, `hierarchical` or `global` |
 | `--cc` | `USB_CC1 USB_CC2` | nets to the receptacle |
 | `--cc-type` | global | their label |
-| `--sink-en` | none | net name for SINK_EN, low while the switch is on. Open drain, as are the next four |
-| `--cap-mis` | none | the same for CAP_MIS: **toggles** when the adapter can't give what was asked for. It is not a level |
-| `--dbg-acc` | none | the same for DBG_ACC: high while a debug accessory is plugged in |
-| `--plug-event` | none | the same for PLUG_EVENT: high while something is plugged in |
-| `--plug-flip` | none | the same for PLUG_FLIP: high when the plug is in upside down (CC2) |
-| `--fault-in` | none | net name for FAULT_IN; low switches off. Tied to LDO_3V3 without a name |
-| `--i2c` | none | two net names, SCL and SDA. Tied to GND without |
-| `--signal-type` | global | label of these signals |
+| `--signals` | none | what goes to the board, see [Signals](#signals) |
+| `--bus` | PD | name of the bus with these signals. The nets are `PD.SINK_EN_N` and so on |
+| `--label` | global | label of the bus: `local`, `hierarchical` or `global` |
 | `--fet` | PSMN6R4-30MLD | MPN of both MOSFETs. N-channel, 30 V, logic level, pins 1 to 3 S, 4 G, tab D |
 | `--vbus-caps` | GRM31CR71H475KA12L (4.7 uF), GRM155R71H103KA88D (10 nF) | MPNs, in front of the switch. 1 to 10 uF |
 | `--vout-caps` | EEHZA1V470P (47 uF polymer), GRM31CD71H106KE11L (10 uF) | MPNs, behind the switch |
@@ -77,16 +87,13 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 | `VBUS` | power symbol | in | `--vbus-net`, 5 to 20 V |
 | `+20V` | power symbol | out | `--vout-net` |
 | `USB_CC1`, `USB_CC2` | label, `--cc-type` | both | |
-| `VBUS_GOOD` | label, `--vbus-good-type` | out | only with `--vbus-good` |
-| names from `--sink-en` to `--plug-flip` | label, `--signal-type` | out | open drain: each needs a pull-up where it is read |
-| name of `--fault-in` | label, `--signal-type` | in | |
-| names of `--i2c` | label, `--signal-type` | in, both | |
+| `PD{SINK_EN_N ...}` | bus label, `--label` | both | only with `--signals`, which lists the directions |
 | `GND` | power symbol | | |
 | `U1_DRAIN`, `U1_GATE_VBUS`, `U1_GATE_VSYS`, `U1_LDO_3V3`, `U1_LDO_1V5`, `U1_VIN_3V3`, `U1_ADCIN1` to `U1_ADCIN4` | local label | inside | |
 
 ## Checks
 
-- **Errors:** voltage or current that the resistors can't ask for, a divider that leaves its window with the tolerance of the resistors, MOSFET under 28 V, with a threshold over 2.5 V, a gate that stands less than 12 V, over 40 nC or with other pins, capacitor in front of the switch under 25 V, less than 1 uF left at `--vmax` or more than 10 uF, more than 100 uF behind the switch with `--c-downstream`, wrong capacitor at an LDO or at CC, equal names.
+- **Errors:** voltage or current that the resistors can't ask for, a divider that leaves its window with the tolerance of the resistors, MOSFET under 28 V, with a threshold over 2.5 V, a gate that stands less than 12 V, over 40 nC or with other pins, capacitor in front of the switch under 25 V, less than 1 uF left at `--vmax` or more than 10 uF, more than 100 uF behind the switch with `--c-downstream`, wrong capacitor at an LDO or at CC, equal or wrong names, SCL without SDA, `VBUS_GOOD` together with `--vin-3v3-net`.
 - **Warnings:** VBUS has no TVS and Schottky diode, capacitor at CC under 25 V.
 
 ## Not included

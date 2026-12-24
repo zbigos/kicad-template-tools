@@ -58,7 +58,7 @@ class Ft232h(Block):
     supply_net: str | None = None           # +3V3, +5V or VBUS when None
     vcc_net: str | None = None              # 3.3 V made by the chip, with "5v" and "bus"; +3V3_USB when None
     vbus_max: float = 21.0                  # V, the highest that VBUS can be
-    sense_net: str | None = None            # tells that USB is plugged in; VBUS_GOOD when None. Not used with "bus"
+    sense_net: str | None = None            # tells that USB is plugged in; PD.VBUS_GOOD when None. Not used with "bus"
     sense_type: str = "global"              # or "power", for VBUS itself
     sense_min: float = 3.0                  # V, of sense_net when USB is plugged in
     sense_max: float = 3.6
@@ -99,7 +99,7 @@ class Ft232h(Block):
         self.supply = self.supply_net or {"3v3": "+3V3", "5v": "+5V", "bus": "VBUS"}[self.power]
         self.vcc = self.supply if self.power == "3v3" else self.vcc_net or "+3V3_USB"
         self.names = list(self.signals or MODES[self.mode])
-        self.sense = None if self.power == "bus" else self.sense_net or "VBUS_GOOD"
+        self.sense = None if self.power == "bus" else self.sense_net or "PD.VBUS_GOOD"
         self.r = {k: resistor(v, self.r_case) for k, v in (("reset", "10k"), ("ref", R_REF), ("do", R_DO), ("pull", R_DO_PULL),
                                                           ("clk", self.r_clk), ("sense", self.r_sense))}
         self.c_supply = [] if self.power == "3v3" else [any_cap(c) for c in self.supply_caps]
@@ -149,7 +149,7 @@ class Ft232h(Block):
         at_high = high * R_PULLDOWN[1] / (R_PULLDOWN[1] + self.r["sense"].ohms)
         if at_high > V_PIN - 0.3:
             self.errors.append(f"sense_net {self.sense}: up to {high:g} V puts {at_high:.1f} V on ACBUS7, which takes {V_PIN} V. Use the "
-                               "3.3 V output of the USB PD controller (--vbus-good of the TPS25730S template).")
+                               "3.3 V output of the USB PD controller (VBUS_GOOD of the TPS25730S template).")
         elif at_low < VIH:
             self.errors.append(f"sense_net {self.sense}: {low:g} V leaves {at_low:.1f} V on ACBUS7, {VIH:g} V are needed. Use a smaller r_sense.")
 

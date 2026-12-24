@@ -30,7 +30,7 @@ def test_every_net_of_the_default() -> None:
     data = {f"FT.D{i}": {f"U1.{13 + i}"} for i in range(8)}
     assert nets(Ft232h().schematic()) == {
         **data, "FT.RXF_N": {"U1.21"}, "FT.TXE_N": {"U1.25"}, "FT.RD_N": {"U1.26"}, "FT.WR_N": {"U1.27"}, "FT.SIWU_N": {"U1.28"},
-        "FT.CLK": {"R5.2"}, "U1_CLK": {"U1.29", "R5.1"}, "FT.OE_N": {"U1.30"}, "U1_ACBUS7": {"U1.31", "R6.1"}, "VBUS_GOOD": {"R6.2"},
+        "FT.CLK": {"R5.2"}, "U1_CLK": {"U1.29", "R5.1"}, "FT.OE_N": {"U1.30"}, "U1_ACBUS7": {"U1.31", "R6.1"}, "PD.VBUS_GOOD": {"R6.2"},
         "+3V3": {"U1.40", "U1.39", "U1.12", "U1.24", "U1.46", "R1.1", "R3.1", "FB1.1", "FB2.1", "U2.6", *(f"C{i}.1" for i in (1, 2, 3, 4, 5, 8))},
         "U1_VPHY": {"U1.3", "FB1.2", "C6.1"}, "U1_VPLL": {"U1.8", "FB2.2", "C7.1"}, "U1_RESET_N": {"U1.34", "R1.2"},
         "USB_DP": {"U1.7"}, "USB_DN": {"U1.6"}, "U1_EECS": {"U1.45", "U2.5"}, "U1_EECLK": {"U1.44", "U2.4"},

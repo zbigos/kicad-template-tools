@@ -8,7 +8,7 @@ from helpers import USB_PD
 from netlist import nets
 
 from kicad_blocks import DesignError, main
-from tps25730_gen import CURRENTS, DECODE, MAX_CODE, VOLTS, PdSink
+from tps25730_gen import CURRENTS, DECODE, MAX_CODE, SIGNALS, VOLTS, PdSink
 
 
 def test_the_committed_example_is_up_to_date() -> None:
@@ -41,21 +41,32 @@ def test_the_straps_decode_to_what_was_asked(vmax: int) -> None:
         assert VOLTS[d.codes[0]] == 5 and d.codes[1] == MAX_CODE[vmax] and CURRENTS[op, most] == d.codes[2:]
 
 
-def test_signals_come_out() -> None:
-    found = nets(PdSink(sink_en="ON_N", cap_mis="MIS", vbus_good="VBUS_GOOD", i2c=["SCL", "SDA"], fault_in="OFF_N").schematic())
-    assert all(len([p for p in found[n] if p.startswith("U1.")]) == 1 for n in ("ON_N", "MIS", "VBUS_GOOD", "SCL", "SDA", "OFF_N"))
+def test_only_the_chosen_signals_are_in_the_bus() -> None:
+    d = PdSink(signals=["CAP_MIS", "SINK_EN_N"], bus="PWR")
+    found = nets(d.schematic())
+    assert {n: p for n, p in found.items() if n.startswith("PWR.")} == {"PWR.SINK_EN_N": {"U1.18"}, "PWR.CAP_MIS": {"U1.6"}}
+    assert '(global_label "PWR{SINK_EN_N CAP_MIS}"' in d.schematic()
+    assert {"U1.8", "U1.9"} <= found["GND"] and {"U1.1", "U1.17"} <= found["U1_LDO_3V3"]
+    assert "(bus" not in PdSink().schematic()
+
+
+def test_all_signals() -> None:
+    found = nets(PdSink(signals=[*SIGNALS]).schematic())
+    pins = {"SINK_EN_N": "18", "CAP_MIS": "6", "DBG_ACC": "10", "PLUG_EVENT": "31", "PLUG_FLIP": "13", "FAULT_IN_N": "17", "SCL": "9", "SDA": "8"}
+    assert {n: found[f"PD.{n}"] for n in pins} == {n: {f"U1.{p}"} for n, p in pins.items()}
+    assert "U1.1" in found["PD.VBUS_GOOD"] and "U1_LDO_3V3" not in found
 
 
 def test_it_fits_the_bridge() -> None:
-    """The names of the FT232H template's inputs."""
+    """The name of the FT232H template's input."""
     from ft232h_gen import Ft232h
-    assert Ft232h().sense == "VBUS_GOOD" and "VBUS_GOOD" in nets(PdSink(vbus_good="VBUS_GOOD").schematic())
+    assert Ft232h().sense in nets(PdSink(signals=["VBUS_GOOD"]).schematic())
 
 
 @pytest.mark.parametrize("options, message", [
     ({"vmax": 28}, "use 9, 12, 15, 20"), ({"vmin": 20, "vmax": 15}, "not above vmax"), ({"i_op": 4.0, "i_max": 3.0}, "i_op 0 to i_max"),
-    ({"cc": ["A"]}, "cc: give two names"), ({"i2c": ["A"]}, "i2c: give two names"), ({"sink_en": "A", "cap_mis": "A"}, "must be different"),
-    ({"vbus_good": "G", "vin_3v3_net": "+3V3"}, "Leave out vin_3v3_net"), ({"cc_type": "x"}, "cc_type='x'"),
+    ({"cc": ["A"]}, "cc: give two different names"), ({"signals": ["SCL"]}, "SCL and SDA go together"), ({"signals": ["X"]}, "X is not one of"), ({"bus": "P D"}, "letters, digits"),
+    ({"signals": ["VBUS_GOOD"], "vin_3v3_net": "+3V3"}, "Leave out vin_3v3_net"), ({"cc_type": "x"}, "cc_type='x'"),
     ({"vbus_caps": ["GRM155R71C104KA88D"]}, "TI asks for 25 V"), ({"c_downstream": 90.0}, "USB PD allows 100 uF"),
     ({"cc_cap": "GRM155R71C104KA88D"}, "use 200 to 480 pF"), ({"strict": True}, "TVS2200")])
 def test_wrong_options_are_refused(options: dict[str, Any], message: str) -> None:

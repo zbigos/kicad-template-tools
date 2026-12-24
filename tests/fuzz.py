@@ -29,7 +29,7 @@ from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
 from tps7a33_gen import Tps7a33
-from tps25730_gen import PdSink
+from tps25730_gen import SIGNALS, PdSink
 
 Choices = dict[str, list[Any]]
 
@@ -151,12 +151,10 @@ CHOICES: dict[type[Block], Choices] = {
     PdSink: {
         "vmax": [9, 15, 20], "vmin": [5, 9, 20], "i_op": [0.0, 1.5, 3.0], "i_max": [1.5, 3.0, 5.0],
         "vbus_net": ["VBUS", "VBUS_FRONT_PANEL"], "vout_net": [None, "+20V_USB_SUPPLY"], "vin_3v3_net": RAILS,
-        "vbus_good": [None, "VBUS_GOOD", "USB_FRONT_PANEL_VBUS_GOOD"], "vbus_good_type": KINDS,
         "cc": [["USB_CC1", "USB_CC2"], ["USB_FRONT_PANEL_CC1", "USB_FRONT_PANEL_CC2"]], "cc_type": KINDS,
-        "sink_en": [None, "PD_ON_N", "USB_PD_SINK_ENABLED_N"], "cap_mis": [None, "PD_MISMATCH_FRONT"],
-        "dbg_acc": [None, "DBG"], "plug_event": [None, "PLUG"], "plug_flip": [None, "FLIP"],
-        "fault_in": [None, "PD_OFF_N", "USB_PD_DISCONNECT_N"], "i2c": [[], ["PD_SCL", "PD_SDA"], ["USB_PD_I2C_SCL", "USB_PD_I2C_SDA"]],
-        "signal_type": KINDS, "vbus_caps": [["GRM31CR71H475KA12L"], ["GRM31CR71H475KA12L", "GRM155R71H103KA88D"]],
+        "signals": [["VBUS_GOOD"], ["SINK_EN_N", "CAP_MIS"], ["VBUS_GOOD", "FAULT_IN_N"], ["PLUG_FLIP", "SCL", "SDA"], [*SIGNALS]],
+        "bus": ["PD", "USB_FRONT_PANEL"], "label": KINDS,
+        "vbus_caps": [["GRM31CR71H475KA12L"], ["GRM31CR71H475KA12L", "GRM155R71H103KA88D"]],
         "vout_caps": [["EEHZA1V470P"], ["EEHZA1V470P", "GRM31CD71H106KE11L", "GRM31CD71H106KE11L"]],
         "ref_u": REF, "ref_q": REF, "ref_r": REF, "ref_c": REF},
     Ft232h: {

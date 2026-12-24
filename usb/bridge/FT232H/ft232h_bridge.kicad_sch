@@ -13147,7 +13147,7 @@
 		)
 		(uuid "6037a534-b980-5e25-b926-9e4fa72d587c")
 	)
-	(global_label "VBUS_GOOD"
+	(global_label "PD.VBUS_GOOD"
 		(shape input)
 		(at 125.73 111.76 0)
 		(effects

@@ -3,7 +3,7 @@
 
     python3 tps25730_gen.py                                     # 20 V, needs 1.5 A, takes up to 5 A
     python3 tps25730_gen.py --i-op 3 --i-max 3 --ref-u 7 -o pd.kicad_sch
-    python3 tps25730_gen.py --vmin 9 --vmax 15 --sink-en PD_ON_N --cap-mis PD_WEAK_N
+    python3 tps25730_gen.py --vmin 9 --vmax 15 --signals SINK_EN_N CAP_MIS VBUS_GOOD
 
 or, as a library:
 
@@ -12,6 +12,7 @@ or, as a library:
 
 Every part is a gigalib part number. Invalid designs raise DesignError listing every problem found.
 """
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -22,6 +23,7 @@ import tps25730_drawing as drawing  # noqa: E402
 from kicad_blocks import (PORTS, Block, Cap, DesignError, Divider, Node, Sheet, any_cap, any_part, biased,  # noqa: E402
                           fmt_ohms, gigalib_symbol, main, rail_name, resistor, smallest_paper)
 from kicad_blocks.parts import gigalib  # noqa: E402
+from kicad_blocks.signals import group  # noqa: E402
 from kicad_blocks.values import E96, nearest  # noqa: E402
 
 # TI SLVSGP9, October 2023
@@ -34,6 +36,9 @@ CURRENTS = {(op / 2, imax): (op // 2, 4 * (op % 2) + i) for op in range(11) for 
             if op / 2 <= imax}
 C_VBUS, C_OUT_MAX = (1e-6, 10e-6), 100e-6               # F, 6.4. The minima are without derating
 C_LDO3V3, C_LDO1V5, C_VIN, C_CC = (5e-6, 25e-6), (4.5e-6, 12e-6), 5e-6, (200e-12, 480e-12)
+# What can go on the bus: the pin and its row in the symbol. VBUS_GOOD is LDO_3V3: 3.4 V while VBUS is there
+SIGNALS = {"VBUS_GOOD": 1, "SINK_EN_N": 2, "CAP_MIS": 3, "DBG_ACC": 4, "PLUG_EVENT": 5, "PLUG_FLIP": 6, "FAULT_IN_N": 7, "SCL": 8, "SDA": 9}
+OPEN_DRAIN = ("SINK_EN_N", "CAP_MIS", "DBG_ACC", "PLUG_EVENT", "PLUG_FLIP", "SCL", "SDA")
 V_VBUS_CAP, V_ABS = 25.0, 28.0                          # V, 6.4 and 6.1.1
 VGS_ON, QG_MAX = (6.0, 12.0), 40e-9                     # V and C, 6.9 and its note 1
 R_HOT = 1.6                                             # ASSUMPTION: resistance of a hot MOSFET, relative to 25 C
@@ -50,18 +55,11 @@ class PdSink(Block):
     vbus_net: str = "VBUS"              # from the receptacle
     vout_net: str | None = None         # after the switch; +20V when None
     vin_3v3_net: str | None = None      # optional 3.3 V supply of the board
-    vbus_good: str | None = None        # brings LDO_3V3 out under this name: 3.4 V while VBUS is there
-    vbus_good_type: str = "global"
     cc: list[str] = field(default_factory=lambda: ["USB_CC1", "USB_CC2"])
     cc_type: str = "global"
-    sink_en: str | None = None          # open-drain outputs: a net name brings them out
-    cap_mis: str | None = None
-    dbg_acc: str | None = None
-    plug_event: str | None = None
-    plug_flip: str | None = None
-    fault_in: str | None = None         # low disconnects; tied high when None
-    i2c: list[str] = field(default_factory=list)            # SCL and SDA; tied to GND when empty
-    signal_type: str = "global"         # labels of these signals
+    signals: list[str] = field(default_factory=list)        # from SIGNALS: what goes to the board, on one bus
+    bus: str = "PD"                     # its name
+    label: str = "global"
     fet: str = "PSMN6R4-30MLD"
     vbus_caps: list[str] = field(default_factory=lambda: ["GRM31CR71H475KA12L", "GRM155R71H103KA88D"])
     vout_caps: list[str] = field(default_factory=lambda: ["EEHZA1V470P", "GRM31CD71H106KE11L"])
@@ -114,24 +112,33 @@ class PdSink(Block):
             self.errors.append(f"i_op={self.i_op:g}, i_max={self.i_max:g}: i_max is 1.5, 3, 4 or 5 A, and i_op 0 to i_max in steps of 0.5 A.")
 
     def check_names(self) -> None:
-        for what in ("cc_type", "signal_type", "vbus_good_type"):
+        for what in ("cc_type", "label"):
             if getattr(self, what) not in PORTS:
                 self.errors.append(f"{what}={getattr(self, what)!r}: use {', '.join(PORTS)}.")
-        if len(self.cc) != 2:
-            self.errors.append("cc: give two names, for CC1 and CC2.")
-        if len(self.i2c) not in (0, 2):
-            self.errors.append("i2c: give two names, for SCL and SDA, or none.")
-        names = [*self.cc, *self.i2c, *(n for n in (*self.status.values(), self.fault_in, self.vbus_good) if n)]
-        if len(set(names)) < len(names):
-            self.errors.append("cc, i2c and the signals: the names must be different.")
-        if self.vbus_good and self.vin_3v3_net:
-            self.errors.append("vbus_good only tells whether VBUS is there if the chip has no other supply. Leave out vin_3v3_net.")
+        if len(set(self.cc)) != 2 or len(self.cc) != 2:
+            self.errors.append("cc: give two different names, for CC1 and CC2.")
+        if wrong := [n for n in self.signals if n not in SIGNALS]:
+            self.errors.append(f"signals: {', '.join(wrong)} is not one of {', '.join(SIGNALS)}.")
+        if ("SCL" in self.signals) != ("SDA" in self.signals):
+            self.errors.append("signals: SCL and SDA go together.")
+        if not re.fullmatch(r"[A-Za-z_]\w*", self.bus):
+            self.errors.append(f"bus={self.bus!r}: use letters, digits and underscores only.")
+        if "VBUS_GOOD" in self.signals and self.vin_3v3_net:
+            self.errors.append("VBUS_GOOD only tells whether VBUS is there if the chip has no other supply. Leave out vin_3v3_net.")
 
     @property
-    def status(self) -> dict[str, str | None]:
-        """In the order of the symbol's pins."""
-        return {"SINK_EN": self.sink_en, "CAP_MIS": self.cap_mis, "DBG_ACC": self.dbg_acc, "PLUG_EVENT": self.plug_event,
-                "PLUG_FLIP": self.plug_flip}
+    def members(self) -> list[str]:
+        """The signals of the bus, in the order of the rows."""
+        return [n for n in SIGNALS if n in self.signals]
+
+    @property
+    def rows(self) -> dict[str, int]:
+        return SIGNALS
+
+    @property
+    def ldo_net(self) -> str:
+        """LDO_3V3 has the name of the signal if it goes to the bus."""
+        return f"{self.bus}.VBUS_GOOD" if "VBUS_GOOD" in self.signals else self.inner_net("LDO_3V3")
 
     def check_caps(self) -> None:
         for what, caps in (("vbus_caps", self.c_vbus), ("vout_caps", self.c_vout)):
@@ -214,9 +221,10 @@ class PdSink(Block):
                                           for i, (code, p) in enumerate(zip(self.codes, self.straps), 1)),
                  f"  MOSFETs: {self.q}",
                  f"  Behind the switch: {sum(c.farads for c in self.c_vout) * 1e6 + self.c_downstream:.3g} of 100 uF"]
-        signals = [f"{pin} -> {net}" for pin, net in self.status.items() if net]
-        if signals:
-            lines.append(f"  Open drain, each needs a pull-up where it is read: {', '.join(signals)}")
+        if self.members:
+            lines.append(f"  Bus {group(self.bus, '', self.members)} ({self.label})")
+        if pulls := [n for n in self.members if n in OPEN_DRAIN]:
+            lines.append(f"  Open drain, each needs a pull-up where it is read: {', '.join(pulls)}")
         return "\n".join(lines + [f"  WARNING: {w}" for w in self.warnings])
 
     # -- drawing

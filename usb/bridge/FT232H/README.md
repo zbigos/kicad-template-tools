@@ -30,7 +30,7 @@ bridge.write("jtag.kicad_sch")
 
 A chip with its own supply must not pull D+ up while no cable is in, so ACBUS7 has to know about VBUS. Three ways:
 
-- **With the [TPS25730S](../../pd/TPS25730S/) template:** give that one `--vbus-good VBUS_GOOD`. This is the default here.
+- **With the [TPS25730S](../../pd/TPS25730S/) template:** give that one `--signals VBUS_GOOD` and whatever else you need. This is the default here.
 - **VBUS that is always 5 V:** `--sense-net VBUS --sense-type power --r-sense 39k --vbus-max 5.5`, as FTDI draws it.
 - **Any other signal** that is high while VBUS is there: `--sense-net`, `--sense-min` and `--sense-max`.
 
@@ -62,7 +62,7 @@ This is the complete list. In Python the same names are fields of `Ft232h`, with
 | `--supply-net` | `+3V3`, `+5V` or `VBUS` | supply |
 | `--vcc-net` | `+3V3_USB` | the 3.3 V that the chip makes, with `5v` and `bus` |
 | `--vbus-max` | 21 | V, the highest that VBUS can be |
-| `--sense-net` | `VBUS_GOOD` | high while USB is plugged in |
+| `--sense-net` | `PD.VBUS_GOOD` | high while USB is plugged in |
 | `--sense-type` | global | `power` for VBUS itself, or a label |
 | `--sense-min` | 3.0 | V of `--sense-net` when plugged in, lowest. With `power` 4.4 V is used |
 | `--sense-max` | 3.6 | V, highest. With `power` `--vbus-max` is used |
@@ -104,7 +104,7 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 |---|---|---|---|
 | `FT{D[0..7] RXF_N ...}` | bus label, `--label` | both | `FT.D0` to `FT.D7` both; `FT.RXF_N`, `FT.TXE_N`, `FT.CLK` out; `FT.RD_N`, `FT.WR_N`, `FT.OE_N`, `FT.SIWU_N` in. UART: `TXD`, `RTS_N` out. JTAG: `TDO` in, the others out. Net class `FT` |
 | `USB_DP`, `USB_DN` | label, `--usb-type` | both | net class `USB_90R`: 90 ohm pair |
-| `VBUS_GOOD` | label or power symbol, `--sense-type` | in | not with `--power bus` |
+| `PD.VBUS_GOOD` | label or power symbol, `--sense-type` | in | not with `--power bus` |
 | `+3V3`, `+5V` or `VBUS` | power symbol | in | `--supply-net` |
 | `+3V3_USB` | power symbol | out | with `5v` and `bus` |
 | `GND` | power symbol | | |
