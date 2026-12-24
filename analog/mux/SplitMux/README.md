@@ -37,7 +37,7 @@ python3 ../../adc/ADS1299/ads1299_gen.py --n-pins ref --avdd 2.5 --avdd-net +2V5
 | Net | Kind | Direction | Notes |
 |---|---|---|---|
 | `EEG_IN{CH1_[1..4] CH2_[1..4] CH3_[1..4] CH4_[1..4]}` | bus label, `--input-type` | in | nets `EEG_IN.CH1_1` (channel 1, input 1) and so on |
-| `EEG{P1 P2 P3 P4}` | bus label, `--electrode-type` | out | nets `EEG.P1` and so on, those of the ADS1299 template with `--n-pins ref` |
+| `EEG{P[1..4]}` | bus label, `--electrode-type` | out | nets `EEG.P1` and so on, those of the ADS1299 template with `--n-pins ref` |
 | `CTRL_3V3{MUX1_A0 MUX1_A1 MUX1_EN MUX2_A0 MUX2_A1 MUX2_EN}` | bus label, `--control-type` | in | nets `CTRL_3V3.MUX1_A0` and so on. MUX1 is for channels 1 and 2, MUX2 for 3 and 4; with `--first-channel 5` they are MUX3 and MUX4 |
 | `+2V5`, `-2V5`, `GND` | power symbols | in | `--pos-net`, `--neg-net` |
 | `+2V5_CH1_4`, `-2V5_CH1_4` | power symbols | inner | behind the filters, `--pos-out`, `--neg-out` |

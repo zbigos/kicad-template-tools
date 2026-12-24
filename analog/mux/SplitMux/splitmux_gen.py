@@ -156,7 +156,7 @@ class SplitMux(Block):
         return group(self.inputs, "", [f"CH{n}_[1..4]" for n in self.channels()])
 
     def output_bus(self) -> str:
-        return group(self.electrodes, "", [f"P{n}" for n in self.channels()])
+        return group(self.electrodes, "", [f"P[{self.first_channel}..{self.first_channel + 3}]"])
 
     def shifted(self, signal: str) -> str:
         """The net of a control line behind the buffer."""

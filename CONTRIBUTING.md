@@ -28,10 +28,10 @@ Symbols:
 
 Layout:
 
-- Keep it tight. Crossing wires are fine if that makes the block smaller, but a crossing must never look like a connection.
+- Keep it tight. Crossing wires are fine if that makes the block smaller, but a crossing must never look like a connection. A junction stands only where three or more wires or pins meet, not on a corner.
 - **Power symbols never touch a part or a junction.** Each one, GND included, hangs on the end of its own piece of wire, 2.54 mm long, or 1.27 mm where that makes the block smaller. `tests/test_drawing.py` checks this; add new templates to it.
 - **A wire leaves a pin straight.** On every pin of a part there is a bit of wire in the pin's own direction, 1.27 mm or longer, before a corner or a junction. The same goes for a global or hierarchical label. The same test checks this.
-- Power symbols point up, GND symbols point down. Symbols next to each other share one line. **Parts next to each other that go to GND each get a GND symbol of their own. More than five share one**, on a common wire. Banks above each other get their own GND symbol instead of a long wire down to a common line, as in `connector/optical/sfp`. Only at a crystal do its load capacitors and their GND symbols lie on their side.
+- Power symbols point up, GND symbols point down. Symbols next to each other share one line. **Parts next to each other that go to GND each get a GND symbol of their own. More than five share one**, on a common wire. Banks above each other get their own GND symbol instead of a long wire down to a common line, as in `connector/optical/sfp`. **Filters on parallel lines**, such as the inputs of a multiplexer: the protection diodes stand above the lines with their GND pointing up, the capacitors hang below, and each series resistor sits between its own two, so the parts step up to the right (`analog/mux/SplitMux`). Only at a crystal do its load capacitors and their GND symbols lie on their side.
 - Supplies and reference voltages are power symbols, not global labels.
 - Signals that belong together leave the block as one bus label, such as `CH0{DDR3}`, a group bus with a bus alias. Whether it is local, hierarchical or global is an option. Every wire into the bus has its own net name, the names line up at the bus, and the bus turns at 45 degrees.
 - Several equal chips stand side by side and share one bus above them. The decoupling capacitors go above their chip.

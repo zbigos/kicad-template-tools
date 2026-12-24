@@ -167,3 +167,22 @@ def test_labels_have_a_straight_bit_of_wire(name: str) -> None:
         at = point(next(c for c in item if c[0] == "at"))
         ends = [b if a == at else a for a, b in wires if at in (a, b)]
         assert len(ends) == 1 and ends[0][1] == at[1], f"{item[1]}: {ends}"
+
+
+# These still have a dot on a corner.
+CORNER_DOTS = ("ddr3", "ddr3 x32", "ft232h", "ft232h bus", "ft232h 5v")
+
+
+@pytest.mark.parametrize("name", [n for n in DESIGNS if n not in CORNER_DOTS])
+def test_junctions_join_three(name: str) -> None:
+    """A dot stands only where at least three wires or pins meet, not on a corner or along a wire."""
+    items: Any = parse(DESIGNS[name].schematic())
+    library = {str(s[1]): library_pins(s) for s in next(i for i in items if i[0] == "lib_symbols")[1:]}
+    wires = [sorted(point(p) for p in item[1][1:]) for item in items if item[0] == "wire"]
+    ends = [end for wire in wires for end in wire]
+    for item in (i for i in items if i[0] == "symbol"):
+        unit = next(int(c[1]) for c in item if c[0] == "unit")
+        ends += {placed(item, pin.x, pin.y) for pin in library[str(item[1][1])] if pin.unit in (0, unit)}
+    dots = [point(item[1]) for item in items if item[0] == "junction"]
+    through = {d: sum(a < d < b and (a[0] == d[0] == b[0] or a[1] == d[1] == b[1]) for a, b in wires) for d in dots}
+    assert [d for d in dots if ends.count(d) + 2 * through[d] < 3] == []
