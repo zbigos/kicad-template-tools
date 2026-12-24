@@ -8,6 +8,8 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 
 | Path | Template | Input | Output |
 |---|---|---|---|
+| [`analog/adc/ADS1299`](analog/adc/ADS1299/) | EEG front end: supplies, input filters, reference electrode, bias drive, clock, SPI bus | ADS1299, -4 or -6, 5 V single or ±2.5 V, 1.8 to 3.6 V | 4, 6 or 8 channels on an SPI bus |
+| [`clock/buffer/LMK1C110x`](clock/buffer/LMK1C110x/) | TI LMK1C1106, LMK1C1108 clock fan-out, 1:6 or 1:8 | an LVCMOS clock, output names | the same clock on up to 8 nets |
 | [`clock/crystal/ABM`](clock/crystal/ABM/) | crystal with load capacitors, Rs and 1M | crystal part number | XIN, XOUT |
 | [`clock/oscillator/CMOS`](clock/oscillator/CMOS/) | CMOS oscillator | oscillator part number, 1.8 to 3.3 V | one clock |
 | [`clock/oscillator/ClearClock`](clock/oscillator/ClearClock/) | LVPECL, LVDS or HCSL oscillator with its termination | oscillator part number, 1.8 to 3.3 V | a differential clock |
@@ -20,7 +22,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`mcu/raspberry-pi/rp2350`](mcu/raspberry-pi/rp2350/) | RP2350A, RP2350B, RP2354A, RP2354B | part, what each GPIO is used for | the same, and the core regulator |
 | [`memory/dram/ddr3_x8`](memory/dram/ddr3_x8/) | one to four DDR3 x8 chips on a channel | DQ range of each chip | chips wired, address as buses |
 | [`memory/flash/qspi_flash`](memory/flash/qspi_flash/) | quad SPI flash, 8 pins | part number (Winbond, GigaDevice, ISSI, Macronix) | flash on a bus with its capacitor |
-| [`power/filter/passive`](power/filter/passive/) | supply filter: RC, LC, ferrite bead, damped, multi-stage. A calculator picks topology and parts | a rail, its current, the attenuation needed | the filtered rail, a plot of the response |
+| [`power/filter/passive`](power/filter/passive/) | supply filter: RC, LC, ferrite bead, damped, multi-stage, common mode choke. A calculator picks topology and parts | a rail, its current, the attenuation needed | the filtered rail, a plot of the response |
 | [`power/linear/TPS51200DRC`](power/linear/TPS51200DRC/) | DDR termination (VTT, VREF), sinks and sources 3 A | 1.1 to 3.5 V, plus 3.3 V | 0.5 to 1.8 V |
 | [`power/linear/TPS7A3001DGN`](power/linear/TPS7A3001DGN/) | negative LDO, 200 mA, low noise | -3 to -35 V | -1.18 to -33 V |
 | [`power/linear/TPS7A3301RGW`](power/linear/TPS7A3301RGW/) | negative LDO, 1 A, low noise | -3 to -35 V | -1.18 to -33.2 V |
@@ -31,7 +33,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`usb/bridge/FT232H`](usb/bridge/FT232H/) | USB 2.0 Hi-Speed to FIFO, UART or JTAG, with EEPROM | mode; 3.3 V, 5 V or VBUS | the FIFO, UART or JTAG on a bus |
 | [`usb/pd/TPS25730S`](usb/pd/TPS25730S/) | USB-C power delivery sink with two N-MOSFETs | voltage and current to ask for | 5 to 20 V, up to 5 A |
 
-Clocks: [`clock/README.md`](clock/README.md) helps to pick the right one of the five.
+Clocks: [`clock/README.md`](clock/README.md) helps to pick the right one.
 
 ## Quick start
 

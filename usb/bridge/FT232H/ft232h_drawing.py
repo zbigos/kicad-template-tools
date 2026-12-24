@@ -22,7 +22,7 @@ TRUNK = 7.62                                            # the 3.3 V wire, left o
 FILTER, FEED = -20.32, -30.48                           # filtered node and the 3.3 V wire above, from the VREGIN row
 PITCH = 5.08
 # EEPROM: its symbol's middle to the pin ends, and the distance of its signal pins from the chip's
-ROM_HALF, ROM_X = 10.16, 21.59
+ROM_HALF, ROM_X = 12.7, 21.59
 SERIES, START, DROP = 8.89, 21.59, 17.78                # from the pins: resistors, names of the bus, where VBUS_GOOD goes down
 
 

@@ -7,7 +7,7 @@ from typing import NamedTuple
 
 from .parts import Cap, Inductor, Part, Resistor
 from .sexpr import Node, Point, Q, effects, prop
-from .symbols import gigalib_symbol, power_symbol
+from .symbols import is_ground, gigalib_symbol, power_symbol
 from .values import fmt_ohms
 
 VALUE_SIZE = 0.635      # 25 mil, all component values
@@ -158,11 +158,12 @@ class Sheet:
         """A power symbol. GND can lie down or hang upwards: `rot` 270 points left, 90 right,
         180 up. `beside` puts the name to the right of the arrow, where there is no room above it."""
         # Power symbols keep KiCad's standard 50 mil net name.
-        tx, ty = (x, y + 4.6) if net == "GND" else (x + 6.08, y) if rot else (x, y - 4.3)
+        side = max(6.08, 0.55 * len(net) + 2.5) if rot != 90 else -max(6.08, 0.55 * len(net) + 3.8)     # lying down: beyond the arrow
+        tx, ty = (x, y + 4.6) if is_ground(net) else (x + side, y) if rot else (x, y - 4.3)
         text = Text(tx, ty, 1.27)
-        if net == "GND" and rot == 180:
+        if is_ground(net) and rot == 180:
             text = Text(x, y - 4.6, 1.27)
-        elif net == "GND" and rot:
+        elif is_ground(net) and rot:
             text = Text(x + (4.6 if rot == 90 else -4.6), y, 1.27, upright=True)
         elif beside:
             text = Text(x + 1.27, y - 1.27, 1.27, LEFT)
@@ -213,10 +214,13 @@ class Sheet:
         self.wire((x, y_top), (x, y - 2.54))
         self.wire((x, y + 2.54), (x, y_bottom))
 
-    def resistor_flat(self, r: Resistor, ref: int, x: float, y: float) -> None:
-        """Lying down, pin 1 on the right."""
-        self.part(value_only(r), f"R{ref}", x, y, 180, {"Reference": Text(x, y - 2.2, 1.27),
-                                                        "Spec": Text(x, y + 1.9)})
+    def resistor_flat(self, r: Resistor, ref: int, x: float, y: float, beside: bool = False) -> None:
+        """Lying down, pin 1 on the right. `beside` puts the designator and the value left and right of
+        it, on top of the wire, for resistors on lines that are close together."""
+        texts = {"Reference": Text(x, y - 2.2, 1.27), "Spec": Text(x, y + 1.9)}
+        if beside:                                  # a part turned by 180 mirrors the justification
+            texts = {"Reference": Text(x - 2.794, y - 1.016, 1.27, LEFT), "Spec": Text(x + 2.794, y - 0.889, justify=RIGHT)}
+        self.part(value_only(r), f"R{ref}", x, y, 180, texts)
 
     def coil(self, ind: Inductor, ref: int, x: float, y: float) -> None:
         """Lying down, pin 1 on the left."""

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from kicad_filter.checks import ISAT_MARGIN, MARGIN_CERAMIC, MARGIN_ESR
-from kicad_filter.parts import Bead, area, area_of, bead, farads
+from kicad_filter.parts import Bead, Choke, area, area_of, bead, choke, farads
 
 from kicad_blocks import Cap, Inductor, Resistor, cap, inductor, resistor
 from kicad_blocks.parts import Row, gigalib
@@ -91,8 +91,10 @@ def polarized(volts: float) -> list[Polar]:
 
 
 @functools.lru_cache(None)
-def _footprint_area(footprint: str, mpn: str) -> float:
-    return area(inductor(mpn))
+def _body(footprint: str, mpn: str) -> tuple[float, bool]:
+    """Area, and whether the coil is open: it then spreads its field, and picks up others."""
+    c = inductor(mpn)
+    return area(c), c.fields.get("Shield") == "none"
 
 
 def _useful(found: Sequence[tuple[float, float, str]]) -> list[str]:
@@ -104,27 +106,36 @@ def _useful(found: Sequence[tuple[float, float, str]]) -> list[str]:
     return [mpn for _, mpn in out]
 
 
-def _coils(amps: float, max_ohms: float) -> list[tuple[float, float, str]]:
+def _coils(amps: float, max_ohms: float) -> list[tuple[float, tuple[float, bool], str]]:
+    """(inductance, body, part number)"""
     first: dict[str, str] = {}
     found = []
     for r in _rows("inductor"):
         if "DCR max" in r["params"] and _number(r, "Iheat", "A") >= amps and _number(r, "Isat", "A") >= ISAT_MARGIN * amps \
                 and _number(r, "DCR max", "Ohm") <= max_ohms:
             mpn = first.setdefault(r["footprint"], r["mpn"])
-            found.append((_number(r, "Inductance", "H"), _footprint_area(r["footprint"], mpn), r["mpn"]))
+            found.append((_number(r, "Inductance", "H"), _body(r["footprint"], mpn), r["mpn"]))
     return found
 
 
-def coils(amps: float, max_ohms: float) -> list[Inductor]:
-    return [inductor(mpn) for mpn in _useful(_coils(amps, max_ohms))]
+def coils(amps: float, max_ohms: float, per_decade: int = 6) -> list[Inductor]:
+    """For each step of inductance the smallest coil, shielded if there is a choice. The smallest first."""
+    best: dict[int, tuple[tuple[float, bool], float, str]] = {}
+    for henries, body, mpn in _coils(amps, max_ohms):
+        step, this = round(per_decade * math.log10(henries)), (body, -henries, mpn)
+        best[step] = min(best.get(step, this), this)
+    return [inductor(mpn) for _, _, mpn in sorted(best.values())]
 
 
-def every_value(amps: float) -> list[Inductor]:
-    """The smallest coil of each inductance."""
-    best: dict[float, tuple[float, str]] = {}
-    for henries, mm2, mpn in _coils(amps, math.inf):
-        best[henries] = min(best.get(henries, (math.inf, "")), (mm2, mpn))
-    return [inductor(mpn) for _, mpn in best.values()]
+@functools.lru_cache(None)
+def _chokes() -> list[Choke]:
+    return [choke(r["mpn"]) for r in _rows("common_mode_choke")]
+
+
+def smallest_choke(ohms: float, amps: float, volts: float, ambient: float, max_ohms: float) -> Choke | None:
+    """With at least this common mode impedance at 100 MHz."""
+    fits = [c for c in _chokes() if c.ohms >= ohms and c.amps(ambient) >= amps and c.volts >= volts and c.dcr <= max_ohms]
+    return min(fits, key=lambda c: (area(c), c.dcr, c.mpn), default=None)
 
 
 @functools.lru_cache(None)

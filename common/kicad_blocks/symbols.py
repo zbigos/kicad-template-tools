@@ -65,8 +65,13 @@ def _line(*points: Point) -> Node:
     return ["polyline", ["pts", *(["xy", *p] for p in points)], *style()]
 
 
+def is_ground(net: str) -> bool:
+    """GND, and others such as GND_IN: their symbols point down."""
+    return net == "GND" or net.startswith("GND_")
+
+
 def power_symbol(net: str) -> Node:
-    gnd = net == "GND"
+    gnd = is_ground(net)
     shapes = ([_line((0, 0), (0, -1.27), (1.27, -1.27), (0, -2.54), (-1.27, -1.27), (0, -1.27))]
               if gnd else [_line((-0.762, 1.27), (0, 2.54)), _line((0, 2.54), (0.762, 1.27)),
                            _line((0, 0), (0, 2.54))])

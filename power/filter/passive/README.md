@@ -69,6 +69,18 @@ Any other chain can be written with `--stages`.
 
 **About the notch:** CN is tuned with L to `--freq`. The 20 % tolerance of L moves it, so the calculator counts what is left at the worst corner. RN is there on purpose: without it CN resonates with the ESL of C and *amplifies* noise by some 10 dB near 30 MHz.
 
+## Common mode choke
+
+At the input of a board, noise also leaves on both wires at once, and no L or C between them sees it. A common mode choke does. `--cm-ohms 500` (calculator) or `--cm-choke <mpn>` puts one in front of **any** topology:
+
+![Common mode choke, then LC](examples/filter_choke.png)
+
+- One winding is in the supply, one in its return. In front of it the ground is `GND_IN`, behind it `GND`. **They must not meet anywhere else on the board**, connector shells and mounting holes included, or the return current goes around the choke.
+- The input capacitor sits in front of the choke, from supply to `GND_IN`. Behind it, it would resonate with the leakage inductance, undamped. Like this the leakage adds to L, and RD damps both. `--cin` parts go to the same place.
+- The model counts its resistance (both windings) and its leakage inductance. TDK, WE-CNSW and WE-SLSP don't give the leakage: it is left out, so the real filter attenuates a little more, and its damping factor is somewhat off.
+- The calculator takes the smallest choke that carries the current and has its impedance given at 100 MHz. The choke may use at most 60 % of `--max-drop`.
+- Common mode attenuation itself is not worked out: it depends on the cable and on what the board radiates against. There are no Y capacitors.
+
 ## Damping factor
 
 The scripts work out the poles of the whole filter, with ESR and DCR, and report the damping factor (zeta) of the least damped pair:
@@ -122,6 +134,11 @@ At 500 kHz, with nominal L and C. The second damping factor is that at 3.3 V, wh
 | `lc2u-1a` | 1.5 uH, 4.7 uF, 0.15R with 2x 100 uF; 0.47 uH, 47 uF | −82 dB | 21.5 kHz | 0.80 / 0.73 | 0.9 dB | 85 mV |
 | `lcrc-100ma` | 3.3 uH, 1 uF, 0.68R with 22 uF; 0.82R, 4.7 uF | −53 dB | 29.3 kHz | 0.75 / 0.76 | 0.6 dB | 96 mV |
 | `lcfb-100ma` | 3.3 uH, 1 uF, 0.43R with 47 uF; 1kOhm bead, 4.7 uF | −58 dB | 29.3 kHz | 0.83 / 0.81 | 0.5 dB | 32.5 mV |
+| `lc-100ma-z0.7` | 6.8 uH, 4.7 uF, 1.6R with 4.7 uF | −49 dB | 30.4 kHz | 0.71 / 0.72 | 0.1 dB | 86.4 mV |
+| `cm-5v-1a` | choke 530 Ohm 4 A, 2.2 uH, 22 uF, 0.33R with 47 uF | −53 dB | 26.1 kHz | 0.72 | 0.5 dB | 144 mV |
+| `cm-12v-2a` | choke 530 Ohm 4 A, 2.2 uH, 22 uF, 0.3R with 3x 22 uF | −50 dB | 26.1 kHz | 0.85 | 0.3 dB | 288 mV |
+| `cm-12v-5a` | choke 700 Ohm 5.5 A, 1.5 uH, 22 uF, 0.24R with 4x 22 uF | −46 dB | 34.1 kHz | 0.79 | 1.3 dB | 305 mV |
+| `cm-24v-1a` | choke 600 Ohm 1.2 A, 3.3 uH, 10 uF, 0.68R with 2x 10 uF | −46 dB | 35.5 kHz | 0.79 | 0.2 dB | 340 mV |
 
 ![12v-lc-3a](examples/filter_12v.png)
 
@@ -147,11 +164,14 @@ Every row passed the same checks as `filter_gen.py`, and the last line, `Again:`
 | `--damping` | 0.7 | lowest damping factor, 0 to 1, nominal |
 | `--max-drop` | 3 | % of `--vin` |
 | `--load` | linear | `switching`: a converter comes behind the filter, see [checks](#checks) |
+| `--cm-ohms` | none | add a [common mode choke](#common-mode-choke) with at least this impedance at 100 MHz |
+| `--cm-choke` | none | add this choke |
+| `--gnd-in-net` | `GND_IN` | as below |
 | `--topology` | all | one or more names from the table above |
 | `--ambient` | 25 | C. Above 85 the 125 C rating of beads counts |
 | `--r-case` | 0603 | case of the resistors. A series resistor gets a larger one if its power needs it |
 | `--vin-net`, `--vout-net` | `+5V`, `+5V_FILT` | from `--vin` |
-| `--ref-l`, `--ref-fb`, `--ref-r`, `--ref-c` | 1 | first designators |
+| `--ref-l`, `--ref-fb`, `--ref-fl`, `--ref-r`, `--ref-c` | 1 | first designators |
 | `-o`, `--paste`, `--gigalib` | | as below |
 | `--json` | off | print all results as JSON, write no files |
 
@@ -175,7 +195,10 @@ Of `filter_gen.py`. This is the complete list. In Python the same names are fiel
 | `--min-damping` | 0.45 | 0 allows an undamped filter |
 | `--load` | linear | or `switching` |
 | `--source-r`, `--source-l` | 0 | ohm and H of what feeds the filter, such as `1e-6` for a metre of cable |
-| `--cin` | one like C | MPNs in front of the filter. The default is there when the filter starts with L or FB, not with R. `none` leaves it out, for a filter right at the output capacitors of its regulator |
+| `--cin` | one like C | MPNs in front of the filter. The default is there when the filter starts with L, FB or a choke, not with R. `none` leaves it out, for a filter right at the output capacitors of its regulator |
+| `--cm-choke` | that of the preset | MPN of a [common mode choke](#common-mode-choke) at the input. `none` leaves it out |
+| `--gnd-in-net` | `GND_IN` | the return in front of the choke. Starts with `GND_` |
+| `--ref-fl` | 1 | the choke |
 | `--r-case` | 0603 | for resistors given as values |
 | `--ambient` | 25 | C |
 | `--vin-net`, `--vout-net` | `+5V`, `+5V_FILT` | from `--vin` |
@@ -208,6 +231,8 @@ C and one of R, L and FB are required. Resistors are MPNs or values such as `0R2
 | `+5V` | power symbol | in | `--vin-net` |
 | `+5V_FILT` | power symbol | out | `--vout-net` |
 | `GND` | power symbol | | |
+| `GND_IN` | power symbol | in | only with a choke: the return in front of it, `--gnd-in-net` |
+| `5V_FILT_CM` | local label | inner | behind the choke |
 | `5V_FILT_D1` | local label | inner | between RD and CD of stage 1 |
 | `5V_FILT_M1` | local label | inner | between stage 1 and 2 |
 | `5V_FILT_S1` | local label | inner | between R and L of stage 1 |
@@ -218,7 +243,7 @@ Inner nets are named after `--vout-net`, so give every filter its own.
 
 ## Checks
 
-- **Errors:** inductor above its heating or saturation current; bead above its rated current; capacitor above its voltage; series resistor above its power; drop above `--max-drop`; attenuation below `--atten` or `--atten2`; LP above its current; damping factor below `--min-damping`; input and output rail with the same name. With `--load switching`: a peak output impedance above VIN / IOUT up to 1 MHz. A converter's input is a negative resistance of that size and can oscillate with the filter.
+- **Errors:** inductor above its heating or saturation current; bead above its rated current; capacitor above its voltage; series resistor above its power; drop above `--max-drop`; attenuation below `--atten` or `--atten2`; LP above its current; choke above its voltage, or above its current at `--ambient`; damping factor below `--min-damping`; input and output rail with the same name. With `--load switching`: a peak output impedance above VIN / IOUT up to 1 MHz. A converter's input is a negative resistance of that size and can oscillate with the filter.
 - **Warnings:** gain above 0 dB far above the corner, from the ESL of the capacitors; under 30 % margin to saturation; a bead with under 25 % of its inductance left; ceramics rated under 1.5 times the rail, others under 1.2 times; resistor above half its power; overshoot above a capacitor's rating when plugged into a live supply, at the input also through `--source-l`; under 6 dB between output impedance and converter.
 
 ## What the model assumes
@@ -241,7 +266,7 @@ A bead's datasheet gives its impedance at 100 MHz and nothing about its inductan
 
 ## Not checked
 
-- Common-mode noise. It passes all of these; a common-mode choke needs parts that gigalib doesn't have.
+- Common mode attenuation, also with a choke.
 - Ripple current in the capacitors, and pulse power in RD when a supply is plugged in.
 - Whether the regulator that feeds the filter is stable with it. Keep its feedback in front of the filter.
 - DC bias curves, temperature and ageing.

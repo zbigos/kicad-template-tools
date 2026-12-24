@@ -5,6 +5,8 @@ from typing import Any
 import pytest
 from helpers import placed
 
+import ads1299_gen
+import lmk1c_gen
 import ap61300_gen
 import max20408_gen
 from abm_gen import Crystal
@@ -64,6 +66,7 @@ DESIGNS: dict[str, Block] = {
     "tps7a33": Tps7a33(), "tps723": Tps723(), "tps723 net": Tps723(en_signal="NEG_EN", en_signal_type="global"),
     "filter": RailFilter(), "filter rc": RailFilter(preset="rc2-20ma"), "filter bead": RailFilter(preset="fbd-100ma"),
     "filter 2": RailFilter(preset="lc2-3a", min_damping=0, source_l=1e-6, input_caps=["GRM21BR61E226ME44L"] * 2), "filter esr": RailFilter(preset="esr-3a"),
+    "filter choke": RailFilter(preset="cm-12v-2a"), "filter choke rc": RailFilter(preset="rc-20ma", cm_choke="744206"),
     "filter rl": RailFilter(preset="lcrl-1a"), "filter notch": RailFilter(preset="notch-1a"),
     "filter all": RailFilter(vin=3.3, iout=0.5, min_damping=0, stages=[
         "R=0R1 L=IHLP2020BZEK1R0M01 RP=1R C=4xGRM21BR61A226ME44L RD=0R47 CD=2xGRM21BR61A226ME44L", "FB=BLM21SP601SN1D C=GRM21BR61A226ME44L"]),
@@ -71,6 +74,13 @@ DESIGNS: dict[str, Block] = {
     "tps25730 local": PdSink(vin_3v3_net="+3V3", cc_type="local", label="local", signals=["DBG_ACC", "SCL", "SDA"]),
     "ft232h": Ft232h(), "ft232h bus": Ft232h(power="bus", vbus_max=5.5, mode="mpsse", eeprom="none", reset_net="FT_RST_N", label="hierarchical"),
     "ft232h 5v": Ft232h(power="5v", mode="uart", sense_net="PLUGGED", sense_type="local", usb_type="local", part="FT232HQ-REEL"),
+    "buffer": lmk1c_gen.Buffer(),
+    "buffer rs": lmk1c_gen.Buffer(mpn="LMK1C1108PWR", rs="22R", en_signal="CLK_EN", out=["A", "B", "-", "C", "-", "-", "-", "D"]),
+    "ads1299": ads1299_gen.Ads1299(),
+    "ads1299 bipolar": ads1299_gen.Ads1299(n_pins="ref", avdd=2.5, avdd_net="+2V5", avss=-2.5, avss_net="-2V5",
+                                           clock="external", reference="external", channels=6, gpio_bus="ADS_GPIO"),
+    "ads1299 srb1": ads1299_gen.Ads1299(n_pins="avdd"),
+    "ads1299 small": ads1299_gen.Ads1299(part="ADS1299-4PAG", clock="output", no_bias=True),
     "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}
 
 

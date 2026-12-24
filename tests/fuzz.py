@@ -7,7 +7,9 @@ from typing import Any
 
 import helpers  # noqa: F401  (sets the import paths)
 
+import ads1299_gen
 import ap61300_gen
+import lmk1c_gen
 import max20408_gen
 from abm_gen import Crystal
 from artix7_gen import Supplies
@@ -121,12 +123,13 @@ CHOICES: dict[type[Block], Choices] = {
         **CONVERSIONS, "sink": ["differential", "crystal", "lvcmos"], "vcc_source": [2.5, 3.3], "vcc": [1.8, 2.5, 3.3],
         "r_series": OHMS, "r_top": [None, "100R"], "r_bot": [None, "100R"], "r_ref_top": ["1k", "4k99"]},
     RailFilter: {
-        "preset": ["lc-1a-z0.7", "lc-3a-z1.0", "lc2-1a", "esr-3a", "rc2-20ma", "lcrs-100ma", "lcrl-1a", "notch-1a", "lcfb-100ma", "fbd-100ma"],
+        "preset": ["lc-1a-z0.7", "lc-3a-z1.0", "lc2-1a", "esr-3a", "rc2-20ma", "lcrs-100ma", "lcrl-1a", "notch-1a", "lcfb-100ma", "cm-12v-2a", "fbd-100ma"],
         "stages": [[], [f"L=IHLP2020BZEK1R0M01 C=3x{U22},{N1},{C47P} RD=0R22 CD=4x{U22}", f"FB=BLM21SP601SN1D C={U22} RP=1R"],
                    [f"R=0R1 L=IHLP2020BZEK1R0M01 RP=0R47 C={U22} RD=0R22 CD={C47P}", f"R=0R1 C={C47P}"],
                    [f"L=IHLP2020BZEK1R0M01 RP=0R33 LP=IHLP0806ABEZR47M5A C={U22}", f"L=IHLP2020BZEK1R0M01 RP=1R RN=1R CN=GRM2165C1H333GA01D C={U22}"],
                    [f"R=0R1 L=IHLP2020BZEK1R0M01 RP=0R33 LP=IHLP0806ABEZR47M5A RN=1R CN=GRM2165C1H333GA01D C={C47P}"]],
-        "vin": [3.3, 5.0], "iout": [0.02, 0.1], "min_damping": [0.0], "input_caps": [[], ["none"], [U22], [N1, U22, C47P]],
+        "vin": [3.3, 5.0], "iout": [0.02, 0.1], "min_damping": [0.0], "cm_choke": [None, None, "744273501", "744206", "ACM7060-701-2PL-TL01"], "gnd_in_net": ["GND_IN", "GND_CHASSIS"], "ref_fl": REF,
+        "input_caps": [[], ["none"], [U22], [N1, U22, C47P]],
         "vin_net": RAILS, "vout_net": [None, "+3V3A", "+3V3_CLOCKS_ANALOG_FILTERED"],
         "ref_l": REF, "ref_fb": REF, "ref_r": REF, "ref_c": REF},
     Tps7a30: CERAMIC,
@@ -144,6 +147,22 @@ CHOICES: dict[type[Block], Choices] = {
         "tx_caps": [[U22, N1], [U22, U22, N1]], "rx_caps": [[U22, N1], [U22, U22, N1]], "chassis_net": ["GND", "CHASSIS"],
         "no_netclasses": [False, True], "ref_j": REF, "ref_l": REF, "ref_r": REF, "ref_c": REF,
         **{f"r_{pin}": ["none", "4.7k"] for pin in ("tx_fault", "rx_los", "mod_abs", "scl", "sda", "tx_disable", "rs0", "rs1")}},
+    ads1299_gen.Ads1299: {
+        "channels": [None, 1, 3], "n_pins": ["bus", "ref", "avdd"], "clock": ["internal", "external", "output"],
+        "reference": ["internal", "external"], "avdd": [5.0, 2.5], "avdd_net": ["+5VA", "+2V5_ANALOG_EEG"],
+        "avss": [0.0, -2.5], "avss_net": ["GND", "-2V5", "-2V5_ANALOG_EEG"], "dvdd": [3.3, 1.8], "dvdd_net": RAILS[1:],
+        "vref_net": ["VREF4V5", "VREF4V5_EEG_LOW_NOISE"], "electrodes": ["EEG", "ELECTRODE_HEADSET_A"],
+        "electrode_type": KINDS, "bus": ["ADS", "ADS_LEFT_HEMISPHERE"], "bus_type": KINDS,
+        "control_bus": ["ADS_CTL", "ADS_LEFT_HEMISPHERE_CTL"], "clk_net": ["ADS_CLK", "ADS_CLK_2M048_SHARED"],
+        "control_type": KINDS, "gpio_bus": ["", "ADS_GPIO", "LEFT_HEMISPHERE_TRIGGER"], "no_bias": [False, True],
+        "avdd_caps": [["GRM188R61E106KA73D", N1], ["GRM188R61E106KA73D"] + [N1] * 7], "avss_caps": [["GRM188R61E106KA73D", N1]], "vref_caps": [["GRM188R61E106KA73D"], ["GRM188R61E106KA73D", N1, U1]],
+        "vcap3": [[U1, N1], [U1, N1, N1]], "ref_u": REF, "ref_r": REF, "ref_c": REF},
+    lmk1c_gen.Buffer: {
+        "mpn": ["LMK1C1106PWR", "LMK1C1108PWR"], "vdd": [3.3, 1.8], "vdd_net": RAILS[1:], "in_net": ["CLK_2M048", "OSC_REFERENCE_CLOCK_2M048"],
+        "in_type": KINDS, "out": [["ADS_CLK1", "FPGA_CLK"], ["-", "-", "A", "-", "-", "B"], ["CLK_LEFT_HEMISPHERE_ADC", "-", "B", "C", "D", "E"]],
+        "caps": [["GRM155R61C105KA12D"] + ["GRM155R71C104KA88D"] * 3, ["GRM155R71C104KA88D"] * 6],
+        "out_type": KINDS, "rs": ["none", "33R"], "en_signal": [None, "CLK_BUFFER_ENABLE"], "en_signal_type": KINDS,
+        "ref_u": REF, "ref_r": REF, "ref_c": REF},
     QspiFlash: {
         "part": ["W25Q16JVSNIQ", "W25Q128JVPIQ"], "bus": ["RP_QSPI", "MCU_MAIN_QSPI"], "label": KINDS,
         "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "vdd_caps": [[N1], [N1, U1, U1]], "r_cs": [None, "10k"],
@@ -177,6 +196,7 @@ FIXED = {
     "vout", "iout", "vin", "cap_680u", "cap_330u", "cap_100u", "cap_47u", "cap_4u7", "cap_0u47", "cap_0u1",
     "dvdd_caps", "osc_cap", "r_run", "r_usb", "r_xtal", "swd_footprint", "usb_nets", "vreg_in_cap", "vreg_out_cap",
     "xtal_caps", "avdd_cap", "r_avdd", "signals", "connector",
+    "vref", "r_bias", "r_fb", "c_fb", "vcap1", "vcap2", "vcap4",
     "freq", "atten", "freq2", "atten2", "max_drop", "load", "source_r", "source_l", "no_plot", "fet", "c_downstream", "cc_cap", "ldo_3v3_cap", "ldo_1v5_cap", "vin_3v3_cap", "protected", "sense_min", "sense_max", "r_sense",
     "usb_class", "crystal", "bead", "cap_100n", "r_clk", "cage", "data", "vcc", "vcc_tol", "l_tx", "l_rx", "netclass", "ref_cage"}
 

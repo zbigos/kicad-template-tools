@@ -20,12 +20,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[3] / "common")]
+from kicad_blocks import Block, Cap, DesignError, Node, Sheet, any_cap, main, rail_name, smallest_paper  # noqa: E402
 from kicad_filter import checks, drawing  # noqa: E402
 from kicad_filter.model import Response, Section, Z, coil, damping, gain_db, overshoot, res, response, si  # noqa: E402
-from kicad_filter.parts import Bead, Side, Stage, corners, parse, sections  # noqa: E402
+from kicad_filter.parts import Bead, Side, Stage, choke, corners, front, input_caps, parse, sections  # noqa: E402
 from kicad_filter.plot import plot  # noqa: E402
 from kicad_filter.presets import PRESETS  # noqa: E402
-from kicad_blocks import Block, Cap, DesignError, Node, Sheet, any_cap, main, rail_name, smallest_paper  # noqa: E402
+
 
 @dataclass
 class RailFilter(Block):
@@ -44,13 +45,16 @@ class RailFilter(Block):
     load: str = "linear"                # "switching": also check that a converter behind it stays stable
     source_r: float = 0.0               # ohm, of whatever feeds the filter
     source_l: float = 0.0               # H, such as a cable
-    input_caps: list[str] = field(default_factory=list)     # none given: one like C, if a coil comes first; "none" leaves it out
+    input_caps: list[str] = field(default_factory=list)     # none given: one like C, if a coil or choke comes first; "none" leaves it out
+    cm_choke: str | None = None         # common mode choke at the input; "none" drops that of the preset
     r_case: str = "0603"                # for resistors given as values
     ambient: float = 25.0
     vin_net: str | None = None
     vout_net: str | None = None
+    gnd_in_net: str = "GND_IN"          # the return in front of the choke
     ref_l: int = 1
     ref_fb: int = 1
+    ref_fl: int = 1                     # the choke
     ref_r: int = 1
     ref_c: int = 1                      # input capacitors first, then stage by stage
     ref_pwr: int = 1
@@ -69,26 +73,21 @@ class RailFilter(Block):
         self.chain = [parse(text, self.r_case) for text in self.stages or chosen.stages]
         self.volts = chosen.volts if self.vin is None else self.vin
         self.amps = chosen.amps if self.iout is None else self.iout
-        self.cin = self.pick_input_caps()
+        wanted = self.cm_choke or (None if self.stages else chosen.choke)
+        self.choke = choke(wanted) if wanted and wanted.lower() != "none" else None
+        self.cin: list[Cap] = [any_cap(c) for c in self.input_caps if c.lower() != "none"] if self.input_caps else input_caps(self.chain, self.choke)
         self.in_rail = self.vin_net or rail_name(self.volts)
         self.out_rail = self.vout_net or f"{self.in_rail}_FILT"
         checks.ranges(self)
         self.stop_on_errors()
         for i, stage in enumerate(self.chain, 1):
             checks.one_stage(self, stage, f"Stage {i}, " if len(self.chain) > 1 else "")
+        checks.common_mode(self)
         checks.voltages(self)
         checks.result(self)
         if self.strict:
             self.errors += self.warnings
         self.stop_on_errors()
-
-    def pick_input_caps(self) -> list[Cap]:
-        """In front of a coil: they keep the ripple current in a short loop, and the inductance of the supply's
-        wiring out of the filter."""
-        first = self.chain[0]
-        if self.input_caps:
-            return [any_cap(c) for c in self.input_caps if c.lower() != "none"]
-        return [next((c for c in first.caps if c.esr is None), first.caps[0])] if first.coil else []
 
     def stop_on_errors(self) -> None:
         if self.errors:
@@ -97,14 +96,10 @@ class RailFilter(Block):
     # -- the model
     def model(self, parasitics: bool = True, side: Side = (0, 0)) -> tuple[Z, list[Section]]:
         """`side`: at which end of their tolerances L and C are."""
-        out = sections(self.chain, self.volts, self.amps, parasitics, side)
+        out = sections(self.chain, self.volts, self.amps, parasitics, side, self.choke)
         if self.cin and (self.source_r or self.source_l):
-            out.insert(0, self.front(parasitics))
+            out.insert(0, front(self.cin, self.volts, parasitics))
         return coil(self.source_l, self.source_r), out
-
-    def front(self, parasitics: bool) -> Section:
-        """The input capacitors, as a stage without anything in series."""
-        return Stage(None, None, None, tuple(self.cin), None, ()).section(self.volts, 0, parasitics)
 
     @functools.cached_property
     def curve(self) -> Response:
@@ -135,7 +130,7 @@ class RailFilter(Block):
     @functools.cached_property
     def front_damping(self) -> float:
         """Of the source's inductance with the input capacitors."""
-        return damping(coil(self.source_l, self.source_r), [self.front(False)]) if self.cin and self.source_l else 1
+        return damping(coil(self.source_l, self.source_r), [front(self.cin, self.volts, False)]) if self.cin and self.source_l else 1
 
     @functools.cached_property
     def damping_low(self) -> float:
@@ -153,7 +148,7 @@ class RailFilter(Block):
 
     @property
     def drop(self) -> float:
-        return self.amps * sum(s.dc_ohms for s in self.chain)
+        return self.amps * (sum(s.dc_ohms for s in self.chain) + (self.choke.dcr if self.choke else 0))
 
     @property
     def overshoot(self) -> float:
@@ -171,12 +166,17 @@ class RailFilter(Block):
                  f"{si(self.drop, 'V')} drop at {self.amps:g} A"]
         if any(isinstance(s.coil, Bead) for s in self.chain):
             lines.append("bead: estimated, not measured")
+        if self.choke:
+            lines.append(f"common mode {self.choke.impedance.replace('Ohm', ' Ohm')}")
         return lines
 
     def summary(self) -> str:
         (peak, at), (nominal, worst), (z, z_at) = self.curve.peak, self.attenuation, self.curve.peak_zout
         lines = [f"{self.in_rail} ({self.volts:g} V) -> {self.out_rail}, up to {self.amps:g} A, {si(self.drop, 'V')} drop"
                  + (f", preset {self.preset}" if not self.stages else "")]
+        if self.choke:
+            leak = f"{si(self.choke.leakage, 'H')} leakage" if self.choke.leakage else "leakage inductance not given by the vendor, so left out"
+            lines.append(f"  Choke: {self.choke}, common mode {self.choke.impedance}, {leak}. Join {self.gnd_in_net} and GND nowhere else")
         if self.cin:
             lines.append("  Input: " + ", ".join(f"{self.cin.count(c)}x {c}" for c in dict.fromkeys(self.cin)))
         lines += [f"  Stage {i}: {stage.text()}" for i, stage in enumerate(self.chain, 1)]
