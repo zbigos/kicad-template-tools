@@ -125,7 +125,10 @@ def read(schematic: str) -> list[Item]:
     for node in nodes:
         kind = node[0] if isinstance(node, list) else ""
         if kind in ("wire", "bus"):
-            items.append(Item("wire", "", around([xy(p) for p in node[1][1:]])))
+            (x1, y1), (x2, y2) = (xy(p) for p in node[1][1:])
+            steps = 1 if x1 == x2 or y1 == y2 else 10                           # a slanted one in short pieces
+            points = [(x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps) for i in range(steps + 1)]
+            items += [Item("wire", "", around(points[i:i + 2])) for i in range(steps)]
         elif kind == "symbol":
             items += symbol_items(node, library)
         elif kind == "label":

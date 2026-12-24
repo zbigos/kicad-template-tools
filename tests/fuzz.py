@@ -22,6 +22,7 @@ from lvcmos_gen import FromLvcmos
 from qspi_flash_gen import QspiFlash
 from rp2040_gen import Rp2040
 from rp2350_gen import Rp2350
+from sfp_gen import SfpPorts
 from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
@@ -123,6 +124,14 @@ CHOICES: dict[type[Block], Choices] = {
              "nr_cap": ["none", C10N], "ff_cap": ["none", C10N]},
     Rp2040: {**RASPBERRY_PI, "clock": ["ABM8-272-T3", "ASE-12.000MHZ-L-C-T"]},
     Rp2350: {**RASPBERRY_PI, "clock": ["ABM8-272-T3", "ASE-25.000MHZ-L-C-T"], "part": ["RP2350A", "RP2350B"], "ref_l": REF},
+    SfpPorts: {
+        "ports": [1, 2, 4], "kind": ["sfp", "sfp+"], "bus": ["SFP{n}", "FRONT_PANEL_SFP{n}"], "first_port": [0, 1, 10],
+        "control": [["FAULT", "-", "ABS", "SCL", "SDA", "GND", "GND", "RS1"], ["-"] * 5 + ["GND"] * 3],
+        "data_alias": ["SFP_DATA", ""], "control_alias": ["SFP_CTL", ""], "data_label": KINDS, "control_label": KINDS,
+        "vcc_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "pull_net": [None, "+3V3_AUX"], "host_caps": [[U22, N1], [U22, U22, N1]],
+        "tx_caps": [[U22, N1], [U22, U22, N1]], "rx_caps": [[U22, N1], [U22, U22, N1]], "chassis_net": ["GND", "CHASSIS"],
+        "no_netclasses": [False, True], "ref_j": REF, "ref_l": REF, "ref_r": REF, "ref_c": REF,
+        **{f"r_{pin}": ["none", "4.7k"] for pin in ("tx_fault", "rx_los", "mod_abs", "scl", "sda", "tx_disable", "rs0", "rs1")}},
     QspiFlash: {
         "part": ["W25Q16JVSNIQ", "W25Q128JVPIQ"], "bus": ["RP_QSPI", "MCU_MAIN_QSPI"], "label": KINDS,
         "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "vdd_caps": [[N1], [N1, U1, U1]], "r_cs": [None, "10k"],
@@ -137,7 +146,8 @@ FIXED = {
     "coupling_cap", "en_r", "pg_r", "en_cap", "c1", "c2", "gm", "r_out", "r_ref_bot", "vccint", "vccbram", "vccaux", "vdd",
     "vout", "iout", "vin", "cap_680u", "cap_330u", "cap_100u", "cap_47u", "cap_4u7", "cap_0u47", "cap_0u1",
     "dvdd_caps", "osc_cap", "r_run", "r_usb", "r_xtal", "swd_footprint", "usb_nets", "vreg_in_cap", "vreg_out_cap",
-    "xtal_caps", "avdd_cap", "r_avdd", "signals"}
+    "xtal_caps", "avdd_cap", "r_avdd", "signals", "connector",
+    "cage", "data", "vcc", "vcc_tol", "l_tx", "l_rx", "netclass", "ref_cage"}
 
 
 def variants(template: type[Block], count: int, seed: int) -> Iterator[tuple[dict[str, Any], Block]]:

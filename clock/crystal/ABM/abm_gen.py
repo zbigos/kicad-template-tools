@@ -21,8 +21,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[3] / "common"), str(HERE.parents[2])]
 import abm_drawing as drawing  # noqa: E402
-from kicad_blocks import (PORTS, Block, Cap, DesignError, Node, Resistor, Sheet, cap,  # noqa: E402
-                          find_c0g, fmt_ohms, main, part, resistor, smallest_paper)
+from kicad_blocks import (PORTS, Block, Cap, DesignError, Node, Resistor, Sheet, any_part, cap,  # noqa: E402
+                          find_c0g, fmt_ohms, main, resistor, smallest_paper)
 from kicad_blocks.parts import find_resistor  # noqa: E402
 from kicad_blocks.symbols import gigalib_symbol  # noqa: E402
 from kicad_blocks.values import E12, E24, nearest  # noqa: E402
@@ -70,7 +70,7 @@ class Crystal(Block):
         self.errors: list[str] = []
         self.warnings: list[str] = []
         self.report: list[str] = []
-        self.xtal = part(self.mpn, "crystal")
+        self.xtal = any_part(self.mpn, "crystal")
         f = self.xtal.fields
         self.mhz, self.cl = number(f["Frequency"]), number(f["Load capacitance"])
         self.c0, self.drive = number(f["Shunt capacitance"]), number(f["Drive level"])

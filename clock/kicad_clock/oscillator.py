@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass, field
 from typing import ClassVar
 
-from kicad_blocks import (PORTS, Block, DesignError, Node, Resistor, Sheet, any_cap, part, rail_name,
+from kicad_blocks import (PORTS, Block, DesignError, Node, Resistor, Sheet, any_cap, any_part, rail_name,
                           resistor, smallest_paper)
 from kicad_blocks.symbols import gigalib_symbol
 
@@ -41,7 +41,7 @@ class Oscillator(Block):
         self.errors: list[str] = []
         self.warnings: list[str] = []
         self.report: list[str] = []
-        self.osc = part(self.mpn, "oscillator")
+        self.osc = any_part(self.mpn, "oscillator")
         f = self.osc.fields
         self.output = f["Output"]
         if self.output not in self.OUTPUTS:
