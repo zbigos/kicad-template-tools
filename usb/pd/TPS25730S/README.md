@@ -18,7 +18,7 @@ print(pd.summary())
 pd.write("pd.kicad_sch")
 ```
 
-**The output is not always 20 V.** It has 5 V first, then the voltage that was agreed. An adapter without 20 V gives less, and the chip still switches it on. `--cap-mis` tells the board that this has happened.
+**The output is not always 20 V.** It has 5 V first, then the voltage that was agreed. An adapter without 20 V gives less, and the chip still switches it on. `--cap-mis` brings out a pin that toggles when this happens.
 
 ## Options
 
@@ -38,10 +38,10 @@ This is the complete list. In Python the same names are fields of `PdSink`, with
 | `--cc` | `USB_CC1 USB_CC2` | nets to the receptacle |
 | `--cc-type` | global | their label |
 | `--sink-en` | none | net name for SINK_EN, low while the switch is on. Open drain, as are the next four |
-| `--cap-mis` | none | the same for CAP_MIS: the adapter can't give what was asked for |
-| `--dbg-acc` | none | the same for DBG_ACC: a debug accessory is plugged in |
-| `--plug-event` | none | the same for PLUG_EVENT: something is plugged in |
-| `--plug-flip` | none | the same for PLUG_FLIP: which way up the plug is |
+| `--cap-mis` | none | the same for CAP_MIS: **toggles** when the adapter can't give what was asked for. It is not a level |
+| `--dbg-acc` | none | the same for DBG_ACC: high while a debug accessory is plugged in |
+| `--plug-event` | none | the same for PLUG_EVENT: high while something is plugged in |
+| `--plug-flip` | none | the same for PLUG_FLIP: high when the plug is in upside down (CC2) |
 | `--fault-in` | none | net name for FAULT_IN; low switches off. Tied to LDO_3V3 without a name |
 | `--i2c` | none | two net names, SCL and SDA. Tied to GND without |
 | `--signal-type` | global | label of these signals |
