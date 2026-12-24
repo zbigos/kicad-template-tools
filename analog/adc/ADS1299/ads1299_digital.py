@@ -2,8 +2,8 @@
 import math
 from typing import TYPE_CHECKING
 
-from ads1299_analog import bank
 from kicad_blocks import Sheet, Text
+from kicad_blocks.banks import supply_bank
 from kicad_blocks.signals import bus_label, collect, group, width
 
 if TYPE_CHECKING:
@@ -91,7 +91,7 @@ def supplies(d: "Ads1299", s: Sheet, c: int) -> None:
     s.wire((d.x2, Y + 2.54), (d.x2, Y + 5.08))
     s.rail("GND", d.x2, Y + 5.08)
     bus = T - 15.24
-    bank(s, d.dvdd_net, [(c + i, part) for i, part in enumerate(d.c_dvdd)], d.x2 - 10.16, d.x2 - 2.54, bus)
+    supply_bank(s, d.dvdd_net, [(c + i, part) for i, part in enumerate(d.c_dvdd)], d.x2 - 10.16, d.x2 - 2.54, bus)
     split = T - 2.54                    # the second pin joins just above the chip
     s.wire((d.x2 - 2.54, bus), (d.x2 - 2.54, split))
     s.wire((d.x2 - 2.54, split), (d.x2 - 2.54, T))

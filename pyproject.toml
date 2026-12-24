@@ -25,6 +25,7 @@ mypy_path = [
     "mcu/raspberry-pi/rp2350",
     "memory/dram/ddr3_x8",
     "memory/flash/qspi_flash",
+    "clock/buffer/LMK1C110x",
     "clock/crystal/ABM",
     "clock",
     "clock/conversion/Differential",

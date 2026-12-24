@@ -9,6 +9,7 @@ import helpers  # noqa: F401  (sets the import paths)
 
 import ads1299_gen
 import ap61300_gen
+import lmk1c_gen
 import max20408_gen
 from abm_gen import Crystal
 from artix7_gen import Supplies
@@ -154,6 +155,12 @@ CHOICES: dict[type[Block], Choices] = {
         "control_type": KINDS, "gpio_bus": ["", "ADS_GPIO", "LEFT_HEMISPHERE_TRIGGER"], "no_bias": [False, True],
         "avdd_caps": [["GRM188R61E106KA73D", N1], ["GRM188R61E106KA73D"] + [N1] * 7], "avss_caps": [["GRM188R61E106KA73D", N1]], "vref_caps": [["GRM188R61E106KA73D"], ["GRM188R61E106KA73D", N1, U1]],
         "vcap3": [[U1, N1], [U1, N1, N1]], "ref_u": REF, "ref_r": REF, "ref_c": REF},
+    lmk1c_gen.Buffer: {
+        "mpn": ["LMK1C1106PWR", "LMK1C1108PWR"], "vdd": [3.3, 1.8], "vdd_net": RAILS[1:], "in_net": ["CLK_2M048", "OSC_REFERENCE_CLOCK_2M048"],
+        "in_type": KINDS, "out": [["ADS_CLK1", "FPGA_CLK"], ["-", "-", "A", "-", "-", "B"], ["CLK_LEFT_HEMISPHERE_ADC", "-", "B", "C", "D", "E"]],
+        "caps": [["GRM155R61C105KA12D"] + ["GRM155R71C104KA88D"] * 3, ["GRM155R71C104KA88D"] * 6],
+        "out_type": KINDS, "rs": ["none", "33R"], "en_signal": [None, "CLK_BUFFER_ENABLE"], "en_signal_type": KINDS,
+        "ref_u": REF, "ref_r": REF, "ref_c": REF},
     QspiFlash: {
         "part": ["W25Q16JVSNIQ", "W25Q128JVPIQ"], "bus": ["RP_QSPI", "MCU_MAIN_QSPI"], "label": KINDS,
         "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "vdd_caps": [[N1], [N1, U1, U1]], "r_cs": [None, "10k"],

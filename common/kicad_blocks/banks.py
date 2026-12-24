@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from itertools import pairwise
 
 from .parts import Cap
-from .sheet import Sheet
+from .sheet import PITCH, Sheet
 
 CAP_PITCH, STAGGER = 5.08, 5.08
 
@@ -38,3 +38,27 @@ def ladder(s: Sheet, caps: Sequence[Cap], ref: int, xs: Sequence[float], top: fl
         if 0 < i < len(xs) - 1:
             s.junction(x, top)
             s.junction(x, gnd)
+
+
+def supply_bank(s: Sheet, rail: str, caps: list[tuple[int, Cap]], x_last: float, x_end: float, bus: float) -> None:
+    """Capacitors on a supply wire at y = bus. Up to five have a GND symbol each, more share one."""
+    xs = [x_last - PITCH * (len(caps) - 1 - i) for i in range(len(caps))]
+    gnd, shared = bus + 7.62, len(caps) > 5
+    s.wire((xs[0], bus), (xs[0], bus - 2.54))
+    s.rail(rail, xs[0], bus - 2.54)
+    for i, ((ref, c), x) in enumerate(zip(caps, xs)):
+        s.wire((x, bus), (x, bus + 1.27))
+        s.cap(c, ref, x, bus + 3.81)
+        s.wire((x, bus + 6.35), (x, gnd))
+        s.wire((x, bus), (xs[i + 1] if i + 1 < len(xs) else x_end, bus))
+        s.junction(x, bus)
+        if not shared:
+            s.rail("GND", x, gnd)
+    if shared:
+        for a, b in zip(xs, xs[1:]):
+            s.wire((a, gnd), (b, gnd))
+        for x in xs[:-1]:
+            s.junction(x, gnd)
+        s.wire((xs[0], gnd), (xs[0], gnd + 2.54))
+        s.rail("GND", xs[0], gnd + 2.54)
+    s.xs.append(xs[0] - 7.62)

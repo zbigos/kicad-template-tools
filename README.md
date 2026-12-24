@@ -9,6 +9,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | Path | Template | Input | Output |
 |---|---|---|---|
 | [`analog/adc/ADS1299`](analog/adc/ADS1299/) | EEG front end: supplies, input filters, reference electrode, bias drive, clock, SPI bus | ADS1299, -4 or -6, 5 V single or ±2.5 V, 1.8 to 3.6 V | 4, 6 or 8 channels on an SPI bus |
+| [`clock/buffer/LMK1C110x`](clock/buffer/LMK1C110x/) | TI LMK1C1106, LMK1C1108 clock fan-out, 1:6 or 1:8 | an LVCMOS clock, output names | the same clock on up to 8 nets |
 | [`clock/crystal/ABM`](clock/crystal/ABM/) | crystal with load capacitors, Rs and 1M | crystal part number | XIN, XOUT |
 | [`clock/oscillator/CMOS`](clock/oscillator/CMOS/) | CMOS oscillator | oscillator part number, 1.8 to 3.3 V | one clock |
 | [`clock/oscillator/ClearClock`](clock/oscillator/ClearClock/) | LVPECL, LVDS or HCSL oscillator with its termination | oscillator part number, 1.8 to 3.3 V | a differential clock |
@@ -30,7 +31,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
 
-Clocks: [`clock/README.md`](clock/README.md) helps to pick the right one of the five.
+Clocks: [`clock/README.md`](clock/README.md) helps to pick the right one.
 
 ## Quick start
 

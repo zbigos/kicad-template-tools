@@ -208,10 +208,13 @@ class Sheet:
         self.wire((x, y_top), (x, y - 2.54))
         self.wire((x, y + 2.54), (x, y_bottom))
 
-    def resistor_flat(self, r: Resistor, ref: int, x: float, y: float) -> None:
-        """Lying down, pin 1 on the right."""
-        self.part(value_only(r), f"R{ref}", x, y, 180, {"Reference": Text(x, y - 2.2, 1.27),
-                                                        "Spec": Text(x, y + 1.9)})
+    def resistor_flat(self, r: Resistor, ref: int, x: float, y: float, beside: bool = False) -> None:
+        """Lying down, pin 1 on the right. `beside` puts the designator and the value left and right of
+        it, on top of the wire, for resistors on lines that are close together."""
+        texts = {"Reference": Text(x, y - 2.2, 1.27), "Spec": Text(x, y + 1.9)}
+        if beside:                                  # a part turned by 180 mirrors the justification
+            texts = {"Reference": Text(x - 2.794, y - 1.016, 1.27, LEFT), "Spec": Text(x + 2.794, y - 0.889, justify=RIGHT)}
+        self.part(value_only(r), f"R{ref}", x, y, 180, texts)
 
     def coil(self, ind: Inductor, ref: int, x: float, y: float) -> None:
         """Lying down, pin 1 on the left."""
