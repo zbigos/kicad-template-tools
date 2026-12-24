@@ -8,6 +8,7 @@ class Preset(NamedTuple):
     damping: float                      # at least, at `volts`
     volts: float
     stages: tuple[str, ...]
+    choke: str | None = None
 
 
 PRESETS: dict[str, Preset] = {
@@ -125,4 +126,21 @@ PRESETS: dict[str, Preset] = {
         "L=AOTA-B201610S3R3-101-T C=GRM155R61H105KE05D RD=ERJ3BQFR43V CD=GRM31CR61C476ME44L",
         "FB=BLM18SP102SH1D C=GRM188R6YA475KE15D",
     )),
+    # For Murata LQH coils
+    "lc-100ma-z0.7": Preset(0.1, 0.7, 5, (
+        "L=LQH2MPN6R8MGRL C=GRM188R6YA475KE15D RD=ERJ3BQF1R6V CD=GRM188R6YA475KE15D",
+    )),
+    # Board inputs: a common mode choke of 500 Ohm at 100 MHz or more, then the filter
+    "cm-5v-1a": Preset(1, 0.7, 5, (
+        "L=IHLP1008ABEZ2R2M5A C=GRM21BR61E226ME44L RD=ERJ3BQFR33V CD=GRM31CR61C476ME44L",
+    ), "744241501"),
+    "cm-12v-2a": Preset(2, 0.7, 12, (
+        "L=IHLP1008ABEZ2R2M5A C=GRM21BR61E226ME44L RD=ERJ3BQFR30V CD=3xGRM21BR61E226ME44L",
+    ), "744241501"),
+    "cm-12v-5a": Preset(5, 0.7, 12, (
+        "L=IHLP1210BZEZ1R5M5A C=GRM21BR61E226ME44L RD=ERJ3BQFR24V CD=4xGRM21BR61E226ME44L",
+    ), "ACM70V-701-2PL-TL00"),
+    "cm-24v-1a": Preset(1, 0.7, 24, (
+        "L=AOTA-B201610S3R3-101-T C=GRM21BR61H106KE43L RD=ERJ3BQFR68V CD=2xGRM21BR61H106KE43L",
+    ), "744235601"),
 }

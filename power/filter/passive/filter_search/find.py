@@ -29,10 +29,10 @@ def find(n: Need, topology: str) -> Found | None:
         try:
             design = RailFilter(stages=[s.text() for s in stages], vin=n.vin, iout=n.iout, freq=n.freq, atten=n.atten, freq2=n.freq2, atten2=n.atten2,
                                 max_drop=n.max_drop,
-                                min_damping=n.damping, load=n.load, r_case=n.r_case, ambient=n.ambient)
+                                min_damping=n.damping, cm_choke=n.choke.mpn if n.choke else None, load=n.load, r_case=n.r_case, ambient=n.ambient)
         except DesignError:
             continue
-        done.append(Found(topology, design, size(stages) + sum(map(area, design.cin))))
+        done.append(Found(topology, design, size(stages) + sum(map(area, design.cin)) + (area(n.choke) if n.choke else 0)))
         if not design.warnings:
             break
     return min(done, key=lambda f: f.rank, default=None)

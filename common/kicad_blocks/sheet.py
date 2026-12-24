@@ -7,7 +7,7 @@ from typing import NamedTuple
 
 from .parts import Cap, Inductor, Part, Resistor
 from .sexpr import Node, Point, Q, effects, prop
-from .symbols import gigalib_symbol, power_symbol
+from .symbols import is_ground, gigalib_symbol, power_symbol
 from .values import fmt_ohms
 
 VALUE_SIZE = 0.635      # 25 mil, all component values
@@ -152,11 +152,11 @@ class Sheet:
         """A power symbol. GND can lie down or hang upwards: `rot` 270 points left, 90 right,
         180 up. `beside` puts the name to the right of the arrow, where there is no room above it."""
         # Power symbols keep KiCad's standard 50 mil net name.
-        tx, ty = (x, y + 4.6) if net == "GND" else (x + 6.08, y) if rot else (x, y - 4.3)
+        tx, ty = (x, y + 4.6) if is_ground(net) else (x + 6.08, y) if rot else (x, y - 4.3)
         text = Text(tx, ty, 1.27)
-        if net == "GND" and rot == 180:
+        if is_ground(net) and rot == 180:
             text = Text(x, y - 4.6, 1.27)
-        elif net == "GND" and rot:
+        elif is_ground(net) and rot:
             text = Text(x + (4.6 if rot == 90 else -4.6), y, 1.27, upright=True)
         elif beside:
             text = Text(x + 1.27, y - 1.27, 1.27, LEFT)

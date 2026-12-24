@@ -20,7 +20,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`mcu/raspberry-pi/rp2350`](mcu/raspberry-pi/rp2350/) | RP2350A, RP2350B, RP2354A, RP2354B | part, what each GPIO is used for | the same, and the core regulator |
 | [`memory/dram/ddr3_x8`](memory/dram/ddr3_x8/) | one to four DDR3 x8 chips on a channel | DQ range of each chip | chips wired, address as buses |
 | [`memory/flash/qspi_flash`](memory/flash/qspi_flash/) | quad SPI flash, 8 pins | part number (Winbond, GigaDevice, ISSI, Macronix) | flash on a bus with its capacitor |
-| [`power/filter/passive`](power/filter/passive/) | supply filter: RC, LC, ferrite bead, damped, multi-stage. A calculator picks topology and parts | a rail, its current, the attenuation needed | the filtered rail, a plot of the response |
+| [`power/filter/passive`](power/filter/passive/) | supply filter: RC, LC, ferrite bead, damped, multi-stage, common mode choke. A calculator picks topology and parts | a rail, its current, the attenuation needed | the filtered rail, a plot of the response |
 | [`power/linear/TPS51200DRC`](power/linear/TPS51200DRC/) | DDR termination (VTT, VREF), sinks and sources 3 A | 1.1 to 3.5 V, plus 3.3 V | 0.5 to 1.8 V |
 | [`power/linear/TPS7A3001DGN`](power/linear/TPS7A3001DGN/) | negative LDO, 200 mA, low noise | -3 to -35 V | -1.18 to -33 V |
 | [`power/linear/TPS7A3301RGW`](power/linear/TPS7A3301RGW/) | negative LDO, 1 A, low noise | -3 to -35 V | -1.18 to -33.2 V |
