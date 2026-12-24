@@ -26,9 +26,10 @@ def test_every_option_is_documented() -> None:
     assert {n for n in names if f"`--{n.replace('_', '-')}`" not in docs} == set()
 
 
-@pytest.mark.parametrize("ports", CAGES)
-def test_connections(ports: int) -> None:
-    found = nets(SfpPorts(ports=ports).schematic())
+@pytest.mark.parametrize("kind", CAGES)
+@pytest.mark.parametrize("ports", (1, 2, 4))
+def test_connections(ports: int, kind: str) -> None:
+    found = nets(SfpPorts(ports=ports, kind=kind).schematic())
     ground = {f"J{ports + 1}.SH"}
     for i in range(ports):
         j, r, c, coil = f"J{i + 1}", 5 * i, 6 * i, 2 * i
@@ -61,10 +62,21 @@ def test_tied_left_out_and_renamed_signals() -> None:
     assert re.search(r'\(bus_alias "SFP_CTL"\s*\(members "FAULT" "ABS" "SCL" "SDA"\)', text)
 
 
+def test_both_buses_have_an_alias() -> None:
+    text = SfpPorts().schematic()
+    assert re.search(r'\(bus_alias "SFP_DATA"\s*\(members "TD_P" "TD_N" "RD_P" "RD_N"\)', text)
+    assert re.search(r'\(bus_alias "SFP_CTL"\s*\(members "TX_FAULT" "RX_LOS" "MOD_ABS" "SCL" "SDA" "TX_DISABLE" "RS0" "RS1"\)', text)
+
+
+def test_tes_cages_fit_too() -> None:
+    d = SfpPorts(kind="sfp+", ports=4, cage="2007132-1")
+    assert "UE76-A20-3000T, cage J5 2007132-1 (TE Connectivity" in d.summary()
+
+
 @pytest.mark.parametrize("kind, item", [("local", "label"), ("hierarchical", "hierarchical_label"), ("global", "global_label")])
 def test_label_types(kind: str, item: str) -> None:
     assert f'({item} "SFP1{{SFP_CTL}}"' in SfpPorts(control_label=kind).schematic()
-    assert f'({item} "SFP1{{TD_P TD_N RD_P RD_N}}"' in SfpPorts(data_label=kind, control_label="local").schematic()
+    assert f'({item} "SFP1{{SFP_DATA}}"' in SfpPorts(data_label=kind, control_label="local").schematic()
 
 
 def test_two_inductors_per_port_of_choice() -> None:
@@ -77,6 +89,8 @@ def test_two_inductors_per_port_of_choice() -> None:
 
 @pytest.mark.parametrize("options, message", [
     ({"ports": 3}, "there are cages for 1, 2, 4 ports"), ({"cage": "2007263-1"}, "has 2 ports, not 1"),
+    ({"kind": "sfp28"}, "use sfp, sfp+"), ({"kind": "sfp+", "connector": "UE75-A20-3000T"}, "is made for SFP, not for SFP+"),
+    ({"kind": "sfp+", "cage": "U77-A1118-200T"}, "is made for SFP, not"), ({"data_alias": "SFP_CTL"}, "must be different"),
     ({"ref_cage": 1}, "J1 is already a connector"), ({"vcc_tol": 4}, "VCCT: IHLP1210BZEZ4R7M5Z"), ({"vcc_tol": 5}, "a module takes 3.46 V"),
     ({"tx_caps": ["GRM21BR61A226ME44L"]}, "tx_caps: a ceramic of 100 nF is missing"),
     ({"r_scl": "1k"}, "SCL: pull-up"), ({"r_rs0": "100k"}, "outside of 4.7k to 10k"),
@@ -108,5 +122,5 @@ def test_command_line(tmp_path: Any, capsys: pytest.CaptureFixture[str]) -> None
     main(SfpPorts, ["--ports", "2", "--control", *CONTROL[:5], "GND", "-", "-", "--tx-caps", "2xGRM21BR61A226ME44L", "GRM155R71C104KA88D",
                     "-o", str(out), "--paste", str(fragment)])
     text = capsys.readouterr().out
-    assert "J1 and J2 UE75-A20-3000T, cage J3 2007263-1" in text and "0.96 A" in text
+    assert "J1 and J2 UE75-A20-3000T, cage J3 U77-A2114-200T" in text and "0.96 A" in text
     assert fragment.read_text(encoding="utf-8").startswith("(lib_symbols")

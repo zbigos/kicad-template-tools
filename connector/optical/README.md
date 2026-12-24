@@ -2,4 +2,4 @@
 
 | Folder | Connector |
 |---|---|
-| [`sfp/`](sfp/) | one, two or four SFP ports in one cage |
+| [`sfp/`](sfp/) | one, two or four SFP or SFP+ ports in one cage |

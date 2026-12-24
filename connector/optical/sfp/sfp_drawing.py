@@ -1,7 +1,6 @@
 """One SFP port: supply filter on the left, pull-ups and buses on the right. The ports stand below each other."""
 import math
 from collections.abc import Sequence
-from itertools import pairwise
 from typing import TYPE_CHECKING
 
 from kicad_blocks import Cap, Resistor, Sheet, Text
@@ -15,113 +14,93 @@ if TYPE_CHECKING:
 
 # gigalib's symbol: rows from the pin of VccT, half the width with the pins, its middle below that row
 ROW, HALF, MIDDLE = 2.54, 11.43, 15.24
-SUPPLY_ROWS = {"VCCT": 0, "VCCR": 6}
-VEE_ROWS = (11, 12)
+VCCR_ROW, VEE_ROW = 6, 12                   # VeeT is one row above VeeR
 CONTROL_PINS = ("TX_FAULT", "RX_LOS", "MOD_ABS", "SCL", "SDA", "TX_DISABLE", "RS0", "RS1")     # rows 0 to 7
 DATA_ROW = 9
-CAGE_HALF, CAGE_ROW = 8.89, 10              # to the end of the cage's pin, and its row
+CAGE_HALF = 8.89                            # to the end of the cage's pin
 
 LEFT, TOP, HEIGHT = 15.24, 27.94, 60.96     # first port, distance to the next
-RAIL, PULLS, GND = -16.51, -13.97, 33.02    # power symbols, wire above the pull-ups, GND symbols
-BANK = 12.7                                 # from a supply's wire to the GND wire of its capacitors
-STAGGER = 3.81                              # between the capacitors of a bank; leaves room for their text above that wire
-COIL = 6.35                                 # from the middle of an inductor to the next wire on each side
+RAIL, PULLS, GND = -16.51, -13.97, 33.02    # pull-ups: power symbol and wire above them. GND symbol of tied pins
+VCCT, VCCR = -ROW, ROW * (VCCR_ROW + 1)     # wires of the supplies, one row off their pins
+STAGGER, BANK = 3.81, 11.43                 # between the capacitors of a bank; from its supply to its GND wire
+COIL, JOIN = 8.89, 6.35                     # inductor to the first capacitor, and back to the wire of the supply
 PULL_PITCH, PULL_HEIGHTS = 5.08, (-10.16, -5.08)
+SHIELD = 25.4                               # row of the cage, below the bus labels
 
 
 def draw(d: "SfpPorts", s: Sheet) -> None:
     """From left to right: capacitors of the host, inductors, capacitors of VccT above those of VccR, connector."""
-    own = d.chassis_net != "GND"            # a cage on a net of its own stands apart, below its power symbol
-    host = LEFT + (2 * CAGE_HALF + 2.54 + round((width(d.chassis_net) + width(d.vcc_net)) / 2 / 1.27) * 1.27 if own else 0)
-    drop = host + CAP_PITCH * len(d.c_host) + 2 * COIL          # GND wire next to the inductors
-    lx = drop + 2.54 + CAP_PITCH * max(map(len, d.c_out.values()))
+    coil = LEFT + CAP_PITCH * len(d.c_host) + JOIN
+    lx = coil + COIL + CAP_PITCH * max(map(len, d.c_out.values()))
     if d.control_members:
         s.aliases[d.control_alias] = d.control_members
-    draw_cage(d, s, LEFT + CAGE_HALF if own else host + 1.27 + CAGE_HALF, drop)
+    s.aliases[d.data_alias] = d.data
+    out = 0.0
     for i, n in enumerate(d.numbers):
         y = TOP + HEIGHT * i
         s.gnd = y + GND
         ref, cx = f"J{d.ref_j + i}", lx + HALF
         s.symbol(d.j.symbol, cx, y + MIDDLE, ref, map(str, range(1, 21)), {"Value": d.j.mpn, **d.j.fields},
                  {"Reference": Text(cx, y - 7.24, 1.27), "Value": Text(cx, y - 4.94, 1.27)})
-        draw_filter(d, s, i, ref, host, drop, lx, y)
+        draw_filter(d, s, i, ref, coil, lx, y)
         draw_control(d, s, i, n, cx + HALF, y)
-        draw_data(d, s, n, cx + HALF, y + ROW * DATA_ROW)
+        out = draw_data(d, s, n, cx + HALF, y + ROW * DATA_ROW)
         s.ys.append(y + GND + 7.62)
-    s.note("\n".join(d.filter_note()).replace(", at", ",\nat"), host + 1.27, TOP + GND + 0.635)
+    s.note("\n".join(d.filter_note()).replace(", at", ",\nat"), LEFT + 2.54, TOP + 24.13)
+    draw_cage(d, s, out + CAGE_HALF, TOP + SHIELD + (0 if d.chassis_net == "GND" else 2 * ROW))
 
 
-def draw_cage(d: "SfpPorts", s: Sheet, x: float, drop: float) -> None:
-    """Below the inductors of the first port, on the GND wire there."""
-    y = TOP + ROW * CAGE_ROW
+def draw_cage(d: "SfpPorts", s: Sheet, x: float, y: float) -> None:
+    """Apart from the rest, in the free space below the labels of the first port."""
     s.part(d.shell, f"J{d.cage_ref}", x, y, 0,
            {"Reference": Text(x, y - 6.6, 1.27), "Value": Text(x, y - 4.3, 1.27)}, pins=["SH"])
-    if d.chassis_net == "GND":
-        s.wire((x + CAGE_HALF, y), (drop, y))
-        s.junction(drop, y)
-        return
-    out = x + CAGE_HALF + 2.54
-    s.wire((x + CAGE_HALF, y), (out, y), (out, TOP + RAIL))
-    s.rail(d.chassis_net, out, TOP + RAIL)
+    out = x + CAGE_HALF + ROW
+    end = y + (ROW if d.chassis_net == "GND" else -ROW)
+    s.wire((x + CAGE_HALF, y), (out, y), (out, end))
+    s.rail(d.chassis_net, out, end)
+    s.xs.append(out + 7.62)
 
 
 # ---------------------------------------------------------------- supplies
-def draw_filter(d: "SfpPorts", s: Sheet, port: int, ref: str, host: float, drop: float, pins: float, y: float) -> None:
+def draw_filter(d: "SfpPorts", s: Sheet, port: int, ref: str, coil: float, pins: float, y: float) -> None:
     per_port = len(d.c_host) + sum(map(len, d.c_out.values()))
     first = d.ref_c + per_port * port
-    top, bottom = (y + ROW * SUPPLY_ROWS[rail] for rail in ("VCCT", "VCCR"))
-    coil, join = drop - COIL, drop - 2 * COIL
-    xs = [host + CAP_PITCH * i for i in range(len(d.c_host))]
-    bank(s, d.c_host, first, xs, top)
-    s.wire((xs[0], top), (xs[0], y + RAIL))
-    s.rail(d.vcc_net, xs[0], y + RAIL)
-    s.wire((xs[0], top + BANK), (xs[0], s.gnd))
-    s.rail("GND", xs[0], s.gnd)
-    for x in {xs[0], xs[-1]}:
-        s.junction(x, top)
-    if len(xs) > 1:
-        s.junction(xs[0], top + BANK)
+    join, top, bottom = coil - JOIN, y + VCCT, y + VCCR
+    xs = [LEFT + CAP_PITCH * i for i in range(len(d.c_host))]
+    bank(s, d.c_host, first, xs, top, top + BANK + 1.27, 2.54)
+    s.wire((xs[0], top), (xs[0], top - 2.54))
+    s.rail(d.vcc_net, xs[0], top - 2.54)
     s.wire((xs[-1], top), (join, top))
     s.junction(join, top)
     s.wire((join, top), (join, bottom))
     first += len(d.c_host)
-    for i, (rail, row) in enumerate((("VCCT", top), ("VCCR", bottom))):
+    for i, (rail, row, pin) in enumerate((("VCCT", top, y), ("VCCR", bottom, y + ROW * VCCR_ROW))):
         caps = d.c_out[rail]
-        xs = [drop + 2.54 + CAP_PITCH * k for k in range(len(caps))]
+        xs = [coil + COIL + CAP_PITCH * k for k in range(len(caps))]
         s.wire((join, row), (coil - 2.54, row))
         s.coil(d.coils[rail], d.ref_l + 2 * port + i, coil, row)
         s.wire((coil + 2.54, row), (xs[0], row))
-        bank(s, caps, first, xs, row)
-        for x in {xs[0], xs[-1]}:
-            s.junction(x, row)
-        s.wire((xs[-1], row), (pins, row))
-        s.wire((drop, row + BANK), (xs[0], row + BANK))
-        if len(xs) > 1:
-            s.junction(xs[0], row + BANK)
-        first += len(caps)
+        s.wire((xs[-1], row), (pins - 3.81, row), (pins - 1.27, pin), (pins, pin))
         s.small_net(f"{ref}_{rail}", xs[0] + 0.635, row)
-    draw_ground(d, s, port, drop, pins, (top + BANK, bottom + BANK), xs[-1])
+        bank(s, caps, first, xs, row, y + ROW * VEE_ROW if rail == "VCCR" else row + BANK + (1.27 if len(caps) > 2 else 0), 1.27)
+        first += len(caps)
+    vee = y + ROW * VEE_ROW                                 # the lower GND wire goes on to VeeR and VeeT
+    if len(xs) > 1:
+        s.junction(xs[-1], vee)
+    s.wire((xs[-1], vee), (pins - 1.27, vee), (pins, vee))
+    s.junction(pins - 1.27, vee)
+    s.wire((pins - 1.27, vee), (pins - 1.27, vee - ROW), (pins, vee - ROW))
 
 
-def draw_ground(d: "SfpPorts", s: Sheet, port: int, drop: float, pins: float, banks: tuple[float, float], last: float) -> None:
-    """One GND symbol for the capacitors of both supplies, the ground pins and the cage. The lower bank's wire
-    leads straight to VeeT."""
-    upper, lower = banks
-    cage = [lower - ROW * (VEE_ROWS[0] - CAGE_ROW)] if port == 0 and d.chassis_net == "GND" else []
-    for a, b in pairwise([upper, *cage, lower, s.gnd]):
-        s.wire((drop, a), (drop, b))
-    s.junction(drop, lower)
-    s.rail("GND", drop, s.gnd)
-    join, vee = pins - 1.27, lower + ROW
-    s.junction(last, lower)
-    s.wire((last, lower), (join, lower), (pins, lower))
-    s.junction(join, lower)
-    s.wire((join, lower), (join, vee), (pins, vee))
-
-
-def bank(s: Sheet, caps: Sequence[Cap], ref: int, xs: Sequence[float], row: float) -> None:
-    """Staggered between a supply's wire and a GND wire. The caller does the junctions at both ends."""
-    ladder(s, caps, ref, xs, row, [row + 3.81, row + 3.81 + STAGGER], row + BANK)
+def bank(s: Sheet, caps: Sequence[Cap], ref: int, xs: Sequence[float], row: float, gnd: float, drop: float) -> None:
+    """Staggered between a supply's wire and a GND wire, with the GND symbol below the first one."""
+    heights = [row + 3.81, row + 3.81 + STAGGER]            # the last one is low, clear of the wire to the pin
+    ladder(s, caps, ref, xs, row, heights if len(caps) % 2 == 0 else heights[::-1], gnd)
+    for x in {xs[0], xs[-1]}:
+        s.junction(x, row)
+    s.junction(xs[0], gnd)
+    s.wire((xs[0], gnd), (xs[0], gnd + drop))
+    s.rail("GND", xs[0], gnd + drop)
 
 
 # ---------------------------------------------------------------- signals
@@ -190,7 +169,8 @@ def room(d: "SfpPorts") -> float:
     return width(max((f"{d.port_bus(n)}.{name}" for n in d.numbers for name in (*d.data, *d.control_members)), key=len)) + 2.54
 
 
-def draw_data(d: "SfpPorts", s: Sheet, n: int, pins: float, y: float) -> None:
+def draw_data(d: "SfpPorts", s: Sheet, n: int, pins: float, y: float) -> float:
+    """Returns the x where its label starts."""
     end = bus_end(d, pins)
     rows = [y + ROW * i for i in range(4)]
     for row in rows:
@@ -201,3 +181,4 @@ def draw_data(d: "SfpPorts", s: Sheet, n: int, pins: float, y: float) -> None:
     out = collect(s, {row: f"{d.port_bus(n)}.{name}" for row, name in zip(rows, d.data)}, end, length, y - 7.62)
     bus_label(s, d.data_bus(n), d.data_label, *out, "bidirectional")
     box(s, end - 3.81, y - 3.4, end + length + 0.8, rows[-1] + 0.9, d.netclass)
+    return out[0]

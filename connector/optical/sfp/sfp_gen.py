@@ -3,6 +3,7 @@
 
     python3 sfp_gen.py                                          # one port
     python3 sfp_gen.py --ports 4 --ref-j 10 -o sfp4.kicad_sch
+    python3 sfp_gen.py --kind sfp+ --ports 2 -o uplinks.kicad_sch
     python3 sfp_gen.py --ports 2 --control-label hierarchical --control TX_FAULT LOS PRESENT_N SCL SDA TX_DIS GND GND
 
 or, as a library:
@@ -35,7 +36,9 @@ R_PULL = (4.7e3, 10e3)              # ohm, pull-ups of the host
 # Broadcom AFBR-703SDZ, Figure 3, recommended power supply filter: 4.7 uH, 22 uF, 0.1 uF
 L_REF, C_BULK, C_FAST = 4.7e-6, 22e-6, 100e-9
 
-CAGES = {1: "U77-A1118-200T", 2: "2007263-1", 4: "2007132-1"}
+CONNECTORS = {"sfp": "UE75-A20-3000T", "sfp+": "UE76-A20-3000T"}
+CAGES = {"sfp": {1: "U77-A1118-200T", 2: "U77-A2114-200T", 4: "U77-A4114-2001"},
+         "sfp+": {1: "U77-A1618-2001", 2: "U77-A261M-2081", 4: "U77-A461M-2081"}}
 CONTROL = ("TX_FAULT", "RX_LOS", "MOD_ABS", "SCL", "SDA", "TX_DISABLE", "RS0", "RS1")
 NEED_PULL = CONTROL[:5]             # open collector, two-wire, or a switch to ground
 TIEABLE = CONTROL[5:]               # inputs of the module, may go straight to GND
@@ -51,13 +54,15 @@ class SfpPorts(Block):
     PART, KEY, WHAT = "SFP", "sfp", "ports"
 
     ports: int = 1
-    connector: str = "UE75-A20-3000T"
-    cage: str | None = None             # chosen by the number of ports when None
+    kind: str = "sfp"                   # "sfp" up to 6 Gb/s, "sfp+" up to 16 Gb/s: picks connector and cage
+    connector: str | None = None
+    cage: str | None = None
     bus: str = "SFP{n}"                 # {n} is the number of the port
     first_port: int = 1
     data: list[str] = field(default_factory=lambda: ["TD_P", "TD_N", "RD_P", "RD_N"])
     control: list[str] = field(default_factory=lambda: list(CONTROL))      # "-" leaves out, "GND" ties
-    control_alias: str = "SFP_CTL"      # bus alias of the control signals
+    data_alias: str = "SFP_DATA"        # bus alias of the data pairs
+    control_alias: str = "SFP_CTL"      # and of the control signals
     data_label: str = "global"          # "local", "hierarchical" or "global"
     control_label: str = "global"
     vcc: float = 3.3
@@ -92,10 +97,12 @@ class SfpPorts(Block):
     def __post_init__(self) -> None:
         self.errors: list[str] = []
         self.warnings: list[str] = []
-        if self.ports not in CAGES:
-            raise DesignError([f"ports={self.ports}: there are cages for {', '.join(map(str, CAGES))} ports."])
-        self.j = any_part(self.connector, "sfp_connector")
-        self.shell = any_part(self.cage or CAGES[self.ports], "sfp_cage")
+        if self.kind not in CAGES:
+            raise DesignError([f"kind={self.kind!r}: use {', '.join(CAGES)}."])
+        if self.ports not in CAGES[self.kind]:
+            raise DesignError([f"ports={self.ports}: there are cages for {', '.join(map(str, CAGES[self.kind]))} ports."])
+        self.j = any_part(self.connector or CONNECTORS[self.kind], "sfp_connector")
+        self.shell = any_part(self.cage or CAGES[self.kind][self.ports], "sfp_cage")
         self.coils = {"VCCT": inductor(self.l_tx), "VCCR": inductor(self.l_rx)}
         self.c_host = [any_cap(c) for c in self.host_caps]
         self.c_out = {"VCCT": [any_cap(c) for c in self.tx_caps], "VCCR": [any_cap(c) for c in self.rx_caps]}
@@ -121,6 +128,9 @@ class SfpPorts(Block):
     def check_mechanics(self) -> None:
         if self.shell.fields["Ports"] != str(self.ports):
             self.errors.append(f"Cage {self.shell} has {self.shell.fields['Ports']} ports, not {self.ports}.")
+        for part in (self.j, self.shell):
+            if self.kind == "sfp+" and not part.fields["Type"].startswith("SFP+"):
+                self.errors.append(f"{part} is made for SFP, not for SFP+.")
         if self.ref_j <= self.cage_ref < self.ref_j + self.ports:
             self.errors.append(f"ref_cage: J{self.cage_ref} is already a connector.")
 
@@ -132,9 +142,12 @@ class SfpPorts(Block):
         names = [*self.data, *(n for n in self.control if n not in UNUSED)]
         if len(set(names)) < len(names):
             self.errors.append("data, control: the names must be different.")
-        for name in (*names, self.bus.replace("{n}", "1"), self.control_alias, self.netclass):
+        for name in (*names, self.bus.replace("{n}", "1"), self.data_alias, self.control_alias,
+                     self.netclass):
             if not re.fullmatch(r"[A-Za-z_]\w*", name):
                 self.errors.append(f"{name!r}: use letters, digits and underscores only.")
+        if self.data_alias == self.control_alias:
+            self.errors.append("data_alias, control_alias: the names must be different.")
         if self.ports > 1 and "{n}" not in self.bus:
             self.errors.append(f"bus={self.bus!r}: put {{n}} into it, or all ports have the same nets.")
         for what in ("data_label", "control_label"):
@@ -199,7 +212,7 @@ class SfpPorts(Block):
         return self.bus.replace("{n}", str(n))
 
     def data_bus(self, n: int) -> str:
-        return group(self.port_bus(n), "", self.data)
+        return group(self.port_bus(n), self.data_alias, self.data)
 
     @property
     def control_members(self) -> list[str]:
@@ -215,7 +228,7 @@ class SfpPorts(Block):
     def summary(self) -> str:
         last = self.ref_j + self.ports - 1
         refs = f"J{self.ref_j}" + (f" to J{last}" if self.ports > 2 else f" and J{last}" if self.ports > 1 else "")
-        lines = [f"{self.ports} SFP port{'s' if self.ports > 1 else ''}: {refs} {self.j.mpn}, cage J{self.cage_ref} {self.shell.mpn} "
+        lines = [f"{self.ports} {self.kind.upper()} port{'s' if self.ports > 1 else ''}: {refs} {self.j.mpn}, cage J{self.cage_ref} {self.shell.mpn} "
                  f"({self.shell.fields['Manufacturer']}, {self.shell.spec})",
                  f"  On the board: J{self.cage_ref} and J{self.ref_j} on the same point"
                  + (", the next connectors 14.25 mm apart" if self.ports > 1 else ""),
@@ -225,6 +238,7 @@ class SfpPorts(Block):
         for n in self.numbers:
             lines.append(f"  Port {n}: {self.data_bus(n)} ({self.data_label})"
                          + (f", {self.control_bus(n)} ({self.control_label})" if self.control_members else ""))
+        lines.append(f"  Bus alias {self.data_alias}: {' '.join(self.data)}")
         if self.control_members:
             lines.append(f"  Bus alias {self.control_alias}: {' '.join(self.control_members)}")
         if not self.no_netclasses:
