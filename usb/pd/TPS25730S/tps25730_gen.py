@@ -54,11 +54,12 @@ class PdSink(Block):
     i_max: float = 5.0                  # A that it may draw: 1.5, 3, 4 or 5
     vbus_net: str = "VBUS"              # from the receptacle
     vout_net: str | None = None         # after the switch; +20V when None
-    vin_3v3_net: str | None = None      # optional 3.3 V supply of the board
+    vin_3v3_net: str | None = None      # 3.3 V supply of the board, or "none"; +3V3 when None, without VBUS_GOOD
     cc: list[str] = field(default_factory=lambda: ["USB_CC1", "USB_CC2"])
     cc_type: str = "global"
     signals: list[str] = field(default_factory=list)        # from SIGNALS: what goes to the board, on one bus
     bus: str = "PD"                     # its name
+    bus_alias: str = "USB_PD"           # name for its members; "" lists them in the label
     label: str = "global"
     fet: str = "PSMN6R4-30MLD"
     vbus_caps: list[str] = field(default_factory=lambda: ["GRM31CR71H475KA12L", "GRM155R71H103KA88D"])
@@ -121,10 +122,17 @@ class PdSink(Block):
             self.errors.append(f"signals: {', '.join(wrong)} is not one of {', '.join(SIGNALS)}.")
         if ("SCL" in self.signals) != ("SDA" in self.signals):
             self.errors.append("signals: SCL and SDA go together.")
-        if not re.fullmatch(r"[A-Za-z_]\w*", self.bus):
-            self.errors.append(f"bus={self.bus!r}: use letters, digits and underscores only.")
-        if "VBUS_GOOD" in self.signals and self.vin_3v3_net:
+        for name in (self.bus, self.bus_alias or "A"):
+            if not re.fullmatch(r"[A-Za-z_]\w*", name):
+                self.errors.append(f"{name!r}: use letters, digits and underscores only.")
+        if "VBUS_GOOD" in self.signals and self.vin_rail:
             self.errors.append("VBUS_GOOD only tells whether VBUS is there if the chip has no other supply. Leave out vin_3v3_net.")
+
+    @property
+    def vin_rail(self) -> str:
+        """The supply at VIN_3V3. With VBUS_GOOD the chip has to run from VBUS alone."""
+        name = self.vin_3v3_net or ("none" if "VBUS_GOOD" in self.signals else "+3V3")
+        return "" if name.lower() == "none" else name
 
     @property
     def members(self) -> list[str]:
@@ -222,7 +230,9 @@ class PdSink(Block):
                  f"  MOSFETs: {self.q}",
                  f"  Behind the switch: {sum(c.farads for c in self.c_vout) * 1e6 + self.c_downstream:.3g} of 100 uF"]
         if self.members:
-            lines.append(f"  Bus {group(self.bus, '', self.members)} ({self.label})")
+            lines.append(f"  Bus {group(self.bus, self.bus_alias, self.members)} ({self.label})")
+            if self.bus_alias:
+                lines.append(f"  Bus alias {self.bus_alias}: {' '.join(self.members)}")
         if pulls := [n for n in self.members if n in OPEN_DRAIN]:
             lines.append(f"  Open drain, each needs a pull-up where it is read: {', '.join(pulls)}")
         return "\n".join(lines + [f"  WARNING: {w}" for w in self.warnings])

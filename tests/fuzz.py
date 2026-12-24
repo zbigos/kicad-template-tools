@@ -150,10 +150,10 @@ CHOICES: dict[type[Block], Choices] = {
         "no_netclasses": [False, True], "ref_u": REF, "ref_r": REF, "ref_c": REF},
     PdSink: {
         "vmax": [9, 15, 20], "vmin": [5, 9, 20], "i_op": [0.0, 1.5, 3.0], "i_max": [1.5, 3.0, 5.0],
-        "vbus_net": ["VBUS", "VBUS_FRONT_PANEL"], "vout_net": [None, "+20V_USB_SUPPLY"], "vin_3v3_net": RAILS,
+        "vbus_net": ["VBUS", "VBUS_FRONT_PANEL"], "vout_net": [None, "+20V_USB_SUPPLY"], "vin_3v3_net": [*RAILS, "none"],
         "cc": [["USB_CC1", "USB_CC2"], ["USB_FRONT_PANEL_CC1", "USB_FRONT_PANEL_CC2"]], "cc_type": KINDS,
         "signals": [["VBUS_GOOD"], ["SINK_EN_N", "CAP_MIS"], ["VBUS_GOOD", "FAULT_IN_N"], ["PLUG_FLIP", "SCL", "SDA"], [*SIGNALS]],
-        "bus": ["PD", "USB_FRONT_PANEL"], "label": KINDS,
+        "bus": ["PD", "USB_FRONT_PANEL"], "bus_alias": ["USB_PD", ""], "label": KINDS,
         "vbus_caps": [["GRM31CR71H475KA12L"], ["GRM31CR71H475KA12L", "GRM155R71H103KA88D"]],
         "vout_caps": [["EEHZA1V470P"], ["EEHZA1V470P", "GRM31CD71H106KE11L", "GRM31CD71H106KE11L"]],
         "ref_u": REF, "ref_q": REF, "ref_r": REF, "ref_c": REF},

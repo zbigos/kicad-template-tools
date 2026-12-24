@@ -45,7 +45,9 @@ def test_only_the_chosen_signals_are_in_the_bus() -> None:
     d = PdSink(signals=["CAP_MIS", "SINK_EN_N"], bus="PWR")
     found = nets(d.schematic())
     assert {n: p for n, p in found.items() if n.startswith("PWR.")} == {"PWR.SINK_EN_N": {"U1.18"}, "PWR.CAP_MIS": {"U1.6"}}
-    assert '(global_label "PWR{SINK_EN_N CAP_MIS}"' in d.schematic()
+    assert '(global_label "PWR{USB_PD}"' in d.schematic()
+    assert re.search(r'\(bus_alias "USB_PD"\s*\(members "SINK_EN_N" "CAP_MIS"\)', d.schematic())
+    assert '(global_label "PD{SINK_EN_N CAP_MIS}"' in PdSink(signals=["SINK_EN_N", "CAP_MIS"], bus_alias="").schematic()
     assert {"U1.8", "U1.9"} <= found["GND"] and {"U1.1", "U1.17"} <= found["U1_LDO_3V3"]
     assert "(bus" not in PdSink().schematic()
 
@@ -55,6 +57,12 @@ def test_all_signals() -> None:
     pins = {"SINK_EN_N": "18", "CAP_MIS": "6", "DBG_ACC": "10", "PLUG_EVENT": "31", "PLUG_FLIP": "13", "FAULT_IN_N": "17", "SCL": "9", "SDA": "8"}
     assert {n: found[f"PD.{n}"] for n in pins} == {n: {f"U1.{p}"} for n, p in pins.items()}
     assert "U1.1" in found["PD.VBUS_GOOD"] and "U1_LDO_3V3" not in found
+
+
+def test_vin_3v3_has_a_supply_unless_vbus_good_needs_it_open() -> None:
+    assert "U1.32" in nets(PdSink().schematic())["+3V3"]
+    for d in (PdSink(signals=["VBUS_GOOD"]), PdSink(vin_3v3_net="none")):
+        assert {p[:3] for p in nets(d.schematic())["U1_VIN_3V3"]} == {"U1.", "C7."}
 
 
 def test_it_fits_the_bridge() -> None:

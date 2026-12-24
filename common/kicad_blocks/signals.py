@@ -39,14 +39,14 @@ def address_members(bits: int = 16) -> list[str]:
 def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: float, turn: int = 1,
             loose: tuple[str, ...] = ()) -> Point:
     """Named wires from pins at x into a bus, which goes up and at `top` turns right, or left if
-    `turn` is -1. A negative length goes left. The wires in `loose` start at no pin, only at their name.
+    `turn` is -1. A negative length goes left. The names in `loose` come from no pin and get a short wire.
     Returns the bus's end."""
     end = x + length
     bus = end + math.copysign(2.54, length)
     for y, name in rows.items():
-        s.wire((x, y), (end, y))
-        at_start = name in loose
-        s.label(name, x if at_start else end, y, end=(length > 0) != at_start)
+        start, at = (end - math.copysign(1.27, length),) * 2 if name in loose else (x, end)
+        s.wire((start, y), (end, y))
+        s.label(name, at, y, end=length > 0)
         s.bus_entry(end, y, bus - end, -2.54)
     out = bus + 2.54 * turn
     points = [*((bus, round(y - 2.54, 3)) for y in sorted(rows, reverse=True)), (bus, round(top + 2.54, 3)), (out, top)]

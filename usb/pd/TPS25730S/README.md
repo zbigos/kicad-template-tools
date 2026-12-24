@@ -35,6 +35,8 @@ pd.write("pd.kicad_sch")
 | `FAULT_IN_N` | in | low disconnects | tied to LDO_3V3 |
 | `SCL`, `SDA` | in, both | I2C, always both | tied to GND |
 
+The members are in the bus alias `USB_PD`. A fragment from `--paste` doesn't have it, as aliases belong to the project: add it under *Schematic Setup, Bus Alias Definitions* with the members that the summary prints. Two of these blocks with different signals need aliases of their own.
+
 Each open-drain signal, and SCL and SDA, need a pull-up where they are read. There is none in the block.
 
 ## Options
@@ -49,11 +51,12 @@ This is the complete list. In Python the same names are fields of `PdSink`, with
 | `--i-max` | 5 | A that it may draw: 1.5, 3, 4 or 5 |
 | `--vbus-net` | VBUS | from the receptacle |
 | `--vout-net` | from `--vmax` (`+20V`) | behind the switch |
-| `--vin-3v3-net` | none | a 3.3 V supply of the board for the chip. Without one it runs from VBUS |
+| `--vin-3v3-net` | `+3V3`; none with `VBUS_GOOD` | the board's 3.3 V, 3.0 to 3.6 V. The chip starts from VBUS without it, so it may come from `+20V`. `none` leaves only the capacitor |
 | `--cc` | `USB_CC1 USB_CC2` | nets to the receptacle |
 | `--cc-type` | global | their label |
 | `--signals` | none | what goes to the board, see [Signals](#signals) |
 | `--bus` | PD | name of the bus with these signals. The nets are `PD.SINK_EN_N` and so on |
+| `--bus-alias` | USB_PD | short name for the members of the bus: `PD{USB_PD}`. With `""` the label lists them and no alias is needed |
 | `--label` | global | label of the bus: `local`, `hierarchical` or `global` |
 | `--fet` | PSMN6R4-30MLD | MPN of both MOSFETs. N-channel, 30 V, logic level, pins 1 to 3 S, 4 G, tab D |
 | `--vbus-caps` | GRM31CR71H475KA12L (4.7 uF), GRM155R71H103KA88D (10 nF) | MPNs, in front of the switch. 1 to 10 uF |
@@ -87,7 +90,8 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 | `VBUS` | power symbol | in | `--vbus-net`, 5 to 20 V |
 | `+20V` | power symbol | out | `--vout-net` |
 | `USB_CC1`, `USB_CC2` | label, `--cc-type` | both | |
-| `PD{SINK_EN_N ...}` | bus label, `--label` | both | only with `--signals`, which lists the directions |
+| `PD{USB_PD}` | bus label, `--label` | both | only with `--signals`, which lists the directions |
+| `+3V3` | power symbol | in | `--vin-3v3-net`, up to 6 mA |
 | `GND` | power symbol | | |
 | `U1_DRAIN`, `U1_GATE_VBUS`, `U1_GATE_VSYS`, `U1_LDO_3V3`, `U1_LDO_1V5`, `U1_VIN_3V3`, `U1_ADCIN1` to `U1_ADCIN4` | local label | inside | |
 
