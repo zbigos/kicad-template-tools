@@ -69,6 +69,13 @@ def test_own_signals_and_no_eeprom() -> None:
     assert found["FT.SRST_N"] == {"U1.17"} and "U1.34" in found["FT_RST_N"] and not any(p.startswith("U2.") for s in found.values() for p in s)
 
 
+def test_the_bus_has_an_alias() -> None:
+    text = Ft232h().schematic()
+    assert '(global_label "FT{FT_FIFO}"' in text
+    assert re.search(r'\(bus_alias "FT_FIFO"\s*\(members "D\[0..7\]" "RXF_N" "TXE_N" "RD_N" "WR_N" "SIWU_N" "CLK" "OE_N"\)', text)
+    assert '(global_label "FT{TXD RXD RTS_N CTS_N}"' in Ft232h(mode="uart", bus_alias="").schematic()
+
+
 def test_the_note_tells_what_to_program() -> None:
     assert "245 FIFO, self powered, suspend on ACBUS7 low" in Ft232h().notes()[0]
     assert "bus powered" in Ft232h(**BUS).notes()[0]

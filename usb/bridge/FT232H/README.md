@@ -57,6 +57,7 @@ This is the complete list. In Python the same names are fields of `Ft232h`, with
 | `--mode` | fifo | see above |
 | `--signals` | from the mode | 18 names, for ADBUS0 to 7 and ACBUS0 to 9. `-` leaves a pin open. ACBUS7 is only free with `--power bus` |
 | `--bus` | FT | name of the bus and its net class. The nets are `FT.D0` and so on |
+| `--bus-alias` | by the mode: `FT_FIFO`, `FT_FIFO_ASYNC`, `FT_UART`, `FT_MPSSE`; `FT_SIGNALS` with `--signals` | short name for the members of the bus: `FT{FT_FIFO}`. With `""` the label lists them and no alias is needed |
 | `--label` | global | label of the bus: `local`, `hierarchical` or `global` |
 | `--power` | 3v3 | see above |
 | `--supply-net` | `+3V3`, `+5V` or `VBUS` | supply |
@@ -102,7 +103,7 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 
 | Net | Kind | Direction | Notes |
 |---|---|---|---|
-| `FT{D[0..7] RXF_N ...}` | bus label, `--label` | both | `FT.D0` to `FT.D7` both; `FT.RXF_N`, `FT.TXE_N`, `FT.CLK` out; `FT.RD_N`, `FT.WR_N`, `FT.OE_N`, `FT.SIWU_N` in. UART: `TXD`, `RTS_N` out. JTAG: `TDO` in, the others out. Net class `FT` |
+| `FT{FT_FIFO}` | bus label, `--label` | both | `FT.D0` to `FT.D7` both; `FT.RXF_N`, `FT.TXE_N`, `FT.CLK` out; `FT.RD_N`, `FT.WR_N`, `FT.OE_N`, `FT.SIWU_N` in. UART: `TXD`, `RTS_N` out. JTAG: `TDO` in, the others out. Net class `FT` |
 | `USB_DP`, `USB_DN` | label, `--usb-type` | both | net class `USB_90R`: 90 ohm pair |
 | `PD.VBUS_GOOD` | label or power symbol, `--sense-type` | in | not with `--power bus` |
 | `+3V3`, `+5V` or `VBUS` | power symbol | in | `--supply-net` |
@@ -110,6 +111,8 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 | `GND` | power symbol | | |
 | name of `--reset-net` | global label | in | open drain, please: the pull-up is here |
 | `U1_VPHY`, `U1_VPLL`, `U1_VCCA`, `U1_VCORE`, `U1_VREGIN`, `U1_REF`, `U1_RESET_N`, `U1_OSCI`, `U1_OSCO`, `U1_CLK`, `U1_ACBUS7`, `U1_EECS`, `U1_EECLK`, `U1_EEDATA`, `U1_EEDO` | local label | inside | |
+
+**`FT_FIFO` and the others are bus aliases.** A fragment from `--paste` doesn't have them, as aliases belong to the project: add the one that the summary prints under *Schematic Setup, Bus Alias Definitions*.
 
 In and out are seen from the bridge. The I/O is 3.3 V and stands 5 V at its inputs.
 

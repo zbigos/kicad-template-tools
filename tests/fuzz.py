@@ -158,7 +158,7 @@ CHOICES: dict[type[Block], Choices] = {
         "vout_caps": [["EEHZA1V470P"], ["EEHZA1V470P", "GRM31CD71H106KE11L", "GRM31CD71H106KE11L"]],
         "ref_u": REF, "ref_q": REF, "ref_r": REF, "ref_c": REF},
     Ft232h: {
-        "part": ["FT232HL-REEL", "FT232HQ-REEL"], "mode": ["fifo", "async-fifo", "uart", "mpsse"], "bus": ["FT", "USB_BRIDGE_FIFO"],
+        "part": ["FT232HL-REEL", "FT232HQ-REEL"], "mode": ["fifo", "async-fifo", "uart", "mpsse"], "bus": ["FT", "USB_BRIDGE_FIFO"], "bus_alias": [None, ""],
         "label": KINDS, "power": ["3v3", "5v", "bus"], "supply_net": [None, "+3V3_CLOCKS_ANALOG"], "vcc_net": [None, "+3V3_USB_BRIDGE_ONLY"],
         "vbus_max": [5.5], "sense_net": [None, "USB_FRONT_PANEL_VBUS_GOOD"], "sense_type": KINDS,
         "usb_nets": [["USB_DP", "USB_DN"], ["USB_FRONT_PANEL_DP", "USB_FRONT_PANEL_DN"]], "usb_type": KINDS,

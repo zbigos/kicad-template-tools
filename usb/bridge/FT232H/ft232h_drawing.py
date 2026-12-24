@@ -263,6 +263,8 @@ def draw_bus(d: "Ft232h", s: Sheet, refs: Refs, pins: float, y: float) -> None:
         else:
             s.wire((pins, row), (start, row))
     out = collect(s, rows, start, room, y - 7.62)
+    if d.alias:
+        s.aliases[d.alias] = d.alias_members
     bus_label(s, d.bus_label(), d.label, *out, "bidirectional")
     if not d.no_netclasses:
         for row in rows:

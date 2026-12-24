@@ -42,6 +42,7 @@ MODES = {
     "async-fifo": [*(f"D{i}" for i in range(8)), "RXF_N", "TXE_N", "RD_N", "WR_N", "SIWU_N", *["-"] * 5],
     "uart": ["TXD", "RXD", "RTS_N", "CTS_N", *["-"] * 14],
     "mpsse": ["TCK", "TDI", "TDO", "TMS", *["-"] * 14]}
+ALIASES = {"fifo": "FT_FIFO", "async-fifo": "FT_FIFO_ASYNC", "uart": "FT_UART", "mpsse": "FT_MPSSE"}
 SENSE, CLOCK_PIN = 15, 13                   # ACBUS7 and ACBUS5 in these lists
 
 
@@ -53,6 +54,7 @@ class Ft232h(Block):
     mode: str = "fifo"                      # names of the signals: "fifo" (synchronous 245), "async-fifo", "uart", "mpsse"
     signals: list[str] = field(default_factory=list)        # 18 names for ADBUS0 to 7 and ACBUS0 to 9, instead of the mode's
     bus: str = "FT"                         # name of the bus and of its net class
+    bus_alias: str | None = None            # name for its members, by the mode when None; "" lists them in the label
     label: str = "global"
     power: str = "3v3"                      # "3v3" and "5v": a supply of the board. "bus": VBUS of up to 5.5 V
     supply_net: str | None = None           # +3V3, +5V or VBUS when None
@@ -125,7 +127,7 @@ class Ft232h(Block):
         used = [n for n in self.names if n != "-"]
         if len(set(used)) < len(used) or not used:
             self.errors.append("signals: give at least one name, and different ones.")
-        for name in (*used, self.bus, self.usb_class):
+        for name in (*used, self.bus, self.usb_class, self.alias or "A"):
             if not re.fullmatch(r"[A-Za-z_]\w*", name):
                 self.errors.append(f"{name!r}: use letters, digits and underscores only.")
         if len(self.usb_nets) != 2:
@@ -224,11 +226,19 @@ class Ft232h(Block):
     def members(self) -> list[str]:
         return [n for n in self.names if n != "-"]
 
-    def bus_label(self) -> str:
+    @property
+    def alias(self) -> str:
+        if self.bus_alias is not None:
+            return self.bus_alias
+        return f"{self.bus}_SIGNALS" if self.signals else ALIASES[self.mode]
+
+    @property
+    def alias_members(self) -> list[str]:
         members = self.members
-        if members[:8] == [f"D{i}" for i in range(8)]:
-            members = ["D[0..7]", *members[8:]]
-        return group(self.bus, "", members)
+        return ["D[0..7]", *members[8:]] if members[:8] == [f"D{i}" for i in range(8)] else members
+
+    def bus_label(self) -> str:
+        return group(self.bus, self.alias, self.alias_members)
 
     def notes(self) -> list[str]:
         """What to set with FT_PROG."""
@@ -245,6 +255,7 @@ class Ft232h(Block):
         lines = [f"{self.part}, U{self.ref_u}: {self.mode if not self.signals else 'own signal names'}, powered from {self.supply}"
                  + ("" if self.power == "3v3" else f", makes {self.vcc}"),
                  f"  Bus {self.bus_label()} ({self.label})",
+                 *([f"  Bus alias {self.alias}: {' '.join(self.alias_members)}"] if self.alias else []),
                  *("  " + n for n in self.notes()),
                  f"  Crystal {self.xtal}: {self.load * 1e12:.1f} pF, wants {self.xtal.load * 1e12:g} pF"]
         if self.rom:

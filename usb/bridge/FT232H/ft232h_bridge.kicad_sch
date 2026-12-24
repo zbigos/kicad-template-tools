@@ -12504,7 +12504,7 @@
 		)
 		(uuid "c2ced5e5-6e89-5ec3-8fe4-48c2aecc34ce")
 	)
-	(global_label "FT{D[0..7] RXF_N TXE_N RD_N WR_N SIWU_N CLK OE_N}"
+	(global_label "FT{FT_FIFO}"
 		(shape bidirectional)
 		(at 148.59 58.42 0)
 		(effects
@@ -13168,6 +13168,9 @@
 			(justify left bottom)
 		)
 		(uuid "b7d03a69-da0b-52a2-8395-8eafc28a6a5b")
+	)
+	(bus_alias "FT_FIFO"
+		(members "D[0..7]" "RXF_N" "TXE_N" "RD_N" "WR_N" "SIWU_N" "CLK" "OE_N")
 	)
 	(sheet_instances
 		(path "/"
