@@ -45,8 +45,8 @@ def test_connections(ports: int) -> None:
 def test_the_symbols_pins_are_where_the_wires_go() -> None:
     symbol: Any = gigalib_symbol(SfpPorts().j.symbol)
     pins = {p.number: (p.x, p.y) for p in library_pins(symbol)}
-    assert len(pins) == 20 and pins["16"] == (-12.7, 15.24) and pins["15"] == (-12.7, 0)
-    assert [pins[CONTACTS[n]] for n in CONTROL] == [(12.7, round(15.24 - 2.54 * i, 2)) for i in range(8)]
+    assert len(pins) == 20 and pins["16"] == (-11.43, 15.24) and pins["15"] == (-11.43, 0)
+    assert [pins[CONTACTS[n]] for n in CONTROL] == [(11.43, round(15.24 - 2.54 * i, 2)) for i in range(8)]
 
 
 def test_tied_left_out_and_renamed_signals() -> None:

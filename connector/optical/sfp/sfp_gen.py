@@ -209,9 +209,8 @@ class SfpPorts(Block):
         return group(self.port_bus(n), self.control_alias, self.control_members)
 
     def filter_note(self) -> list[str]:
-        return [part for rail, coil in self.coils.items()
-                for part in (f"{rail}: filter from {self.filter_corner(rail) / 1e3:.0f} kHz,",
-                             f"at least {self.v_connector(coil):.3f} V at {I_SUSTAINED:g} A")]
+        return [f"{rail}: filter from {self.filter_corner(rail) / 1e3:.0f} kHz, at least {self.v_connector(coil):.3f} V at {I_SUSTAINED:g} A"
+                for rail, coil in self.coils.items()]
 
     def summary(self) -> str:
         last = self.ref_j + self.ports - 1
@@ -220,7 +219,7 @@ class SfpPorts(Block):
                  f"({self.shell.fields['Manufacturer']}, {self.shell.spec})",
                  f"  On the board: J{self.cage_ref} and J{self.ref_j} on the same point"
                  + (", the next connectors 14.25 mm apart" if self.ports > 1 else ""),
-                 *(f"  {a} {b}" for a, b in zip(self.filter_note()[::2], self.filter_note()[1::2])),
+                 *("  " + line for line in self.filter_note()),
                  f"  {self.vcc_net}: up to {self.ports * P_MODULE / V_MIN:.2f} A with modules of {P_MODULE} W",
                  f"  Pull-ups to {self.pull_rail}: " + (", ".join(f"{p} {r.fields['Resistance']}" for p, r in self.pulls.items()) or "none")]
         for n in self.numbers:
