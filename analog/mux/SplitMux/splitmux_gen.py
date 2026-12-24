@@ -60,6 +60,7 @@ class SplitMux(Block):
     electrode_type: str = "global"
     control: str = "CTRL_3V3"       # CTRL_3V3.MUX1_A0 and so on
     control_type: str = "global"
+    long_labels: bool = False       # write the members out in the bus labels instead of using aliases
     logic: float = 3.3              # high level on the control bus
     data_rate: int = 16000          # of the ADS1299, for the settling check
     tvs: str = "PESD5V0V1BL"        # at every input, or "none"
@@ -152,8 +153,24 @@ class SplitMux(Block):
     def channels(self) -> range:
         return range(self.first_channel, self.first_channel + 4)
 
+    def input_members(self) -> tuple[str, list[str]]:
+        """The bus alias of the inputs, and what it stands for."""
+        return f"CHANNELS_{self.first_channel}_{self.first_channel + 3}", [f"CH{n}_[1..4]" for n in self.channels()]
+
+    def control_members(self) -> tuple[str, list[str]]:
+        one, two = (self.mux.address_bus(i) for i in (0, 1))
+        return f"{one}_{two.removeprefix('MUX')}", [n for n in self.buffer.nets if n]
+
+    def aliases(self) -> dict[str, list[str]]:
+        return {} if self.long_labels else dict((self.input_members(), self.control_members()))
+
     def input_bus(self) -> str:
-        return group(self.inputs, "", [f"CH{n}_[1..4]" for n in self.channels()])
+        alias, members = self.input_members()
+        return group(self.inputs, "" if self.long_labels else alias, members)
+
+    def control_bus(self) -> str:
+        alias, members = self.control_members()
+        return group(self.control, "" if self.long_labels else alias, members)
 
     def output_bus(self) -> str:
         return group(self.electrodes, "", [f"P[{self.first_channel}..{self.first_channel + 3}]"])
@@ -169,7 +186,7 @@ class SplitMux(Block):
                  f"P{first} to P{last} of bus {self.electrodes}",
                  f"  Inputs: {self.input_bus()}, low pass at {mux.cutoff / 1e3:.3g} kHz",
                  f"  Outputs: {self.output_bus()}",
-                 f"  Control: {self.buffer.bus(self.control)}, {self.logic:g} V, shifted to 2.5 V. {muxes[0]} is for channels {first} "
+                 f"  Control: {self.control_bus()}, {self.logic:g} V, shifted to 2.5 V. {muxes[0]} is for channels {first} "
                  f"and {first + 1}, {muxes[1]} for {first + 2} and {last}",
                  "  Address: A1 A0 = 00 to 11 select input 1 to 4. EN high to run"
                  + ("; off until the source drives it" if self.pull != "none" else ""),
@@ -178,6 +195,7 @@ class SplitMux(Block):
         for f in self.filters:
             lines.append(f"  Filter {f.in_rail} to {f.out_rail}: " + "; ".join(f.notes))
         lines.append(f"  Supplies: +2.5 V on {self.pos_net}, -2.5 V on {self.neg_net}. The buffer runs from {self.pos_net}, in front of the filter")
+        lines += [f"  Bus alias {name}: {' '.join(members)}" for name, members in self.aliases().items()]
         return "\n".join(lines + [f"  WARNING: {w}" for w in self.warnings])
 
     # -- drawing
@@ -186,6 +204,7 @@ class SplitMux(Block):
 
     def draw(self, sheet: Sheet) -> None:
         sheet.parts.add(self.mux.chip.symbol)
+        sheet.local |= {self.pos_rail, self.neg_rail}
         drawing.draw(self, sheet)
 
     def seed(self, project: str) -> str:

@@ -1,6 +1,8 @@
 """Nothing touches in the drawings: every design of test_drawing.py, and random variants of the templates that
 are free of overlaps. Run `python tests/overlap.py` for many more."""
 import pytest
+from eegadc_gen import EegAdc
+from eegadc_sheets import Analog, Digital
 from fuzz import CHOICES, missing, variants
 from overlap import overlaps
 from test_drawing import DESIGNS
@@ -27,14 +29,14 @@ def test_nothing_touches(name: str) -> None:
 
 @pytest.mark.parametrize("template", [t for t in CHOICES if t.__module__ not in NOT_YET], ids=lambda t: str(t.__module__))
 def test_nothing_touches_with_random_options(template: type[Block]) -> None:
-    found = {str(options): overlaps(block.schematic()) for options, block in variants(template, 5, seed=1)}
+    found = {str(options): [p for text in block.files("x", "x").values() for p in overlaps(text)] for options, block in variants(template, 5, seed=1)}
     assert found and not any(found.values()), found
 
 
 def test_every_option_is_tried_or_fixed() -> None:
     """Add a new option to CHOICES or FIXED in fuzz.py, and a new template to CHOICES."""
     assert missing() == []
-    assert {type(d) for d in DESIGNS.values()} == set(CHOICES)
+    assert {type(d) for d in DESIGNS.values()} - {Analog, Digital} == set(CHOICES) - {EegAdc}      # these are sheets of the last one
 
 
 def test_the_checker_finds_overlaps() -> None:

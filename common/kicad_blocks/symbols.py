@@ -29,16 +29,16 @@ class Pin(NamedTuple):
 
 # ---------------------------------------------------------------- made here
 def lib_symbol(name: str, reference: Field, value: Field, others: Sequence[Field],
-               units: Sequence[Sequence[Node]], pins: Sequence[Pin], *, power: bool = False,
+               units: Sequence[Sequence[Node]], pins: Sequence[Pin], *, power: str = "",
                name_offset: float = 0) -> Node:
     """A symbol "Library:Name". `units` are the shapes of its sub-symbols; pins join the last."""
     short = name.split(":")[1]
     blank = [Field(k, "", hidden=True) for k in FIELD_ORDER[:3] if k not in {f.key for f in others}]
     fields = [reference, value, *sorted([*others, *blank], key=lambda f: FIELD_ORDER.index(f.key))]
-    bodies: list[Node] = [["symbol", Q(f"{short}_{i}_1"), *shapes, *(pin_node(p, power) for p in own)]
+    bodies: list[Node] = [["symbol", Q(f"{short}_{i}_1"), *shapes, *(pin_node(p, bool(power)) for p in own)]
                           for i, shapes, own in ((i, shapes, pins if i == 1 else ())
                                                  for i, shapes in enumerate(units, 2 - len(units)))]
-    kind: list[Node] = [["power", "global"]] if power else []
+    kind: list[Node] = [["power", power]] if power else []
     return ["symbol", Q(name), *kind, ["pin_names", ["offset", name_offset]],
             ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"],
             ["in_pos_files", "yes"], ["duplicate_pin_numbers_are_jumpers", "no"],
@@ -70,7 +70,8 @@ def is_ground(net: str) -> bool:
     return net == "GND" or net.startswith("GND_")
 
 
-def power_symbol(net: str) -> Node:
+def power_symbol(net: str, local: bool = False) -> Node:
+    """Joins the net on every sheet, or with `local` only on its own, in each copy of that sheet."""
     gnd = is_ground(net)
     shapes = ([_line((0, 0), (0, -1.27), (1.27, -1.27), (0, -2.54), (-1.27, -1.27), (0, -1.27))]
               if gnd else [_line((-0.762, 1.27), (0, 2.54)), _line((0, 2.54), (0.762, 1.27)),
@@ -78,9 +79,9 @@ def power_symbol(net: str) -> Node:
     return lib_symbol(f"a7_board:{net}",
                       Field("Reference", "#PWR", (0, -6.35 if gnd else -3.81, 0), hidden=True),
                       Field("Value", net, (0, -3.81 if gnd else 3.556, 0)),
-                      [Field("ki_keywords", "global power", hidden=True)],
+                      [Field("ki_keywords", "local power" if local else "global power", hidden=True)],
                       [shapes, []], [Pin("power_in", (0, 0, 270 if gnd else 90), 0, net, "1")],
-                      power=True)
+                      power="local" if local else "global")
 
 
 # ---------------------------------------------------------------- from library files

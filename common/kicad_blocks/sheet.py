@@ -53,6 +53,7 @@ class Sheet:
         self.ys: list[float] = []
         self.paper = ""                 # page size, if the drawing picks its own
         self.nets: set[str] = set()
+        self.local: set[str] = set()    # rails that end at this sheet, so that copies of it keep theirs apart
         self.parts: set[str] = set()
         self.symbols: list[Node] = []   # library symbols besides the IC, of parts that gigalib lacks
         self.count, self.pwr = 0, first_pwr
@@ -62,7 +63,7 @@ class Sheet:
         """The embedded library symbols, then everything placed. `ic` is None if there is none."""
         nets = [*sorted(self.nets - {"GND"}), *(["GND"] if ic or "GND" in self.nets else [])]
         return [["lib_symbols", *(gigalib_symbol(p) for p in sorted(self.parts)),
-                 *(power_symbol(n) for n in nets), *([ic] if ic else []), *self.symbols], *self.items]
+                 *(power_symbol(n, n in self.local) for n in nets), *([ic] if ic else []), *self.symbols], *self.items]
 
     @contextmanager
     def moved(self, dx: float, dy: float) -> Iterator[None]:
@@ -178,6 +179,7 @@ class Sheet:
         180 up. `beside` puts the name to the right of the arrow, where there is no room above it."""
         # Power symbols keep KiCad's standard 50 mil net name.
         side = max(6.08, 0.55 * len(net) + 2.5) if rot != 90 else -max(6.08, 0.55 * len(net) + 3.8)     # lying down: beyond the arrow
+        side += (1.27 if side > 0 else -1.27) if net in self.local else 0       # and KiCad marks a local one in front of its name
         tx, ty = (x, y + 4.6) if is_ground(net) else (x + side, y) if rot else (x, y - 4.3)
         text = Text(tx, ty, 1.27)
         if is_ground(net) and rot == 180:
@@ -185,7 +187,7 @@ class Sheet:
         elif is_ground(net) and rot:
             text = Text(x + (4.6 if rot == 90 else -4.6), y, 1.27, upright=True)
         elif beside:
-            text = Text(x + 1.27, y - 1.27, 1.27, LEFT)
+            text = Text(x + (3.302 if net in self.local else 1.27), y - 1.27, 1.27, LEFT)
         ref = f"#PWR{self.pwr:04d}"
         self.pwr += 1
         self.nets.add(net)

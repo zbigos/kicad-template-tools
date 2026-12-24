@@ -1,0 +1,686 @@
+(kicad_sch
+	(version 20251028)
+	(generator "eegadc_gen")
+	(generator_version "1.0")
+	(uuid "bf06bc4a-5f9c-5c7c-a8d3-f17bb2d2987d")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 44.45 40.64)
+		(size 43.18 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "960efa43-4e37-50a9-8c31-9ea7bbd5f73f")
+		(property "Sheetname" "MUX_1_4"
+			(at 44.45 39.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eegadc_adc_mux_1_4.kicad_sch"
+			(at 44.45 56.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "EEG_IN{CHANNELS_1_4}" input
+			(at 44.45 45.72 180)
+			(uuid "d22036ea-ee34-5808-8114-e4f6bc8db3d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CTRL_3V3{MUX1_2}" input
+			(at 44.45 50.8 180)
+			(uuid "641d9ec5-00dc-5693-836f-ebac894ac256")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG{P[1..4]}" output
+			(at 87.63 45.72 0)
+			(uuid "abfd91d6-df8a-5687-863c-1dd18d695c1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "eegadc_adc"
+				(path "/bf06bc4a-5f9c-5c7c-a8d3-f17bb2d2987d"
+					(page "2")
+				)
+			)
+		)
+	)
+	(bus
+		(pts
+			(xy 44.45 45.72)
+			(xy 41.91 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b7cd0a6-1cb7-5328-8ab1-18ab7f75308e")
+	)
+	(hierarchical_label "EEG_IN{CHANNELS_1_4}"
+		(shape input)
+		(at 41.91 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "07f9fa71-b30b-5dba-a96e-e7e5e0f59a4e")
+	)
+	(bus
+		(pts
+			(xy 44.45 50.8)
+			(xy 41.91 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcbe39dc-9a90-55c7-a5dd-3163d982bbda")
+	)
+	(hierarchical_label "CTRL_3V3{MUX1_2}"
+		(shape input)
+		(at 41.91 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "706804b6-adf7-5fb5-ade8-363cefadcebe")
+	)
+	(sheet
+		(at 44.45 71.12)
+		(size 43.18 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9f0bc233-0498-57bc-ac93-8ae3fefbbae8")
+		(property "Sheetname" "MUX_5_8"
+			(at 44.45 70.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eegadc_adc_mux_5_8.kicad_sch"
+			(at 44.45 86.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "EEG_IN{CHANNELS_5_8}" input
+			(at 44.45 76.2 180)
+			(uuid "bac14910-4ac5-5f9e-9f47-914c85851a59")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CTRL_3V3{MUX3_4}" input
+			(at 44.45 81.28 180)
+			(uuid "0f2373b8-51d5-51a5-9254-51e71e869044")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG{P[5..8]}" output
+			(at 87.63 76.2 0)
+			(uuid "f543bcbc-2df7-5895-8691-734bd9cf52da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "eegadc_adc"
+				(path "/bf06bc4a-5f9c-5c7c-a8d3-f17bb2d2987d"
+					(page "3")
+				)
+			)
+		)
+	)
+	(bus
+		(pts
+			(xy 44.45 76.2)
+			(xy 41.91 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afc32f72-6ec5-5ee2-8c80-653d3e9565a0")
+	)
+	(hierarchical_label "EEG_IN{CHANNELS_5_8}"
+		(shape input)
+		(at 41.91 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "79b3fcb7-28de-5bfb-b0cd-783c105d075c")
+	)
+	(bus
+		(pts
+			(xy 44.45 81.28)
+			(xy 41.91 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1a96b86-3488-5d2f-bc0c-2f2a47e008ed")
+	)
+	(hierarchical_label "CTRL_3V3{MUX3_4}"
+		(shape input)
+		(at 41.91 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "77f55c46-939e-5353-a908-56e4df949b2a")
+	)
+	(bus
+		(pts
+			(xy 87.63 45.72)
+			(xy 116.84 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88f82363-787b-5b75-a649-7fd44cfb99cf")
+	)
+	(bus
+		(pts
+			(xy 87.63 76.2)
+			(xy 90.17 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bdcc6162-1e4b-564b-a2d4-d4b062bc5c19")
+	)
+	(bus
+		(pts
+			(xy 90.17 76.2)
+			(xy 92.71 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad7a9d7f-9967-5a53-8420-e9c61fd54f49")
+	)
+	(bus
+		(pts
+			(xy 92.71 73.66)
+			(xy 92.71 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f23520c-52db-5e18-8292-3b26924a5c17")
+	)
+	(bus
+		(pts
+			(xy 92.71 53.34)
+			(xy 95.25 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bf1d0c2-cce8-5b6c-83bd-b44c34dc9603")
+	)
+	(bus
+		(pts
+			(xy 95.25 50.8)
+			(xy 116.84 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86c6423d-d9f1-56ff-955e-7fde20abb1ee")
+	)
+	(sheet
+		(at 116.84 40.64)
+		(size 33.02 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1abffd03-df29-52b7-bece-1f83945c0038")
+		(property "Sheetname" "ANALOG"
+			(at 116.84 39.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eegadc_adc_analog.kicad_sch"
+			(at 116.84 76.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "EEG{P[1..4]}" input
+			(at 116.84 45.72 180)
+			(uuid "383f8bbb-3ed2-5f3c-bb18-0713d54e95ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG{P[5..8]}" input
+			(at 116.84 50.8 180)
+			(uuid "0ac02608-fd52-5ed3-8176-b6141b5b578f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG_REF" passive
+			(at 116.84 55.88 180)
+			(uuid "8cbbbcfe-197c-5d09-83c5-329ffce37620")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG_BIASIN" passive
+			(at 116.84 60.96 180)
+			(uuid "8275f431-a0bb-5c8a-8c87-07700f655aa2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG_BIASINV" passive
+			(at 116.84 66.04 180)
+			(uuid "764c54f8-b849-5fd6-9ef9-108817051139")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG_BIASREF" passive
+			(at 116.84 71.12 180)
+			(uuid "f62fb1f4-1400-5183-9e77-58914517e870")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EEG_BIASOUT" passive
+			(at 149.86 45.72 0)
+			(uuid "a422e766-4cb2-5cfc-8a5e-3de456fb6ba9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "eegadc_adc"
+				(path "/bf06bc4a-5f9c-5c7c-a8d3-f17bb2d2987d"
+					(page "4")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 55.88)
+			(xy 114.3 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db6d928c-2b50-5030-912a-4f7ee4c16c32")
+	)
+	(hierarchical_label "EEG_REF"
+		(shape passive)
+		(at 114.3 55.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f304510b-3ab7-5a96-98f3-24d7ebf729bc")
+	)
+	(wire
+		(pts
+			(xy 116.84 60.96)
+			(xy 114.3 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80b5a984-cd8a-5a63-b3a3-2028d339146d")
+	)
+	(hierarchical_label "EEG_BIASIN"
+		(shape passive)
+		(at 114.3 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "59d487a7-7ad8-505b-b38f-d4b27b1b6f60")
+	)
+	(wire
+		(pts
+			(xy 116.84 66.04)
+			(xy 114.3 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ecb1a98-433e-5c99-8f10-0cc400c383e9")
+	)
+	(hierarchical_label "EEG_BIASINV"
+		(shape passive)
+		(at 114.3 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c11310e6-529c-5ab6-9cde-556c4d4efa82")
+	)
+	(wire
+		(pts
+			(xy 116.84 71.12)
+			(xy 114.3 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98d3ae8c-8e17-5f6a-a606-60b63ae02668")
+	)
+	(hierarchical_label "EEG_BIASREF"
+		(shape passive)
+		(at 114.3 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "574467df-e614-528d-a4c3-d1bba3846cc3")
+	)
+	(wire
+		(pts
+			(xy 149.86 45.72)
+			(xy 152.4 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "088951b9-5cb3-5c0b-a13a-6910a2a5d728")
+	)
+	(hierarchical_label "EEG_BIASOUT"
+		(shape passive)
+		(at 152.4 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f3867f51-b2d8-571f-9fb8-6ed1e02e478d")
+	)
+	(sheet
+		(at 44.45 111.76)
+		(size 43.18 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bc14462e-9f41-5b42-8159-b2b7b1835115")
+		(property "Sheetname" "DIGITAL"
+			(at 44.45 111.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eegadc_adc_digital.kicad_sch"
+			(at 44.45 127.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ADS_CTL{ADS1299_CTL}" input
+			(at 44.45 116.84 180)
+			(uuid "5ea916d3-038f-5c34-b72d-c1318b331583")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADS_CLK" input
+			(at 44.45 121.92 180)
+			(uuid "8d0dd7e1-8f3d-579e-ac85-2862f3a866d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADS{ADS1299}" bidirectional
+			(at 87.63 116.84 0)
+			(uuid "6e5a5bf4-f7f0-5328-b3e6-dd8a1aadee9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "eegadc_adc"
+				(path "/bf06bc4a-5f9c-5c7c-a8d3-f17bb2d2987d"
+					(page "5")
+				)
+			)
+		)
+	)
+	(bus
+		(pts
+			(xy 44.45 116.84)
+			(xy 41.91 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04670874-6536-5d21-820a-89f637df02a7")
+	)
+	(hierarchical_label "ADS_CTL{ADS1299_CTL}"
+		(shape input)
+		(at 41.91 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f548313a-e485-5247-89b3-79b82a279589")
+	)
+	(wire
+		(pts
+			(xy 44.45 121.92)
+			(xy 41.91 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ede48b5c-1144-539c-a8a3-7cdfcdc1d1aa")
+	)
+	(hierarchical_label "ADS_CLK"
+		(shape input)
+		(at 41.91 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ce58c691-870a-5c1b-9b9e-04b2af40665f")
+	)
+	(bus
+		(pts
+			(xy 87.63 116.84)
+			(xy 90.17 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a70c6d6a-826f-56d9-a20d-a5ed2cb76f84")
+	)
+	(hierarchical_label "ADS{ADS1299}"
+		(shape bidirectional)
+		(at 90.17 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0ddd9fa4-831d-5574-9399-c8abaadff0e4")
+	)
+	(bus_alias "ADS1299"
+		(members "CS_N" "SCLK" "DIN" "DOUT" "DRDY_N")
+	)
+	(bus_alias "ADS1299_CTL"
+		(members "START" "RESET_N" "PWDN_N")
+	)
+	(bus_alias "CHANNELS_1_4"
+		(members "CH1_[1..4]" "CH2_[1..4]" "CH3_[1..4]" "CH4_[1..4]")
+	)
+	(bus_alias "MUX1_2"
+		(members "MUX1_A0" "MUX1_A1" "MUX1_EN" "MUX2_A0" "MUX2_A1" "MUX2_EN")
+	)
+	(bus_alias "CHANNELS_5_8"
+		(members "CH5_[1..4]" "CH6_[1..4]" "CH7_[1..4]" "CH8_[1..4]")
+	)
+	(bus_alias "MUX3_4"
+		(members "MUX3_A0" "MUX3_A1" "MUX3_EN" "MUX4_A0" "MUX4_A1" "MUX4_EN")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

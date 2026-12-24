@@ -51,17 +51,17 @@ class Block(ABC):
         self.paper(sheet)
         return sheet
 
-    def schematic(self, project: str = "a7_board") -> str:
-        """Complete .kicad_sch text."""
-        root = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{self.KEY}/{project}"))
-        sheet = self._sheet(project, "/" + root)
+    def schematic(self, project: str = "a7_board", inside: str = "") -> str:
+        """Complete .kicad_sch text. For a sheet of a larger schematic, `inside` is the path that Sheet.subsheet() returns."""
+        root = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{self.KEY}/{project}{inside}"))
+        sheet = self._sheet(project, inside or "/" + root)
         return dump(["kicad_sch", ["version", "20251028"], ["generator", Q(self.KEY + "_gen")],
                      ["generator_version", Q("1.0")], ["uuid", Q(root)],
                      ["paper", Q(self.paper(sheet))],
                      *sheet.body(self.library_symbol()),
                      *(["bus_alias", Q(name), ["members", *map(Q, members)]]
                        for name, members in sheet.aliases.items()),
-                     ["sheet_instances", ["path", Q("/"), ["page", Q("1")]]],
+                     *([] if inside else [["sheet_instances", ["path", Q("/"), ["page", Q("1")]]]]),
                      ["embedded_fonts", "no"]]) + "\n"
 
     def clipboard(self, project: str = "a7_board") -> str:
@@ -70,7 +70,14 @@ class Block(ABC):
         body = self._sheet(project, "").body(self.library_symbol())
         return "\n".join(dump(n) for n in body) + "\n"
 
+    def files(self, stem: str, project: str) -> dict[str, str]:
+        """File name -> text. A template with sheets of its own has more than one file, the top one first."""
+        return {f"{stem}.kicad_sch": self.schematic(project)}
+
     def write(self, path: str | Path, project: str | None = None) -> Path:
         path = Path(path)
-        path.write_text(self.schematic(project or path.stem), encoding="utf-8")
+        top, *others = self.files(path.stem, project or path.stem).items()
+        path.write_text(top[1], encoding="utf-8")
+        for name, text in others:
+            (path.parent / name).write_text(text, encoding="utf-8")
         return path

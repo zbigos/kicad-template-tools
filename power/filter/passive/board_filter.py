@@ -1,4 +1,4 @@
-"""The supply filter of power/filter/passive, with the capacitors that the chips add behind it."""
+"""The supply filter for a board: with the capacitors that the chips add behind it, and the designators that follow."""
 from dataclasses import dataclass, field, replace
 
 from filter_gen import RailFilter

@@ -63,12 +63,15 @@ This is the complete list. In Python the same names are fields of `Ads1299`, wit
 | `--vref`, `--vref-net` | 4.5, `VREF4V5` | external reference only, V from AVSS to VREFP |
 | `--electrodes` | EEG | name of the input bus and prefix of the bias label |
 | `--electrode-type` | global | label of the input bus and the bias electrode: `local`, `hierarchical` or `global` |
+| `--input-buses` | 1 | the channels leave as this many buses, such as 2 for `EEG{P[1..4]}` and `EEG{P[5..8]}`. Between sheets KiCad only joins buses with the same members. REF needs a label of its own then, see `--shared-analog` |
 | `--bus`, `--bus-type` | ADS, local | name and label of the SPI bus |
 | `--control-bus` | ADS_CTL | START, RESET_N and PWDN_N |
 | `--clk-net` | ADS_CLK | not used with the internal clock |
 | `--control-type` | global | label of the control bus, CLK and the GPIO bus |
+| `--bus-aliases` | off | short labels, `ADS{ADS1299}` and `ADS_CTL{ADS1299_CTL}`. A fragment from `--paste` doesn't have the bus aliases: add them under *Schematic Setup, Bus Alias Definitions* with the members that the summary prints |
 | `--gpio-bus` | none | label that brings GPIO1 to 4 out, as `NAME[1..4]`. Without it each has a 10k to GND |
 | `--no-bias` | off | leaves out the bias drive and its electrode |
+| `--shared-analog` | off | for a reference electrode and a bias drive that several chips share: REF and the four BIAS pins leave as labels of `--control-type`, without parts |
 | `--r-bias` | 4.99k | in series with the bias electrode |
 | `--r-fb`, `--c-fb` | 1M, GRM1555C1H152JA01D (1.5 nF C0G) | from BIASOUT to BIASINV |
 | `--avdd-caps` | 10 uF, 6x 100 nF | MPNs; a 100 nF for each supply pin |
@@ -94,7 +97,8 @@ Files (command line only):
 | Net | Kind | Direction | Notes |
 |---|---|---|---|
 | `EEG{P[1..8] N[1..8]}` | bus label, `--electrode-type` | in | nets `EEG.P1`, `EEG.N1` and so on. With `--n-pins ref` or `avdd`: `EEG{P[1..8] REF}` |
-| `EEG_BIAS` | `--electrode-type` | out | not with `--no-bias` |
+| `EEG_BIAS` | `--electrode-type` | out | not with `--no-bias` or `--shared-analog` |
+| `EEG_REF`, `EEG_BIASIN`, `EEG_BIASINV`, `EEG_BIASREF`, `EEG_BIASOUT` | `--control-type` | both | with `--shared-analog`. The input bus is then `EEG{P[1..8]}` |
 | `ADS{CS_N SCLK DIN DOUT DRDY_N}` | bus label, `--bus-type` | both | nets `ADS.CS_N` and so on. It is drawn twice, left and right of the chip |
 | `ADS_CTL{START RESET_N PWDN_N}` | bus label, `--control-type` | in | nets `ADS_CTL.START` and so on |
 | `ADS_CLK` | `--control-type` | in or out | follows `--clock` |

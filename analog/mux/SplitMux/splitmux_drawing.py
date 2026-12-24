@@ -38,6 +38,7 @@ def room(name: str, size: float = 1.27) -> float:
 
 
 def draw(d: "SplitMux", s: Sheet) -> None:
+    s.aliases |= d.aliases()
     low = muxes(d, s)
     for k, line in enumerate(notes(d)):
         s.note(line, EDGE, low + 2.54 * k, 1.27)
@@ -111,7 +112,7 @@ def control(d: "SplitMux", s: Sheet) -> None:
         s.no_connect(end, y + 2.54 * BUFFER_ROWS[k])
     if b.r_pull:
         shared_ground(s, [first + STEP * i for i in range(len(nets))], gnd - 1.27, gnd)
-    bus_in(s, starts, names, y + 55.88, b.bus(b.in_bus), b.in_type)
+    bus_in(s, starts, names, y + 55.88, d.control_bus(), b.in_type)
     s.xs.append(max(end + max(room(d.shifted(n), VALUE_SIZE) for n in nets.values()), x + 6.35 + 1.15 * len(b.part)))
 
 
@@ -154,7 +155,7 @@ def muxes(d: "SplitMux", s: Sheet) -> float:
     bus_in(s, starts, names, MUX_Y - 7.62, d.input_bus(), d.input_type)
     # the output bus passes the supply capacitors
     caps = CAPS + PITCH * (max(len(m.c_vdd), len(m.c_vss)) - 1) + 6.35
-    rails = CAPS + 3.81 + 1.05 * max(len(m.vdd_net), len(m.vss_net))
+    rails = CAPS + 4.572 + 1.2 * max(len(m.vdd_net), len(m.vss_net))
     wire = max(room(f"{d.electrodes}.P1") + 1.27, grid(max(caps, rails)) - HALF - 2.54)
     end = collect(s, rows, middle + HALF, wire, MUX_Y + 11.43)
     bus_end(s, d.output_bus(), d.electrode_type, *end, "passive")
@@ -196,7 +197,7 @@ def bank(s: Sheet, rail: str, caps: list[Cap], ref: int, x: float, y: float, bus
     top = x + gap if side > 0 else at
     s.wire((top, bus), (top, bus - 2.54))
     s.rail(rail, top, bus - 2.54, beside=side > 0)
-    s.xs.append(max(at + 4.5, top + 1.27 + 1.05 * len(rail) if side > 0 else at))
+    s.xs.append(max(at + 4.5, top + 3.302 + 1.2 * len(rail) if side > 0 else at))
 
 
 def inputs(d: "SplitMux", s: Sheet, i: int, y: float, first: float, to_r: float, pins: float) -> dict[float, tuple[float, str]]:

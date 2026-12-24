@@ -108,7 +108,10 @@ def symbol_items(node: Any, library: dict[str, Any]) -> Iterator[Item]:
     for field in (c for c in node if c[0] == "property" and c[2]):
         hidden = child(field, "hide") or child(child(field, "effects"), "hide")
         if not hidden or hidden[1] != "yes":
-            yield Item("text", f"{ref} {field[1]} {field[2]}", text_box(str(field[2]), field, turn=turn))
+            box = text_box(str(field[2]), field, turn=turn)
+            if (child(symbol, "power") or [""])[-1] == "local":            # KiCad's marker in front of the name
+                box = box._replace(left=box.left - 1.9)
+            yield Item("text", f"{ref} {field[1]} {field[2]}", box)
 
 
 def read(schematic: str) -> list[Item]:
@@ -137,6 +140,13 @@ def read(schematic: str) -> list[Item]:
             b = around([xy(child(node, "start")), xy(child(node, "end"))])
             items += [Item("frame", "", edge) for edge in (b._replace(bottom=b.top), b._replace(top=b.bottom),
                                                            b._replace(right=b.left), b._replace(left=b.right))]
+        elif kind == "sheet":
+            (x, y), (w, h) = xy(child(node, "at")), xy(child(node, "size"))
+            items += [Item("frame", "", Box(*edge)) for edge in ((x, y, x + w, y), (x, y + h, x + w, y + h), (x, y, x, y + h), (x + w, y, x + w, y + h))]
+            for c in (c for c in node if c[0] in ("property", "pin")):
+                b, name = text_box(str(c[2] if c[0] == "property" else c[1]), c), str(c[1])
+                into = 0 if c[0] == "property" else 2 if "left" in child(child(c, "effects"), "justify") else -2
+                items.append(Item("text", f"sheet {name}", b._replace(left=b.left + into, right=b.right + into)))
         elif kind == "text_box":
             (x, y), (w, h) = xy(child(node, "at")), xy(child(node, "size"))
             items.append(Item("title", str(node[1]), Box(x, y, x + w, y + h)))
@@ -185,7 +195,7 @@ def fuzz(names: list[str], count: int, seed: int) -> bool:
         total = bad = 0
         for options, block in variants(template, count, seed):
             total += 1
-            found = overlaps(block.schematic())
+            found = [pair for text in block.files("x", "x").values() for pair in overlaps(text)]
             bad += bool(found)
             for pair in found:
                 # The same for every value and number: text C12 Voltage 16 V -> text C Voltage

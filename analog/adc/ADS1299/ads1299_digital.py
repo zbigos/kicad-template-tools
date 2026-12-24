@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from kicad_blocks import Sheet, Text
 from kicad_blocks.banks import supply_bank
-from kicad_blocks.signals import bus_label, collect, group, width
+from kicad_blocks.signals import bus_label, collect, width
 
 if TYPE_CHECKING:
     from ads1299_gen import Ads1299
@@ -23,7 +23,7 @@ def place(d: "Ads1299", s: Sheet) -> None:
 
 def spi(d: "Ads1299", s: Sheet) -> None:
     """Both sides of the unit join one group bus."""
-    name = group(d.bus, "", list(SIGNALS))
+    name = d.spi_bus()
     room = max(12.7, width(f"{d.bus}.DRDY_N") + 2.54)
     for x, rows, length, turn in (((d.x2 - HALF), {Y - 55.88: "CS_N", Y - 53.34: "SCLK", Y - 50.8: "DIN"}, -room, -1),
                                   ((d.x2 + HALF), {Y - 55.88: "DOUT", Y - 43.18: "DRDY_N"}, room, 1)):
@@ -36,7 +36,7 @@ def control(d: "Ads1299", s: Sheet) -> None:
     x = d.x2 - HALF
     rows = {Y - 40.64 + 2.54 * i: f"{d.control_bus}.{n}" for i, n in enumerate(CONTROLS)}
     end = collect(s, rows, x, -max(12.7, width(f"{d.control_bus}.RESET_N") + 2.54), Y - 45.72, -1)
-    bus_label(s, group(d.control_bus, "", list(CONTROLS)), d.control_type, *end, "input", -1)
+    bus_label(s, d.shared_bus(), d.control_type, *end, "input", -1)
     if d.clock == "internal":
         s.no_connect(x, Y - 25.4)
         return
@@ -108,8 +108,9 @@ def notes(d: "Ads1299", s: Sheet) -> None:
 
 
 def draw(d: "Ads1299", s: Sheet) -> None:
+    s.aliases |= d.aliases()
     r, c = d.next_refs
-    buses = width(f"{d.control_bus}.RESET_N") + width(group(d.control_bus, "", list(CONTROLS))) + 12.7
+    buses = width(f"{d.control_bus}.RESET_N") + width(d.shared_bus()) + 12.7
     straps_room = max(27.94, width(d.clk_net) + 17.78, buses) + 12.7    # past whatever the analog unit reaches
     d.x2 = max(297.18, 1.27 * math.ceil((d.right + HALF + straps_room) / 1.27))
     place(d, s)

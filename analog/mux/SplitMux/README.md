@@ -36,11 +36,13 @@ python3 ../../adc/ADS1299/ads1299_gen.py --n-pins ref --avdd 2.5 --avdd-net +2V5
 
 | Net | Kind | Direction | Notes |
 |---|---|---|---|
-| `EEG_IN{CH1_[1..4] CH2_[1..4] CH3_[1..4] CH4_[1..4]}` | bus label, `--input-type` | in | nets `EEG_IN.CH1_1` (channel 1, input 1) and so on |
+| `EEG_IN{CHANNELS_1_4}` | bus label, `--input-type` | in | nets `EEG_IN.CH1_1` (channel 1, input 1) and so on |
 | `EEG{P[1..4]}` | bus label, `--electrode-type` | out | nets `EEG.P1` and so on, those of the ADS1299 template with `--n-pins ref` |
-| `CTRL_3V3{MUX1_A0 MUX1_A1 MUX1_EN MUX2_A0 MUX2_A1 MUX2_EN}` | bus label, `--control-type` | in | nets `CTRL_3V3.MUX1_A0` and so on. MUX1 is for channels 1 and 2, MUX2 for 3 and 4; with `--first-channel 5` they are MUX3 and MUX4 |
+| `CTRL_3V3{MUX1_2}` | bus label, `--control-type` | in | nets `CTRL_3V3.MUX1_A0` and so on. MUX1 is for channels 1 and 2, MUX2 for 3 and 4; with `--first-channel 5` they are MUX3 and MUX4 |
 | `+2V5`, `-2V5`, `GND` | power symbols | in | `--pos-net`, `--neg-net` |
-| `+2V5_CH1_4`, `-2V5_CH1_4` | power symbols | inner | behind the filters, `--pos-out`, `--neg-out` |
+| `+2V5_CH1_4`, `-2V5_CH1_4` | local power symbols | inner | behind the filters, `--pos-out`, `--neg-out`. They end at this sheet, so a second copy of it has its own |
+
+**Bus aliases.** `CHANNELS_1_4` stands for `CH1_[1..4] CH2_[1..4] CH3_[1..4] CH4_[1..4]`, `MUX1_2` for `MUX1_A0 MUX1_A1 MUX1_EN MUX2_A0 MUX2_A1 MUX2_EN`; with `--first-channel 5` they are `CHANNELS_5_8` and `MUX3_4`. A fragment from `--paste` doesn't have them, as aliases belong to the project: add them under *Schematic Setup, Bus Alias Definitions* with the members that the summary prints, or use `--long-labels`.
 
 A1 A0 = 00, 01, 10, 11 select input 1, 2, 3, 4 of both channels of a mux. EN high to run; low opens all its switches, which is also the state until the source drives the lines. Inner nets start with a designator, such as `U1_MUX1_A0_2V5` behind the level shifter, or with the name of the filtered rail.
 
@@ -59,6 +61,7 @@ For everything there is a default. This is the complete list; in Python the same
 | `--inputs`, `--input-type` | EEG_IN, global | name and label: `local`, `hierarchical` or `global` |
 | `--electrodes`, `--electrode-type` | EEG, global | |
 | `--control`, `--control-type` | CTRL_3V3, global | |
+| `--long-labels` | off | writes the members out in the bus labels, so that no aliases are needed |
 | `--logic` | 3.3 | V, high level on the control bus, 1.7 to 5.5 |
 | `--data-rate` | 16000 | of the ADS1299, for the settling check |
 | `--tvs` | PESD5V0V1BL | bidirectional, two pins, or `none` |

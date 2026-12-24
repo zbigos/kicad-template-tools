@@ -63,15 +63,21 @@ def inputs(d: "Ads1299", s: Sheet) -> None:
             (parked if d.n_pins == "avdd" else tied).append(m)
     top, srb1 = row(0) - 7.62, Y + 33.02
     room = width(f"{d.electrodes}.P{d.used}") + 7.62
-    if d.n_pins != "bus":
+    if d.n_pins != "bus" and d.shared_analog:
+        shared(d, s, "REF", REF_TIE if d.n_pins == "ref" else L, srb1)
+    elif d.n_pins != "bus":
         rows[srb1] = f"{d.electrodes}.REF"
     if d.n_pins != "avdd":
         s.no_connect(L, srb1)
-    if d.n_pins == "ref":
-        end = collect_around(s, rows, srb1, room, top)
-    else:
-        end = collect(s, rows, L, -room, top, -1)
-    bus_label(s, d.bus_members(), d.electrode_type, *end, "passive", -1)
+    for i in range(d.input_buses):
+        first, last = d.bus_channels(i)[0] - 1, d.bus_channels(i)[-1] - 1
+        part = {y: name for y, name in rows.items() if d.input_buses == 1 or row(first) <= y <= row(last) + 5.08}
+        turn = row(first) - 5.08 if i else top
+        if d.n_pins == "ref":
+            end = collect_around(s, part, srb1, room, turn)
+        else:
+            end = collect(s, part, L, -room, turn, -1)
+        bus_label(s, d.bus_members(i), d.electrode_type, *end, "passive", -1)
     if tied:
         join(s, tied, REF_TIE, srb1)
     if parked:
@@ -124,8 +130,9 @@ def supplies(d: "Ads1299", s: Sheet, refs: Refs) -> None:
         s.rail("GND", x_pins[0], B + 5.08)
         return
     s.junction(x_pins[0], B + 2.54)
-    supply_bank(s, d.avss_net, [(refs.cap(), c) for c in d.c_avss],
-         X - 38.1 - max(0, width(d.avss_net) - 10.16), x_pins[0], B + 2.54)
+    # the rail, on the first capacitor, stays left of the body; the others go on below it
+    clear = X - 38.1 - max(0, width(d.avss_net) - 10.16)
+    supply_bank(s, d.avss_net, [(refs.cap(), c) for c in d.c_avss], min(X - 22.86, clear + PITCH * (len(d.c_avss) - 1)), x_pins[0], B + 2.54)
 
 
 def reference(d: "Ads1299", s: Sheet, refs: Refs) -> None:
@@ -176,9 +183,23 @@ def internal_nodes(d: "Ads1299", s: Sheet, refs: Refs) -> None:
             d.right = max(d.right, at + width(d.avss_net))
 
 
+def shared(d: "Ads1299", s: Sheet, pin: str, x: float, y: float) -> None:
+    """A pin that several chips share, brought out with a label of its own. It goes right from x if that is R."""
+    name, turn = f"{d.electrodes}_{pin}", 1 if x == R else -1
+    end = (R if x == R else L) + turn * max(12.7, width(name) + 1.27 if d.control_type == "local" else 0)
+    s.wire((x, y), (end, y))
+    s.port(name, d.control_type, min(x, end) if d.control_type == "local" else end, y, output=turn > 0, shape="passive")
+    d.right = max(d.right, end + width(name) + 2.54 if turn > 0 else 0)
+
+
 def bias(d: "Ads1299", s: Sheet, refs: Refs) -> None:
     inv, out = Y + 45.72, Y + 48.26
-    for y in (Y + 35.56, Y + 38.1, Y + 50.8):          # SRB2, BIASIN, BIASREF
+    s.no_connect(L, Y + 35.56)                          # SRB2
+    if d.shared_analog:
+        for pin, x, y in (("BIASIN", L, Y + 38.1), ("BIASINV", L, inv), ("BIASREF", L, Y + 50.8), ("BIASOUT", R, out)):
+            shared(d, s, pin, x, y)
+        return
+    for y in (Y + 38.1, Y + 50.8):                      # BIASIN, BIASREF
         s.no_connect(L, y)
     if d.no_bias:
         s.no_connect(L, inv)

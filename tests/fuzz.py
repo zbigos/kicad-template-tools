@@ -18,6 +18,7 @@ from clearclock_gen import DiffClock
 from cmos_gen import Clock
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
+from eegadc_gen import EegAdc
 from filter_gen import RailFilter
 from ft232h_gen import Ft232h
 from kicad_blocks import Block
@@ -158,7 +159,7 @@ CHOICES: dict[type[Block], Choices] = {
         "vref_net": ["VREF4V5", "VREF4V5_EEG_LOW_NOISE"], "electrodes": ["EEG", "ELECTRODE_HEADSET_A"],
         "electrode_type": KINDS, "bus": ["ADS", "ADS_LEFT_HEMISPHERE"], "bus_type": KINDS,
         "control_bus": ["ADS_CTL", "ADS_LEFT_HEMISPHERE_CTL"], "clk_net": ["ADS_CLK", "ADS_CLK_2M048_SHARED"],
-        "control_type": KINDS, "gpio_bus": ["", "ADS_GPIO", "LEFT_HEMISPHERE_TRIGGER"], "no_bias": [False, True],
+        "control_type": KINDS, "gpio_bus": ["", "ADS_GPIO", "LEFT_HEMISPHERE_TRIGGER"], "no_bias": [False, True], "shared_analog": [False, True], "input_buses": [1, 2], "bus_aliases": [False, True],
         "avdd_caps": [["GRM188R61E106KA73D", N1], ["GRM188R61E106KA73D"] + [N1] * 7], "avss_caps": [["GRM188R61E106KA73D", N1]], "vref_caps": [["GRM188R61E106KA73D"], ["GRM188R61E106KA73D", N1, U1]],
         "vcap3": [[U1, N1], [U1, N1, N1]], "ref_u": REF, "ref_r": REF, "ref_c": REF},
     InputMux: {
@@ -174,7 +175,17 @@ CHOICES: dict[type[Block], Choices] = {
         "in_bus": ["IO_3V3", "LEFT_HEMISPHERE_3V3"], "in_type": KINDS, "vin": [3.3, 5.0], "out_bus": ["IO_2V5", "LEFT_HEMISPHERE_2V5"], "out_type": KINDS,
         "vcc": [2.5, 1.8], "vcc_net": RAILS, "oe_signal": SIGNAL, "oe_signal_type": KINDS, "pull": ["10k", "4.99k", "none"], "r_case": CASES,
         "caps": [[N1], [U1, N1], [U1, N1, N1]], "ref_u": REF, "ref_r": REF, "ref_c": REF},
+    EegAdc: {
+        "long_labels": [False, True],
+        "pos_net": ["+2V5", "+2V5_ANALOG_EEG"], "neg_net": ["-2V5", "-2V5_ANALOG_EEG"], "dvdd": [3.3, 1.8], "dvdd_net": RAILS[1:], "inputs": ["EEG_IN", "ELECTRODE_HEADSET_A_IN"],
+        "electrodes": ["EEG", "ELECTRODE_HEADSET_A"], "control": ["CTRL_3V3", "LEFT_HEMISPHERE_CTRL"], "bus": ["ADS", "ADS_LEFT_HEMISPHERE"],
+        "control_bus": ["ADS_CTL", "ADS_LEFT_HEMISPHERE_CTL"], "clk_net": ["ADS_CLK", "ADS_CLK_2M048_SHARED"], "data_rate": [250, 16000], "tvs": ["PESD5V0V1BL", "none"],
+        "r": ["1k", "4.99k"], "c": ["GRM1555C1H472JE01D", "GRM1885C1H472JA01D"], "pull": ["10k", "none"], "stages": [["L=LQH2MPN4R7MGRL C=GRM21BR61E226ME44L RD=ERJ3BQFR43V CD=GRM21BR61E226ME44L"] * 2],
+        "vdd_caps": [[N1], [U1, N1], ["GRM188R61E106KA73D", U1, N1]], "vss_caps": [[N1], [U1, N1], ["GRM188R61E106KA73D", U1, N1]],
+        "avdd_caps": [["GRM188R61E106KA73D", N1], ["GRM188R61E106KA73D"] + [N1] * 7], "avss_caps": [["GRM188R61E106KA73D", N1], ["GRM188R61E106KA73D"] + [N1] * 7],
+        "dvdd_caps": [["GRM188R61E106KA73D", N1]], "ref_u": REF, "ref_d": REF, "ref_r": REF, "ref_c": REF, "ref_l": REF, "ref_fb": REF},
     SplitMux: {
+        "long_labels": [False, True],
         "first_channel": [1, 5], "pos_net": ["+2V5", "+2V5_ANALOG_EEG"], "neg_net": ["-2V5", "-2V5_ANALOG_EEG"], "pos_out": [None, "+2V5_MUX"], "neg_out": [None, "-2V5_MUX"],
         "stages": [["L=LQH2MPN4R7MGRL C=GRM21BR61E226ME44L RD=ERJ3BQFR43V CD=GRM21BR61E226ME44L"] * 2], "inputs": ["EEG_IN", "ELECTRODE_HEADSET_A_IN"],
         "input_type": KINDS, "electrodes": ["EEG", "ELECTRODE_HEADSET_A"], "electrode_type": KINDS, "control": ["CTRL_3V3", "LEFT_HEMISPHERE_CTRL"], "control_type": KINDS,

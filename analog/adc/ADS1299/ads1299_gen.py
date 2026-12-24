@@ -62,13 +62,16 @@ class Ads1299(Block):
     vref_net: str = "VREF4V5"
     electrodes: str = "EEG"         # EEG1..EEG8 (or EEG1_P, EEG1_N), EEG_REF, EEG_BIAS
     electrode_type: str = "global"  # "local", "hierarchical" or "global"
+    input_buses: int = 1            # the channels leave as this many buses of equal size
     bus: str = "ADS"                # SPI bus; give each chip its own
     bus_type: str = "local"
     control_bus: str = "ADS_CTL"    # START, RESET_N, PWDN_N; share it between chips that sample together
     clk_net: str = "ADS_CLK"
     control_type: str = "global"    # the control bus, CLK and the GPIO bus
+    bus_aliases: bool = False       # short labels for the SPI and control buses: ADS{ADS1299}, ADS_CTL{ADS1299_CTL}
     gpio_bus: str = ""              # label to bring GPIO1..4 out as; without it they are pulled down
     no_bias: bool = False           # leave out the bias drive
+    shared_analog: bool = False     # REF and the BIAS pins leave as labels of control_type, without bias parts
     r_bias: str = "4.99k"           # in series with the bias electrode
     r_fb: str = "1M"
     c_fb: str = "GRM1555C1H152JA01D"    # 1.5 nF C0G
@@ -128,6 +131,12 @@ class Ads1299(Block):
                                        ("control_type", self.control_type, tuple(PORTS))):
             if value not in allowed:
                 self.errors.append(f"{option}={value!r}: use {', '.join(allowed)}.")
+        if self.input_buses < 1 or self.used % self.input_buses:
+            self.errors.append(f"input_buses={self.input_buses}: {self.used} channels don't divide into that.")
+        elif self.input_buses > 1 and self.n_pins != "bus" and not self.shared_analog:
+            self.errors.append("input_buses: REF can't be in several buses. Bring it out on its own with shared_analog.")
+        if self.shared_analog and self.no_bias:
+            self.errors.append("shared_analog brings the BIAS pins out, no_bias leaves them open: use one of them.")
         for name in (self.electrodes, self.bus, self.control_bus, self.clk_net, self.gpio_bus or "GPIO"):
             if not re.fullmatch(r"[A-Za-z_]\w*", name):
                 self.errors.append(f"{name!r}: use letters, digits and underscores only.")
@@ -160,9 +169,24 @@ class Ads1299(Block):
                 self.errors.append(f"{name}: the datasheet asks for {need * 1e6:g} uF or more.")
 
     # -- result
-    def bus_members(self) -> str:
-        n = f"[1..{self.used}]" if self.used > 1 else "1"
-        return group(self.electrodes, "", [f"P{n}", f"N{n}" if self.n_pins == "bus" else "REF"])
+    def bus_channels(self, i: int) -> range:
+        size = self.used // self.input_buses
+        return range(1 + size * i, 1 + size * (i + 1))
+
+    def bus_members(self, i: int = 0) -> str:
+        first, last = self.bus_channels(i)[0], self.bus_channels(i)[-1]
+        n = f"[{first}..{last}]" if last > first else f"{first}"
+        others = [f"N{n}"] if self.n_pins == "bus" else [] if self.shared_analog else ["REF"]
+        return group(self.electrodes, "", [f"P{n}", *others])
+
+    def aliases(self) -> dict[str, list[str]]:
+        return {"ADS1299": list(digital.SIGNALS), "ADS1299_CTL": list(digital.CONTROLS)} if self.bus_aliases else {}
+
+    def spi_bus(self) -> str:
+        return group(self.bus, "ADS1299" if self.bus_aliases else "", list(digital.SIGNALS))
+
+    def shared_bus(self) -> str:
+        return group(self.control_bus, "ADS1299_CTL" if self.bus_aliases else "", list(digital.CONTROLS))
 
     def settings(self) -> list[str]:
         """What software has to set for this wiring to work."""
@@ -171,7 +195,9 @@ class Ads1299(Block):
             out.append("CONFIG3.PD_REFBUF = 1 (internal reference on)")
         if self.n_pins == "avdd":
             out.append("MISC1.SRB1 = 1 (all negative inputs to the reference electrode)")
-        if not self.no_bias:
+        if self.shared_analog:
+            out.append("CONFIG3.PD_BIAS = 1 only on the chip whose BIASOUT is used")
+        elif not self.no_bias:
             out.append("CONFIG3.PD_BIAS = 1 and BIASREF_INT = 1 (bias drive on)")
         if self.clock == "output":
             out.append("CONFIG1.CLK_EN = 1 (clock out on CLK)")
@@ -186,10 +212,11 @@ class Ads1299(Block):
                  f"  Supplies: AVDD {self.avdd:g} V ({self.avdd_net}), AVSS {self.avss:g} V ({self.avss_net}), "
                  f"DVDD {self.dvdd:g} V ({self.dvdd_net})",
                  f"  Reference: {self.reference}. Clock: {clocks[self.clock]}. START on {self.control_bus}.START",
-                 f"  Inputs: bus {self.bus_members()}, no filter",
+                 f"  Inputs: bus {', '.join(self.bus_members(i) for i in range(self.input_buses))}, no filter",
                  f"  SPI bus {self.bus} ({self.bus_type}): CS_N, SCLK, DIN, DOUT, DRDY_N",
                  "  Software: " + "; ".join(self.settings()),
                  "  Not included: input filters, ESD protection, supply rails, patient isolation"]
+        lines += [f"  Bus alias {name}: {' '.join(members)}" for name, members in self.aliases().items()]
         return "\n".join(lines + [f"  WARNING: {w}" for w in self.warnings])
 
     # -- drawing
@@ -199,6 +226,12 @@ class Ads1299(Block):
     def draw(self, sheet: Sheet) -> None:
         analog.draw(self, sheet)
         digital.draw(self, sheet)
+
+    def free_refs(self) -> tuple[int, int]:
+        """The first free R and C behind this chip. For drawings that put its two halves on sheets of their own."""
+        analog.draw(self, Sheet("", "", "", 1))         # the digital half goes on where this one ends
+        r, c = self.next_refs
+        return r + (1 if self.gpio_bus else 5), c + len(self.c_dvdd)
 
     def seed(self, project: str) -> str:
         return f"{self.KEY}/{project}/U{self.ref_u}"

@@ -7,6 +7,7 @@ symbols     library symbols: from library files, power rails, ICs
 sheet       places symbols and wires
 banks       rows of decoupling capacitors
 signals     buses with their labels, net class directives, boxes around groups of nets
+hierarchy   other schematics as boxes on a sheet
 block       base class of the templates: summary, schematic, clipboard, write
 regulator   what regulators add to it: net names, dividers, voltage and thermal checks
 cli         the command line, built from a template's fields

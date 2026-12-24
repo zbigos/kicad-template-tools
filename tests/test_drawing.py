@@ -16,6 +16,7 @@ from clearclock_gen import DiffClock
 from cmos_gen import Clock
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
+from eegadc_gen import EegAdc
 from filter_gen import RailFilter
 from ft232h_gen import Ft232h
 from kicad_blocks import Block
@@ -85,6 +86,8 @@ DESIGNS: dict[str, Block] = {
     "ads1299": ads1299_gen.Ads1299(),
     "ads1299 bipolar": ads1299_gen.Ads1299(n_pins="ref", avdd=2.5, avdd_net="+2V5", avss=-2.5, avss_net="-2V5",
                                            clock="external", reference="external", channels=6, gpio_bus="ADS_GPIO"),
+    "ads1299 shared": ads1299_gen.Ads1299(shared_analog=True, input_buses=2),
+    "eeg adc analog": EegAdc().analog, "eeg adc digital": EegAdc().digital,
     "tmux1109": InputMux(), "tmux1109 bipolar": InputMux(channels=2, vdd=2.5, vdd_net="+2V5", vss=-2.5, vss_net="-2V5", logic=1.8,
                                                          en="bus", tvs="none", input_type="local"),
     "lvc244": OctalBuffer(), "lvc244 few": OctalBuffer(signals=["A", "-", "B"], oe_signal="OFF", in_type="local"),

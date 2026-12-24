@@ -21,7 +21,7 @@ DIFFERENTIAL = ROOT / "clock" / "conversion" / "Differential"
 LVCMOS = ROOT / "clock" / "conversion" / "LVCMOS"
 CMOS = OSCILLATOR / "CMOS"
 CLEARCLOCK = OSCILLATOR / "ClearClock"
-ADS1299 = ROOT / "analog" / "adc" / "ADS1299"
+ADS1299, EEG_ADC = ROOT / "analog" / "adc" / "ADS1299", ROOT / "analog" / "adc" / "EegAdc"
 TMUX1109 = ROOT / "analog" / "mux" / "TMUX1109"
 SPLIT_MUX, LVC244 = ROOT / "analog" / "mux" / "SplitMux", ROOT / "logic" / "buffer" / "SN74LVC244A"
 LMK1C = ROOT / "clock" / "buffer" / "LMK1C110x"
@@ -34,7 +34,7 @@ RP2040, RP2350 = RASPBERRY_PI / "rp2040", RASPBERRY_PI / "rp2350"
 
 for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200, LINEAR, *NEGATIVE, FILTER, ARTIX7, ARTIX7_IO,
                DDR3, QSPI_FLASH, SFP, USB_C, USB_PD, FT232H, RASPBERRY_PI, RP2040, RP2350, ROOT / "clock", CRYSTAL, CMOS, CLEARCLOCK,
-               DIFFERENTIAL, LVCMOS, ADS1299, TMUX1109, SPLIT_MUX, LVC244, LMK1C):
+               DIFFERENTIAL, LVCMOS, ADS1299, EEG_ADC, TMUX1109, SPLIT_MUX, LVC244, LMK1C):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 
