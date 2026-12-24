@@ -66,7 +66,7 @@ def text_box(text: str, node: Any, lift: float = 0, turn: float = 0) -> Box:
     (x, y), effects = xy(child(node, "at")), child(node, "effects")
     size = float(child(child(effects, "font"), "size")[1])
     justify = [str(j) for j in (child(effects, "justify") or [])[1:]]
-    if turn == 180:                             # KiCad turns the side with the symbol
+    if turn in (90, 180):                           # KiCad turns the side with the symbol
         justify = [{"left": "right", "right": "left"}.get(j, j) for j in justify]
     lines = text.split("\n")
     w = max(sum(WIDTHS[ord(c) - 32] if " " <= c <= "~" else 21 for c in line) for line in lines) / 21 * size

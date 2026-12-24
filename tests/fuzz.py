@@ -17,8 +17,15 @@ from cmos_gen import Clock
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
 from kicad_blocks import Block
+from lm2991_gen import Lm2991
 from lvcmos_gen import FromLvcmos
+from qspi_flash_gen import QspiFlash
+from rp2040_gen import Rp2040
+from rp2350_gen import Rp2350
 from tps51200_gen import Ldo
+from tps723_gen import Tps723
+from tps7a30_gen import Tps7a30
+from tps7a33_gen import Tps7a33
 
 Choices = dict[str, list[Any]]
 
@@ -37,6 +44,19 @@ CONVERSIONS: Choices = {"in_type": KINDS, "out_type": KINDS, "in_net": [f"IN_{n}
 OSCILLATORS: Choices = {
     "vdd_net": RAILS, "input_caps": [[N1], [N1, U1], [N1, N1, U1, U1]], "en_signal": SIGNAL, "en_signal_type": KINDS,
     "out_net": [None, *NETS], "out_type": KINDS, "ref_x": REF, "ref_r": REF, "ref_c": REF}
+C10, C10N, C47P = "GRM21BR61E106KA73L", "GRM155R71E103KA01D", "EEHZA1V470P"     # 10 uF, 10 nF and 47 uF polymer
+NEGATIVE: Choices = {
+    "vin": [-5.0, -9.0, -15.0], "vout": [-2.5, -3.3, -5.0, -12.0], "rtop": [None, "10k"], "rbot": [None, "10k"],
+    "en_signal": SIGNAL, "en_signal_type": KINDS, "vin_net": [None, "-5V", "-15V_ANALOG_INPUT"],
+    "vout_net": [None, "-3V3", "-3V3_ANALOG_SUPPLY"], "ref_u": REF, "ref_r": REF, "ref_c": REF}
+CERAMIC: Choices = {
+    **NEGATIVE, "input_caps": [[C10], [C10, C10]], "output_caps": [[C10], [C10] * 3], "nr_cap": [C10N, "none"],
+    "ff_cap": [C10N, "none"]}
+RASPBERRY_PI: Choices = {
+    "gpio": [[], ["0-7=A"], ["0-3=SENSOR_BUS", "4-7=SPI:RX,CS,SCK,TX", "9=LED"]], "label": KINDS, "qspi_type": KINDS,
+    "usb_type": KINDS, "name": ["RP", "MCU_MAIN"], "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "core_net": [None, "+1V1"],
+    "run_tied": [False, True], "no_usb": [False, True], "no_swd_header": [False, True], "no_netclasses": [False, True],
+    "vdd_caps": [[], [N1] * 14], "ref_u": REF, "ref_r": REF, "ref_c": REF, "ref_y": REF, "ref_j": REF}
 
 CHOICES: dict[type[Block], Choices] = {
     ap61300_gen.Buck: {
@@ -96,6 +116,17 @@ CHOICES: dict[type[Block], Choices] = {
     FromLvcmos: {
         **CONVERSIONS, "sink": ["differential", "crystal", "lvcmos"], "vcc_source": [2.5, 3.3], "vcc": [1.8, 2.5, 3.3],
         "r_series": OHMS, "r_top": [None, "100R"], "r_bot": [None, "100R"], "r_ref_top": ["1k", "4k99"]},
+    Tps7a30: CERAMIC,
+    Tps7a33: CERAMIC,
+    Tps723: CERAMIC,
+    Lm2991: {**NEGATIVE, "input_caps": [[C47P], [C47P] * 2], "output_caps": [[C47P], [C47P] * 3],
+             "nr_cap": ["none", C10N], "ff_cap": ["none", C10N]},
+    Rp2040: {**RASPBERRY_PI, "clock": ["ABM8-272-T3", "ASE-12.000MHZ-L-C-T"]},
+    Rp2350: {**RASPBERRY_PI, "clock": ["ABM8-272-T3", "ASE-25.000MHZ-L-C-T"], "part": ["RP2350A", "RP2350B"], "ref_l": REF},
+    QspiFlash: {
+        "part": ["W25Q16JVSNIQ", "W25Q128JVPIQ"], "bus": ["RP_QSPI", "MCU_MAIN_QSPI"], "label": KINDS,
+        "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "vdd_caps": [[N1], [N1, U1, U1]], "r_cs": [None, "10k"],
+        "no_netclasses": [False, True], "ref_u": REF, "ref_r": REF, "ref_c": REF},
 }
 
 # Not in the drawing, or just another value in the same place
@@ -104,7 +135,9 @@ FIXED = {
     "vin_tol", "vout_tol", "vdd_tol", "vldoin_tol", "en_rail", "en_rail_tol", "en_on", "en_on_tol", "cl_tol", "c_stray",
     "inductor", "r_case", "boot_cap", "bias_cap", "vin_cap", "refin_cap", "refout_cap", "vref_cap", "cap",
     "coupling_cap", "en_r", "pg_r", "en_cap", "c1", "c2", "gm", "r_out", "r_ref_bot", "vccint", "vccbram", "vccaux", "vdd",
-    "vout", "iout", "vin", "cap_680u", "cap_330u", "cap_100u", "cap_47u", "cap_4u7", "cap_0u47", "cap_0u1"}
+    "vout", "iout", "vin", "cap_680u", "cap_330u", "cap_100u", "cap_47u", "cap_4u7", "cap_0u47", "cap_0u1",
+    "dvdd_caps", "osc_cap", "r_run", "r_usb", "r_xtal", "swd_footprint", "usb_nets", "vreg_in_cap", "vreg_out_cap",
+    "xtal_caps", "avdd_cap", "r_avdd", "signals"}
 
 
 def variants(template: type[Block], count: int, seed: int) -> Iterator[tuple[dict[str, Any], Block]]:

@@ -2354,12 +2354,12 @@
 		(uuid "56c36ea6-7f7e-5b0e-bed5-576c4d35f54a")
 	)
 	(label "CLK_156M25_P"
-		(at 81.28 86.36 0)
+		(at 97.79 86.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "ed42ff49-4c14-563d-b583-fb6e8e60b215")
 	)
@@ -2375,12 +2375,12 @@
 		(uuid "9fc2a390-82c2-5101-9c85-7f0a8918b9de")
 	)
 	(label "CLK_156M25_N"
-		(at 81.28 91.44 0)
+		(at 97.79 91.44 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "80da676c-5c4e-592c-81b4-35e17baf4524")
 	)

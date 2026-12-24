@@ -2081,12 +2081,12 @@
 		(uuid "b0fa6074-58d5-5a15-92bb-12c64aebd3f2")
 	)
 	(label "CLK_OUT"
-		(at 63.5 88.9 0)
+		(at 73.66 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "eb66418d-6220-5aaf-9b1a-d6290213f689")
 	)

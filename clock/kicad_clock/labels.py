@@ -20,7 +20,10 @@ def draw_label(s: Sheet, name: str, kind: str, x: float, y: float) -> float:
     local = kind == "local"
     end = x + (width(name) + 1.27 if local else 2.54)
     s.wire((x, y), (end, y))
-    s.port(name, kind, x + 1.27 if local else end, y, output=True)
+    if local:
+        s.label(name, end, y, end=True)         # on the end of the wire, or ERC calls that unconnected
+    else:
+        s.port(name, kind, end, y, output=True)
     s.xs.append(end + (0 if local else width(name) + 2.54))
     return end
 

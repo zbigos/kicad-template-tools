@@ -1153,12 +1153,12 @@
 		(uuid "e9c72868-4ceb-5446-8522-feabc8d31d9b")
 	)
 	(label "CLK_OUT"
-		(at 44.45 88.9 0)
+		(at 54.61 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "e2422e61-09fc-5aec-a8e1-0e461ebcd0f3")
 	)

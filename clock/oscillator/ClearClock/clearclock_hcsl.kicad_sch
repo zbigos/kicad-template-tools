@@ -3421,12 +3421,12 @@
 		(uuid "ccda113c-7a70-5426-84a9-38c93db89e81")
 	)
 	(label "CLK_100M_P"
-		(at 91.44 86.36 0)
+		(at 105.41 86.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "c2c688ed-f725-5fbe-846b-fafec72a80ca")
 	)
@@ -3442,12 +3442,12 @@
 		(uuid "950e91cf-8575-5b72-9ab8-b5f30b33dc38")
 	)
 	(label "CLK_100M_N"
-		(at 91.44 91.44 0)
+		(at 105.41 91.44 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "5d4507a5-bbbd-592c-9fb5-f7f6205881c8")
 	)

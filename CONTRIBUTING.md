@@ -91,7 +91,7 @@ mypy && pytest          # needs GIGALIB_DIR, or gigalib cloned next to this repo
    python tests/overlap.py my.kicad_sch         # or any schematic
    ```
 
-   Without arguments it goes through every template, which takes a few minutes. The older ones still have overlaps with some options, mostly long net names; `NOT_YET` in `tests/test_overlap.py` lists them. Don't add to that list. CI runs a few variants of all the others.
+   Without arguments it goes through every template, which takes a few minutes. Some still have overlaps with some options, mostly long net names; `NOT_YET` in `tests/test_overlap.py` lists them. Don't add to that list. CI runs a few variants of all the others.
 4. If the drawing changed, also open the example in KiCad 10, look at it, check its connections, and replace the `.png`.
 5. If options, defaults or limits changed, update the README in that folder.
 6. Run `mypy` and `pytest`.

@@ -2275,12 +2275,12 @@
 		(uuid "7284ac04-b230-5640-8e0c-a243c9aa1fd9")
 	)
 	(label "CLK_25M"
-		(at 73.66 88.9 0)
+		(at 83.82 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "26bb16cd-b01a-57e3-811f-6a1e6b6111dc")
 	)

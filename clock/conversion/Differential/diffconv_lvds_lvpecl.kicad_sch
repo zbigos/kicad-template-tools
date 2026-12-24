@@ -2762,12 +2762,12 @@
 		(uuid "8264c153-54b9-5ecd-91e5-510b7db35b97")
 	)
 	(label "CLK_OUT_P"
-		(at 71.12 88.9 0)
+		(at 83.82 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "772a0e7c-cd5a-50b5-b087-a52f86ee39cf")
 	)
@@ -2783,12 +2783,12 @@
 		(uuid "92161953-0ed2-50e0-9fd7-385d0b5d69df")
 	)
 	(label "CLK_OUT_N"
-		(at 71.12 92.71 0)
+		(at 83.82 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "ea48e461-8ebc-5dae-a77f-df426657cd25")
 	)
