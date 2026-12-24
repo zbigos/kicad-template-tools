@@ -14,6 +14,7 @@ from clearclock_gen import DiffClock
 from cmos_gen import Clock
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
+from filter_gen import RailFilter
 from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
@@ -59,6 +60,11 @@ DESIGNS: dict[str, Block] = {
     "sfp 4": SfpPorts(ports=4, control=["-"] * 5 + ["GND"] * 3, r_sda="none"),
     "tps7a30": Tps7a30(), "tps7a30 bare": Tps7a30(nr_cap="none", ff_cap="none", en_signal="EN_NEG_RAIL"),
     "tps7a33": Tps7a33(), "tps723": Tps723(), "tps723 net": Tps723(en_signal="NEG_EN", en_signal_type="global"),
+    "filter": RailFilter(), "filter rc": RailFilter(preset="rc2-20ma"), "filter bead": RailFilter(preset="fbd-100ma"),
+    "filter 2": RailFilter(preset="lc2-3a", min_damping=0, source_l=1e-6, input_caps=["GRM21BR61E226ME44L"] * 2), "filter esr": RailFilter(preset="esr-3a"),
+    "filter rl": RailFilter(preset="lcrl-1a"), "filter notch": RailFilter(preset="notch-1a"),
+    "filter all": RailFilter(vin=3.3, iout=0.5, min_damping=0, stages=[
+        "R=0R1 L=IHLP2020BZEK1R0M01 RP=1R C=4xGRM21BR61A226ME44L RD=0R47 CD=2xGRM21BR61A226ME44L", "FB=BLM21SP601SN1D C=GRM21BR61A226ME44L"]),
     "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}
 
 

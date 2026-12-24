@@ -158,13 +158,14 @@ def find_c0g(farads: float, case: str) -> Cap | None:
 
 
 def any_cap(mpn: str) -> Cap:
-    """A ceramic, or a tantalum or other polarized capacitor (these have an ESR)."""
+    """A ceramic, or a tantalum or other polarized capacitor (these have an ESR). Of some aluminium parts
+    the datasheet gives the impedance at 100 kHz instead, which is nearly all ESR."""
     found = gigalib().db.get(mpn)
     if not found or found["category"] != "polarized_capacitor":
         return cap(mpn)
     r = _row(mpn, "polarized_capacitor")
     return Cap(*_base(r), farads=_number(r, "Capacitance", "F"), volts=_number(r, "Voltage", "V"),
-               esr=_number(r, "ESR", "Ohm"))
+               esr=_number(r, "ESR" if "ESR" in r["fields"] else "Impedance", "Ohm"))
 
 
 def inductor(mpn: str) -> Inductor:

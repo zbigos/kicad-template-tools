@@ -14,7 +14,7 @@
 
 From Python, a rejected design raises `DesignError`; `.problems` lists all reasons. Unknown part numbers raise `ValueError` and a missing gigalib raises `FileNotFoundError`.
 
-To add a block to an existing schematic, use `--paste <file>` and have the user paste the file's text into KiCad. Give each block its own reference designators (`--ref-*`): the script does not know what the board already uses. Always ask for or pass the IC's (`--ref-u`; `--ref-x` for oscillators, `--ref-y` for crystals), because the block's inner nets are named after it. Blocks without an IC, such as the clock converters, name them after `--out-net` instead.
+To add a block to an existing schematic, use `--paste <file>` and have the user paste the file's text into KiCad. Give each block its own reference designators (`--ref-*`): the script does not know what the board already uses. Always ask for or pass the IC's (`--ref-u`; `--ref-x` for oscillators, `--ref-y` for crystals), because the block's inner nets are named after it. Blocks without an IC, such as the clock converters and the supply filters, name them after `--out-net` or `--vout-net` instead.
 
 ## Rules
 
@@ -33,7 +33,7 @@ db = PartsDB()
 db.search(category="capacitor", filters={"Capacitance": "22uF", "Voltage": ">=10V", "package": "0805"})
 ```
 
-Categories used here: `capacitor`, `polarized_capacitor` (tantalum), `resistor`, `inductor`, `crystal`, `oscillator`, `ic` (flash), `sfp_connector`, `sfp_cage`.
+Categories used here: `capacitor`, `polarized_capacitor` (tantalum, polymer, aluminium), `resistor`, `inductor`, `ferrite_bead`, `crystal`, `oscillator`, `ic` (flash), `sfp_connector`, `sfp_cage`.
 
 ## Running KiCad 10 in a container
 
