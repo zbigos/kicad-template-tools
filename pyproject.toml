@@ -1,7 +1,7 @@
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["common", "connector", "fpga", "mcu", "memory", "power", "tests"]
+files = ["clock", "common", "connector", "fpga", "mcu", "memory", "power", "tests"]
 explicit_package_bases = true
 # one entry per template folder: the scripts there are not packages
 mypy_path = [
@@ -23,6 +23,12 @@ mypy_path = [
     "mcu/raspberry-pi/rp2350",
     "memory/dram/ddr3_x8",
     "memory/flash/qspi_flash",
+    "clock/crystal/ABM",
+    "clock",
+    "clock/conversion/Differential",
+    "clock/conversion/LVCMOS",
+    "clock/oscillator/CMOS",
+    "clock/oscillator/ClearClock",
     "tests",
 ]
 
