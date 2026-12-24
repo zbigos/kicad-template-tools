@@ -93,7 +93,7 @@ def control(d: "InputMux", s: Sheet, name: str, x: float, y: float) -> None:
     """A0 and A1, and EN if it is not tied to VDD, leave to the left above the inputs."""
     rows = {y + 2.54: f"{name}.A0", y + 5.08: f"{name}.A1"}
     names = ["A0", "A1"]
-    if d.en_signal:
+    if d.en == "bus":
         rows[y] = f"{name}.EN"
         names.append("EN")
     else:

@@ -84,7 +84,7 @@ DESIGNS: dict[str, Block] = {
     "ads1299 bipolar": ads1299_gen.Ads1299(n_pins="ref", avdd=2.5, avdd_net="+2V5", avss=-2.5, avss_net="-2V5",
                                            clock="external", reference="external", channels=6, gpio_bus="ADS_GPIO"),
     "tmux1109": InputMux(), "tmux1109 bipolar": InputMux(channels=2, vdd=2.5, vdd_net="+2V5", vss=-2.5, vss_net="-2V5", logic=1.8,
-                                                         en_signal=True, tvs="none", input_type="local"),
+                                                         en="bus", tvs="none", input_type="local"),
     "ads1299 srb1": ads1299_gen.Ads1299(n_pins="avdd"),
     "ads1299 small": ads1299_gen.Ads1299(part="ADS1299-4PAG", clock="output", no_bias=True),
     "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}

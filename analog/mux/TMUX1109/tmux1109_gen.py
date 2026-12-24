@@ -67,7 +67,7 @@ class InputMux(Block):
     control_bus: str = "MUX"        # A0 and A1: MUX1 for the first chip, MUX2 for the second and so on
     shared_address: bool = False    # one bus, MUX, for all chips
     control_type: str = "global"
-    en_signal: bool = False         # EN in the control buses instead of tied to VDD
+    en: str = "supply"              # "supply" (EN tied to VDD, always on) or "bus" (EN in the control buses)
     vdd_caps: list[str] = field(default_factory=lambda: [U1, N100])     # for each chip
     vss_caps: list[str] = field(default_factory=lambda: [U1, N100])     # for each chip, bipolar supply only
     ref_u: int = 1
@@ -136,6 +136,8 @@ class InputMux(Block):
         if self.channels % 2 or self.channels < 2 or self.first_channel < 1 or last > 8:
             self.errors.append(f"channels={self.channels} from {self.first_channel}: use 2, 4, 6 or 8 (two for each chip), "
                                "within channels 1 to 8.")
+        if self.en not in ("supply", "bus"):
+            self.errors.append(f"en={self.en!r}: use supply, bus.")
         if self.data_rate not in RATES:
             self.errors.append(f"data_rate={self.data_rate}: use {', '.join(map(str, RATES))}.")
         for option, kind in (("input_type", self.input_type), ("electrode_type", self.electrode_type),
@@ -161,7 +163,7 @@ class InputMux(Block):
             self.errors.append(f"vdd_net={self.vdd_net!r} would short VDD.")
         low, high = VIH["dual" if self.bipolar else "single"]
         if not low <= self.logic <= high:
-            self.errors.append(f"logic={self.logic:g} V: A0 and A1 need a high level of {low:g} to {high:g} V with "
+            self.errors.append(f"logic={self.logic:g} V: the control buses need a high level of {low:g} to {high:g} V with "
                                f"VDD={self.vdd:g} V and VSS={self.vss:g} V.")
 
     def check_parts(self) -> None:
@@ -220,7 +222,7 @@ class InputMux(Block):
                  f"{f'{self.diode.mpn}, ' if self.diode else ''}{self.r} and {self.c_in.fields['Capacitance']}: "
                  f"low pass at {self.cutoff / 1e3:.3g} kHz",
                  f"  Address: {self.addresses()}. A1 A0 = 00 to 11 select input 1 to 4. "
-                 + ("EN high to run" if self.en_signal else "EN is tied to VDD"),
+                 + ("EN high to run" if self.en == "bus" else "EN is tied to VDD"),
                  f"  Speed: switch right after DRDY and use the 4th sample: {self.data_rate / 16:g} samples/s per input at "
                  f"{self.data_rate} SPS. {self.residue * 1e6:.2g} uV left from the switching",
                  f"  Overvoltage: {self.r} keeps the ADS1299 input within 10 mA up to {self.beyond:.3g} V beyond its rails",

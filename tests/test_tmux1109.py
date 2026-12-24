@@ -45,7 +45,7 @@ def test_shared_address() -> None:
 
 
 def test_bipolar_with_enable() -> None:
-    found = nets(InputMux(channels=2, first_channel=7, en_signal=True, **BIPOLAR).schematic())
+    found = nets(InputMux(channels=2, first_channel=7, en="bus", **BIPOLAR).schematic())
     assert [where(found, f"U1.{p}") for p in (6, 7, 16, 12, 1, 13)] == ["EEG.P7", "EEG.P8", "MUX4.EN", "+2V5", "-2V5", "GND"]
 
 
@@ -65,7 +65,7 @@ def test_settling() -> None:
 BAD: list[dict[str, Any]] = [
     {"channels": 3}, {"channels": 4, "first_channel": 6}, {"vdd": 3.3}, {"vss": -2.5}, {"logic": 1.2}, {**BIPOLAR, "logic": 3.3},
     {"tvs": "PESD3V3V1BL"}, {"tvs": "PESD5V0S2BT"}, {"tvs": "PTVS6V0P1UP"}, {"c": "GRM155R71C104KA88D"}, {"data_rate": 100},
-    {"electrodes": "EEG_IN"}, {"electrodes": "MUX2"}, {"vdd_caps": []}]
+    {"electrodes": "EEG_IN"}, {"electrodes": "MUX2"}, {"en": "gnd"}, {"vdd_caps": []}]
 
 
 @pytest.mark.parametrize("options", BAD)

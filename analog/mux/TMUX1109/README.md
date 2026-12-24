@@ -53,7 +53,7 @@ This is the complete list. In Python the same names are fields of `InputMux`, wi
 | `--electrodes`, `--electrode-type` | EEG, global | the same for the outputs |
 | `--control-bus`, `--control-type` | MUX, global | the same for A0 and A1. The chip for channels 1 and 2 gets MUX1, the one for 3 and 4 MUX2, and so on |
 | `--shared-address` | off | one bus, MUX, for all chips: 2 signals instead of 2 for each chip |
-| `--en-signal` | off | EN in the control buses. Without it EN is tied to VDD |
+| `--en` | supply | `supply`: EN is tied to VDD, always on. `bus`: EN is in the control bus of its chip, low opens all switches |
 | `--vdd-caps` | 1 uF, 100 nF | MPNs, for each chip |
 | `--vss-caps` | 1 uF, 100 nF | for each chip, bipolar supply only |
 | `--ref-u`, `--ref-d`, `--ref-r`, `--ref-c` | 1 | first designators |
@@ -74,7 +74,7 @@ Files (command line only):
 |---|---|---|---|
 | `EEG_IN{CH1_[1..4] CH2_[1..4]}` | bus label, `--input-type` | in | one bus for each chip. Nets `EEG_IN.CH1_1` (channel 1, input 1) and so on |
 | `EEG{P1 P2}` | bus label, `--electrode-type` | out | one bus for each chip. Nets `EEG.P1` and so on |
-| `MUX1{A0 A1}` | bus label, `--control-type` | in | one bus for each chip, `MUX1` to `MUX4`; only `MUX` with `--shared-address`. A1 A0 = 00, 01, 10, 11 select input 1, 2, 3, 4. With `--en-signal` also `MUX1.EN`, high to run |
+| `MUX1{A0 A1}` | bus label, `--control-type` | in | one bus for each chip, `MUX1` to `MUX4`; only `MUX` with `--shared-address`. A1 A0 = 00, 01, 10, 11 select input 1, 2, 3, 4. With `--en bus` also `MUX1.EN`, high to run |
 | `+5VA`, `GND` | power symbols | in | and `--vss-net` |
 
 Nets inside the block start with the chip's designator: `U1_S1A` to `U1_S4B`.
