@@ -4,6 +4,7 @@ Power supply templates.
 
 | Folder | Contents |
 |---|---|
+| [`filter/`](filter/) | passive filters for supply rails, with a calculator |
 | [`linear/`](linear/) | linear regulators |
 | [`switching/`](switching/) | switching regulators |
 

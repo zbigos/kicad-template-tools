@@ -15,6 +15,7 @@ mypy_path = [
     "power/linear/TPS7A3301RGW",
     "power/linear/TPS72301DBV",
     "power/linear/LM2991S",
+    "power/filter/passive",
     "connector/optical/sfp",
     "fpga/xilinx/artix7",
     "fpga/xilinx/artix7_io",

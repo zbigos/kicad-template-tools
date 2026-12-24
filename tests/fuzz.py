@@ -16,6 +16,7 @@ from clearclock_gen import DiffClock
 from cmos_gen import Clock
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
+from filter_gen import RailFilter
 from kicad_blocks import Block
 from lm2991_gen import Lm2991
 from lvcmos_gen import FromLvcmos
@@ -117,6 +118,15 @@ CHOICES: dict[type[Block], Choices] = {
     FromLvcmos: {
         **CONVERSIONS, "sink": ["differential", "crystal", "lvcmos"], "vcc_source": [2.5, 3.3], "vcc": [1.8, 2.5, 3.3],
         "r_series": OHMS, "r_top": [None, "100R"], "r_bot": [None, "100R"], "r_ref_top": ["1k", "4k99"]},
+    RailFilter: {
+        "preset": ["lc-1a-z0.7", "lc-3a-z1.0", "lc2-1a", "esr-3a", "rc2-20ma", "lcrs-100ma", "lcrl-1a", "notch-1a", "lcfb-100ma", "fbd-100ma"],
+        "stages": [[], [f"L=IHLP2020BZEK1R0M01 C=3x{U22},{N1},{C47P} RD=0R22 CD=4x{U22}", f"FB=BLM21SP601SN1D C={U22} RP=1R"],
+                   [f"R=0R1 L=IHLP2020BZEK1R0M01 RP=0R47 C={U22} RD=0R22 CD={C47P}", f"R=0R1 C={C47P}"],
+                   [f"L=IHLP2020BZEK1R0M01 RP=0R33 LP=IHLP0806ABEZR47M5A C={U22}", f"L=IHLP2020BZEK1R0M01 RP=1R RN=1R CN=GRM2165C1H333GA01D C={U22}"],
+                   [f"R=0R1 L=IHLP2020BZEK1R0M01 RP=0R33 LP=IHLP0806ABEZR47M5A RN=1R CN=GRM2165C1H333GA01D C={C47P}"]],
+        "vin": [3.3, 5.0], "iout": [0.02, 0.1], "min_damping": [0.0], "input_caps": [[], ["none"], [U22], [N1, U22, C47P]],
+        "vin_net": RAILS, "vout_net": [None, "+3V3A", "+3V3_CLOCKS_ANALOG_FILTERED"],
+        "ref_l": REF, "ref_fb": REF, "ref_r": REF, "ref_c": REF},
     Tps7a30: CERAMIC,
     Tps7a33: CERAMIC,
     Tps723: CERAMIC,
@@ -147,7 +157,7 @@ FIXED = {
     "vout", "iout", "vin", "cap_680u", "cap_330u", "cap_100u", "cap_47u", "cap_4u7", "cap_0u47", "cap_0u1",
     "dvdd_caps", "osc_cap", "r_run", "r_usb", "r_xtal", "swd_footprint", "usb_nets", "vreg_in_cap", "vreg_out_cap",
     "xtal_caps", "avdd_cap", "r_avdd", "signals", "connector",
-    "cage", "data", "vcc", "vcc_tol", "l_tx", "l_rx", "netclass", "ref_cage"}
+    "freq", "atten", "freq2", "atten2", "max_drop", "load", "source_r", "source_l", "no_plot", "cage", "data", "vcc", "vcc_tol", "l_tx", "l_rx", "netclass", "ref_cage"}
 
 
 def variants(template: type[Block], count: int, seed: int) -> Iterator[tuple[dict[str, Any], Block]]:

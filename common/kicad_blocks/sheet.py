@@ -175,7 +175,8 @@ class Sheet:
         """Upright, pin 1 on top. Tantalums also show their part number. `tight` puts the text
         above and below the plates instead of beside them, for a pitch of 5.08 mm."""
         side, up, down = (0.6, 1.6, 1.55) if tight else (2.1, 0.4, 1.2)
-        texts = {"Reference": Text(x + side, y - up, 1, LEFT)}
+        beside = 2.1 if c.esr else side                     # a polarized one has its plus there
+        texts = {"Reference": Text(x + beside, y - up, 1, LEFT)}
         shown = ("Capacitance", "Voltage", "Value" if c.esr else "Dielectric")
         for i, key in enumerate(shown):
             texts[key] = Text(x + side, y + down + 1.05 * i, justify=LEFT)
