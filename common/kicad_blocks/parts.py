@@ -136,6 +136,11 @@ def _number(row: Row, key: str, unit: str) -> float:
     return gigalib().quantity(row["fields"][key], unit)
 
 
+def any_part(mpn: str, category: str) -> Part:
+    """A part without numbers to compute with, such as a connector."""
+    return Part(*_base(_row(mpn, category)))
+
+
 def cap(mpn: str) -> Cap:
     r = _row(mpn, "capacitor")
     return Cap(*_base(r), farads=_number(r, "Capacitance", "F"), volts=_number(r, "Voltage", "V"))

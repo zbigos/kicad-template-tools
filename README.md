@@ -8,6 +8,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 
 | Path | Template | Input | Output |
 |---|---|---|---|
+| [`connector/optical/sfp`](connector/optical/sfp/) | one, two or four SFP ports | number of ports, 3.3 V | connectors, cage, filters for VccT and VccR, pull-ups, two buses per port |
 | [`fpga/xilinx/artix7`](fpga/xilinx/artix7/) | Artix-7 supply pins and decoupling | device, VCCO of each bank, GTP supplies | rails wired, UG483 and UG482 capacitors |
 | [`fpga/xilinx/artix7_io`](fpga/xilinx/artix7_io/) | the I/O banks of an Artix-7: memory, links, clocks, plain I/O | `pinout.csv` from [xilinx-ballout-tools](https://github.com/zbigos/xilinx-ballout-tools) | every I/O bank with a bus, net classes and a box per interface, VREF, crosses on unused pins |
 | [`mcu/raspberry-pi/rp2040`](mcu/raspberry-pi/rp2040/) | RP2040 microcontroller | what each GPIO is used for | supplies, crystal or oscillator, USB and SWD wired, flash on a bus |

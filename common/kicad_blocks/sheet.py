@@ -141,7 +141,8 @@ class Sheet:
                     {"Value": value, "Footprint": footprint, "Datasheet": "", "Description": ""},
                     {"Reference": Text(x, ref_y, 1.27), "Value": Text(x, ref_y + 2.3, 1.27)})
 
-    def part(self, p: Part, ref: str, x: float, y: float, rot: int, texts: Mapping[str, Text], pins: str = "12") -> None:
+    def part(self, p: Part, ref: str, x: float, y: float, rot: int, texts: Mapping[str, Text],
+             pins: Iterable[str] = "12") -> None:
         """Place a gigalib part with all its fields. Its Value is the part number, which
         stays hidden unless `texts` places it (only the inductor does)."""
         self.parts.add(p.symbol)
