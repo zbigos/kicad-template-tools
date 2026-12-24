@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from kicad_blocks import Sheet, Text
 from kicad_blocks.banks import supply_bank
-from kicad_blocks.signals import bus_label, collect, group, width
+from kicad_blocks.signals import bus_label, collect, fan_in, group, width
 
 if TYPE_CHECKING:
     from tmux1109_gen import InputMux
@@ -26,13 +26,19 @@ def draw(d: "InputMux", s: Sheet) -> None:
     left = grid(label + width(name) + 5.08)                 # from the edge of the cell to the first diode
     node = grid(0.65 * len(f"U{d.ref_u + d.chips - 1}_S1A") + 1.27)
     to_chip = left + BANK + 17.78 + BANK + node
-    outputs = f"{d.electrodes}{{P1 P2}}"
-    cell = to_chip + 2 * HALF + width(f"{d.electrodes}.P1") + 1.27 * len(outputs) + 15.24
+    out_bus = f"{d.electrodes}{{P1 P2}}"
+    cell = to_chip + 2 * HALF + width(f"{d.electrodes}.P1") + 1.27 * len(out_bus) + 15.24
     cell = max(cell, to_chip + HALF + 1.27 + 7.62 * len(d.c_vss) + 1.65 * len(d.vss_net) + 22.86)
     for i in range(d.chips):
         x, y = 12.7 + grid(cell) * (i % 2), 12.7 + TOP + CELL_H * (i // 2)
-        chip(d, s, i, grid(x + to_chip + HALF), y)
-        inputs(d, s, i, x + left, y + FIRST, grid(x + to_chip))
+        middle = grid(x + to_chip + HALF)
+        chip(d, s, i, middle, y)
+        control(d, s, d.address_bus(i), middle - HALF, y)
+        outputs(d, s, i, middle + HALF, y)
+        starts = inputs(d, s, i, x + left, y + FIRST, grid(x + to_chip))
+        end = fan_in(s, starts, x + left, y + FIRST - 10.16)
+        bus_label(s, d.input_bus(i), d.input_type, *end, "input", -1)
+        grounds(d, s, x + left, y + FIRST)
         s.xs.append(x + cell - 10.16)
         s.ys.append(y + 78.74)
     low = 12.7 + TOP + CELL_H * ((d.chips - 1) // 2) + 80.01
@@ -62,9 +68,11 @@ def chip(d: "InputMux", s: Sheet, i: int, x: float, y: float) -> None:
     s.wire((x - 2.54, low), (x - 2.54, low + 2.54))
     s.rail("GND", x - 2.54, low + 2.54)
     negative(d, s, x + 2.54, low, first + len(d.c_vdd))
-    control(d, s, d.address_bus(i), x - HALF, y)
+
+
+def outputs(d: "InputMux", s: Sheet, i: int, x: float, y: float) -> None:
     rows = {y + at: f"{d.electrodes}.P{n}" for at, n in zip(OUT, d.output_channels(i))}
-    end = collect(s, rows, x + HALF, width(f"{d.electrodes}.P1") + 2.54, y + 10.16)
+    end = collect(s, rows, x, width(f"{d.electrodes}.P1") + 2.54, y + 10.16)
     bus_label(s, group(d.electrodes, "", [f"P{n}" for n in d.output_channels(i)]), d.electrode_type, *end, "passive")
 
 
@@ -103,9 +111,10 @@ def control(d: "InputMux", s: Sheet, name: str, x: float, y: float) -> None:
     bus_label(s, group(name, "", names), d.control_type, *end, "input", -1)
 
 
-def inputs(d: "InputMux", s: Sheet, i: int, x: float, y: float, pins: float) -> None:
-    """x is the first diode, y the first line, `pins` where the chip's pins end."""
-    names = [f"CH{n}_{k}" for n in d.output_channels(i) for k in range(1, 5)]
+def inputs(d: "InputMux", s: Sheet, i: int, x: float, y: float, pins: float) -> dict[float, tuple[float, str]]:
+    """x is the first diode, y the first line, `pins` where the chip's pins end. Returns where each line starts, with
+    its net."""
+    names = [f"{d.inputs}.CH{n}_{k}" for n in d.output_channels(i) for k in range(1, 5)]
     nodes = [f"U{d.ref_u + i}_S{k}{side}" for side in "AB" for k in range(1, 5)]
     lines = [y + STEP * k for k in range(8)]
     gnd = lines[-1] + 12.7
@@ -126,23 +135,15 @@ def inputs(d: "InputMux", s: Sheet, i: int, x: float, y: float, pins: float) -> 
         s.wire((c, line), (c, gnd - 7.62))
         s.cap(d.c_in, d.ref_c + 8 * i + k, c, gnd - 5.08, tight=True)
         s.wire((c, gnd - 2.54), (c, gnd))
-    starts = {line: x + STEP * (7 - k) if d.diode else r - 2.54 for k, line in enumerate(lines)}
-    end = fan_in(d, s, starts, names, x, y - 10.16)
-    bus_label(s, d.input_bus(i), d.input_type, *end, "input", -1)
-    for bank in ([x] if d.diode else []) + [caps]:
-        ground(s, bank, gnd, wired=bank == caps)
+    return {line: (x + STEP * (7 - k) if d.diode else r - 2.54, names[k]) for k, line in enumerate(lines)}
 
 
-def fan_in(d: "InputMux", s: Sheet, starts: dict[float, float], names: list[str], x: float, top: float) -> tuple[float, float]:
-    """As collect(), but the lines have different lengths. Returns the end of the bus."""
-    end = x - width(f"{d.inputs}.{names[0]}")
-    bus = end - 2.54
-    for (line, start), name in zip(starts.items(), names):
-        s.wire((start, line), (end, line))
-        s.label(f"{d.inputs}.{name}", end, line)
-        s.bus_entry(end, line, -2.54, -2.54)
-    s.bus_wire(*((bus, line - 2.54) for line in sorted(starts, reverse=True)), (bus, top + 2.54), (bus - 2.54, top))
-    return bus - 2.54, top
+def grounds(d: "InputMux", s: Sheet, x: float, y: float) -> None:
+    """For the parts that inputs() draws, with the same x and y."""
+    gnd, caps = y + 7 * STEP + 12.7, x + BANK + 17.78
+    if d.diode:
+        ground(s, x, gnd, wired=False)
+    ground(s, caps, gnd, wired=True)
 
 
 def ground(s: Sheet, x: float, y: float, wired: bool) -> None:

@@ -10,6 +10,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 |---|---|---|---|
 | [`analog/adc/ADS1299`](analog/adc/ADS1299/) | EEG front end: supplies, input filters, reference electrode, bias drive, clock, SPI bus | ADS1299, -4 or -6, 5 V single or ±2.5 V, 1.8 to 3.6 V | 4, 6 or 8 channels on an SPI bus |
 | [`analog/mux/TMUX1109`](analog/mux/TMUX1109/) | 4:1 input multiplexer in front of an ADS1299, with a TVS diode, R and C at every input | channels, 5 V single or ±2.5 V | 8 to 32 inputs on the P inputs of 2 to 8 channels |
+| [`analog/mux/SplitMux`](analog/mux/SplitMux/) | the same on split rails, ready to use: two TMUX1109, a level shifter for their control lines, a two-stage filter for each rail | ±2.5 V, 3.3 V control | 16 inputs on the P inputs of 4 channels; one bus each for inputs, outputs and control |
 | [`clock/buffer/LMK1C110x`](clock/buffer/LMK1C110x/) | TI LMK1C1106, LMK1C1108 clock fan-out, 1:6 or 1:8 | an LVCMOS clock, output names | the same clock on up to 8 nets |
 | [`clock/crystal/ABM`](clock/crystal/ABM/) | crystal with load capacitors, Rs and 1M | crystal part number | XIN, XOUT |
 | [`clock/oscillator/CMOS`](clock/oscillator/CMOS/) | CMOS oscillator | oscillator part number, 1.8 to 3.3 V | one clock |
@@ -19,6 +20,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`connector/optical/sfp`](connector/optical/sfp/) | one, two or four SFP or SFP+ ports | kind, number of ports, 3.3 V | connectors, cage, filters for VccT and VccR, pull-ups, two buses per port |
 | [`fpga/xilinx/artix7`](fpga/xilinx/artix7/) | Artix-7 supply pins and decoupling | device, VCCO of each bank, GTP supplies | rails wired, UG483 and UG482 capacitors |
 | [`fpga/xilinx/artix7_io`](fpga/xilinx/artix7_io/) | the I/O banks of an Artix-7: memory, links, clocks, plain I/O | `pinout.csv` from [xilinx-ballout-tools](https://github.com/zbigos/xilinx-ballout-tools) | every I/O bank with a bus, net classes and a box per interface, VREF, crosses on unused pins |
+| [`logic/buffer/SN74LVC244A`](logic/buffer/SN74LVC244A/) | octal buffer, also as a level shifter down to its supply | up to 8 signals of 1.7 to 5.5 V, 1.65 to 3.6 V supply | the same signals at the level of the supply |
 | [`mcu/raspberry-pi/rp2040`](mcu/raspberry-pi/rp2040/) | RP2040 microcontroller | what each GPIO is used for | supplies, crystal or oscillator, USB and SWD wired, flash on a bus |
 | [`mcu/raspberry-pi/rp2350`](mcu/raspberry-pi/rp2350/) | RP2350A, RP2350B, RP2354A, RP2354B | part, what each GPIO is used for | the same, and the core regulator |
 | [`memory/dram/ddr3_x8`](memory/dram/ddr3_x8/) | one to four DDR3 x8 chips on a channel | DQ range of each chip | chips wired, address as buses |

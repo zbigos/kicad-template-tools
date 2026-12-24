@@ -22,11 +22,13 @@ from filter_gen import RailFilter
 from ft232h_gen import Ft232h
 from kicad_blocks import Block
 from lm2991_gen import Lm2991
+from lvc244_gen import OctalBuffer
 from lvcmos_gen import FromLvcmos
 from qspi_flash_gen import QspiFlash
 from rp2040_gen import Rp2040
 from rp2350_gen import Rp2350
 from sfp_gen import SfpPorts
+from splitmux_gen import SplitMux
 from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
@@ -167,6 +169,18 @@ CHOICES: dict[type[Block], Choices] = {
         "input_type": KINDS, "electrodes": ["EEG", "ELECTRODE_HEADSET_A"], "electrode_type": KINDS,
         "control_bus": ["MUX", "LEFT_HEMISPHERE_MUX"], "control_type": KINDS, "en": ["supply", "bus"], "shared_address": [False, True],
         "vdd_caps": [[N1], [U1, N1], [U1, N1, N1]], "vss_caps": [[N1], [U1, N1]], "ref_u": REF, "ref_d": REF, "ref_r": REF, "ref_c": REF},
+    OctalBuffer: {
+        "part": ["SN74LVC244ARKSR", "SN74LVC244ARWPR", "SN74LVC244APWR"], "signals": [["A"], ["A0", "A1", "EN", "-", "B0"], [f"LEFT_HEMISPHERE_{i}" for i in range(8)]],
+        "in_bus": ["IO_3V3", "LEFT_HEMISPHERE_3V3"], "in_type": KINDS, "vin": [3.3, 5.0], "out_bus": ["IO_2V5", "LEFT_HEMISPHERE_2V5"], "out_type": KINDS,
+        "vcc": [2.5, 1.8], "vcc_net": RAILS, "oe_signal": SIGNAL, "oe_signal_type": KINDS, "pull": ["10k", "4.99k", "none"], "r_case": CASES,
+        "caps": [[N1], [U1, N1], [U1, N1, N1]], "ref_u": REF, "ref_r": REF, "ref_c": REF},
+    SplitMux: {
+        "first_channel": [1, 5], "pos_net": ["+2V5", "+2V5_ANALOG_EEG"], "neg_net": ["-2V5", "-2V5_ANALOG_EEG"], "pos_out": [None, "+2V5_MUX"], "neg_out": [None, "-2V5_MUX"],
+        "stages": [["L=LQH2MPN4R7MGRL C=GRM21BR61E226ME44L RD=ERJ3BQFR43V CD=GRM21BR61E226ME44L"] * 2], "inputs": ["EEG_IN", "ELECTRODE_HEADSET_A_IN"],
+        "input_type": KINDS, "electrodes": ["EEG", "ELECTRODE_HEADSET_A"], "electrode_type": KINDS, "control": ["CTRL_3V3", "LEFT_HEMISPHERE_CTRL"], "control_type": KINDS,
+        "logic": [3.3, 1.8], "data_rate": [250, 16000], "tvs": ["PESD5V0V1BL", "none"], "r": ["1k", "4.99k"], "c": ["GRM1555C1H472JE01D", "GRM1885C1H472JA01D"], "r_case": CASES,
+        "pull": ["10k", "none"], "vdd_caps": [[N1], [U1, N1], ["GRM188R61E106KA73D", U1, N1, N1]], "vss_caps": [[N1], [U1, N1], ["GRM188R61E106KA73D", U1, N1, N1]], "vcc_caps": [[N1], [U1, N1, N1]],
+        "mux_part": ["TMUX1109RSVR"], "buffer_part": ["SN74LVC244ARKSR", "SN74LVC244ADWR"], "ref_u": REF, "ref_d": REF, "ref_r": REF, "ref_c": REF, "ref_l": REF, "ref_fb": REF},
     lmk1c_gen.Buffer: {
         "mpn": ["LMK1C1106PWR", "LMK1C1108PWR"], "vdd": [3.3, 1.8], "vdd_net": RAILS[1:], "in_net": ["CLK_2M048", "OSC_REFERENCE_CLOCK_2M048"],
         "in_type": KINDS, "out": [["ADS_CLK1", "FPGA_CLK"], ["-", "-", "A", "-", "-", "B"], ["CLK_LEFT_HEMISPHERE_ADC", "-", "B", "C", "D", "E"]],

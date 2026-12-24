@@ -54,6 +54,20 @@ def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: floa
     return out, top
 
 
+def fan_in(s: Sheet, starts: dict[float, tuple[float, str]], x: float, top: float) -> Point:
+    """As collect() to the left, for lines of different lengths: height -> (where it starts, its net). The names end at x.
+    Returns the bus's end."""
+    end = x - max(width(name) for _, name in starts.values())
+    bus = end - 2.54
+    for line, (start, name) in starts.items():
+        s.wire((start, line), (end, line))
+        s.label(name, end, line)
+        s.bus_entry(end, line, -2.54, -2.54)
+    points = [*((bus, round(line - 2.54, 3)) for line in sorted(starts, reverse=True)), (bus, round(top + 2.54, 3)), (bus - 2.54, top)]
+    s.bus_wire(*dict.fromkeys(points))
+    return bus - 2.54, top
+
+
 def bus_label(s: Sheet, name: str, kind: str, x: float, y: float, shape: str, turn: int = 1) -> None:
     """At the end of a bus, after a straight bit of it. A local label lies on the bus."""
     local = kind == "local"

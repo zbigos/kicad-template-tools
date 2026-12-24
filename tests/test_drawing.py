@@ -22,11 +22,13 @@ from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
 from lm2991_gen import Lm2991
+from lvc244_gen import OctalBuffer
 from lvcmos_gen import FromLvcmos
 from qspi_flash_gen import QspiFlash
 from rp2040_gen import Rp2040
 from rp2350_gen import Rp2350
 from sfp_gen import SfpPorts
+from splitmux_gen import SplitMux
 from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
@@ -85,6 +87,9 @@ DESIGNS: dict[str, Block] = {
                                            clock="external", reference="external", channels=6, gpio_bus="ADS_GPIO"),
     "tmux1109": InputMux(), "tmux1109 bipolar": InputMux(channels=2, vdd=2.5, vdd_net="+2V5", vss=-2.5, vss_net="-2V5", logic=1.8,
                                                          en="bus", tvs="none", input_type="local"),
+    "lvc244": OctalBuffer(), "lvc244 few": OctalBuffer(signals=["A", "-", "B"], oe_signal="OFF", in_type="local"),
+    "lvc244 bare": OctalBuffer(part="SN74LVC244APWR", pull="none", oe_signal="OFF", oe_signal_type="global"),
+    "split mux": SplitMux(), "split mux caps": SplitMux(first_channel=5, tvs="none", input_type="local", vdd_caps=["GRM188R61E106KA73D"], vss_caps=["GRM155R71C104KA88D"] * 3),
     "ads1299 srb1": ads1299_gen.Ads1299(n_pins="avdd"),
     "ads1299 small": ads1299_gen.Ads1299(part="ADS1299-4PAG", clock="output", no_bias=True),
     "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}

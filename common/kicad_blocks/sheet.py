@@ -1,9 +1,10 @@
 """Places symbols, wires and text. Coordinates are mm, y pointing down."""
 import uuid
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import replace
 from itertools import pairwise
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 from .parts import Cap, Inductor, Part, Resistor
 from .sexpr import Node, Point, Q, effects, prop
@@ -32,6 +33,14 @@ def value_only(r: Resistor) -> Resistor:
     return replace(r, fields={**r.fields, "Spec": fmt_ohms(r.ohms)})
 
 
+def shift(node: Any, dx: float, dy: float) -> None:
+    if node[0] in ("at", "xy", "start", "end"):
+        node[1], node[2] = round(node[1] + dx, 4), round(node[2] + dy, 4)
+    for child in node:
+        if isinstance(child, list):
+            shift(child, dx, dy)
+
+
 class Sheet:
     """Collects schematic items. Set `bus` and `gnd` (y) before using the cap banks."""
 
@@ -54,6 +63,16 @@ class Sheet:
         nets = [*sorted(self.nets - {"GND"}), *(["GND"] if ic or "GND" in self.nets else [])]
         return [["lib_symbols", *(gigalib_symbol(p) for p in sorted(self.parts)),
                  *(power_symbol(n) for n in nets), *([ic] if ic else []), *self.symbols], *self.items]
+
+    @contextmanager
+    def moved(self, dx: float, dy: float) -> Iterator[None]:
+        """Whatever is drawn inside ends up dx, dy further. For the drawing of another template on the same sheet."""
+        first, nx, ny = len(self.items), len(self.xs), len(self.ys)
+        yield
+        for item in self.items[first:]:
+            shift(item, dx, dy)
+        self.xs[nx:] = [x + dx for x in self.xs[nx:]]
+        self.ys[ny:] = [y + dy for y in self.ys[ny:]]
 
     def uid(self) -> Node:
         u = uuid.uuid5(self.seed, f"{len(self.items)}/{self.count}")
