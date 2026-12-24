@@ -3,7 +3,7 @@ import math
 from typing import Any
 
 import pytest
-from helpers import ROOT  # noqa: F401  (sets the import paths)
+from helpers import placed
 
 import ap61300_gen
 import max20408_gen
@@ -15,6 +15,7 @@ from cmos_gen import Clock
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
 from filter_gen import RailFilter
+from ft232h_gen import Ft232h
 from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
@@ -28,6 +29,7 @@ from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
 from tps7a33_gen import Tps7a33
+from tps25730_gen import PdSink
 
 DESIGNS: dict[str, Block] = {
     "ap61300": ap61300_gen.Buck(), "ap61300 net": ap61300_gen.Buck(en_signal="PG_1V0"),
@@ -65,6 +67,11 @@ DESIGNS: dict[str, Block] = {
     "filter rl": RailFilter(preset="lcrl-1a"), "filter notch": RailFilter(preset="notch-1a"),
     "filter all": RailFilter(vin=3.3, iout=0.5, min_damping=0, stages=[
         "R=0R1 L=IHLP2020BZEK1R0M01 RP=1R C=4xGRM21BR61A226ME44L RD=0R47 CD=2xGRM21BR61A226ME44L", "FB=BLM21SP601SN1D C=GRM21BR61A226ME44L"]),
+    "tps25730": PdSink(), "tps25730 signals": PdSink(vmin=9, vmax=15, i_op=3.0, i_max=3.0, vbus_good="VBUS_GOOD", sink_en="PD_ON_N", fault_in="PD_OFF_N",
+                                                    cap_mis="PD_MISMATCH", i2c=["PD_SCL", "PD_SDA"], signal_type="hierarchical", protected=True),
+    "tps25730 local": PdSink(vin_3v3_net="+3V3", cc_type="local", signal_type="local", dbg_acc="DBG", plug_event="PLUGGED", plug_flip="FLIP"),
+    "ft232h": Ft232h(), "ft232h bus": Ft232h(power="bus", vbus_max=5.5, mode="mpsse", eeprom="none", reset_net="FT_RST_N", label="hierarchical"),
+    "ft232h 5v": Ft232h(power="5v", mode="uart", sense_net="PLUGGED", sense_type="local", usb_type="local", part="FT232HQ-REEL"),
     "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}
 
 
@@ -97,15 +104,16 @@ def test_wires_leave_pins_straight(name: str) -> None:
     wires = [[point(p) for p in item[1][1:]] for item in items if item[0] == "wire"]
     bent = []
     for item in (i for i in items if i[0] == "symbol"):
-        (x, y), turn = point(item[2]), math.radians(float(item[2][3]))
+        turn = math.radians(float(item[2][3]))
         unit = next(int(c[1]) for c in item if c[0] == "unit")
         ref = next(str(c[2]) for c in item if c[0] == "property" and str(c[1]) == "Reference")
         for pin in library[str(item[1][1])]:
             if pin.unit not in (0, unit) or ref.startswith("#"):
                 continue
-            end = (round(x + pin.x * math.cos(turn) - pin.y * math.sin(turn), 3),
-                   round(y - pin.x * math.sin(turn) - pin.y * math.cos(turn), 3))
+            end = placed(item, pin.x, pin.y)
             out = math.radians(pin.angle) + turn + math.pi
+            if any(c[0] == "mirror" for c in item):
+                out = math.pi - out
             others = [b if a == end else a for a, b in wires if end in (a, b)]
             ahead = [o for o in others if (o[0] - end[0]) * math.cos(out) - (o[1] - end[1]) * math.sin(out) > 1.2]
             if others and not ahead:
@@ -121,12 +129,10 @@ def test_no_pin_touches_a_passing_wire(name: str) -> None:
     wires = [sorted(point(p) for p in item[1][1:]) for item in items if item[0] == "wire"]
     touching = []
     for item in (i for i in items if i[0] == "symbol"):
-        (x, y), turn = point(item[2]), math.radians(float(item[2][3]))
         unit = next(int(c[1]) for c in item if c[0] == "unit")
         for pin in library[str(item[1][1])]:
             if pin.unit in (0, unit):
-                end = (round(x + pin.x * math.cos(turn) - pin.y * math.sin(turn), 3),
-                       round(y - pin.x * math.sin(turn) - pin.y * math.cos(turn), 3))
+                end = placed(item, pin.x, pin.y)
                 if any(a < end < b and (a[0] == end[0] == b[0] or a[1] == end[1] == b[1]) for a, b in wires):
                     touching.append(f"{item[1][1]} pin {pin.number}")
     assert touching == []

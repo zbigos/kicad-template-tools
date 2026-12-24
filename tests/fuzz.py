@@ -17,6 +17,7 @@ from cmos_gen import Clock
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
 from filter_gen import RailFilter
+from ft232h_gen import Ft232h
 from kicad_blocks import Block
 from lm2991_gen import Lm2991
 from lvcmos_gen import FromLvcmos
@@ -28,6 +29,7 @@ from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
 from tps7a33_gen import Tps7a33
+from tps25730_gen import PdSink
 
 Choices = dict[str, list[Any]]
 
@@ -146,6 +148,25 @@ CHOICES: dict[type[Block], Choices] = {
         "part": ["W25Q16JVSNIQ", "W25Q128JVPIQ"], "bus": ["RP_QSPI", "MCU_MAIN_QSPI"], "label": KINDS,
         "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "vdd_caps": [[N1], [N1, U1, U1]], "r_cs": [None, "10k"],
         "no_netclasses": [False, True], "ref_u": REF, "ref_r": REF, "ref_c": REF},
+    PdSink: {
+        "vmax": [9, 15, 20], "vmin": [5, 9, 20], "i_op": [0.0, 1.5, 3.0], "i_max": [1.5, 3.0, 5.0],
+        "vbus_net": ["VBUS", "VBUS_FRONT_PANEL"], "vout_net": [None, "+20V_USB_SUPPLY"], "vin_3v3_net": RAILS,
+        "vbus_good": [None, "VBUS_GOOD", "USB_FRONT_PANEL_VBUS_GOOD"], "vbus_good_type": KINDS,
+        "cc": [["USB_CC1", "USB_CC2"], ["USB_FRONT_PANEL_CC1", "USB_FRONT_PANEL_CC2"]], "cc_type": KINDS,
+        "sink_en": [None, "PD_ON_N", "USB_PD_SINK_ENABLED_N"], "cap_mis": [None, "PD_MISMATCH_FRONT"],
+        "dbg_acc": [None, "DBG"], "plug_event": [None, "PLUG"], "plug_flip": [None, "FLIP"],
+        "fault_in": [None, "PD_OFF_N", "USB_PD_DISCONNECT_N"], "i2c": [[], ["PD_SCL", "PD_SDA"], ["USB_PD_I2C_SCL", "USB_PD_I2C_SDA"]],
+        "signal_type": KINDS, "vbus_caps": [["GRM31CR71H475KA12L"], ["GRM31CR71H475KA12L", "GRM155R71H103KA88D"]],
+        "vout_caps": [["EEHZA1V470P"], ["EEHZA1V470P", "GRM31CD71H106KE11L", "GRM31CD71H106KE11L"]],
+        "ref_u": REF, "ref_q": REF, "ref_r": REF, "ref_c": REF},
+    Ft232h: {
+        "part": ["FT232HL-REEL", "FT232HQ-REEL"], "mode": ["fifo", "async-fifo", "uart", "mpsse"], "bus": ["FT", "USB_BRIDGE_FIFO"],
+        "label": KINDS, "power": ["3v3", "5v", "bus"], "supply_net": [None, "+3V3_CLOCKS_ANALOG"], "vcc_net": [None, "+3V3_USB_BRIDGE_ONLY"],
+        "vbus_max": [5.5], "sense_net": [None, "USB_FRONT_PANEL_VBUS_GOOD"], "sense_type": KINDS,
+        "usb_nets": [["USB_DP", "USB_DN"], ["USB_FRONT_PANEL_DP", "USB_FRONT_PANEL_DN"]], "usb_type": KINDS,
+        "reset_net": [None, "FT_RESET_N", "USB_BRIDGE_FIFO_RESET_N"], "eeprom": ["93LC56BT-I/OT", "93LC56B-I/SN", "none"],
+        "supply_caps": [["GRM155R61C475ME01D"], ["GRM155R61C475ME01D", N1, N1]], "vcc_caps": [["GRM155R61A475ME01D"] + [N1] * n for n in (4, 6)],
+        "no_netclasses": [False, True], "ref_u": REF, "ref_y": REF, "ref_fb": REF, "ref_r": REF, "ref_c": REF},
 }
 
 # Not in the drawing, or just another value in the same place
@@ -157,7 +178,8 @@ FIXED = {
     "vout", "iout", "vin", "cap_680u", "cap_330u", "cap_100u", "cap_47u", "cap_4u7", "cap_0u47", "cap_0u1",
     "dvdd_caps", "osc_cap", "r_run", "r_usb", "r_xtal", "swd_footprint", "usb_nets", "vreg_in_cap", "vreg_out_cap",
     "xtal_caps", "avdd_cap", "r_avdd", "signals", "connector",
-    "freq", "atten", "freq2", "atten2", "max_drop", "load", "source_r", "source_l", "no_plot", "cage", "data", "vcc", "vcc_tol", "l_tx", "l_rx", "netclass", "ref_cage"}
+    "freq", "atten", "freq2", "atten2", "max_drop", "load", "source_r", "source_l", "no_plot", "fet", "c_downstream", "cc_cap", "ldo_3v3_cap", "ldo_1v5_cap", "vin_3v3_cap", "protected", "sense_min", "sense_max", "r_sense",
+    "usb_class", "crystal", "bead", "cap_100n", "r_clk", "cage", "data", "vcc", "vcc_tol", "l_tx", "l_rx", "netclass", "ref_cage"}
 
 
 def variants(template: type[Block], count: int, seed: int) -> Iterator[tuple[dict[str, Any], Block]]:

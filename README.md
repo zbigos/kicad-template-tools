@@ -28,6 +28,8 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`power/linear/LM2991S`](power/linear/LM2991S/) | negative LDO, 1 A, ON/OFF | -4 to -26 V | -3 to -24 V |
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
+| [`usb/bridge/FT232H`](usb/bridge/FT232H/) | USB 2.0 Hi-Speed to FIFO, UART or JTAG, with EEPROM | mode; 3.3 V, 5 V or VBUS | the FIFO, UART or JTAG on a bus |
+| [`usb/pd/TPS25730S`](usb/pd/TPS25730S/) | USB-C power delivery sink with two N-MOSFETs | voltage and current to ask for | 5 to 20 V, up to 5 A |
 
 Clocks: [`clock/README.md`](clock/README.md) helps to pick the right one of the five.
 

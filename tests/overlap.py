@@ -8,14 +8,13 @@ It prints what touches, with options that show it, and exits with 1 if there is 
 tries are in fuzz.py. Text is measured with the widths of KiCad's
 own font. Not seen: text inside a symbol, such as pin names, and wires that lie on top of each other."""
 import argparse
-import math
 import re
 import sys
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, NamedTuple
 
-import helpers  # noqa: F401  (sets the import paths)
+import helpers
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
 
@@ -94,21 +93,16 @@ def outline(node: Any) -> Iterator[tuple[float, float]]:
 
 def symbol_items(node: Any, library: dict[str, Any]) -> Iterator[Item]:
     symbol = library[str(node[1][1])]
-    (x, y), turn, unit = xy(child(node, "at")), float(child(node, "at")[3]), int(child(node, "unit")[1])
-    cos, sin = round(math.cos(math.radians(turn))), round(math.sin(math.radians(turn)))
-
-    def place(px: float, py: float) -> tuple[float, float]:
-        return x + px * cos - py * sin, y - px * sin - py * cos
-
+    turn, unit = float(child(node, "at")[3]), int(child(node, "unit")[1])
     ref = next(str(c[2]) for c in node if c[0] == "property" and c[1] == "Reference")
     units = [s for s in symbol if isinstance(s, list) and s[0] == "symbol" and int(str(s[1]).split("_")[-2]) in (0, unit)]
-    points = [place(*p) for s in units for p in outline(s)]
+    points = [helpers.placed(node, *p) for s in units for p in outline(s)]
     if points:
         body = around(points)
         yield Item("part", ref, body)
         for pin in library_pins(symbol):
             if pin.unit in (0, unit) and not ref.startswith("#"):
-                end = place(pin.x, pin.y)
+                end = helpers.placed(node, pin.x, pin.y)
                 yield Item("pin", ref, around([end, (min(max(end[0], body.left), body.right),
                                                      min(max(end[1], body.top), body.bottom))]))
     for field in (c for c in node if c[0] == "property" and c[2]):

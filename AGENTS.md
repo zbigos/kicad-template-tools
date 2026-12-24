@@ -33,7 +33,7 @@ db = PartsDB()
 db.search(category="capacitor", filters={"Capacitance": "22uF", "Voltage": ">=10V", "package": "0805"})
 ```
 
-Categories used here: `capacitor`, `polarized_capacitor` (tantalum, polymer, aluminium), `resistor`, `inductor`, `ferrite_bead`, `crystal`, `oscillator`, `ic` (flash), `sfp_connector`, `sfp_cage`.
+Categories used here: `capacitor`, `polarized_capacitor` (tantalum, polymer, aluminium), `resistor`, `inductor`, `ferrite_bead`, `crystal`, `oscillator`, `ic` (flash, USB), `eeprom`, `mosfet`, `sfp_connector`, `sfp_cage`.
 
 ## Running KiCad 10 in a container
 

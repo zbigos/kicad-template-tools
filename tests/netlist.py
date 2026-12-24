@@ -1,8 +1,8 @@
 """Which pins and labels a schematic connects. A small reader of wires, pins, labels and power
 symbols, enough for the blocks made here."""
-import math
 from typing import Any
 
+from helpers import placed
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
 
@@ -40,11 +40,9 @@ def nets(text: str) -> dict[str, set[str]]:
             where = next(c for c in item if isinstance(c, list) and c[0] == "at")
             names.append((str(item[1]), point(where)))
         elif item[0] == "symbol":
-            (x, y), turn = point(item[2]), math.radians(float(item[2][3]))
             ref = next(str(c[2]) for c in item if c[0] == "property" and str(c[1]) == "Reference")
             for pin in library[str(item[1][1])]:
-                at = (round(x + pin.x * math.cos(turn) - pin.y * math.sin(turn), 3),
-                      round(y - pin.x * math.sin(turn) - pin.y * math.cos(turn), 3))
+                at = placed(item, pin.x, pin.y)
                 if ref.startswith("#"):
                     names.append((str(item[1][1]).split(":")[1], at))
                 else:
