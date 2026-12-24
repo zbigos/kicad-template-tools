@@ -1,7 +1,7 @@
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["analog", "clock", "common", "connector", "fpga", "mcu", "memory", "power", "tests"]
+files = ["analog", "clock", "common", "connector", "fpga", "mcu", "memory", "power", "tests", "usb"]
 explicit_package_bases = true
 # one entry per template folder: the scripts there are not packages
 mypy_path = [
@@ -32,6 +32,9 @@ mypy_path = [
     "clock/conversion/LVCMOS",
     "clock/oscillator/CMOS",
     "clock/oscillator/ClearClock",
+    "usb/pd/TPS25730S",
+    "usb/receptacle/UJ20-C",
+    "usb/bridge/FT232H",
     "tests",
 ]
 

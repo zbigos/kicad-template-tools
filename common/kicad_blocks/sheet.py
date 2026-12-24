@@ -95,6 +95,10 @@ class Sheet:
         """Name a net that stays inside the block, such as the switch node. 25 mil."""
         self.label(name, x, y, VALUE_SIZE)
 
+    def upright(self, name: str, x: float, y: float) -> None:
+        """The same on a vertical wire, reading upwards from y."""
+        self.items.append(["label", Q(name), ["at", x, y, 90], effects(VALUE_SIZE, "left", "bottom"), self.uid()])
+
     def port(self, name: str, kind: str, x: float, y: float, output: bool = False,
              shape: str | None = None) -> None:
         """A local, hierarchical or global label: an input at the left end of a wire or an
@@ -113,8 +117,10 @@ class Sheet:
 
     # -- symbols
     def symbol(self, lib_id: str, x: float, y: float, ref: str, pins: Iterable[str],
-               fields: Mapping[str, str], texts: Mapping[str, Text], rot: int = 0, unit: int = 1) -> None:
-        """Every field is stored; the ones in `texts` are shown."""
+               fields: Mapping[str, str], texts: Mapping[str, Text], rot: int = 0, unit: int = 1,
+               mirror: bool = False) -> None:
+        """Every field is stored; the ones in `texts` are shown. `mirror` swaps left and right after the rotation;
+        give the texts of a mirrored symbol without a justification."""
         power = ref.startswith("#")
 
         def placed(key: str, value: str) -> Node:
@@ -124,7 +130,7 @@ class Sheet:
             angle = 90 if (rot in (90, 270)) != t.upright else 0        # relative to the symbol
             return prop(key, value, (t.x, t.y, angle), False, t.size, *t.justify)
         self.items.append([
-            "symbol", ["lib_id", Q(lib_id)], ["at", x, y, rot], ["unit", unit], ["body_style", 1],
+            "symbol", ["lib_id", Q(lib_id)], ["at", x, y, rot], *([["mirror", "y"]] if mirror else []), ["unit", unit], ["body_style", 1],
             ["exclude_from_sim", "no"], ["in_bom", "no" if power else "yes"],
             ["on_board", "no" if power else "yes"], ["in_pos_files", "yes"], ["dnp", "no"],
             self.uid(),
@@ -142,11 +148,11 @@ class Sheet:
                     {"Reference": Text(x, ref_y, 1.27), "Value": Text(x, ref_y + 2.3, 1.27)})
 
     def part(self, p: Part, ref: str, x: float, y: float, rot: int, texts: Mapping[str, Text],
-             pins: Iterable[str] = "12") -> None:
+             pins: Iterable[str] = "12", mirror: bool = False) -> None:
         """Place a gigalib part with all its fields. Its Value is the part number, which
         stays hidden unless `texts` places it (only the inductor does)."""
         self.parts.add(p.symbol)
-        self.symbol(p.symbol, x, y, ref, pins, {"Value": p.mpn, **p.fields}, texts, rot)
+        self.symbol(p.symbol, x, y, ref, pins, {"Value": p.mpn, **p.fields}, texts, rot, mirror=mirror)
 
     def rail(self, net: str, x: float, y: float, rot: int = 0, beside: bool = False) -> None:
         """A power symbol. GND can lie down or hang upwards: `rot` 270 points left, 90 right,

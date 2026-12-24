@@ -36,17 +36,21 @@ def address_members(bits: int = 16) -> list[str]:
     return [f"A[0..{bits - 1}]", "BA[0..2]", *CONTROL_NETS]
 
 
-def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: float, turn: int = 1) -> Point:
+def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: float, turn: int = 1,
+            loose: tuple[str, ...] = ()) -> Point:
     """Named wires from pins at x into a bus, which goes up and at `top` turns right, or left if
-    `turn` is -1. A negative length goes left. Returns the bus's end."""
+    `turn` is -1. A negative length goes left. The names in `loose` come from no pin and get a short wire.
+    Returns the bus's end."""
     end = x + length
     bus = end + math.copysign(2.54, length)
     for y, name in rows.items():
-        s.wire((x, y), (end, y))
-        s.label(name, end, y, end=length > 0)
+        start, at = (end - math.copysign(1.27, length),) * 2 if name in loose else (x, end)
+        s.wire((start, y), (end, y))
+        s.label(name, at, y, end=length > 0)
         s.bus_entry(end, y, bus - end, -2.54)
     out = bus + 2.54 * turn
-    s.bus_wire(*((bus, y - 2.54) for y in sorted(rows, reverse=True)), (bus, top + 2.54), (out, top))
+    points = [*((bus, round(y - 2.54, 3)) for y in sorted(rows, reverse=True)), (bus, round(top + 2.54, 3)), (out, top)]
+    s.bus_wire(*dict.fromkeys(points))                      # the top wire may enter where the bus turns
     return out, top
 
 

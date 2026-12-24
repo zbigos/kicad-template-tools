@@ -35,7 +35,7 @@ def test_part_numbers(mpn: str, mbit: int, supply: tuple[float, float], package:
 def test_every_flash_in_gigalib_fits_the_drawing() -> None:
     """The wires are drawn to fixed rows, so all symbols need the same pins in the same places."""
     rows = {"1": 0, "6": 1, "5": 2, "2": 3, "3": 4, "7": 5, "8": 0, "9": 4, "4": 5}
-    parts = gigalib().db.search(category="ic", limit=1000)["results"]
+    parts = gigalib().db.search(category="ic", filters={"Function": "QSPI NOR flash"}, limit=1000)["results"]
     assert len(parts) > 200
     seen = set()
     for row in parts:
