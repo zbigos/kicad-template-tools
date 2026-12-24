@@ -33,6 +33,7 @@ mypy_path = [
     "clock/oscillator/CMOS",
     "clock/oscillator/ClearClock",
     "usb/pd/TPS25730S",
+    "usb/receptacle/UJ20-C",
     "usb/bridge/FT232H",
     "tests",
 ]

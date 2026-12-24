@@ -103,7 +103,7 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 ## Not included
 
 - **Vias under the chip's pad.** The footprint has none: place your own, to GND. TI draws five of 0.2 mm.
-- **TVS and Schottky diode at VBUS.** TI asks for both and names the TVS2200. gigalib has neither yet.
+- **TVS and Schottky diode at VBUS.** TI asks for both. The [receptacle](../../receptacle/UJ20-C/) block has the TVS, right at the connector. gigalib has no Schottky diode yet.
 - **The heat of the MOSFETs** is printed, not checked: 1.6 times the 25 C resistance, which is an assumption.
 - **D+ and D-** go past this block, straight to the [bridge](../../bridge/FT232H/).
 

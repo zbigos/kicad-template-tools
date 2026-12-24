@@ -32,6 +32,7 @@ from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
 from tps7a33_gen import Tps7a33
 from tps25730_gen import SIGNALS, PdSink
+from usb_c_gen import UsbC
 
 Choices = dict[str, list[Any]]
 
@@ -167,6 +168,12 @@ CHOICES: dict[type[Block], Choices] = {
         "part": ["W25Q16JVSNIQ", "W25Q128JVPIQ"], "bus": ["RP_QSPI", "MCU_MAIN_QSPI"], "label": KINDS,
         "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "vdd_caps": [[N1], [N1, U1, U1]], "r_cs": [None, "10k"],
         "no_netclasses": [False, True], "ref_u": REF, "ref_r": REF, "ref_c": REF},
+    UsbC: {
+        "vbus_net": ["VBUS", "VBUS_FRONT_PANEL"], "cc": [["USB_CC1", "USB_CC2"], ["USB_FRONT_PANEL_CC1", "USB_FRONT_PANEL_CC2"]],
+        "cc_type": KINDS, "usb_nets": [["USB_DP", "USB_DN"], ["USB_FRONT_PANEL_DP", "USB_FRONT_PANEL_DN"]], "usb_type": KINDS,
+        "shield_net": ["GND", "CHASSIS", "CHASSIS_FRONT_PANEL", "GND_CHASSIS"], "tvs": ["SMBJ22A", "PTVS22VP1UP", "none"],
+        "cc_esd": ["PESD24VS2UT", "none"], "usb_esd": ["PESD5V0X2UT", "none"], "rd": ["none", "5k1"], "no_netclasses": [False, True],
+        "ref_j": REF, "ref_d": REF, "ref_r": REF},
     PdSink: {
         "vmax": [9, 15, 20], "vmin": [5, 9, 20], "i_op": [0.0, 1.5, 3.0], "i_max": [1.5, 3.0, 5.0],
         "vbus_net": ["VBUS", "VBUS_FRONT_PANEL"], "vout_net": [None, "+20V_USB_SUPPLY"], "vin_3v3_net": [*RAILS, "none"],
@@ -197,7 +204,7 @@ FIXED = {
     "dvdd_caps", "osc_cap", "r_run", "r_usb", "r_xtal", "swd_footprint", "usb_nets", "vreg_in_cap", "vreg_out_cap",
     "xtal_caps", "avdd_cap", "r_avdd", "signals", "connector",
     "vref", "r_bias", "r_fb", "c_fb", "vcap1", "vcap2", "vcap4",
-    "freq", "atten", "freq2", "atten2", "max_drop", "load", "source_r", "source_l", "no_plot", "fet", "c_downstream", "cc_cap", "ldo_3v3_cap", "ldo_1v5_cap", "vin_3v3_cap", "protected", "sense_min", "sense_max", "r_sense",
+    "freq", "atten", "freq2", "atten2", "max_drop", "load", "source_r", "source_l", "no_plot", "vbus_max", "fet", "c_downstream", "cc_cap", "ldo_3v3_cap", "ldo_1v5_cap", "vin_3v3_cap", "protected", "sense_min", "sense_max", "r_sense",
     "usb_class", "crystal", "bead", "cap_100n", "r_clk", "cage", "data", "vcc", "vcc_tol", "l_tx", "l_rx", "netclass", "ref_cage"}
 
 

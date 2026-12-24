@@ -32,6 +32,7 @@ from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
 from tps7a33_gen import Tps7a33
 from tps25730_gen import SIGNALS, PdSink
+from usb_c_gen import UsbC
 
 DESIGNS: dict[str, Block] = {
     "ap61300": ap61300_gen.Buck(), "ap61300 net": ap61300_gen.Buck(en_signal="PG_1V0"),
@@ -70,6 +71,8 @@ DESIGNS: dict[str, Block] = {
     "filter rl": RailFilter(preset="lcrl-1a"), "filter notch": RailFilter(preset="notch-1a"),
     "filter all": RailFilter(vin=3.3, iout=0.5, min_damping=0, stages=[
         "R=0R1 L=IHLP2020BZEK1R0M01 RP=1R C=4xGRM21BR61A226ME44L RD=0R47 CD=2xGRM21BR61A226ME44L", "FB=BLM21SP601SN1D C=GRM21BR61A226ME44L"]),
+    "usb_c": UsbC(), "usb_c 5v": UsbC(vbus_max=5.5, tvs="PTVS6V0P1UP", rd="5k1", shield_net="CHASSIS", cc_type="local", usb_type="local"),
+    "usb_c bare": UsbC(tvs="none", cc_esd="none", usb_esd="none", no_netclasses=True),
     "tps25730": PdSink(), "tps25730 all": PdSink(vmin=9, vmax=15, i_op=3.0, i_max=3.0, signals=[*SIGNALS], label="hierarchical", protected=True),
     "tps25730 local": PdSink(vin_3v3_net="+3V3", cc_type="local", label="local", signals=["DBG_ACC", "SCL", "SDA"]),
     "ft232h": Ft232h(), "ft232h bus": Ft232h(power="bus", vbus_max=5.5, mode="mpsse", eeprom="none", reset_net="FT_RST_N", label="hierarchical"),

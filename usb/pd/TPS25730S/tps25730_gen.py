@@ -93,7 +93,7 @@ class PdSink(Block):
         self.check_fet()
         if not self.protected:
             self.warnings.append(f"{self.vbus_net} needs a TVS (TI names the TVS2200) and a Schottky diode to GND. They are not in this "
-                                 "block. Use --protected once they are on the board.")
+                                 "block; the USB-C receptacle's has the TVS. Use --protected once both are on the board.")
         if self.strict:
             self.errors += self.warnings
         if self.errors:

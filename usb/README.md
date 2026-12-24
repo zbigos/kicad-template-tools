@@ -4,14 +4,14 @@ Templates for a USB-C port. They fit together by their default net names.
 
 | Folder | Contents |
 |---|---|
+| [`receptacle/`](receptacle/) | the USB-C connector with its protection |
 | [`bridge/`](bridge/) | USB to FIFO, UART or JTAG |
 | [`pd/`](pd/) | power delivery: gets up to 20 V from the adapter |
-
-**There is no template for the receptacle yet.** It needs TVS diodes, and gigalib has none. The receptacle itself is there: `UJ20-C-R-G-TH-P14`, category `usb_connector`.
 
 ## A port with 20 V and a FIFO
 
 ```sh
+python3 receptacle/UJ20-C/usb_c_gen.py -o usb_c.kicad_sch
 python3 pd/TPS25730S/tps25730_gen.py --signals VBUS_GOOD SINK_EN_N CAP_MIS -o pd.kicad_sch
 python3 bridge/FT232H/ft232h_gen.py --ref-u 2 --ref-r 9 --ref-c 10 -o fifo.kicad_sch
 ```
