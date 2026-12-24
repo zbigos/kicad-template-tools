@@ -14,7 +14,7 @@ How templates in this repository are designed, drawn and documented. For using a
 
 ## Parts
 
-- Resistors, capacitors, inductors, crystals, oscillators and flash come from [gigalib](https://github.com/zbigos/kicad-gigalib). Find them with its lookup tool, and never make up a part number.
+- Resistors, capacitors, inductors, crystals, oscillators, flash and LDOs come from [gigalib](https://github.com/zbigos/kicad-gigalib). Find them with its lookup tool, and never make up a part number.
 - Check ratings against the values gigalib gives, not against numbers typed into the script.
 - **IC symbols:** if KiCad has a symbol for the part, compare every pin number and name with it and with the datasheet. A symbol of our own is fine when it gives a better drawing. Don't change a KiCad symbol and keep its name.
 - **Big ICs:** give the supply pins a unit of their own, with equal names stacked into one pin, level with their capacitors. Make it from KiCad's symbol with a script, and test that no pin is lost or renamed.

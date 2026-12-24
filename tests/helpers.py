@@ -10,6 +10,7 @@ AP61300 = SWITCHING / "AP61300Z6-7"
 MAX20408 = SWITCHING / "MAX20408AFOE"
 LINEAR = ROOT / "power" / "linear"
 TPS51200 = LINEAR / "TPS51200DRC"
+LDOS = [LINEAR / name for name in ("LM1117", "LM3480", "TLV1117", "TLV767", "TPS7A20")]
 NEGATIVE = [LINEAR / name for name in ("TPS7A3001DGN", "TPS7A3301RGW", "TPS72301DBV", "LM2991S")]
 FILTER = ROOT / "power" / "filter" / "passive"
 ARTIX7 = ROOT / "fpga" / "xilinx" / "artix7"
@@ -31,7 +32,7 @@ USB_PD, FT232H = ROOT / "usb" / "pd" / "TPS25730S", ROOT / "usb" / "bridge" / "F
 RASPBERRY_PI = ROOT / "mcu" / "raspberry-pi"
 RP2040, RP2350 = RASPBERRY_PI / "rp2040", RASPBERRY_PI / "rp2350"
 
-for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200, LINEAR, *NEGATIVE, FILTER, ARTIX7, ARTIX7_IO,
+for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200, LINEAR, *LDOS, *NEGATIVE, FILTER, ARTIX7, ARTIX7_IO,
                DDR3, QSPI_FLASH, SFP, USB_C, USB_PD, FT232H, RASPBERRY_PI, RP2040, RP2350, ROOT / "clock", CRYSTAL, CMOS, CLEARCLOCK,
                DIFFERENTIAL, LVCMOS, ADS1299, TMUX1109, LMK1C):
     if str(folder) not in sys.path:

@@ -2,7 +2,7 @@
 
 Scripts that generate ready-made KiCad 10 schematic blocks. You give the requirements (voltage, current, parts); a script checks them against the datasheet and writes a schematic, or explains why the design is not valid.
 
-Resistors, capacitors and inductors are real part numbers from [gigalib](https://github.com/zbigos/kicad-gigalib). Ratings, footprints and symbols are read from there.
+Resistors, capacitors, inductors and LDOs are real part numbers from [gigalib](https://github.com/zbigos/kicad-gigalib). Ratings, footprints and symbols are read from there.
 
 ## Find a template
 
@@ -24,7 +24,12 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | [`memory/dram/ddr3_x8`](memory/dram/ddr3_x8/) | one to four DDR3 x8 chips on a channel | DQ range of each chip | chips wired, address as buses |
 | [`memory/flash/qspi_flash`](memory/flash/qspi_flash/) | quad SPI flash, 8 pins | part number (Winbond, GigaDevice, ISSI, Macronix) | flash on a bus with its capacitor |
 | [`power/filter/passive`](power/filter/passive/) | supply filter: RC, LC, ferrite bead, damped, multi-stage, common mode choke. A calculator picks topology and parts | a rail, its current, the attenuation needed | the filtered rail, a plot of the response |
+| [`power/linear/LM1117`](power/linear/LM1117/) | LDO, 800 mA | up to 15 V | 1.8 to 13.8 V |
+| [`power/linear/LM3480`](power/linear/LM3480/) | LDO, 100 mA | up to 30 V | 3.3, 5, 12 or 15 V |
+| [`power/linear/TLV1117`](power/linear/TLV1117/) | LDO, 800 mA | up to 15 V | 1.5 to 13.8 V |
+| [`power/linear/TLV767`](power/linear/TLV767/) | LDO, 1 A | 2.5 to 16 V | 0.8 to 14.6 V |
 | [`power/linear/TPS51200DRC`](power/linear/TPS51200DRC/) | DDR termination (VTT, VREF), sinks and sources 3 A | 1.1 to 3.5 V, plus 3.3 V | 0.5 to 1.8 V |
+| [`power/linear/TPS7A20`](power/linear/TPS7A20/) | low-noise LDO, 300 mA | 1.6 to 6 V | 0.8 to 5.5 V |
 | [`power/linear/TPS7A3001DGN`](power/linear/TPS7A3001DGN/) | negative LDO, 200 mA, low noise | -3 to -35 V | -1.18 to -33 V |
 | [`power/linear/TPS7A3301RGW`](power/linear/TPS7A3301RGW/) | negative LDO, 1 A, low noise | -3 to -35 V | -1.18 to -33.2 V |
 | [`power/linear/TPS72301DBV`](power/linear/TPS72301DBV/) | negative LDO, 200 mA | -2.7 to -10 V | -1.186 to -10 V |

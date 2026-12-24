@@ -8,6 +8,11 @@ from helpers import placed
 import ads1299_gen
 import lmk1c_gen
 import ap61300_gen
+import lm1117_gen
+import lm3480_gen
+import tlv767_gen
+import tlv1117_gen
+import tps7a20_gen
 import max20408_gen
 from abm_gen import Crystal
 from artix7_gen import Supplies
@@ -36,6 +41,9 @@ from tps25730_gen import SIGNALS, PdSink
 from usb_c_gen import UsbC
 
 DESIGNS: dict[str, Block] = {
+    "lm1117": lm1117_gen.Ldo(), "lm3480": lm3480_gen.Ldo(iout=0.03), "tlv1117": tlv1117_gen.Ldo(vout=2.0),
+    "tlv767": tlv767_gen.Ldo(package="DGN", iout=0.4, vin=6), "tlv767 net": tlv767_gen.Ldo(vout=2.0, en_signal="EN"),
+    "tps7a20": tps7a20_gen.Ldo(package="DQN"),
     "ap61300": ap61300_gen.Buck(), "ap61300 net": ap61300_gen.Buck(en_signal="PG_1V0"),
     "max20408": max20408_gen.Buck(), "max20408 pull-up": max20408_gen.Buck(pg_net="+3V3", pg_rail=3.3),
     "tps51200": Ldo(), "tps51200 pgood": Ldo(pg=True),

@@ -21,6 +21,11 @@ from diffconv_gen import DiffConverter
 from filter_gen import RailFilter
 from ft232h_gen import Ft232h
 from kicad_blocks import Block
+import lm1117_gen
+import lm3480_gen
+import tlv767_gen
+import tlv1117_gen
+import tps7a20_gen
 from lm2991_gen import Lm2991
 from lvcmos_gen import FromLvcmos
 from qspi_flash_gen import QspiFlash
@@ -65,8 +70,21 @@ RASPBERRY_PI: Choices = {
     "usb_type": KINDS, "name": ["RP", "MCU_MAIN"], "vdd_net": ["+3V3", "+3V3_CLOCKS_ANALOG"], "core_net": [None, "+1V1"],
     "run_tied": [False, True], "no_usb": [False, True], "no_swd_header": [False, True], "no_netclasses": [False, True],
     "vdd_caps": [[], [N1] * 14], "ref_u": REF, "ref_r": REF, "ref_c": REF, "ref_y": REF, "ref_j": REF}
+LDO: Choices = {
+    "vin": [5.0, 12.0], "vout": [1.8, 2.0, 3.3, 5.0], "iout": [None, 0.05, 0.3], "vin_net": [None, "+5V_ANALOG_INPUT"],
+    "vout_net": [None, "+3V3_CLOCKS_ANALOG"], "ref_u": REF, "ref_c": REF}
+ENABLE: Choices = {"en_signal": SIGNAL, "en_signal_type": KINDS}
+DIVIDER: Choices = {"rtop": [None, "10k"], "rbot": [None, "10k"], "ref_r": REF}
+BIG: Choices = {"input_caps": [[C10], [C10, C10]], "output_caps": [["EEEFN1V470P"], ["EEEFN1V470P"] * 3]}
 
 CHOICES: dict[type[Block], Choices] = {
+    lm1117_gen.Ldo: {**LDO, **DIVIDER, **BIG, "package": ["DCY", "NDP", "KTT"]},
+    tlv1117_gen.Ldo: {**LDO, **DIVIDER, **BIG, "package": ["DCY", "KVU", "KTT"]},
+    lm3480_gen.Ldo: {**LDO, "package": ["DBZ"], "input_caps": [[U1], [U1, U1]], "output_caps": [[U1], [U1] * 3]},
+    tlv767_gen.Ldo: {**LDO, **ENABLE, **DIVIDER, "package": ["DRV", "DGN"], "input_caps": [[U1], [U1, U1]],
+                     "output_caps": [[U1], [U1] * 3]},
+    tps7a20_gen.Ldo: {**LDO, **ENABLE, "package": ["DBV", "DQN", "YCK"], "input_caps": [[U1], [U1, U1]],
+                      "output_caps": [[U1], [U1] * 3]},
     ap61300_gen.Buck: {
         "vout": [1.0, 1.8, 2.5, 3.3], "iout": [1.0, 2.0, 3.0], "vin": [5.0, 12.0],
         "input_caps": [[U22, N1], [U22, U22, N1]], "output_caps": [[U22, U22], [U22] * 3, [U22] * 5],
@@ -205,7 +223,7 @@ CHOICES: dict[type[Block], Choices] = {
 
 # Not in the drawing, or just another value in the same place
 FIXED = {
-    "strict", "ref_pwr", "ambient", "footprint", "symbol_lib", "part", "pinout", "names", "labels", "zq", "load_step",
+    "strict", "rth_ja", "ref_pwr", "ambient", "footprint", "symbol_lib", "part", "pinout", "names", "labels", "zq", "load_step",
     "vin_tol", "vout_tol", "vdd_tol", "vldoin_tol", "en_rail", "en_rail_tol", "en_on", "en_on_tol", "cl_tol", "c_stray",
     "inductor", "r_case", "boot_cap", "bias_cap", "vin_cap", "refin_cap", "refout_cap", "vref_cap", "cap",
     "coupling_cap", "en_r", "pg_r", "en_cap", "c1", "c2", "gm", "r_out", "r_ref_bot", "vccint", "vccbram", "vccaux", "vdd",
