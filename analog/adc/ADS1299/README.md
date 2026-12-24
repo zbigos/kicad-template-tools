@@ -42,6 +42,8 @@ The inputs leave the block as one bus, `EEG{P[1..8] N[1..8]}`, with nothing in b
 | `ref` | `P[1..8] REF` | tied together, to REF | open |
 | `avdd` | `P[1..8] REF` | tied to AVDD | REF. Software sets `MISC1.SRB1`, which connects it to every negative input and switches the pins out |
 
+For four electrodes on each channel, put [`TMUX1109`](../../mux/TMUX1109/) in front. It has the input filters and TVS diodes too, and drives `EEG.P1` to `EEG.P8`; use `--n-pins ref` here.
+
 Inputs of channels that are not used go to AVDD, as the datasheet asks.
 
 ## Options

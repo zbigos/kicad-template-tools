@@ -9,6 +9,7 @@ Resistors, capacitors and inductors are real part numbers from [gigalib](https:/
 | Path | Template | Input | Output |
 |---|---|---|---|
 | [`analog/adc/ADS1299`](analog/adc/ADS1299/) | EEG front end: supplies, input filters, reference electrode, bias drive, clock, SPI bus | ADS1299, -4 or -6, 5 V single or ±2.5 V, 1.8 to 3.6 V | 4, 6 or 8 channels on an SPI bus |
+| [`analog/mux/TMUX1109`](analog/mux/TMUX1109/) | 4:1 input multiplexer in front of an ADS1299, with a TVS diode, R and C at every input | channels, 5 V single or ±2.5 V | 8 to 32 inputs on the P inputs of 2 to 8 channels |
 | [`clock/buffer/LMK1C110x`](clock/buffer/LMK1C110x/) | TI LMK1C1106, LMK1C1108 clock fan-out, 1:6 or 1:8 | an LVCMOS clock, output names | the same clock on up to 8 nets |
 | [`clock/crystal/ABM`](clock/crystal/ABM/) | crystal with load capacitors, Rs and 1M | crystal part number | XIN, XOUT |
 | [`clock/oscillator/CMOS`](clock/oscillator/CMOS/) | CMOS oscillator | oscillator part number, 1.8 to 3.3 V | one clock |

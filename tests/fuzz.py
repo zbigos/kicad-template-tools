@@ -31,6 +31,7 @@ from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
 from tps7a33_gen import Tps7a33
+from tmux1109_gen import InputMux
 from tps25730_gen import SIGNALS, PdSink
 from usb_c_gen import UsbC
 
@@ -158,6 +159,14 @@ CHOICES: dict[type[Block], Choices] = {
         "control_type": KINDS, "gpio_bus": ["", "ADS_GPIO", "LEFT_HEMISPHERE_TRIGGER"], "no_bias": [False, True],
         "avdd_caps": [["GRM188R61E106KA73D", N1], ["GRM188R61E106KA73D"] + [N1] * 7], "avss_caps": [["GRM188R61E106KA73D", N1]], "vref_caps": [["GRM188R61E106KA73D"], ["GRM188R61E106KA73D", N1, U1]],
         "vcap3": [[U1, N1], [U1, N1, N1]], "ref_u": REF, "ref_r": REF, "ref_c": REF},
+    InputMux: {
+        "channels": [2, 4, 8], "first_channel": [1, 7], "vdd": [5.0, 2.5], "vdd_net": ["+5VA", "+2V5_ANALOG_EEG"],
+        "vss": [0.0, -2.5], "vss_net": ["GND", "-2V5", "-2V5_ANALOG_EEG"], "logic": [3.3, 1.8], "data_rate": [250, 16000],
+        "tvs": ["PESD5V0V1BL", "none"], "r": ["1k", "4.99k"], "c": ["GRM1555C1H472JE01D", "GRM1885C1H472JA01D"], "r_case": CASES,
+        "inputs": ["EEG_IN", "ELECTRODE_HEADSET_A_IN"],
+        "input_type": KINDS, "electrodes": ["EEG", "ELECTRODE_HEADSET_A"], "electrode_type": KINDS,
+        "control_bus": ["MUX", "LEFT_HEMISPHERE_MUX"], "control_type": KINDS, "en_signal": [False, True],
+        "vdd_caps": [[N1], [U1, N1], [U1, N1, N1]], "vss_caps": [[N1], [U1, N1]], "ref_u": REF, "ref_d": REF, "ref_r": REF, "ref_c": REF},
     lmk1c_gen.Buffer: {
         "mpn": ["LMK1C1106PWR", "LMK1C1108PWR"], "vdd": [3.3, 1.8], "vdd_net": RAILS[1:], "in_net": ["CLK_2M048", "OSC_REFERENCE_CLOCK_2M048"],
         "in_type": KINDS, "out": [["ADS_CLK1", "FPGA_CLK"], ["-", "-", "A", "-", "-", "B"], ["CLK_LEFT_HEMISPHERE_ADC", "-", "B", "C", "D", "E"]],
