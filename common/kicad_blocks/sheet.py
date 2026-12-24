@@ -152,7 +152,8 @@ class Sheet:
         """A power symbol. GND can lie down or hang upwards: `rot` 270 points left, 90 right,
         180 up. `beside` puts the name to the right of the arrow, where there is no room above it."""
         # Power symbols keep KiCad's standard 50 mil net name.
-        tx, ty = (x, y + 4.6) if is_ground(net) else (x + 6.08, y) if rot else (x, y - 4.3)
+        side = max(6.08, 0.55 * len(net) + 2.5) if rot != 90 else -max(6.08, 0.55 * len(net) + 3.8)     # lying down: beyond the arrow
+        tx, ty = (x, y + 4.6) if is_ground(net) else (x + side, y) if rot else (x, y - 4.3)
         text = Text(tx, ty, 1.27)
         if is_ground(net) and rot == 180:
             text = Text(x, y - 4.6, 1.27)

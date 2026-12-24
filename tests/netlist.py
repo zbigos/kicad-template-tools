@@ -42,7 +42,8 @@ def nets(text: str) -> dict[str, set[str]]:
         elif item[0] == "symbol":
             (x, y), turn = point(item[2]), math.radians(float(item[2][3]))
             ref = next(str(c[2]) for c in item if c[0] == "property" and str(c[1]) == "Reference")
-            for pin in library[str(item[1][1])]:
+            unit = next((int(c[1]) for c in item if isinstance(c, list) and c[0] == "unit"), 1)
+            for pin in (p for p in library[str(item[1][1])] if p.unit in (0, unit)):
                 at = (round(x + pin.x * math.cos(turn) - pin.y * math.sin(turn), 3),
                       round(y - pin.x * math.sin(turn) - pin.y * math.cos(turn), 3))
                 if ref.startswith("#"):
