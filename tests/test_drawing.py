@@ -6,6 +6,7 @@ import pytest
 from helpers import ROOT  # noqa: F401  (sets the import paths)
 
 import ads1299_gen
+import lmk1c_gen
 import ap61300_gen
 import max20408_gen
 from abm_gen import Crystal
@@ -67,6 +68,8 @@ DESIGNS: dict[str, Block] = {
     "filter rl": RailFilter(preset="lcrl-1a"), "filter notch": RailFilter(preset="notch-1a"),
     "filter all": RailFilter(vin=3.3, iout=0.5, min_damping=0, stages=[
         "R=0R1 L=IHLP2020BZEK1R0M01 RP=1R C=4xGRM21BR61A226ME44L RD=0R47 CD=2xGRM21BR61A226ME44L", "FB=BLM21SP601SN1D C=GRM21BR61A226ME44L"]),
+    "buffer": lmk1c_gen.Buffer(),
+    "buffer rs": lmk1c_gen.Buffer(mpn="LMK1C1108PWR", rs="22R", en_signal="CLK_EN", out=["A", "B", "-", "C", "-", "-", "-", "D"]),
     "ads1299": ads1299_gen.Ads1299(),
     "ads1299 bipolar": ads1299_gen.Ads1299(n_pins="ref", avdd=2.5, avdd_net="+2V5", avss=-2.5, avss_net="-2V5",
                                            clock="external", reference="external", channels=6, gpio_bus="ADS_GPIO"),

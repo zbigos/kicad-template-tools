@@ -80,5 +80,6 @@ python3 conversion/Differential/diffconv_gen.py --source lvpecl --sink hcsl --in
 |---|---|
 | [`crystal/`](crystal/) | crystals with their load capacitors |
 | [`oscillator/`](oscillator/) | oscillators with supply, enable and termination |
+| [`buffer/`](buffer/) | fan-out buffers: one LVCMOS clock to several receivers |
 | [`conversion/`](conversion/) | circuits between two signal standards |
 | `kicad_clock/` | code they share; its `__init__.py` says what is in which file |

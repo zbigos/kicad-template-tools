@@ -4,6 +4,7 @@ import math
 from typing import TYPE_CHECKING
 
 from kicad_blocks import Cap, Sheet, Text
+from kicad_blocks.banks import supply_bank
 from kicad_blocks.signals import bus_label, collect, width
 
 if TYPE_CHECKING:
@@ -103,34 +104,10 @@ def join(s: Sheet, pins: list[float], x: float, end: float) -> None:
         s.junction(x, y)
 
 
-def bank(s: Sheet, rail: str, caps: list[tuple[int, Cap]], x_last: float, x_end: float, bus: float) -> None:
-    """Capacitors on a supply wire at y = bus. Up to five have a GND symbol each, more share one."""
-    xs = [x_last - PITCH * (len(caps) - 1 - i) for i in range(len(caps))]
-    gnd, shared = bus + 7.62, len(caps) > 5
-    s.wire((xs[0], bus), (xs[0], bus - 2.54))
-    s.rail(rail, xs[0], bus - 2.54)
-    for i, ((ref, c), x) in enumerate(zip(caps, xs)):
-        s.wire((x, bus), (x, bus + 1.27))
-        s.cap(c, ref, x, bus + 3.81)
-        s.wire((x, bus + 6.35), (x, gnd))
-        s.wire((x, bus), (xs[i + 1] if i + 1 < len(xs) else x_end, bus))
-        s.junction(x, bus)
-        if not shared:
-            s.rail("GND", x, gnd)
-    if shared:
-        for a, b in zip(xs, xs[1:]):
-            s.wire((a, gnd), (b, gnd))
-        for x in xs[:-1]:
-            s.junction(x, gnd)
-        s.wire((xs[0], gnd), (xs[0], gnd + 2.54))
-        s.rail("GND", xs[0], gnd + 2.54)
-    s.xs.append(xs[0] - 7.62)
-
-
 def supplies(d: "Ads1299", s: Sheet, refs: Refs) -> None:
     x_pins = [X - 7.62 + 2.54 * i for i in range(6)]
     bus = T - 15.24
-    bank(s, d.avdd_net, [(refs.cap(), c) for c in d.c_avdd], X - 15.24, x_pins[0], bus)
+    supply_bank(s, d.avdd_net, [(refs.cap(), c) for c in d.c_avdd], X - 15.24, x_pins[0], bus)
     for i, x in enumerate(x_pins):
         s.wire((x, T), (x, bus))
         if i < 5:
@@ -147,7 +124,7 @@ def supplies(d: "Ads1299", s: Sheet, refs: Refs) -> None:
         s.rail("GND", x_pins[0], B + 5.08)
         return
     s.junction(x_pins[0], B + 2.54)
-    bank(s, d.avss_net, [(refs.cap(), c) for c in d.c_avss],
+    supply_bank(s, d.avss_net, [(refs.cap(), c) for c in d.c_avss],
          X - 38.1 - max(0, width(d.avss_net) - 10.16), x_pins[0], B + 2.54)
 
 
