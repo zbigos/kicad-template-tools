@@ -64,6 +64,12 @@ def test_board() -> None:
         assert not any(p.startswith(("U2", "U3")) for p in found[rail]) and any(p.startswith("L") for p in found[rail])
 
 
+@pytest.mark.parametrize("options", [{}, {"vdd_caps": ["GRM188R61E106KA73D", "GRM155R61C105KA12D", "GRM155R71C104KA88D"]},
+                                     {"first_channel": 5, "ref_u": 4, "ref_d": 17, "ref_r": 40, "ref_c": 60, "ref_l": 5}])
+def test_board_fits_a4(options: dict[str, Any]) -> None:
+    assert '(paper "A4")' in SplitMux(**options).schematic()
+
+
 def test_two_boards_fill_an_adc() -> None:
     second: dict[str, Any] = {"first_channel": 5, "ref_u": 4, "ref_d": 17, "ref_r": 40, "ref_c": 60, "ref_l": 5}
     a, b = nets(SplitMux().schematic()), nets(SplitMux(**second).schematic())

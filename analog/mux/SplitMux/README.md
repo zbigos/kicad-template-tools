@@ -8,6 +8,8 @@ Sixteen inputs for four channels of an ADS1299 that runs on ±2.5 V, controlled 
 
 ![Default schematic](splitmux_mux.png)
 
+The sheet is A4 and leaves the title block free, with up to three capacitors on each rail of a mux. With more, or with long net names, it takes the next larger page.
+
 ```sh
 python3 splitmux_gen.py                                                 # the example: channels 1 to 4
 python3 splitmux_gen.py --vdd-caps GRM188R61E106KA73D GRM155R71C104KA88D      # other capacitors at the muxes

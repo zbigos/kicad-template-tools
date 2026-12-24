@@ -1,33 +1,47 @@
-"""The layout of the mux board: the filters above the level shifter on the left, the two muxes on the right. The
-inputs, the outputs and the control lines are one bus each."""
+"""The layout of the mux board, which fits an A4 page above its title block: the filters over the level shifter on the
+left, the two muxes on the right. The inputs, the outputs and the control lines are one bus each."""
+import math
 from typing import TYPE_CHECKING
 
-import lvc244_drawing as shifter
-import tmux1109_drawing as muxes
-from kicad_blocks import Sheet
-from kicad_blocks.sheet import VALUE_SIZE
-from kicad_blocks.signals import bus_label, collect, fan_in, width
+from kicad_blocks import Cap, Sheet, Text
+from kicad_blocks.sheet import LEFT, PITCH, RIGHT, VALUE_SIZE, value_only
+from kicad_blocks.signals import collect
 from kicad_filter import drawing as filters
 
 if TYPE_CHECKING:
     from splitmux_gen import SplitMux
 
-EDGE = 12.7
-FILTER_ROW, FILTER_PITCH = 27.94, 48.26     # the wire of the first filter, and from there to the second
-SHIFTER_Y = 130.81                          # top of the buffer
-MUX_Y, MUX_PITCH = 46.99, 110.49            # tops of the muxes
-grid = muxes.grid
+EDGE = 13.97                                # the control bus
+FILTER_X, FILTER_ROW, FILTER_PITCH = 19.05, 20.32, 34.29        # the wire of the first filter, and down to the second
+SHIFTER_Y = 104.14                          # top of the buffer
+MUX_Y, MUX_PITCH = 24.13, 74.93             # tops of the muxes
+HALF = 12.7                                 # from the middle of a chip to the ends of its side pins
+STEP = 5.08                                 # between two inputs, and between two parts below them
+FIRST, DROP = 12.7, 11.43                   # from the top of a mux to S1A, and from S4B to GND
+OUT = (20.32, 40.64)                        # DA and DB
+BUFFER_ROWS = (2, 3, 4, 5, 9, 10, 11, 12)   # 1A1 to 1A4, 2A1 to 2A4, in 2.54 mm
+
+Point = tuple[float, float]
+
+
+def grid(x: float) -> float:
+    return round(math.ceil(round(x / 1.27, 4)) * 1.27, 4)
+
+
+def room(name: str, size: float = 1.27) -> float:
+    """Length of a wire that holds a net name."""
+    return grid(0.9 * size * len(name) + 0.6)
 
 
 def draw(d: "SplitMux", s: Sheet) -> None:
     for i, f in enumerate(d.filters):
-        with s.moved(0, FILTER_ROW + FILTER_PITCH * i - filters.ROW):
+        with s.moved(FILTER_X - filters.LEFT, FILTER_ROW + FILTER_PITCH * i - filters.ROW):
             filters.draw(f, s)
-    right = max(max(s.xs), control(d, s))
-    analog(d, s, grid(right + 5.08))
-    low = MUX_Y + MUX_PITCH + 85.09
+    right = max(max(s.xs) - 10, control(d, s))
+    muxes(d, s, right + 1.27)
+    low = SHIFTER_Y + 63.5
     for k, line in enumerate(notes(d)):
-        s.note(line, 20.32, low + 2.54 * k, 1.27)
+        s.note(line, EDGE, low + 2.54 * k, 1.27)
     s.ys.append(low + 7.62)
 
 
@@ -38,57 +52,190 @@ def notes(d: "SplitMux") -> list[str]:
             f"U{d.ref_u} shifts the control lines from {d.logic:g} to 2.5 V."]
 
 
-def small(name: str) -> float:
-    """Length of a wire that holds a 25 mil net name."""
-    return grid(0.62 * len(name) + 2.54)
+# -- buses
+def bus_in(s: Sheet, starts: dict[float, tuple[float, str]], end: float, turn: float, label: str, kind: str) -> None:
+    """Lines from a bus at the left. Their names start at `end`. The bus goes to the height `turn`, above or below them
+    all, and there to the right, where its label has room."""
+    bus, down = end - 2.54, 2.54 if turn > max(starts) else -2.54
+    for line, (start, name) in starts.items():
+        s.wire((start, line), (end, line))
+        s.label(name, end, line)
+        s.bus_entry(end, line, -2.54, down)
+    points = [(bus, round(line + down, 3)) for line in sorted(starts, reverse=down < 0)]
+    s.bus_wire(*dict.fromkeys([*points, (bus, round(turn - down, 3)), (bus + 2.54, turn)]))
+    bus_end(s, label, kind, bus + 2.54, turn, "input")
 
 
+def bus_end(s: Sheet, label: str, kind: str, x: float, y: float, shape: str) -> None:
+    """A label at the right end of a bus."""
+    long = grid(1.1 * len(label) + 3.81) if kind == "local" else 1.27
+    s.bus_wire((x, y), (x + long, y))
+    s.port(label, kind, x + 1.27, y, output=True, shape=shape)
+    s.xs.append(x + 2.5 + 1.1 * len(label))
+
+
+# -- the level shifter
 def control(d: "SplitMux", s: Sheet) -> float:
     """The level shifter with the control bus. Returns how far it reaches to the right."""
     b, y = d.buffer, SHIFTER_Y
-    name = b.bus(b.in_bus)
-    label = 1.27 * len(name) + 12.7 if b.in_type != "local" else width(name) + 5.08
-    nets = [f"{b.in_bus}.{n}" for n in b.nets if n]
-    x = grid(EDGE + label + max(map(width, nets)) + 5.08 + len(shifter.columns(b)) * shifter.STEP + shifter.FIRST)
-    shifter.chip(b, s, x, y)
-    starts = shifter.inputs(b, s, x, y)
-    end = fan_in(s, starts, min(at for at, _ in starts.values()) - 2.54, y - 2.54)
-    bus_label(s, name, b.in_type, *end, "input", -1)
-    pin = x + shifter.HALF
-    for r, n in zip(shifter.ROWS, b.nets):
-        line = y + shifter.GRID * r
-        if n:
-            tip = pin + small(d.shifted(n))
-            s.wire((pin, line), (tip, line))
-            s.label(d.shifted(n), tip, line, VALUE_SIZE, end=True)
-        else:
-            s.no_connect(pin, line)
-    return max(pin + max(small(d.shifted(n)) for n in b.nets if n), x + 11.43 + 1.25 * len(d.buffer_part))
+    nets = {k: n for k, n in enumerate(b.nets) if n}
+    names = EDGE + 2.54
+    first = names + max(room(f"{b.in_bus}.{n}") for n in nets.values())             # the first pull-down
+    x = first + (STEP * (len(nets) - 1) if b.r_pull else 0) + (6.35 if b.ref_r < 90 else 7.62) + HALF
+    pin, end, gnd = x - HALF, x + HALF, y + 45.72
+    s.symbol(b.chip.symbol, x, y, f"U{b.ref_u}", b.pins.values(), {"Value": b.part, **b.chip.fields},
+             {"Reference": Text(x + 6.35, y - 6.35, 1.27, LEFT), "Value": Text(x + 6.35, y - 3.81, 1.27, LEFT)})
+    bank(s, b.rail, b.c_vcc, b.ref_c, x + 5.08, y - 5.08, y - 16.51, -1)
+    ground_pins(s, x, y + 40.64, "PAD" in b.pins)
+    # both enables and the spare inputs, all to GND
+    low = [y, y + 7 * 2.54, *(y + 2.54 * r for k, r in enumerate(BUFFER_ROWS) if k not in nets)]
+    tie(s, pin, pin - 2.54, sorted(low), gnd)
+    starts: dict[float, tuple[float, str]] = {}
+    below = first + STEP * (len(nets) - 1)
+    for i, (k, n) in enumerate(nets.items()):
+        line, at, out = y + 2.54 * BUFFER_ROWS[k], below - STEP * i if b.r_pull else first, d.shifted(n)
+        starts[line] = at, f"{b.in_bus}.{n}"
+        s.wire((at, line), (pin, line))
+        if b.r_pull:
+            s.junction(at, line)
+            s.wire((at, line), (at, gnd - 6.35))
+            s.part(value_only(b.r_pull), f"R{b.ref_r + i}", at, gnd - 3.81, 270,
+                   {"Reference": Text(at + 0.6, gnd - 7.0, 1, LEFT), "Spec": Text(at + 1.4, gnd - 3.81, justify=LEFT)})
+        s.wire((end, line), (end + room(out, VALUE_SIZE), line))
+        s.label(out, end + room(out, VALUE_SIZE), line, VALUE_SIZE, end=True)
+    for k in set(range(8)) - set(nets):
+        s.no_connect(end, y + 2.54 * BUFFER_ROWS[k])
+    if b.r_pull:
+        shared_ground(s, [first + STEP * i for i in range(len(nets))], gnd - 1.27, gnd)
+    bus_in(s, starts, names, y + 55.88, b.bus(b.in_bus), b.in_type)
+    return max(end + max(room(d.shifted(n), VALUE_SIZE) for n in nets.values()), x + 6.35 + 1.15 * len(b.part))
 
 
-def analog(d: "SplitMux", s: Sheet, x: float) -> None:
-    """Both muxes, one above the other, with the input bus on their left and the output bus on their right."""
-    m, bus = d.mux, d.input_bus()
-    label = 1.27 * len(bus) + 12.7 if d.input_type != "local" else width(bus) + 5.08
-    left = grid(x + label + width(f"{d.inputs}.CH{d.first_channel}_1") + 5.08)
-    pins = grid(left + 2 * muxes.BANK + 17.78 + 0.65 * len(f"U{m.ref_u + 1}_S1A") + 1.27)
-    middle = pins + muxes.HALF
+def ground_pins(s: Sheet, x: float, y: float, pad: bool) -> None:
+    """GND and the thermal pad beside it on one symbol."""
+    if pad:
+        s.wire((x + 2.54, y), (x + 2.54, y + 2.54), (x, y + 2.54))
+        s.junction(x, y + 2.54)
+    s.wire((x, y), (x, y + 2.54))
+    s.wire((x, y + 2.54), (x, y + 5.08))
+    s.rail("GND", x, y + 5.08)
+
+
+def tie(s: Sheet, pin: float, x: float, lines: list[float], gnd: float) -> None:
+    """Pins on the left to a wire at x, down to GND."""
+    for line in lines:
+        s.wire((pin, line), (x, line))
+    for a, b in zip(lines, [*lines[1:], gnd]):
+        s.wire((x, a), (x, b))
+    for line in lines[1:]:
+        s.junction(x, line)
+    s.rail("GND", x, gnd)
+
+
+# -- the muxes
+def muxes(d: "SplitMux", s: Sheet, x: float) -> None:
+    """One above the other, with the input bus at x on their left and the output bus on their right."""
+    m = d.mux
+    nodes = room(f"U{m.ref_u + 1}_S1A", VALUE_SIZE)
+    refs = grid(1.1 * len(f"R{m.ref_r + 15}") + 1.27)                               # left of a resistor, on its wire
+    names = grid(x) + 2.54
+    diodes = names + room(f"{d.inputs}.CH{d.first_channel}_1") + (1.27 if m.diode else 0)
+    last = diodes + STEP * 7 if m.diode else diodes
+    r = last + refs + 2.54
+    caps = r + 6.35
+    pins = caps + STEP * 7 + nodes
+    middle = pins + HALF
     starts: dict[float, tuple[float, str]] = {}
     rows: dict[float, str] = {}
     for i in (0, 1):
         y = MUX_Y + MUX_PITCH * i
-        muxes.chip(m, s, i, middle, y)
-        for k, pin in enumerate(("EN", "A0", "A1")):
-            net, line = d.shifted(f"{m.address_bus(i)}_{pin}"), y + 2.54 * k
-            s.wire((pins - small(net), line), (pins, line))
-            s.small_net(net, pins - small(net), line)
-        starts |= muxes.inputs(m, s, i, left, y + muxes.FIRST, pins)
-        muxes.grounds(m, s, left, y + muxes.FIRST)
-        rows |= {y + at: f"{d.electrodes}.P{n}" for at, n in zip(muxes.OUT, m.output_channels(i))}
-    end = fan_in(s, starts, left, MUX_Y + muxes.FIRST - 10.16)
-    bus_label(s, bus, d.input_type, *end, "input", -1)
-    # the bus passes the capacitors of the upper mux's VSS
-    caps = 2.54 + 10.16 + 0.55 * len(m.vss_net) + 7.62 * (len(m.c_vss) - 1) + 0.6 * len(m.vss_net) + 5.08
-    out = middle + muxes.HALF
-    end = collect(s, rows, out, grid(max(width(f"{d.electrodes}.P1") + 2.54, caps - muxes.HALF)), MUX_Y + 10.16)
-    bus_label(s, d.output_bus(), d.electrode_type, *end, "passive")
+        chip(d, s, i, middle, y)
+        starts |= inputs(d, s, i, y + FIRST, (diodes, r, caps, pins))
+        rows |= {y + at: f"{d.electrodes}.P{n}" for at, n in zip(OUT, m.output_channels(i))}
+    bus_in(s, starts, names, MUX_Y + 5.08, d.input_bus(), d.input_type)
+    end = collect(s, rows, middle + HALF, output_wire(d), MUX_Y + 11.43)
+    bus_end(s, d.output_bus(), d.electrode_type, *end, "passive")
+
+
+def output_wire(d: "SplitMux") -> float:
+    return room(f"{d.electrodes}.P1") + 1.27
+
+
+def chip(d: "SplitMux", s: Sheet, i: int, x: float, y: float) -> None:
+    """A mux with its supplies and control lines. The capacitors stand on its right, past the output bus, above and below
+    the outputs."""
+    m, pins = d.mux, x - HALF
+    first = m.ref_c + 16 + (len(m.c_vdd) + len(m.c_vss)) * i
+    past = HALF + output_wire(d) + 7.62
+    s.symbol(m.chip.symbol, x, y, f"U{m.ref_u + i}", map(str, range(1, 17)), {"Value": m.part, **m.chip.fields},
+             {"Reference": Text(x - 2.54, y - 6.35, 1.27, RIGHT), "Value": Text(x - 2.54, y - 3.81, 1.27, RIGHT)})
+    bank(s, m.vdd_net, m.c_vdd, first, x, y - 5.08, y - 6.35, 1, past)
+    s.wire((x - 2.54, y + 58.42), (x - 2.54, y + 60.96))
+    s.rail("GND", x - 2.54, y + 60.96)
+    side = x + HALF
+    s.wire((x + 2.54, y + 58.42), (x + 2.54, y + 60.96), (side, y + 60.96))
+    bank(s, m.vss_net, m.c_vss, first + len(m.c_vdd), side, y + 60.96, y + 46.99, 1, past - HALF)
+    for k, pin in enumerate(("EN", "A0", "A1")):
+        net, line = d.shifted(f"{m.address_bus(i)}_{pin}"), y + 2.54 * k
+        long = room(net, VALUE_SIZE)
+        s.wire((pins - long, line), (pins, line))
+        s.small_net(net, pins - long, line)
+
+
+def bank(s: Sheet, rail: str, caps: list[Cap], ref: int, x: float, y: float, bus: float, side: int, gap: float = PITCH) -> None:
+    """From a supply pin at x, y to a wire at the height `bus`, and capacitors on it to the right, or to the left with
+    side = -1. The rail is on the first one, or with side = -1 on the last. On the right its name is beside the arrow."""
+    s.wire((x, y), (x, bus))
+    at = x
+    for i, c in enumerate(caps):
+        end = x + side * (gap + PITCH * i)
+        s.wire((at, bus), (end, bus))
+        s.junction(end, bus)
+        s.wire((end, bus), (end, bus + 1.27))
+        s.cap(c, ref + i, end, bus + 3.81)
+        s.wire((end, bus + 6.35), (end, bus + 7.62))
+        s.rail("GND", end, bus + 7.62)
+        at = end
+    top = x + gap if side > 0 else at
+    s.wire((top, bus), (top, bus - 2.54))
+    s.rail(rail, top, bus - 2.54, beside=side > 0)
+    s.xs.append(max(at + 4.5, top + 1.27 + 1.05 * len(rail) if side > 0 else at))
+
+
+def inputs(d: "SplitMux", s: Sheet, i: int, y: float, xs: tuple[float, float, float, float]) -> dict[float, tuple[float, str]]:
+    """The eight lines of a mux from y down: diodes, resistors, capacitors, pins at `xs`. The lowest line has its parts
+    first, so the wires down cross as few lines as possible. Returns where each line starts, with its net."""
+    m, (diodes, r, caps, pins) = d.mux, xs
+    gnd = y + STEP * 7 + DROP
+    starts: dict[float, tuple[float, str]] = {}
+    names = [f"{d.inputs}.CH{n}_{k}" for n in m.output_channels(i) for k in range(1, 5)]
+    for k, name in enumerate(names):
+        line, diode, c, n = y + STEP * k, diodes + STEP * (7 - k), caps + STEP * (7 - k), 8 * i + k
+        starts[line] = r - 2.54, name
+        if m.diode:
+            starts[line] = diode, name
+            s.junction(diode, line)
+            s.wire((diode, line), (r - 2.54, line))
+            s.wire((diode, line), (diode, gnd - 8.89))
+            s.part(m.diode, f"D{m.ref_d + n}", diode, gnd - 5.08, 270, {"Reference": Text(diode + 0.6, gnd - 8.4, 1, LEFT)})
+        s.resistor_flat(m.r_in, m.ref_r + n, r, line, beside=True)
+        s.wire((r + 2.54, line), (c, line), (pins, line))
+        s.junction(c, line)
+        s.small_net(f"U{m.ref_u + i}_S{k % 4 + 1}{'AB'[k // 4]}", caps + STEP * 7 + 0.635, line)
+        s.wire((c, line), (c, gnd - 7.62))
+        s.cap(m.c_in, m.ref_c + n, c, gnd - 5.08, tight=True)
+    if m.diode:
+        shared_ground(s, [diodes + STEP * k for k in range(8)], gnd - 1.27, gnd)
+    shared_ground(s, [caps + STEP * k for k in range(8)], gnd - 2.54, gnd)
+    return starts
+
+
+def shared_ground(s: Sheet, xs: list[float], pins: float, y: float) -> None:
+    """One GND symbol for more than five parts, on a common wire at y. `pins` is where the parts end."""
+    for a, b in zip(xs, xs[1:]):
+        s.wire((a, y), (b, y))
+        s.junction(a, y)
+    for x in xs:
+        s.wire((x, pins), (x, y))
+    s.wire((xs[0], y), (xs[0], y + 1.27))
+    s.rail("GND", xs[0], y + 1.27)
