@@ -19,6 +19,7 @@ DIFFERENTIAL = ROOT / "clock" / "conversion" / "Differential"
 LVCMOS = ROOT / "clock" / "conversion" / "LVCMOS"
 CMOS = OSCILLATOR / "CMOS"
 CLEARCLOCK = OSCILLATOR / "ClearClock"
+ADS1299 = ROOT / "analog" / "adc" / "ADS1299"
 QSPI_FLASH = ROOT / "memory" / "flash" / "qspi_flash"
 SFP = ROOT / "connector" / "optical" / "sfp"
 RASPBERRY_PI = ROOT / "mcu" / "raspberry-pi"
@@ -26,6 +27,6 @@ RP2040, RP2350 = RASPBERRY_PI / "rp2040", RASPBERRY_PI / "rp2350"
 
 for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, TPS51200, LINEAR, *NEGATIVE, FILTER, ARTIX7, ARTIX7_IO,
                DDR3, QSPI_FLASH, SFP, RASPBERRY_PI, RP2040, RP2350, ROOT / "clock", CRYSTAL, CMOS, CLEARCLOCK,
-               DIFFERENTIAL, LVCMOS):
+               DIFFERENTIAL, LVCMOS, ADS1299):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
