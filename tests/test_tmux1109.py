@@ -35,12 +35,18 @@ def test_chips() -> None:
     found = nets(InputMux().schematic())
     for u in range(1, 5):
         assert [where(found, f"U{u}.{p}") for p in (6, 7)] == [f"EEG.P{2 * u - 1}", f"EEG.P{2 * u}"]
-        assert [where(found, f"U{u}.{p}") for p in (15, 14, 16, 12, 1, 13)] == ["MUX.A0", "MUX.A1", "+5VA", "+5VA", "GND", "GND"]
+        assert [where(found, f"U{u}.{p}") for p in (15, 14, 16, 12, 1, 13)] == [f"MUX{u}.A0", f"MUX{u}.A1", "+5VA", "+5VA", "GND", "GND"]
+        assert len(found[f"MUX{u}.A0"]) == len(found[f"MUX{u}.A1"]) == 1        # no other chip
+
+
+def test_shared_address() -> None:
+    found = nets(InputMux(shared_address=True).schematic())
+    assert found["MUX.A0"] == {f"U{u}.15" for u in range(1, 5)} and found["MUX.A1"] == {f"U{u}.14" for u in range(1, 5)}
 
 
 def test_bipolar_with_enable() -> None:
     found = nets(InputMux(channels=2, first_channel=7, en_signal=True, **BIPOLAR).schematic())
-    assert [where(found, f"U1.{p}") for p in (6, 7, 16, 12, 1, 13)] == ["EEG.P7", "EEG.P8", "MUX.EN", "+2V5", "-2V5", "GND"]
+    assert [where(found, f"U1.{p}") for p in (6, 7, 16, 12, 1, 13)] == ["EEG.P7", "EEG.P8", "MUX4.EN", "+2V5", "-2V5", "GND"]
 
 
 def test_fits_the_adc() -> None:
@@ -59,7 +65,7 @@ def test_settling() -> None:
 BAD: list[dict[str, Any]] = [
     {"channels": 3}, {"channels": 4, "first_channel": 6}, {"vdd": 3.3}, {"vss": -2.5}, {"logic": 1.2}, {**BIPOLAR, "logic": 3.3},
     {"tvs": "PESD3V3V1BL"}, {"tvs": "PESD5V0S2BT"}, {"tvs": "PTVS6V0P1UP"}, {"c": "GRM155R71C104KA88D"}, {"data_rate": 100},
-    {"electrodes": "EEG_IN"}, {"vdd_caps": []}]
+    {"electrodes": "EEG_IN"}, {"electrodes": "MUX2"}, {"vdd_caps": []}]
 
 
 @pytest.mark.parametrize("options", BAD)

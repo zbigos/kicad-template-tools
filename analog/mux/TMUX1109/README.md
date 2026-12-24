@@ -1,6 +1,6 @@
 # TMUX1109 input multiplexer
 
-Four inputs for every channel of an ADS1299. Each input has a TVS diode, a series resistor and a capacitor. Only the P inputs are switched; the N inputs share one reference electrode. One TMUX1109 serves two channels, which share the address.
+Four inputs for every channel of an ADS1299. Each input has a TVS diode, a series resistor and a capacitor. Only the P inputs are switched; the N inputs share one reference electrode. One TMUX1109 serves two channels, which share its address. The chips are independent: each has an address bus of its own, or all share one with `--shared-address`.
 
 ![Default schematic](tmux1109_input.png)
 
@@ -43,7 +43,7 @@ This is the complete list. In Python the same names are fields of `InputMux`, wi
 | `--first-channel` | 1 | number of the first one |
 | `--vdd`, `--vdd-net` | 5, `+5VA` | V against GND |
 | `--vss`, `--vss-net` | 0, `GND` | V against GND. Write a negative net as `--vss-net=-2V5` |
-| `--logic` | 3.3 | V, high level on the control bus |
+| `--logic` | 3.3 | V, high level on the control buses |
 | `--data-rate` | 16000 | of the ADS1299, for the settling check |
 | `--tvs` | PESD5V0V1BL | MPN of a bidirectional diode with two pins, or `none` |
 | `--r` | 1k | value or MPN |
@@ -51,8 +51,9 @@ This is the complete list. In Python the same names are fields of `InputMux`, wi
 | `--r-case` | 0402 | |
 | `--inputs`, `--input-type` | EEG_IN, global | name and label of the input buses: `local`, `hierarchical` or `global` |
 | `--electrodes`, `--electrode-type` | EEG, global | the same for the outputs |
-| `--control-bus`, `--control-type` | MUX, global | the same for A0 and A1 |
-| `--en-signal` | off | EN in the control bus. Without it EN is tied to VDD |
+| `--control-bus`, `--control-type` | MUX, global | the same for A0 and A1. The chip for channels 1 and 2 gets MUX1, the one for 3 and 4 MUX2, and so on |
+| `--shared-address` | off | one bus, MUX, for all chips: 2 signals instead of 2 for each chip |
+| `--en-signal` | off | EN in the control buses. Without it EN is tied to VDD |
 | `--vdd-caps` | 1 uF, 100 nF | MPNs, for each chip |
 | `--vss-caps` | 1 uF, 100 nF | for each chip, bipolar supply only |
 | `--ref-u`, `--ref-d`, `--ref-r`, `--ref-c` | 1 | first designators |
@@ -73,7 +74,7 @@ Files (command line only):
 |---|---|---|---|
 | `EEG_IN{CH1_[1..4] CH2_[1..4]}` | bus label, `--input-type` | in | one bus for each chip. Nets `EEG_IN.CH1_1` (channel 1, input 1) and so on |
 | `EEG{P1 P2}` | bus label, `--electrode-type` | out | one bus for each chip. Nets `EEG.P1` and so on |
-| `MUX{A0 A1}` | bus label, `--control-type` | in | shared by all chips. A1 A0 = 00, 01, 10, 11 select input 1, 2, 3, 4. With `--en-signal` also `MUX.EN`, high to run |
+| `MUX1{A0 A1}` | bus label, `--control-type` | in | one bus for each chip, `MUX1` to `MUX4`; only `MUX` with `--shared-address`. A1 A0 = 00, 01, 10, 11 select input 1, 2, 3, 4. With `--en-signal` also `MUX1.EN`, high to run |
 | `+5VA`, `GND` | power symbols | in | and `--vss-net` |
 
 Nets inside the block start with the chip's designator: `U1_S1A` to `U1_S4B`.

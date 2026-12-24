@@ -11,7 +11,8 @@ or, as a library:
     from tmux1109_gen import InputMux
     InputMux(channels=4, r="2.2k").write("mux.kicad_sch")
 
-Each chip serves two channels, which share the address. Invalid designs raise DesignError listing every problem found.
+Each chip serves two channels, which share its address. The chips are independent of each other, unless
+shared_address is set. Invalid designs raise DesignError listing every problem found.
 
 Limits: TI TMUX1109 datasheet SCDS406A (February 2024), sections 5.3 to 5.7, and ADS1299 datasheet SBAS499C (January
 2017), sections 7.1, 7.5 and 9.4.
@@ -63,9 +64,10 @@ class InputMux(Block):
     input_type: str = "global"      # "local", "hierarchical" or "global"
     electrodes: str = "EEG"         # output bus, the input bus of the ADS1299 template
     electrode_type: str = "global"
-    control_bus: str = "MUX"        # A0 and A1, shared by all chips
+    control_bus: str = "MUX"        # A0 and A1: MUX1 for the first chip, MUX2 for the second and so on
+    shared_address: bool = False    # one bus, MUX, for all chips
     control_type: str = "global"
-    en_signal: bool = False         # EN in the control bus instead of tied to VDD
+    en_signal: bool = False         # EN in the control buses instead of tied to VDD
     vdd_caps: list[str] = field(default_factory=lambda: [U1, N100])     # for each chip
     vss_caps: list[str] = field(default_factory=lambda: [U1, N100])     # for each chip, bipolar supply only
     ref_u: int = 1
@@ -140,12 +142,12 @@ class InputMux(Block):
                              ("control_type", self.control_type)):
             if kind not in PORTS:
                 self.errors.append(f"{option}={kind!r}: use {', '.join(PORTS)}.")
-        buses = (self.inputs, self.electrodes, self.control_bus)
+        buses = [self.inputs, self.electrodes, *dict.fromkeys(self.address_bus(i) for i in range(self.chips))]
         for name in buses:
             if not re.fullmatch(r"[A-Za-z_]\w*", name):
                 self.errors.append(f"{name!r}: use letters, digits and underscores only.")
-        if len(set(buses)) < 3:
-            self.errors.append("inputs, electrodes and control_bus need three different names.")
+        if len(set(buses)) < len(buses):
+            self.errors.append("inputs, electrodes and the control buses need different names.")
 
     def check_supplies(self) -> None:
         span = self.vdd - self.vss
@@ -195,8 +197,19 @@ class InputMux(Block):
         n = self.first_channel + 2 * chip
         return n, n + 1
 
+    def address_bus(self, chip: int) -> str:
+        """Numbered by channel: MUX3 is for channels 5 and 6, also in a block that starts there."""
+        return self.control_bus if self.shared_address else f"{self.control_bus}{(self.first_channel - 1) // 2 + chip + 1}"
+
     def input_bus(self, chip: int) -> str:
         return group(self.inputs, "", [f"CH{n}_[1..4]" for n in self.output_channels(chip)])
+
+    def addresses(self) -> str:
+        """Which bus is for which chip."""
+        if self.shared_address:
+            return f"{self.control_bus} for all chips"
+        return ", ".join(f"{self.address_bus(i)} for channels {a} and {b}"
+                         for i in range(self.chips) for a, b in [self.output_channels(i)])
 
     def summary(self) -> str:
         last = self.first_channel + self.channels - 1
@@ -206,8 +219,8 @@ class InputMux(Block):
                  f"  Inputs: {self.inputs}.CH{self.first_channel}_1 to {self.inputs}.CH{last}_4, each with "
                  f"{f'{self.diode.mpn}, ' if self.diode else ''}{self.r} and {self.c_in.fields['Capacitance']}: "
                  f"low pass at {self.cutoff / 1e3:.3g} kHz",
-                 f"  Address: {self.control_bus}.A1 A0 = 00 to 11 select input 1 to 4 on every chip. "
-                 + (f"{self.control_bus}.EN high to run" if self.en_signal else "EN is tied to VDD"),
+                 f"  Address: {self.addresses()}. A1 A0 = 00 to 11 select input 1 to 4. "
+                 + ("EN high to run" if self.en_signal else "EN is tied to VDD"),
                  f"  Speed: switch right after DRDY and use the 4th sample: {self.data_rate / 16:g} samples/s per input at "
                  f"{self.data_rate} SPS. {self.residue * 1e6:.2g} uV left from the switching",
                  f"  Overvoltage: {self.r} keeps the ADS1299 input within 10 mA up to {self.beyond:.3g} V beyond its rails",

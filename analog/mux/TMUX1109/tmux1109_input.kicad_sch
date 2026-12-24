@@ -3885,7 +3885,7 @@
 	(wire
 		(pts
 			(xy 187.96 49.53)
-			(xy 173.99 49.53)
+			(xy 172.72 49.53)
 		)
 		(stroke
 			(width 0)
@@ -3893,8 +3893,8 @@
 		)
 		(uuid "106685a0-113f-598a-b256-59ba126dba4a")
 	)
-	(label "MUX.A0"
-		(at 173.99 49.53 0)
+	(label "MUX1.A0"
+		(at 172.72 49.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3904,7 +3904,7 @@
 		(uuid "e5eb9def-d74a-55da-95aa-5b06719e7a68")
 	)
 	(bus_entry
-		(at 173.99 49.53)
+		(at 172.72 49.53)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -3915,7 +3915,7 @@
 	(wire
 		(pts
 			(xy 187.96 52.07)
-			(xy 173.99 52.07)
+			(xy 172.72 52.07)
 		)
 		(stroke
 			(width 0)
@@ -3923,8 +3923,8 @@
 		)
 		(uuid "3bf65949-eb60-50f6-8f5a-e9de1ee3b581")
 	)
-	(label "MUX.A1"
-		(at 173.99 52.07 0)
+	(label "MUX1.A1"
+		(at 172.72 52.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3934,7 +3934,7 @@
 		(uuid "b48ace70-b04f-5ef7-b22e-74a0a465e386")
 	)
 	(bus_entry
-		(at 173.99 52.07)
+		(at 172.72 52.07)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -3944,8 +3944,8 @@
 	)
 	(bus
 		(pts
-			(xy 171.45 49.53)
-			(xy 171.45 46.99)
+			(xy 170.18 49.53)
+			(xy 170.18 46.99)
 		)
 		(stroke
 			(width 0)
@@ -3955,8 +3955,8 @@
 	)
 	(bus
 		(pts
-			(xy 171.45 46.99)
-			(xy 171.45 44.45)
+			(xy 170.18 46.99)
+			(xy 170.18 44.45)
 		)
 		(stroke
 			(width 0)
@@ -3966,8 +3966,8 @@
 	)
 	(bus
 		(pts
-			(xy 171.45 44.45)
-			(xy 168.91 41.91)
+			(xy 170.18 44.45)
+			(xy 167.64 41.91)
 		)
 		(stroke
 			(width 0)
@@ -3977,8 +3977,8 @@
 	)
 	(bus
 		(pts
-			(xy 168.91 41.91)
-			(xy 166.37 41.91)
+			(xy 167.64 41.91)
+			(xy 165.1 41.91)
 		)
 		(stroke
 			(width 0)
@@ -3986,9 +3986,9 @@
 		)
 		(uuid "ed66bba7-5d60-596c-86d4-2ee08abd8b7b")
 	)
-	(global_label "MUX{A0 A1}"
+	(global_label "MUX1{A0 A1}"
 		(shape input)
-		(at 166.37 41.91 180)
+		(at 165.1 41.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11760,7 +11760,7 @@
 	(wire
 		(pts
 			(xy 425.45 49.53)
-			(xy 411.48 49.53)
+			(xy 410.21 49.53)
 		)
 		(stroke
 			(width 0)
@@ -11768,8 +11768,8 @@
 		)
 		(uuid "0e207244-8e01-5d6b-be57-b59501708177")
 	)
-	(label "MUX.A0"
-		(at 411.48 49.53 0)
+	(label "MUX2.A0"
+		(at 410.21 49.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11779,7 +11779,7 @@
 		(uuid "9948f2cc-7ae9-551a-9c15-04cd9a69cfe8")
 	)
 	(bus_entry
-		(at 411.48 49.53)
+		(at 410.21 49.53)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -11790,7 +11790,7 @@
 	(wire
 		(pts
 			(xy 425.45 52.07)
-			(xy 411.48 52.07)
+			(xy 410.21 52.07)
 		)
 		(stroke
 			(width 0)
@@ -11798,8 +11798,8 @@
 		)
 		(uuid "6508a801-e347-5bae-99fa-8df2c7f69649")
 	)
-	(label "MUX.A1"
-		(at 411.48 52.07 0)
+	(label "MUX2.A1"
+		(at 410.21 52.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11809,7 +11809,7 @@
 		(uuid "15cb8019-ab3a-5239-a8d4-76f7b7ff11f4")
 	)
 	(bus_entry
-		(at 411.48 52.07)
+		(at 410.21 52.07)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -11819,8 +11819,8 @@
 	)
 	(bus
 		(pts
-			(xy 408.94 49.53)
-			(xy 408.94 46.99)
+			(xy 407.67 49.53)
+			(xy 407.67 46.99)
 		)
 		(stroke
 			(width 0)
@@ -11830,8 +11830,8 @@
 	)
 	(bus
 		(pts
-			(xy 408.94 46.99)
-			(xy 408.94 44.45)
+			(xy 407.67 46.99)
+			(xy 407.67 44.45)
 		)
 		(stroke
 			(width 0)
@@ -11841,8 +11841,8 @@
 	)
 	(bus
 		(pts
-			(xy 408.94 44.45)
-			(xy 406.4 41.91)
+			(xy 407.67 44.45)
+			(xy 405.13 41.91)
 		)
 		(stroke
 			(width 0)
@@ -11852,8 +11852,8 @@
 	)
 	(bus
 		(pts
-			(xy 406.4 41.91)
-			(xy 403.86 41.91)
+			(xy 405.13 41.91)
+			(xy 402.59 41.91)
 		)
 		(stroke
 			(width 0)
@@ -11861,9 +11861,9 @@
 		)
 		(uuid "10c617a7-c0c7-5638-ac2f-6a2818e40433")
 	)
-	(global_label "MUX{A0 A1}"
+	(global_label "MUX2{A0 A1}"
 		(shape input)
-		(at 403.86 41.91 180)
+		(at 402.59 41.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19635,7 +19635,7 @@
 	(wire
 		(pts
 			(xy 187.96 160.02)
-			(xy 173.99 160.02)
+			(xy 172.72 160.02)
 		)
 		(stroke
 			(width 0)
@@ -19643,8 +19643,8 @@
 		)
 		(uuid "86e85a59-13bd-5afe-bada-be733e925020")
 	)
-	(label "MUX.A0"
-		(at 173.99 160.02 0)
+	(label "MUX3.A0"
+		(at 172.72 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19654,7 +19654,7 @@
 		(uuid "9b2c6ec5-bf4c-5f7f-aed2-d0817480d82f")
 	)
 	(bus_entry
-		(at 173.99 160.02)
+		(at 172.72 160.02)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -19665,7 +19665,7 @@
 	(wire
 		(pts
 			(xy 187.96 162.56)
-			(xy 173.99 162.56)
+			(xy 172.72 162.56)
 		)
 		(stroke
 			(width 0)
@@ -19673,8 +19673,8 @@
 		)
 		(uuid "ff2b4ea3-3b7b-5050-aa80-308f969ad4e9")
 	)
-	(label "MUX.A1"
-		(at 173.99 162.56 0)
+	(label "MUX3.A1"
+		(at 172.72 162.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19684,7 +19684,7 @@
 		(uuid "6fbdceb0-4996-5038-9269-7ae12a1f9048")
 	)
 	(bus_entry
-		(at 173.99 162.56)
+		(at 172.72 162.56)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -19694,8 +19694,8 @@
 	)
 	(bus
 		(pts
-			(xy 171.45 160.02)
-			(xy 171.45 157.48)
+			(xy 170.18 160.02)
+			(xy 170.18 157.48)
 		)
 		(stroke
 			(width 0)
@@ -19705,8 +19705,8 @@
 	)
 	(bus
 		(pts
-			(xy 171.45 157.48)
-			(xy 171.45 154.94)
+			(xy 170.18 157.48)
+			(xy 170.18 154.94)
 		)
 		(stroke
 			(width 0)
@@ -19716,8 +19716,8 @@
 	)
 	(bus
 		(pts
-			(xy 171.45 154.94)
-			(xy 168.91 152.4)
+			(xy 170.18 154.94)
+			(xy 167.64 152.4)
 		)
 		(stroke
 			(width 0)
@@ -19727,8 +19727,8 @@
 	)
 	(bus
 		(pts
-			(xy 168.91 152.4)
-			(xy 166.37 152.4)
+			(xy 167.64 152.4)
+			(xy 165.1 152.4)
 		)
 		(stroke
 			(width 0)
@@ -19736,9 +19736,9 @@
 		)
 		(uuid "59e33a1c-95e1-517c-b1cd-19913f418b01")
 	)
-	(global_label "MUX{A0 A1}"
+	(global_label "MUX3{A0 A1}"
 		(shape input)
-		(at 166.37 152.4 180)
+		(at 165.1 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27510,7 +27510,7 @@
 	(wire
 		(pts
 			(xy 425.45 160.02)
-			(xy 411.48 160.02)
+			(xy 410.21 160.02)
 		)
 		(stroke
 			(width 0)
@@ -27518,8 +27518,8 @@
 		)
 		(uuid "9f70fb0f-be93-5edc-a636-bd9b23762b21")
 	)
-	(label "MUX.A0"
-		(at 411.48 160.02 0)
+	(label "MUX4.A0"
+		(at 410.21 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27529,7 +27529,7 @@
 		(uuid "6663917c-c88b-54df-8629-5f7871fd5d74")
 	)
 	(bus_entry
-		(at 411.48 160.02)
+		(at 410.21 160.02)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -27540,7 +27540,7 @@
 	(wire
 		(pts
 			(xy 425.45 162.56)
-			(xy 411.48 162.56)
+			(xy 410.21 162.56)
 		)
 		(stroke
 			(width 0)
@@ -27548,8 +27548,8 @@
 		)
 		(uuid "470d56ae-e202-5960-b875-e3ae176493ca")
 	)
-	(label "MUX.A1"
-		(at 411.48 162.56 0)
+	(label "MUX4.A1"
+		(at 410.21 162.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27559,7 +27559,7 @@
 		(uuid "527451cf-475a-5d97-8f69-ff0f707ddd5c")
 	)
 	(bus_entry
-		(at 411.48 162.56)
+		(at 410.21 162.56)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -27569,8 +27569,8 @@
 	)
 	(bus
 		(pts
-			(xy 408.94 160.02)
-			(xy 408.94 157.48)
+			(xy 407.67 160.02)
+			(xy 407.67 157.48)
 		)
 		(stroke
 			(width 0)
@@ -27580,8 +27580,8 @@
 	)
 	(bus
 		(pts
-			(xy 408.94 157.48)
-			(xy 408.94 154.94)
+			(xy 407.67 157.48)
+			(xy 407.67 154.94)
 		)
 		(stroke
 			(width 0)
@@ -27591,8 +27591,8 @@
 	)
 	(bus
 		(pts
-			(xy 408.94 154.94)
-			(xy 406.4 152.4)
+			(xy 407.67 154.94)
+			(xy 405.13 152.4)
 		)
 		(stroke
 			(width 0)
@@ -27602,8 +27602,8 @@
 	)
 	(bus
 		(pts
-			(xy 406.4 152.4)
-			(xy 403.86 152.4)
+			(xy 405.13 152.4)
+			(xy 402.59 152.4)
 		)
 		(stroke
 			(width 0)
@@ -27611,9 +27611,9 @@
 		)
 		(uuid "830f3bb4-fa3d-58bd-a533-7c26c8be5e4e")
 	)
-	(global_label "MUX{A0 A1}"
+	(global_label "MUX4{A0 A1}"
 		(shape input)
-		(at 403.86 152.4 180)
+		(at 402.59 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -34064,7 +34064,7 @@
 			)
 		)
 	)
-	(text "Every TVS diode is a PESD5V0V1BL, next to the connector. Low pass 33.9 kHz. A1 A0 = 00 to 11 select input 1 to 4 on every chip."
+	(text "Every TVS diode is a PESD5V0V1BL, next to the connector. Low pass 33.9 kHz. A1 A0 = 00 to 11 select input 1 to 4."
 		(exclude_from_sim no)
 		(at 20.32 237.49 0)
 		(effects

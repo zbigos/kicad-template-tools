@@ -47,7 +47,7 @@ def grid(x: float) -> float:
 
 def notes(d: "InputMux") -> list[str]:
     diodes = f"Every TVS diode is a {d.diode.mpn}, next to the connector. " if d.diode else ""
-    return [f"{diodes}Low pass {d.cutoff / 1e3:.3g} kHz. A1 A0 = 00 to 11 select input 1 to 4 on every chip.",
+    return [f"{diodes}Low pass {d.cutoff / 1e3:.3g} kHz. A1 A0 = 00 to 11 select input 1 to 4.",
             f"Switch right after DRDY, use the 4th sample: {d.data_rate / 16:g} samples/s per input at {d.data_rate} SPS."]
 
 
@@ -62,7 +62,7 @@ def chip(d: "InputMux", s: Sheet, i: int, x: float, y: float) -> None:
     s.wire((x - 2.54, low), (x - 2.54, low + 2.54))
     s.rail("GND", x - 2.54, low + 2.54)
     negative(d, s, x + 2.54, low, first + len(d.c_vdd))
-    control(d, s, x - HALF, y)
+    control(d, s, d.address_bus(i), x - HALF, y)
     rows = {y + at: f"{d.electrodes}.P{n}" for at, n in zip(OUT, d.output_channels(i))}
     end = collect(s, rows, x + HALF, width(f"{d.electrodes}.P1") + 2.54, y + 10.16)
     bus_label(s, group(d.electrodes, "", [f"P{n}" for n in d.output_channels(i)]), d.electrode_type, *end, "passive")
@@ -89,18 +89,18 @@ def negative(d: "InputMux", s: Sheet, x: float, y: float, first: int) -> None:
     s.rail(d.vss_net, at, bus - 2.54)
 
 
-def control(d: "InputMux", s: Sheet, x: float, y: float) -> None:
+def control(d: "InputMux", s: Sheet, name: str, x: float, y: float) -> None:
     """A0 and A1, and EN if it is not tied to VDD, leave to the left above the inputs."""
-    rows = {y + 2.54: f"{d.control_bus}.A0", y + 5.08: f"{d.control_bus}.A1"}
+    rows = {y + 2.54: f"{name}.A0", y + 5.08: f"{name}.A1"}
     names = ["A0", "A1"]
     if d.en_signal:
-        rows[y] = f"{d.control_bus}.EN"
+        rows[y] = f"{name}.EN"
         names.append("EN")
     else:
         s.wire((x, y), (x - 2.54, y), (x - 2.54, y - 2.54))
         s.rail(d.vdd_net, x - 2.54, y - 2.54)
-    end = collect(s, rows, x, -(width(f"{d.control_bus}.A0") + 5.08), y - 5.08, -1)
-    bus_label(s, group(d.control_bus, "", names), d.control_type, *end, "input", -1)
+    end = collect(s, rows, x, -(width(f"{name}.A0") + 5.08), y - 5.08, -1)
+    bus_label(s, group(name, "", names), d.control_type, *end, "input", -1)
 
 
 def inputs(d: "InputMux", s: Sheet, i: int, x: float, y: float, pins: float) -> None:

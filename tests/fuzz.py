@@ -165,7 +165,7 @@ CHOICES: dict[type[Block], Choices] = {
         "tvs": ["PESD5V0V1BL", "none"], "r": ["1k", "4.99k"], "c": ["GRM1555C1H472JE01D", "GRM1885C1H472JA01D"], "r_case": CASES,
         "inputs": ["EEG_IN", "ELECTRODE_HEADSET_A_IN"],
         "input_type": KINDS, "electrodes": ["EEG", "ELECTRODE_HEADSET_A"], "electrode_type": KINDS,
-        "control_bus": ["MUX", "LEFT_HEMISPHERE_MUX"], "control_type": KINDS, "en_signal": [False, True],
+        "control_bus": ["MUX", "LEFT_HEMISPHERE_MUX"], "control_type": KINDS, "en_signal": [False, True], "shared_address": [False, True],
         "vdd_caps": [[N1], [U1, N1], [U1, N1, N1]], "vss_caps": [[N1], [U1, N1]], "ref_u": REF, "ref_d": REF, "ref_r": REF, "ref_c": REF},
     lmk1c_gen.Buffer: {
         "mpn": ["LMK1C1106PWR", "LMK1C1108PWR"], "vdd": [3.3, 1.8], "vdd_net": RAILS[1:], "in_net": ["CLK_2M048", "OSC_REFERENCE_CLOCK_2M048"],
