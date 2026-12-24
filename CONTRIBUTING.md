@@ -14,7 +14,7 @@ How templates in this repository are designed, drawn and documented. For using a
 
 ## Parts
 
-- Resistors, capacitors, inductors and LDOs come from [gigalib](https://github.com/zbigos/kicad-gigalib). Find them with its lookup tool, and never make up a part number.
+- Resistors, capacitors, inductors, crystals, oscillators, flash and LDOs come from [gigalib](https://github.com/zbigos/kicad-gigalib). Find them with its lookup tool, and never make up a part number.
 - Check ratings against the values gigalib gives, not against numbers typed into the script.
 - **IC symbols:** if KiCad has a symbol for the part, compare every pin number and name with it and with the datasheet. A symbol of our own is fine when it gives a better drawing. Don't change a KiCad symbol and keep its name.
 - **Big ICs:** give the supply pins a unit of their own, with equal names stacked into one pin, level with their capacitors. Make it from KiCad's symbol with a script, and test that no pin is lost or renamed.
@@ -29,16 +29,19 @@ Symbols:
 Layout:
 
 - Keep it tight. Crossing wires are fine if that makes the block smaller, but a crossing must never look like a connection.
-- **Power symbols never touch a part or a junction.** Each one, GND included, hangs on the end of its own piece of wire, 2.54 mm or longer. `tests/test_drawing.py` checks this; add new templates to it.
+- **Power symbols never touch a part or a junction.** Each one, GND included, hangs on the end of its own piece of wire, 2.54 mm long, or 1.27 mm where that makes the block smaller. `tests/test_drawing.py` checks this; add new templates to it.
 - **A wire leaves a pin straight.** On every pin of a part there is a bit of wire in the pin's own direction, 1.27 mm or longer, before a corner or a junction. The same goes for a global or hierarchical label. The same test checks this.
-- Power symbols point up and share one line. GND symbols point down and share one line.
+- Power symbols point up, GND symbols point down. Symbols next to each other share one line. **Parts next to each other that go to GND each get a GND symbol of their own. More than five share one**, on a common wire. Banks above each other get their own GND symbol instead of a long wire down to a common line, as in `connector/optical/sfp`. Only at a crystal do its load capacitors and their GND symbols lie on their side.
 - Supplies and reference voltages are power symbols, not global labels.
 - Signals that belong together leave the block as one bus label, such as `CH0{DDR3}`, a group bus with a bus alias. Whether it is local, hierarchical or global is an option. Every wire into the bus has its own net name, the names line up at the bus, and the bus turns at 45 degrees.
 - Several equal chips stand side by side and share one bus above them. The decoupling capacitors go above their chip.
+- Nets with length or impedance rules carry a net class directive on every wire, in a dashed box with the name of the class. Smaller groups inside, such as DQS, get a second box.
+- Differential pairs run straight from the pins, close together: 5.08 mm where the pins say so or a resistor goes from P to N, otherwise 3.81 mm. That resistor lies flat between the lines and nothing else does. Other resistors stand above or below the pair, side by side at one height, and the wire to the far line crosses the near one. For the upper line a GND symbol may point up, level with the rails. `Pair` in `clock/kicad_clock/` does all this.
 - Let one column do several jobs: a pull-up can share the rail of the capacitor next to it, and EN can be tied to VIN at the VIN capacitor.
 - Large banks (an FPGA rail) are a ladder between a supply bus and a GND bus, with a title that says what is on it. The power symbol goes straight up from the last capacitor and GND straight down from the first, without a detour to the side.
+- The capacitors of a microcontroller stand to the left of its supply pins, on the wire that joins the pins. One power symbol serves both.
 - Put parts next to the pin they serve. Stagger the capacitors of a bank so they can sit closer together.
-- No text on top of wires, parts or other text. Check this with long net names, more capacitors and every optional part, not only with the default.
+- No text on top of wires, parts or other text. Check this with `python tests/overlap.py`, which draws each template with random options: long net names, more capacitors, every optional part. Add the options of a new template to `CHOICES` in `tests/fuzz.py`.
 
 Text:
 
@@ -81,8 +84,16 @@ mypy && pytest          # needs GIGALIB_DIR, or gigalib cloned next to this repo
 
 1. Regenerate the example in every template folder the change can reach, by running its script there without options.
 2. `git diff` on the examples should show only what you meant to change. Output is deterministic, so a pure refactor gives no diff.
-3. If the drawing changed, open the example in KiCad 10, look at it, check its connections, and replace the `.png`.
-4. If options, defaults or limits changed, update the README in that folder.
-5. Run `mypy` and `pytest`.
+3. If the drawing changed, run the overlap checker on the template, and fix what it finds:
+
+   ```sh
+   python tests/overlap.py --only DiffClock     # its class or script; -n 500 for more variants, --seed 2 for others
+   python tests/overlap.py my.kicad_sch         # or any schematic
+   ```
+
+   Without arguments it goes through every template, which takes a few minutes. Some still have overlaps with some options, mostly long net names; `NOT_YET` in `tests/test_overlap.py` lists them. Don't add to that list. CI runs a few variants of all the others.
+4. If the drawing changed, also open the example in KiCad 10, look at it, check its connections, and replace the `.png`.
+5. If options, defaults or limits changed, update the README in that folder.
+6. Run `mypy` and `pytest`.
 
 gigalib is an input too: a newer version can change the examples without any change here. CI uses the commit named in `.github/workflows/tests.yml`; when you move it, regenerate the examples in the same commit.

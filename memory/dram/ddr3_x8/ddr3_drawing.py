@@ -3,8 +3,10 @@ import math
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from kicad_blocks import Cap, Field, Node, Pin, Sheet, Text, lib_symbol, style
+from kicad_blocks import Field, Node, Pin, Sheet, Text, lib_symbol, style
+from kicad_blocks.banks import CAP_PITCH, decoupling_row
 from kicad_blocks.sexpr import Point
+from kicad_blocks.signals import CONTROL_NETS, bus_label, byte_signals, collect, width
 
 if TYPE_CHECKING:
     from ddr3_gen import Ddr3
@@ -33,8 +35,7 @@ BALL_OF = [(name, f"{row}{column}") for row, line in zip("ABCDEFGHJKLMN", BALLS.
            for name, column in zip(line.split(), "123789")]
 
 # Pin name -> row from the top. Control nets also have their signal name.
-CONTROL = {"CK": "CK_P", "CK#": "CK_N", "CKE": "CKE", "CS#": "CS_N", "ODT": "ODT", "RAS#": "RAS_N",
-           "CAS#": "CAS_N", "WE#": "WE_N", "RESET#": "RESET_N"}
+CONTROL = dict(zip(("CK", "CK#", "CKE", "CS#", "ODT", "RAS#", "CAS#", "WE#", "RESET#"), CONTROL_NETS))
 A_ROW, BA_ROW = 10, 27
 SPECIAL = {10: "A10/AP", 12: "A12/BC#"}
 LEFT_ROWS = ({name: i for i, name in enumerate(CONTROL)}
@@ -44,7 +45,6 @@ RIGHT_ROWS = ({f"DQ{i}": i for i in range(8)}
                  "VREFCA": 23, "VREFDQ": 24, "ZQ": 25, "VSSQ": 26, "VSS": 27})
 KIND = {"VDD": "power_in", "VDDQ": "power_in", "VSS": "power_in", "VSSQ": "power_in", "NC": "no_connect",
         "NF/TDQS#": "no_connect", "VREFCA": "passive", "VREFDQ": "passive", "ZQ": "passive"}
-CAP_PITCH, STAGGER = 5.08, 5.08
 LEFT, TOP = 25.4, 55.88                     # first chip
 # Above the first pins: bus labels, GND wire of the capacitors
 DQ_LABEL, BUS_LABEL, BANK = -7.62, -11.43, -22.86
@@ -64,11 +64,6 @@ def library_symbol() -> Node:
     body: Node = ["rectangle", ["start", -HALF, ROW], ["end", HALF, -30 * ROW], *style(0.254, "background")]
     return lib_symbol(SYMBOL, Field("Reference", "U"), Field("Value", "DDR3_x8_FBGA78", (0, -2.54, 0)), [],
                       [[body]], pins, name_offset=1.016)
-
-
-def width(name: str) -> float:
-    """Room for a 50 mil label, on the grid."""
-    return math.ceil((1.1 * len(name) + 1.27) / 1.27) * 1.27
 
 
 def draw(d: "Ddr3", s: Sheet) -> None:
@@ -123,30 +118,9 @@ def dq_width(d: "Ddr3") -> float:
 
 def draw_dq(d: "Ddr3", s: Sheet, lane: int, rx: float, y: float) -> None:
     """The chip's own bus."""
-    signals = [*(f"DQ{8 * lane + i}" for i in range(8)), f"DQS{lane}_P", f"DQS{lane}_N", f"DM{lane}"]
-    end = collect(s, {y + ROW * i: d.member(n) for i, n in enumerate(signals)}, rx, dq_width(d), y + DQ_LABEL)
+    rows = {y + ROW * i: d.member(n) for i, n in enumerate(byte_signals(lane))}
+    end = collect(s, rows, rx, dq_width(d), y + DQ_LABEL)
     bus_label(s, d.bus(lane), d.dq_type, *end, "bidirectional")
-
-
-def collect(s: Sheet, rows: dict[float, str], x: float, length: float, top: float) -> Point:
-    """Named wires from pins at x into a bus, which goes up and turns right at `top`. A negative
-    length goes left. Returns the bus's end."""
-    end = x + length
-    bus = end + math.copysign(2.54, length)
-    for y, name in rows.items():
-        s.wire((x, y), (end, y))
-        s.label(name, end, y, end=length > 0)
-        s.bus_entry(end, y, bus - end, -2.54)
-    s.bus_wire(*((bus, y - 2.54) for y in sorted(rows, reverse=True)), (bus, top + 2.54), (bus + 2.54, top))
-    return bus + 2.54, top
-
-
-def bus_label(s: Sheet, name: str, kind: str, x: float, y: float, shape: str) -> None:
-    """At the end of a bus, after a straight bit of it. A local label lies on the bus."""
-    end = x + (width(name) if kind == "local" else 2.54)
-    s.bus_wire((x, y), (end, y))
-    s.port(name, kind, x if kind == "local" else end, y, output=True, shape=shape)
-    s.xs.append(x + width(name) + 7.62)
 
 
 # ---------------------------------------------------------------- supplies
@@ -190,36 +164,8 @@ def draw_supplies(d: "Ddr3", s: Sheet, index: int, rx: float, y: float) -> None:
 
 def draw_decoupling(d: "Ddr3", s: Sheet, index: int, x: float, y: float) -> None:
     """The capacitors of VDD and VDDQ in a row above the chip, centred on it."""
-    span = CAP_PITCH * (len(d.c_vdd) - 1)
-    left = x - round(span / 2 / 1.27) * 1.27
-    xs = [left + CAP_PITCH * i for i in range(len(d.c_vdd))]
-    gnd = y + BANK
-    bus = gnd - 8.89 - STAGGER
-    ladder(s, d.c_vdd, first_ref(d, index) + len(d.c_vref), xs, bus, [bus + 3.81, bus + 3.81 + STAGGER], gnd)
-    if len(xs) > 1:
-        s.junction(xs[-1], bus)
-        s.junction(xs[0], gnd)
-    s.wire((xs[-1], bus), (xs[-1], bus - 2.54))
-    s.rail(d.rail, xs[-1], bus - 2.54)
-    s.wire((xs[0], gnd), (xs[0], gnd + 2.54))
-    s.rail("GND", xs[0], gnd + 2.54)
-    s.xs.append(xs[-1] + 7.62)
+    decoupling_row(s, d.rail, d.c_vdd, first_ref(d, index) + len(d.c_vref), x, y + BANK)
 
 
 def first_ref(d: "Ddr3", index: int) -> int:
     return d.ref_c + index * (len(d.c_vref) + len(d.c_vdd))
-
-
-def ladder(s: Sheet, caps: list[Cap], ref: int, xs: list[float], top: float, heights: list[float],
-           gnd: float) -> None:
-    """Capacitors between a supply wire and a GND wire. The caller does the junctions at both ends."""
-    for (a, b), y in ((pair, y) for y in (top, gnd) for pair in pairwise(xs)):
-        s.wire((a, y), (b, y))
-    for i, (c, x) in enumerate(zip(caps, xs)):
-        middle = heights[i % len(heights)]
-        s.wire((x, top), (x, middle - 2.54))
-        s.cap(c, ref + i, x, middle, tight=True)
-        s.wire((x, middle + 2.54), (x, gnd))
-        if 0 < i < len(xs) - 1:
-            s.junction(x, top)
-            s.junction(x, gnd)

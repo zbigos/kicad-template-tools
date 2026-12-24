@@ -21,12 +21,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[3] / "common")]
 import artix7_drawing as drawing  # noqa: E402
+import artix7_part  # noqa: E402
 import artix7_symbol  # noqa: E402
 import ug483  # noqa: E402
 from kicad_blocks import (Block, Cap, DesignError, Node, Sheet, any_cap, library_pins,  # noqa: E402
-                          library_symbol, main, rail_name, smallest_paper)
+                          main, rail_name, smallest_paper)
 
-LIBRARY = "FPGA_Xilinx_Artix7"
 VCCO = (1.2, 1.35, 1.5, 1.8, 2.5, 3.3)          # V, HR banks (Artix-7 has no others)
 VCCO_0 = (1.5, 1.8, 2.5, 3.3)                   # V, configuration bank
 MGTAVCC, MGTAVTT = 1.0, 1.2                    # V, nominal
@@ -89,7 +89,8 @@ class Supplies(Block):
         if self.strict:
             self.errors += self.warnings
         self.stop_on_errors()
-        self.split = artix7_symbol.split(self.stock, self.lib_id, self.net_of, drawing.pin_rows(self))
+        self.split = artix7_symbol.split(self.stock, self.lib_id, lambda pin: self.net_of(pin) is not None,
+                                         drawing.pin_rows(self))
 
     def stop_on_errors(self) -> None:
         if self.errors:
@@ -97,26 +98,14 @@ class Supplies(Block):
 
     # -- input
     def read_part(self) -> None:
-        """XC7A100T-2FGG484I -> device XC7A100T, package FGG484."""
-        m = re.fullmatch(r"X[CA](7A\d+T)-?(L?\d)?([A-Z]{3})(\d{3,4})([A-Z]?)", self.part.strip().upper())
-        if not m:
-            raise DesignError([f"{self.part!r} is not an Artix-7 part number such as "
-                               f"XC7A100T-2FGG484I. Other families are not supported."])
-        # V is the fully lead-free version of a G package, with the same balls
-        self.device, self.package = "XC" + m[1], m[3].replace("V", "G") + m[4]
-        if (m[2] or "").startswith("L"):
+        self.device, self.package, low = artix7_part.read_part(self.part)
+        if low:
             self.warnings.append(f"{self.part} is a low-voltage grade. Take VCCINT and VCCBRAM from "
                                  f"DS181; they are set to {self.vccint:g} V and {self.vccbram:g} V.")
 
     def read_symbol(self) -> None:
-        text = library_text(Path(self.symbol_lib) if self.symbol_lib else HERE.parent / "symbols")
         self.lib_id = f"a7_board:{self.device}-{self.package}_split"
-        try:
-            self.stock = library_symbol(text, f"{LIBRARY}:{self.device}-{self.package}")
-        except KeyError:
-            names = sorted(set(re.findall(r'\(symbol "(XC7A\d+T-[A-Z]+\d+)"', text)))
-            raise DesignError([f"KiCad has no symbol {self.device}-{self.package}. It has: "
-                               f"{', '.join(names)}."]) from None
+        self.stock = artix7_part.stock_symbol(self.device, self.package, self.symbol_lib)
         aux = ug483.vccaux(self.device, self.package)
         if aux is None:
             raise DesignError([f"UG483 has no capacitor counts for {self.device} in {self.package}."])
@@ -247,17 +236,6 @@ class Supplies(Block):
 
     def paper(self, sheet: Sheet) -> str:
         return smallest_paper(sheet)
-
-
-def library_text(path: Path) -> str:
-    """A .kicad_sym file, or a folder with the library as one file or one file per symbol."""
-    if path.is_dir():
-        inside = [path / f"{LIBRARY}.kicad_sym", path / f"{LIBRARY}.kicad_symdir"]
-        path = next((p for p in inside if p.exists()), path)
-    files = sorted(path.glob("*.kicad_sym")) if path.is_dir() else [path]
-    if not files or not files[0].exists():
-        raise FileNotFoundError(f"no {LIBRARY} symbol library at {path}")
-    return "\n".join(f.read_text(encoding="utf-8") for f in files)
 
 
 if __name__ == "__main__":

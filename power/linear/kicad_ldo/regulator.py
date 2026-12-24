@@ -5,9 +5,9 @@ from dataclasses import dataclass, field
 from typing import ClassVar
 
 from kicad_blocks import (PORTS, Cap, DesignError, Divider, Node, Regulator, Sheet, any_cap, biased,
-                          rail_name)
+                          gigalib_symbol, rail_name)
 
-from . import drawing, symbol
+from . import drawing
 from .choice import IcPart, named, pick
 
 CERAMIC_ESR = 0.005         # ohm, an ASSUMPTION; gigalib has no ESR for ceramics
@@ -97,16 +97,6 @@ class LinearRegulator(Regulator):
 
     def check_enable(self) -> None:
         pass
-
-    def grounded(self) -> list[str]:
-        """Pins on the right that are tied to GND."""
-        return ["GND", "EP"]
-
-    def left_open(self) -> list[str]:
-        return ["NC", "DNC"]
-
-    def draw_more(self, layout: "drawing.Layout") -> None:
-        """Whatever only this part has."""
 
     # -- checks
     def choose(self) -> IcPart:
@@ -219,7 +209,7 @@ class LinearRegulator(Regulator):
                           *(f"  WARNING: {w}" for w in self.warnings)])
 
     def library_symbol(self) -> Node:
-        return symbol.library_symbol(self.ic.part)
+        return gigalib_symbol(f"{drawing.LIBRARY}:{self.ic.part.mpn}")
 
     def draw(self, sheet: Sheet) -> None:
         drawing.draw(self, sheet)

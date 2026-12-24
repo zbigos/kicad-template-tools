@@ -1,6 +1,7 @@
-"""Resistors, capacitors and inductors, read from gigalib with its own lookup tool."""
+"""Resistors, capacitors, inductors, clocks and flash, read from gigalib with its own lookup tool."""
 import functools
 import os
+import re
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -59,6 +60,25 @@ class Inductor(Part):
 class Resistor(Part):
     ohms: float
     tol: float
+
+
+@dataclass(frozen=True)
+class Crystal(Part):
+    hertz: float
+    load: float             # F
+    esr: float              # max, ohm
+
+
+@dataclass(frozen=True)
+class Oscillator(Part):
+    hertz: float
+    supply: tuple[float, float]     # V
+
+
+@dataclass(frozen=True)
+class Flash(Part):
+    mbit: int
+    supply: tuple[float, float]     # V
 
 
 class Divider(NamedTuple):
@@ -121,19 +141,36 @@ def _number(row: Row, key: str, unit: str) -> float:
     return gigalib().quantity(row["fields"][key], unit)
 
 
+def any_part(mpn: str, category: str) -> Part:
+    """A part without numbers to compute with, such as a crystal or a connector."""
+    return Part(*_base(_row(mpn, category)))
+
+
 def cap(mpn: str) -> Cap:
     r = _row(mpn, "capacitor")
     return Cap(*_base(r), farads=_number(r, "Capacitance", "F"), volts=_number(r, "Voltage", "V"))
 
 
+@functools.lru_cache(None)
+def find_c0g(farads: float, case: str) -> Cap | None:
+    """The 5 % C0G capacitor of this value and case size, 50 V if there is one."""
+    hits = gigalib().db.search(category="capacitor", limit=200, filters={
+        "Capacitance": f"{farads * 1e12:.4g}pF", "Dielectric": "C0G", "package": case})["results"]
+    found = [cap(h["mpn"]) for h in hits if h["params"]["Case"].startswith(case)]
+    usual = ("GRM", "\u00b15%", "\u00b10.25pF")
+    return min(found, default=None, key=lambda c: (not c.mpn.startswith(usual[0]), c.volts != 50,
+                                                   c.fields.get("Tolerance") not in usual[1:], c.mpn))
+
+
 def any_cap(mpn: str) -> Cap:
-    """A ceramic, or a tantalum or other polarized capacitor (these have an ESR)."""
+    """A ceramic, or a tantalum or other polarized capacitor (these have an ESR). Of some aluminium parts
+    the datasheet gives the impedance at 100 kHz instead, which is nearly all ESR."""
     found = gigalib().db.get(mpn)
     if not found or found["category"] != "polarized_capacitor":
         return cap(mpn)
     r = _row(mpn, "polarized_capacitor")
     return Cap(*_base(r), farads=_number(r, "Capacitance", "F"), volts=_number(r, "Voltage", "V"),
-               esr=_number(r, "ESR", "Ohm"))
+               esr=_number(r, "ESR" if "ESR" in r["fields"] else "Impedance", "Ohm"))
 
 
 def inductor(mpn: str) -> Inductor:
@@ -145,8 +182,43 @@ def inductor(mpn: str) -> Inductor:
 
 def _resistor(mpn: str) -> Resistor:
     r = _row(mpn, "resistor")
+    jumper = "Tolerance" not in r["fields"]
     return Resistor(*_base(r), ohms=_number(r, "Resistance", "Ohm"),
-                    tol=_number(r, "Tolerance", "%") / 100)
+                    tol=0 if jumper else _number(r, "Tolerance", "%") / 100)
+
+
+def clock(mpn: str) -> Crystal | Oscillator:
+    """A crystal with two grounded pads, or an oscillator with a CMOS output."""
+    found = gigalib().db.get(mpn)
+    if not found or found["category"] != "oscillator":
+        r = _row(mpn, "crystal")
+        if r["fields"]["Mode"] != "fundamental":
+            raise ValueError(f"{mpn} is a crystal for its {r['fields']['Mode']}. It needs a different circuit.")
+        return Crystal(*_base(r), hertz=_number(r, "Frequency", "Hz"), load=_number(r, "Load capacitance", "F"),
+                       esr=_number(r, "ESR max", "Ohm"))
+    r = _row(mpn, "oscillator")
+    if r["fields"]["Output"] != "CMOS":
+        raise ValueError(f"{mpn} has an {r['fields']['Output']} output. A CMOS output is needed.")
+    low, high = re.findall(r"[\d.]+", r["fields"]["Supply voltage range"])
+    return Oscillator(*_base(r), hertz=_number(r, "Frequency", "Hz"), supply=(float(low), float(high)))
+
+
+def flash(mpn: str) -> Flash:
+    """A quad SPI flash in an 8-pin package."""
+    r = _row(mpn, "ic")
+    if "flash" not in r["fields"]["Function"]:
+        raise ValueError(f"{mpn} is not a flash but: {r['fields']['Function']}.")
+    return Flash(*_base(r), mbit=int(r["fields"]["Capacity"].split()[0]),
+                 supply=(_number(r, "Vin min", "V"), _number(r, "Vin max", "V")))
+
+
+def find_load_cap(farads: float) -> Cap | None:
+    """An 0402 C0G part of Murata for 50 V, 5 % if there is one. General purpose (GRM) before automotive (GCM)."""
+    hits = gigalib().db.search(category="capacitor", limit=200, filters={
+        "Capacitance": f"{farads * 1e12:.4g}pF", "Dielectric": "C0G", "Voltage": "50V", "package": "0402"})["results"]
+    mpns = sorted((h["mpn"] for h in hits if re.match("G(RM|CM)1555C1H", h["mpn"])),
+                  key=lambda m: ("GRM" not in m, "J" not in m[10:], m))
+    return cap(mpns[0]) if mpns else None
 
 
 @functools.lru_cache(None)
@@ -158,13 +230,19 @@ def find_resistor(ohms: float, case: str) -> Resistor | None:
     return _resistor(mpns[0]) if mpns else None
 
 
+def _jumper(case: str) -> Resistor | None:
+    hits = gigalib().db.search("jumper", category="resistor", limit=200, filters={"package": case})["results"]
+    mpns = [h["mpn"] for h in hits if h["params"]["Case"].startswith(case + " ")]
+    return _resistor(mpns[0]) if mpns else None
+
+
 def resistor(spec: str | float, case: str) -> Resistor:
     """A part number, or a value ('453k', 453e3) looked up as 1 % in `case`."""
     try:
         ohms = parse_ohms(spec)
     except ValueError:
         return _resistor(str(spec))
-    found = find_resistor(ohms, case)
+    found = find_resistor(ohms, case) if ohms else _jumper(case)
     if not found:
         raise ValueError(f"gigalib has no 1 % {case} resistor of {fmt_ohms(ohms)}.")
     return found

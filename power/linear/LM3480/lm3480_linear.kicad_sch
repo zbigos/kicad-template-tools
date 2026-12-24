@@ -676,17 +676,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "a7_board:LM3480IM3-5.0_NOPB"
-			(pin_names
-				(offset 1.016)
-			)
+		(symbol "TI_LDO:LM3480IM3-5.0/NOPB"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 6.8 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -696,7 +693,7 @@
 				)
 			)
 			(property "Value" "LM3480IM3-5.0/NOPB"
-				(at 0 4.5 0)
+				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -738,10 +735,207 @@
 					)
 				)
 			)
-			(symbol "LM3480IM3-5.0_NOPB_1_1"
+			(property "ki_keywords" "LDO regulator linear TI LM3480 SOT-23-3"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Spec" "5V 100mA LDO"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "LM3480IM3-5.0/NOPB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Function" "LDO"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Pinout" "1:OUT 2:IN 3:GND"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vout" "5 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin max" "30 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iout" "0.1 A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Accuracy" "+-5% over line/load/temp (ensured); ~+-4% at 25C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Dropout" "900 mV typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iq" "2000 uA typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Noise" "100 uVrms"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package" "SOT-23-3 (DBZ)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Operating temperature" "-40..125 C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Marking" "L0B"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Packing" "SMALL T&R 1000"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Series" "LM3480"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LM3480IM3-5.0/NOPB_0_1"
 				(rectangle
 					(start -5.08 2.54)
-					(end 5.08 -7.62)
+					(end 5.08 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -750,8 +944,28 @@
 						(type background)
 					)
 				)
+			)
+			(symbol "LM3480IM3-5.0/NOPB_1_1"
+				(pin power_in line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin power_out line
-					(at 7.62 -0 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "OUT"
 						(effects
@@ -769,25 +983,7 @@
 					)
 				)
 				(pin power_in line
-					(at -7.62 -0 0)
-					(length 2.54)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 7.62 -5.08 180)
+					(at 0 -7.62 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -809,8 +1005,8 @@
 		)
 	)
 	(symbol
-		(lib_id "a7_board:LM3480IM3-5.0_NOPB")
-		(at 53.34 76.2 0)
+		(lib_id "TI_LDO:LM3480IM3-5.0/NOPB")
+		(at 101.6 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -820,7 +1016,7 @@
 		(dnp no)
 		(uuid "bc6bf01a-9ef3-55e7-a388-70cb8777271f")
 		(property "Reference" "U1"
-			(at 53.34 69.4 0)
+			(at 101.6 82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -830,7 +1026,7 @@
 			)
 		)
 		(property "Value" "LM3480IM3-5.0/NOPB"
-			(at 53.34 71.7 0)
+			(at 101.6 84.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -840,7 +1036,7 @@
 			)
 		)
 		(property "Footprint" "TI_Packages:SOT-23-3_TI_DBZ0003A"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -851,7 +1047,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm3480.pdf"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -862,7 +1058,7 @@
 			)
 		)
 		(property "Description" "100 mA, 30 V quasi-LDO in 3-pin SOT-23 (DBZ); fixed 3.3/5/12/15 V; chosen as the mainstream TI active family offered in DBZ, Vout 5 V, Vin up to 30 V, SOT-23-3"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -873,7 +1069,7 @@
 			)
 		)
 		(property "Spec" "5V 100mA LDO"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -884,7 +1080,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -895,7 +1091,7 @@
 			)
 		)
 		(property "MPN" "LM3480IM3-5.0/NOPB"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -906,7 +1102,7 @@
 			)
 		)
 		(property "Function" "LDO"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -917,7 +1113,7 @@
 			)
 		)
 		(property "Pinout" "1:OUT 2:IN 3:GND"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -928,7 +1124,7 @@
 			)
 		)
 		(property "Vout" "5 V"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -939,7 +1135,7 @@
 			)
 		)
 		(property "Vin max" "30 V"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -950,7 +1146,7 @@
 			)
 		)
 		(property "Iout" "0.1 A"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -961,7 +1157,7 @@
 			)
 		)
 		(property "Accuracy" "+-5% over line/load/temp (ensured); ~+-4% at 25C"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -972,7 +1168,7 @@
 			)
 		)
 		(property "Dropout" "900 mV typ"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -983,7 +1179,7 @@
 			)
 		)
 		(property "Iq" "2000 uA typ"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -994,7 +1190,7 @@
 			)
 		)
 		(property "Noise" "100 uVrms"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1005,7 +1201,7 @@
 			)
 		)
 		(property "Package" "SOT-23-3 (DBZ)"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1016,7 +1212,7 @@
 			)
 		)
 		(property "Operating temperature" "-40..125 C"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1027,7 +1223,7 @@
 			)
 		)
 		(property "Marking" "L0B"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1038,7 +1234,7 @@
 			)
 		)
 		(property "Packing" "SMALL T&R 1000"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1049,7 +1245,7 @@
 			)
 		)
 		(property "Series" "LM3480"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1059,10 +1255,10 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "13640c76-e530-5092-8af3-15811378e134")
 		)
-		(pin "2"
+		(pin "1"
 			(uuid "c334ccf8-72c8-5471-88be-45584a1f959e")
 		)
 		(pin "3"
@@ -1077,9 +1273,20 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 101.6 96.52)
+			(xy 101.6 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e4d244f-7b21-5619-95ac-5a4521b5dc48")
+	)
 	(symbol
-		(lib_id "a7_board:+12V")
-		(at 38.1 71.12 0)
+		(lib_id "a7_board:GND")
+		(at 101.6 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1087,9 +1294,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2e4d244f-7b21-5619-95ac-5a4521b5dc48")
+		(uuid "5bb529dc-63a3-5d8b-984b-a59a457c5e4c")
 		(property "Reference" "#PWR0001"
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1099,8 +1306,8 @@
 				)
 			)
 		)
-		(property "Value" "+12V"
-			(at 38.1 66.82 0)
+		(property "Value" "GND"
+			(at 101.6 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1110,7 +1317,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1121,7 +1328,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1132,7 +1339,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1143,7 +1350,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "891bedc1-c03b-53a3-8f63-3cb7234cb827")
+			(uuid "b95e38cc-1a92-590a-b73a-b5d24393339e")
 		)
 		(instances
 			(project "lm3480_linear"
@@ -1156,39 +1363,28 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 76.2)
-			(xy 38.1 71.12)
+			(xy 87.63 86.36)
+			(xy 87.63 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b95e38cc-1a92-590a-b73a-b5d24393339e")
+		(uuid "de77c34f-84c3-5dab-9a36-984c7a0d6e8d")
 	)
 	(symbol
-		(lib_id "Murata_GRM_0402:GRM155R61H105KE05D")
-		(at 38.1 81.28 270)
+		(lib_id "a7_board:+12V")
+		(at 87.63 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "de77c34f-84c3-5dab-9a36-984c7a0d6e8d")
-		(property "Reference" "C1"
-			(at 40.2 80.88 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GRM155R61H105KE05D"
-			(at 38.1 81.28 0)
+		(uuid "a96b8fa4-c45e-5eda-97a2-618dfab7c7e5")
+		(property "Reference" "#PWR0002"
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1198,8 +1394,18 @@
 				)
 			)
 		)
-		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X5R"
-			(at 38.1 81.28 0)
+		(property "Value" "+12V"
+			(at 87.63 82.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1209,8 +1415,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R61H105KE05"
-			(at 38.1 81.28 0)
+		(property "Datasheet" ""
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1220,129 +1426,8 @@
 				)
 			)
 		)
-		(property "Description" "1uF ±10% 50 V X5R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spec" "1uF 50V X5R"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM155R61H105KE05D"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Capacitance" "1uF"
-			(at 40.2 82.48 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Tolerance" "±10%"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "50 V"
-			(at 40.2 83.53 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 40.2 84.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating temperature" "-55 to 85 C"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Series" "GRM (general purpose)"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Applications" "Consumer equipment"
-			(at 38.1 81.28 0)
+		(property "Description" ""
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1353,10 +1438,209 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9a60eba-ccb9-5ac1-bef4-df0876068f2a")
+			(uuid "1bc613e4-d6ef-5a6d-b4f1-f5e3938b5b53")
+		)
+		(instances
+			(project "lm3480_linear"
+				(path "/812ddf26-5706-589c-8a3e-b058cb196ac5"
+					(reference "#PWR0002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Murata_GRM_0402:GRM155R61H105KE05D")
+		(at 87.63 96.52 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15d729a5-61af-5406-ab77-ef10ba1457c2")
+		(property "Reference" "C1"
+			(at 89.73 96.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GRM155R61H105KE05D"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X5R"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R61H105KE05"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1uF ±10% 50 V X5R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "1uF 50V X5R"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R61H105KE05D"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Capacitance" "1uF"
+			(at 89.73 97.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "±10%"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50 V"
+			(at 89.73 98.77 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Dielectric" "X5R"
+			(at 89.73 99.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Size" "0402 (1x0.5x0.5 mm)"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Operating temperature" "-55 to 85 C"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Series" "GRM (general purpose)"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Applications" "Consumer equipment"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f1ad3c0a-1af3-525c-bad2-3ea94fcd683e")
 		)
 		(pin "2"
-			(uuid "4c9d5f16-2e34-559d-8ecc-f42d6db71e8e")
+			(uuid "2536241d-2a3c-55be-884b-4b5d0977f0fd")
 		)
 		(instances
 			(project "lm3480_linear"
@@ -1369,107 +1653,19 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 76.2)
-			(xy 38.1 78.74)
+			(xy 87.63 88.9)
+			(xy 87.63 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9339b367-87f5-58a1-86b1-31f3e3cee258")
+		(uuid "6006fec9-bdb0-5607-bd8e-9ec5630acfee")
 	)
 	(wire
 		(pts
-			(xy 38.1 83.82)
-			(xy 38.1 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1ad3c0a-1af3-525c-bad2-3ea94fcd683e")
-	)
-	(symbol
-		(lib_id "a7_board:GND")
-		(at 38.1 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d7970f23-1aeb-5f1c-95cf-cc7abe8ece25")
-		(property "Reference" "#PWR0002"
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 38.1 96.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6006fec9-bdb0-5607-bd8e-9ec5630acfee")
-		)
-		(instances
-			(project "lm3480_linear"
-				(path "/812ddf26-5706-589c-8a3e-b058cb196ac5"
-					(reference "#PWR0002")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 38.1 76.2)
-			(xy 45.72 76.2)
+			(xy 87.63 99.06)
+			(xy 87.63 104.14)
 		)
 		(stroke
 			(width 0)
@@ -1477,37 +1673,9 @@
 		)
 		(uuid "7279ae25-5785-5665-a2f5-e3d0037c4c96")
 	)
-	(junction
-		(at 38.1 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "76d7c9ec-d03f-5754-bdf4-ec25c553f3e5")
-	)
-	(wire
-		(pts
-			(xy 60.96 81.28)
-			(xy 63.5 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4cca8fa0-f68f-58a0-9dd1-b3081de08cb2")
-	)
-	(wire
-		(pts
-			(xy 63.5 81.28)
-			(xy 63.5 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "773fdeeb-648d-5d60-a294-19b240ce7240")
-	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 63.5 91.44 0)
+		(at 87.63 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1515,9 +1683,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f3fe6f83-6c2e-5470-aa81-6bd97b25a22d")
+		(uuid "76d7c9ec-d03f-5754-bdf4-ec25c553f3e5")
 		(property "Reference" "#PWR0003"
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1528,7 +1696,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 63.5 96.04 0)
+			(at 87.63 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1538,7 +1706,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1549,7 +1717,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1560,7 +1728,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1571,7 +1739,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9074163-cc9f-5b35-8ddb-b73e7caa5d0e")
+			(uuid "379e857f-05e4-54b8-87ad-7c0f7dd24f9e")
 		)
 		(instances
 			(project "lm3480_linear"
@@ -1582,10 +1750,38 @@
 			)
 		)
 	)
+	(junction
+		(at 87.63 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "740ec445-484b-5fe2-a93f-af63abce4af0")
+	)
 	(wire
 		(pts
-			(xy 60.96 76.2)
-			(xy 68.58 76.2)
+			(xy 87.63 88.9)
+			(xy 93.98 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47286c47-cc56-51d1-b29f-50a86e407474")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 87.63 110.49 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+			)
+			(justify left bottom)
+		)
+		(uuid "b9074163-cc9f-5b35-8ddb-b73e7caa5d0e")
+	)
+	(wire
+		(pts
+			(xy 109.22 88.9)
+			(xy 116.84 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1595,7 +1791,7 @@
 	)
 	(symbol
 		(lib_id "Murata_GRM_0402:GRM155R61H105KE05D")
-		(at 68.58 81.28 270)
+		(at 116.84 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1605,7 +1801,7 @@
 		(dnp no)
 		(uuid "104b1353-4c8a-555f-be46-ec2253744213")
 		(property "Reference" "C2"
-			(at 70.68 80.88 90)
+			(at 118.94 96.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1616,7 +1812,7 @@
 			)
 		)
 		(property "Value" "GRM155R61H105KE05D"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1627,7 +1823,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X5R"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1638,7 +1834,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R61H105KE05"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1649,7 +1845,7 @@
 			)
 		)
 		(property "Description" "1uF ±10% 50 V X5R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1660,7 +1856,7 @@
 			)
 		)
 		(property "Spec" "1uF 50V X5R"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1671,7 +1867,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1682,7 +1878,7 @@
 			)
 		)
 		(property "MPN" "GRM155R61H105KE05D"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1693,7 +1889,7 @@
 			)
 		)
 		(property "Capacitance" "1uF"
-			(at 70.68 82.48 90)
+			(at 118.94 97.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1704,7 +1900,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1715,7 +1911,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 70.68 83.53 90)
+			(at 118.94 98.77 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1726,7 +1922,7 @@
 			)
 		)
 		(property "Dielectric" "X5R"
-			(at 70.68 84.58 90)
+			(at 118.94 99.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1737,7 +1933,7 @@
 			)
 		)
 		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1748,7 +1944,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 85 C"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1759,7 +1955,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1770,7 +1966,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1797,8 +1993,8 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 76.2)
-			(xy 68.58 78.74)
+			(xy 116.84 88.9)
+			(xy 116.84 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1808,8 +2004,8 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 83.82)
-			(xy 68.58 91.44)
+			(xy 116.84 99.06)
+			(xy 116.84 104.14)
 		)
 		(stroke
 			(width 0)
@@ -1819,7 +2015,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 68.58 91.44 0)
+		(at 116.84 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1829,7 +2025,7 @@
 		(dnp no)
 		(uuid "7b98ee70-55fe-567a-ada6-aca59230e460")
 		(property "Reference" "#PWR0004"
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1840,7 +2036,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 96.04 0)
+			(at 116.84 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1850,7 +2046,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1861,7 +2057,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1872,7 +2068,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1895,15 +2091,15 @@
 		)
 	)
 	(junction
-		(at 68.58 76.2)
+		(at 116.84 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "efc84326-b260-56ea-9c14-d83156217fcf")
 	)
 	(wire
 		(pts
-			(xy 68.58 71.12)
-			(xy 68.58 76.2)
+			(xy 116.84 86.36)
+			(xy 116.84 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1913,7 +2109,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:+5V")
-		(at 68.58 71.12 0)
+		(at 116.84 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1923,7 +2119,7 @@
 		(dnp no)
 		(uuid "7cca3134-6f83-582e-bab0-a68fd6f11f06")
 		(property "Reference" "#PWR0005"
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1934,7 +2130,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 68.58 66.82 0)
+			(at 116.84 82.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1944,7 +2140,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1955,7 +2151,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1966,7 +2162,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1987,17 +2183,6 @@
 				)
 			)
 		)
-	)
-	(text ""
-		(exclude_from_sim no)
-		(at 48.26 97.79 0)
-		(effects
-			(font
-				(size 0.635 0.635)
-			)
-			(justify left bottom)
-		)
-		(uuid "fb6914f3-32ba-5cbf-96b0-1e137136c8eb")
 	)
 	(sheet_instances
 		(path "/"

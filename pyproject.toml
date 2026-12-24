@@ -1,11 +1,13 @@
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["common", "fpga", "memory", "power", "tests"]
+files = ["analog", "clock", "common", "connector", "fpga", "mcu", "memory", "power", "tests", "usb"]
 explicit_package_bases = true
 # one entry per template folder: the scripts there are not packages
 mypy_path = [
     "common",
+    "analog/adc/ADS1299",
+    "analog/mux/TMUX1109",
     "power/switching",
     "power/switching/AP61300Z6-7",
     "power/switching/MAX20408AFOE",
@@ -16,9 +18,29 @@ mypy_path = [
     "power/linear/TLV1117",
     "power/linear/TLV767",
     "power/linear/TPS7A20",
-    "power/linear/TPS7A47",
+    "power/linear/TPS7A3001DGN",
+    "power/linear/TPS7A3301RGW",
+    "power/linear/TPS72301DBV",
+    "power/linear/LM2991S",
+    "power/filter/passive",
+    "connector/optical/sfp",
     "fpga/xilinx/artix7",
+    "fpga/xilinx/artix7_io",
+    "mcu/raspberry-pi",
+    "mcu/raspberry-pi/rp2040",
+    "mcu/raspberry-pi/rp2350",
     "memory/dram/ddr3_x8",
+    "memory/flash/qspi_flash",
+    "clock/buffer/LMK1C110x",
+    "clock/crystal/ABM",
+    "clock",
+    "clock/conversion/Differential",
+    "clock/conversion/LVCMOS",
+    "clock/oscillator/CMOS",
+    "clock/oscillator/ClearClock",
+    "usb/pd/TPS25730S",
+    "usb/receptacle/UJ20-C",
+    "usb/bridge/FT232H",
     "tests",
 ]
 

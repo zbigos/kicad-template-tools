@@ -76,4 +76,4 @@ The [common checks](../README.md#what-is-checked) of all LDO templates. The ther
 
 ## Sources
 
-Limits come from TI SBVS338H (July 2024), the revision in gigalib. The part data and the footprint come from gigalib. The pinouts were compared with KiCad's `Regulator_Linear` library where it has the package. The IC symbol, `a7_board:<part number>`, is our own and embedded in the schematic.
+Limits come from TI SBVS338H (July 2024), the revision in gigalib. The part data and the footprint come from gigalib. The pinouts were compared with KiCad's `Regulator_Linear` library where it has the package. The IC symbol is gigalib's own, `TI_LDO:<part number>`, embedded in the schematic.

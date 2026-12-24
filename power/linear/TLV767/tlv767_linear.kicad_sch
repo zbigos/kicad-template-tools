@@ -676,17 +676,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "a7_board:TLV76733DRVR"
-			(pin_names
-				(offset 1.016)
-			)
+		(symbol "TI_LDO:TLV76733DRVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 6.8 0)
+				(at 0 12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -696,7 +693,7 @@
 				)
 			)
 			(property "Value" "TLV76733DRVR"
-				(at 0 4.5 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -738,10 +735,229 @@
 					)
 				)
 			)
-			(symbol "TLV76733DRVR_1_1"
+			(property "ki_keywords" "LDO regulator linear TI TLV767 WSON-6 2x2"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Spec" "3.3V 1A LDO"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "TLV76733DRVR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Function" "LDO"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Pinout" "1:OUT 2:SNS 3:GND 4:EN 5:GND 6:IN 7:EP"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vout" "3.3 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin min" "2.5 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin max" "16 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iout" "1 A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Accuracy" "+-1% (+-0.5% @25C)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Dropout" "900 mV typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iq" "50 uA typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Noise" "60 uVrms"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PSRR" "70 dB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package" "WSON-6 2x2 (DRV)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Operating temperature" "-40..125 C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Marking" "1RQH"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Packing" "LARGE T&R 3000"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Series" "TLV767"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TLV76733DRVR_0_1"
 				(rectangle
-					(start -5.08 2.54)
-					(end 5.08 -12.7)
+					(start -5.08 5.08)
+					(end 5.08 -7.62)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -750,8 +966,46 @@
 						(type background)
 					)
 				)
+			)
+			(symbol "TLV76733DRVR_1_1"
+				(pin power_in line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin power_out line
-					(at 7.62 -0 180)
+					(at 7.62 2.54 180)
 					(length 2.54)
 					(name "OUT"
 						(effects
@@ -769,7 +1023,7 @@
 					)
 				)
 				(pin input line
-					(at 7.62 -2.54 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "SNS"
 						(effects
@@ -787,7 +1041,7 @@
 					)
 				)
 				(pin power_in line
-					(at 7.62 -7.62 180)
+					(at -2.54 -10.16 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -804,26 +1058,8 @@
 						)
 					)
 				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin passive line
-					(at 7.62 -7.62 180)
+					(at -2.54 -10.16 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -841,26 +1077,8 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at -7.62 -0 0)
-					(length 2.54)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin passive line
-					(at 7.62 -10.16 180)
+					(at 2.54 -10.16 90)
 					(length 2.54)
 					(name "EP"
 						(effects
@@ -882,8 +1100,8 @@
 		)
 	)
 	(symbol
-		(lib_id "a7_board:TLV76733DRVR")
-		(at 53.34 76.2 0)
+		(lib_id "TI_LDO:TLV76733DRVR")
+		(at 101.6 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -893,7 +1111,7 @@
 		(dnp no)
 		(uuid "4af7d014-55fe-5295-abcf-0e51e0cf744a")
 		(property "Reference" "U1"
-			(at 53.34 69.4 0)
+			(at 101.6 82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -903,7 +1121,7 @@
 			)
 		)
 		(property "Value" "TLV76733DRVR"
-			(at 53.34 71.7 0)
+			(at 101.6 84.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -913,7 +1131,7 @@
 			)
 		)
 		(property "Footprint" "TI_Packages:WSON-6-2x2_TI_DRV0006A"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -924,7 +1142,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv767.pdf"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -935,7 +1153,7 @@
 			)
 		)
 		(property "Description" "1 A, 16 V precision LDO, fixed (SNS pin) and adjustable (FB pin) versions, Vout 3.3 V, Vin 2.5-16 V, WSON-6 2x2"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -946,7 +1164,7 @@
 			)
 		)
 		(property "Spec" "3.3V 1A LDO"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -957,7 +1175,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -968,7 +1186,7 @@
 			)
 		)
 		(property "MPN" "TLV76733DRVR"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -979,7 +1197,7 @@
 			)
 		)
 		(property "Function" "LDO"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -990,7 +1208,7 @@
 			)
 		)
 		(property "Pinout" "1:OUT 2:SNS 3:GND 4:EN 5:GND 6:IN 7:EP"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1001,7 +1219,7 @@
 			)
 		)
 		(property "Vout" "3.3 V"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1012,7 +1230,7 @@
 			)
 		)
 		(property "Vin min" "2.5 V"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1023,7 +1241,7 @@
 			)
 		)
 		(property "Vin max" "16 V"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1034,7 +1252,7 @@
 			)
 		)
 		(property "Iout" "1 A"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1045,7 +1263,7 @@
 			)
 		)
 		(property "Accuracy" "+-1% (+-0.5% @25C)"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1056,7 +1274,7 @@
 			)
 		)
 		(property "Dropout" "900 mV typ"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1067,7 +1285,7 @@
 			)
 		)
 		(property "Iq" "50 uA typ"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1078,7 +1296,7 @@
 			)
 		)
 		(property "Noise" "60 uVrms"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1089,7 +1307,7 @@
 			)
 		)
 		(property "PSRR" "70 dB"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1100,7 +1318,7 @@
 			)
 		)
 		(property "Package" "WSON-6 2x2 (DRV)"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1111,7 +1329,7 @@
 			)
 		)
 		(property "Operating temperature" "-40..125 C"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1122,7 +1340,7 @@
 			)
 		)
 		(property "Marking" "1RQH"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1133,7 +1351,7 @@
 			)
 		)
 		(property "Packing" "LARGE T&R 3000"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1144,7 +1362,7 @@
 			)
 		)
 		(property "Series" "TLV767"
-			(at 53.34 76.2 0)
+			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1154,22 +1372,22 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "6"
 			(uuid "552b1185-0048-51c8-a769-fd365f561ef7")
 		)
-		(pin "2"
+		(pin "4"
 			(uuid "e1c5836e-9651-56da-b275-95858d6a270c")
 		)
-		(pin "3"
+		(pin "1"
 			(uuid "dbf65c5e-8649-5e10-bd91-26c9f82f8edc")
 		)
-		(pin "4"
+		(pin "2"
 			(uuid "1cc2b4bd-a942-51c9-adf7-fd8f94dec054")
 		)
-		(pin "5"
+		(pin "3"
 			(uuid "3046f17e-fbc4-52e1-a991-06126ad4ce49")
 		)
-		(pin "6"
+		(pin "5"
 			(uuid "9ab87355-3dc0-5d90-8682-1eb82c0723ea")
 		)
 		(pin "7"
@@ -1186,8 +1404,8 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 78.74)
-			(xy 43.18 78.74)
+			(xy 99.06 101.6)
+			(xy 99.06 104.14)
 		)
 		(stroke
 			(width 0)
@@ -1195,37 +1413,9 @@
 		)
 		(uuid "7515f8fc-98d4-5e6c-bfb8-5c189c452976")
 	)
-	(wire
-		(pts
-			(xy 43.18 78.74)
-			(xy 43.18 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9514f86a-a347-5365-b342-4cee9b03bdf8")
-	)
-	(junction
-		(at 43.18 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f4cea546-568c-5f42-9a6a-85068448d510")
-	)
-	(wire
-		(pts
-			(xy 43.18 76.2)
-			(xy 45.72 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fbb22988-0e2c-5df0-8eaa-ed98c95746ce")
-	)
 	(symbol
-		(lib_id "a7_board:+5V")
-		(at 38.1 71.12 0)
+		(lib_id "a7_board:GND")
+		(at 99.06 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1233,9 +1423,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cbc93245-2e86-5f24-9b1f-d009ebc32174")
+		(uuid "9514f86a-a347-5365-b342-4cee9b03bdf8")
 		(property "Reference" "#PWR0001"
-			(at 38.1 71.12 0)
+			(at 99.06 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1245,8 +1435,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 38.1 66.82 0)
+		(property "Value" "GND"
+			(at 99.06 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1256,7 +1446,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 38.1 71.12 0)
+			(at 99.06 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1267,7 +1457,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 71.12 0)
+			(at 99.06 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1278,7 +1468,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 38.1 71.12 0)
+			(at 99.06 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1289,7 +1479,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c9f3fa38-7761-544c-91db-fc37069b0ad3")
+			(uuid "9df3b7df-756b-5b20-8de5-35432d06b263")
 		)
 		(instances
 			(project "tlv767_linear"
@@ -1302,242 +1492,18 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 76.2)
-			(xy 38.1 71.12)
+			(xy 104.14 101.6)
+			(xy 104.14 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "da042126-5fde-5589-bebb-1fc59665a08f")
-	)
-	(symbol
-		(lib_id "Murata_GRM_0603:GRM188R61E225KA12D")
-		(at 38.1 81.28 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c480e545-82a2-545b-a9a3-0632c6dd9fa5")
-		(property "Reference" "C1"
-			(at 40.2 80.88 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GRM188R61E225KA12D"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Murata_MLCC:C_Murata_0603_1608Metric_T0.8_X5R"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM188R61E225KA12"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "2.2uF ±10% 25 V X5R 0603 Murata GRM MLCC (general purpose), 1.6x0.8x0.8 mm"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spec" "2.2uF 25V X5R"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM188R61E225KA12D"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Capacitance" "2.2uF"
-			(at 40.2 82.48 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Tolerance" "±10%"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "25 V"
-			(at 40.2 83.53 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 40.2 84.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Size" "0603 (1.6x0.8x0.8 mm)"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating temperature" "-55 to 85 C"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Series" "GRM (general purpose)"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7d33b6a5-4bb2-5942-9291-fca24792aa7c")
-		)
-		(pin "2"
-			(uuid "eb703467-f5cc-5668-9b16-5728050e2fee")
-		)
-		(instances
-			(project "tlv767_linear"
-				(path "/f5c5ffb2-b40b-5026-a1af-d8000f8e2a58"
-					(reference "C1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 38.1 76.2)
-			(xy 38.1 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15177749-48fd-56fb-b953-edf294c90d11")
-	)
-	(wire
-		(pts
-			(xy 38.1 83.82)
-			(xy 38.1 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a87f6e2-33da-5545-863d-84abe20eb7ab")
+		(uuid "67cc732e-ec34-5991-8923-f6aa707aec0d")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 38.1 91.44 0)
+		(at 104.14 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1545,9 +1511,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ea4d9b6f-4cb7-5337-970c-ff9ea42194c1")
+		(uuid "263b336d-6b2e-5305-8f16-ba5048debca4")
 		(property "Reference" "#PWR0002"
-			(at 38.1 91.44 0)
+			(at 104.14 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1558,7 +1524,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 38.1 96.04 0)
+			(at 104.14 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1568,7 +1534,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 38.1 91.44 0)
+			(at 104.14 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1579,7 +1545,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 91.44 0)
+			(at 104.14 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1590,7 +1556,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 38.1 91.44 0)
+			(at 104.14 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1601,7 +1567,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1e5695a-a5fa-5390-8cd9-2f601ccd2e33")
+			(uuid "fb2a4248-de24-5ef4-a21a-d6ac8f5479ab")
 		)
 		(instances
 			(project "tlv767_linear"
@@ -1614,74 +1580,18 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 76.2)
-			(xy 43.18 76.2)
+			(xy 87.63 86.36)
+			(xy 87.63 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "222569f8-a6aa-5c94-8332-fca9c3e97b78")
-	)
-	(junction
-		(at 38.1 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c41b0380-5d3f-5593-9625-e9ad7b1bf935")
-	)
-	(wire
-		(pts
-			(xy 60.96 83.82)
-			(xy 63.5 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f19789bb-dc12-58c8-a6e9-23011f3318ee")
-	)
-	(wire
-		(pts
-			(xy 60.96 86.36)
-			(xy 63.5 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bfa9e9dd-e12b-52c2-a6e1-795f837f50ef")
-	)
-	(wire
-		(pts
-			(xy 63.5 83.82)
-			(xy 63.5 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c48efd34-2b63-5a0d-a177-0e018fa38ea3")
-	)
-	(junction
-		(at 63.5 86.36)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5148fe04-f8d4-578c-b5d6-04d4da84038b")
-	)
-	(wire
-		(pts
-			(xy 63.5 86.36)
-			(xy 63.5 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b2824966-6d7e-5cf4-b814-4f711b02826a")
+		(uuid "a87c01d2-0565-5562-af3c-f547ab6f9dfb")
 	)
 	(symbol
-		(lib_id "a7_board:GND")
-		(at 63.5 91.44 0)
+		(lib_id "a7_board:+5V")
+		(at 87.63 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1689,9 +1599,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "80d0247d-b1d1-5aaf-930e-67a86bcec6de")
+		(uuid "ebd44914-1dc2-5ad9-a2e9-ae92ba4b51fc")
 		(property "Reference" "#PWR0003"
-			(at 63.5 91.44 0)
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1701,8 +1611,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 63.5 96.04 0)
+		(property "Value" "+5V"
+			(at 87.63 82.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1712,7 +1622,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 91.44 0)
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1723,7 +1633,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 91.44 0)
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1734,7 +1644,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 91.44 0)
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1745,7 +1655,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "51b3c5b3-d5d3-51e5-aa86-c47e68aab42c")
+			(uuid "861830eb-ed26-5971-a5bc-47f7623d622e")
 		)
 		(instances
 			(project "tlv767_linear"
@@ -1756,59 +1666,9 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 60.96 78.74)
-			(xy 63.5 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce4e6247-6916-5575-b97f-3feafc48995f")
-	)
-	(wire
-		(pts
-			(xy 63.5 78.74)
-			(xy 63.5 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc9de502-555f-5be7-ba82-0969a988d4c5")
-	)
-	(wire
-		(pts
-			(xy 60.96 76.2)
-			(xy 63.5 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7fe0c46f-84f4-5826-b82a-a755eb92939a")
-	)
-	(junction
-		(at 63.5 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "35207e4b-e86b-5725-8ad2-1426f18a400d")
-	)
-	(wire
-		(pts
-			(xy 63.5 76.2)
-			(xy 68.58 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30f623c9-4b9d-5954-9bf7-992d781d50d8")
-	)
 	(symbol
 		(lib_id "Murata_GRM_0603:GRM188R61E225KA12D")
-		(at 68.58 81.28 270)
+		(at 87.63 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1816,9 +1676,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c88c010b-f384-511f-97c6-ec208fc988f3")
-		(property "Reference" "C2"
-			(at 70.68 80.88 90)
+		(uuid "eb703467-f5cc-5668-9b16-5728050e2fee")
+		(property "Reference" "C1"
+			(at 89.73 96.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1829,7 +1689,7 @@
 			)
 		)
 		(property "Value" "GRM188R61E225KA12D"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1840,7 +1700,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0603_1608Metric_T0.8_X5R"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1851,7 +1711,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM188R61E225KA12"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1862,7 +1722,7 @@
 			)
 		)
 		(property "Description" "2.2uF ±10% 25 V X5R 0603 Murata GRM MLCC (general purpose), 1.6x0.8x0.8 mm"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1873,7 +1733,7 @@
 			)
 		)
 		(property "Spec" "2.2uF 25V X5R"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1884,7 +1744,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1895,7 +1755,7 @@
 			)
 		)
 		(property "MPN" "GRM188R61E225KA12D"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1906,7 +1766,7 @@
 			)
 		)
 		(property "Capacitance" "2.2uF"
-			(at 70.68 82.48 90)
+			(at 89.73 97.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1917,7 +1777,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1928,7 +1788,7 @@
 			)
 		)
 		(property "Voltage" "25 V"
-			(at 70.68 83.53 90)
+			(at 89.73 98.77 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1939,7 +1799,7 @@
 			)
 		)
 		(property "Dielectric" "X5R"
-			(at 70.68 84.58 90)
+			(at 89.73 99.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1950,7 +1810,7 @@
 			)
 		)
 		(property "Size" "0603 (1.6x0.8x0.8 mm)"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1961,7 +1821,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 85 C"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1972,7 +1832,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1983,7 +1843,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 68.58 81.28 0)
+			(at 87.63 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1994,10 +1854,428 @@
 			)
 		)
 		(pin "1"
-			(uuid "5935d453-f1f7-5706-bca2-d3eb4e16657b")
+			(uuid "a9f346e9-eab6-5d41-962a-7e351ccf76c4")
 		)
 		(pin "2"
-			(uuid "1af16533-c7ca-58b8-9d72-838d20729805")
+			(uuid "1dd43874-8cf1-597a-98a9-a0a7c1811858")
+		)
+		(instances
+			(project "tlv767_linear"
+				(path "/f5c5ffb2-b40b-5026-a1af-d8000f8e2a58"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 87.63 88.9)
+			(xy 87.63 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec08be8f-37fb-5ebb-b6c2-8f17ea6066ea")
+	)
+	(wire
+		(pts
+			(xy 87.63 99.06)
+			(xy 87.63 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8e06ac3-c203-580b-a1b4-7793fdc56f6a")
+	)
+	(symbol
+		(lib_id "a7_board:GND")
+		(at 87.63 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b1fd4584-9827-5087-849c-8072c61d8f51")
+		(property "Reference" "#PWR0004"
+			(at 87.63 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 87.63 108.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.63 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 87.63 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 87.63 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fc208a41-d31c-5f53-a82a-af4f81aac876")
+		)
+		(instances
+			(project "tlv767_linear"
+				(path "/f5c5ffb2-b40b-5026-a1af-d8000f8e2a58"
+					(reference "#PWR0004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 87.63 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bdae7f4d-4cd6-57fc-ad4f-5fe5590526af")
+	)
+	(wire
+		(pts
+			(xy 87.63 88.9)
+			(xy 91.44 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0c3bc30-80ee-518a-8e12-c08a8b3a7894")
+	)
+	(wire
+		(pts
+			(xy 91.44 88.9)
+			(xy 93.98 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe602d4d-6447-5247-b034-b68dda896ac8")
+	)
+	(wire
+		(pts
+			(xy 93.98 91.44)
+			(xy 91.44 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc4d2c35-0cf6-573e-9a8c-beb90cbe5810")
+	)
+	(wire
+		(pts
+			(xy 91.44 91.44)
+			(xy 91.44 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15e7134e-708d-56da-a826-96cc0671a10a")
+	)
+	(junction
+		(at 91.44 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4dccb5b8-f986-522c-9ada-12bf9cee8e28")
+	)
+	(text "EN follows +5V"
+		(exclude_from_sim no)
+		(at 87.63 111.52 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+			)
+			(justify left bottom)
+		)
+		(uuid "ff004825-c5c3-5b6e-a0b5-8f4414bee48f")
+	)
+	(wire
+		(pts
+			(xy 109.22 91.44)
+			(xy 111.76 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e48f010b-e7d2-5d1a-acf1-93e521d0742b")
+	)
+	(wire
+		(pts
+			(xy 111.76 91.44)
+			(xy 111.76 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c752a169-eb19-51b5-85f9-2fdbd9e6ecce")
+	)
+	(junction
+		(at 111.76 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dc9e7360-7c0f-5364-b7d8-88cbbcccf89c")
+	)
+	(wire
+		(pts
+			(xy 109.22 88.9)
+			(xy 111.76 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c76abf92-5909-5262-8c6f-1482ecbbc959")
+	)
+	(wire
+		(pts
+			(xy 111.76 88.9)
+			(xy 119.38 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03470175-32cd-56be-b7e8-40b6eee853ec")
+	)
+	(symbol
+		(lib_id "Murata_GRM_0603:GRM188R61E225KA12D")
+		(at 119.38 96.52 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e8983777-2ec7-52c9-b795-f7f858bdd04c")
+		(property "Reference" "C2"
+			(at 121.48 96.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GRM188R61E225KA12D"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Murata_MLCC:C_Murata_0603_1608Metric_T0.8_X5R"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM188R61E225KA12"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2.2uF ±10% 25 V X5R 0603 Murata GRM MLCC (general purpose), 1.6x0.8x0.8 mm"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "2.2uF 25V X5R"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R61E225KA12D"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Capacitance" "2.2uF"
+			(at 121.48 97.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "±10%"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "25 V"
+			(at 121.48 98.77 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Dielectric" "X5R"
+			(at 121.48 99.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Size" "0603 (1.6x0.8x0.8 mm)"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Operating temperature" "-55 to 85 C"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Series" "GRM (general purpose)"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
+			(at 119.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "466af299-8756-51d6-b852-7dacd7e715b4")
+		)
+		(pin "2"
+			(uuid "3e11fb47-213e-5713-a04b-c4f42d2ff4bf")
 		)
 		(instances
 			(project "tlv767_linear"
@@ -2010,29 +2288,29 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 76.2)
-			(xy 68.58 78.74)
+			(xy 119.38 88.9)
+			(xy 119.38 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a5934ef1-9d8f-524c-af6d-0613560ec6fe")
+		(uuid "f5567665-a35d-5f6a-930f-7868f3956c97")
 	)
 	(wire
 		(pts
-			(xy 68.58 83.82)
-			(xy 68.58 91.44)
+			(xy 119.38 99.06)
+			(xy 119.38 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f26b5325-edda-546a-add2-073bf14f0ead")
+		(uuid "60a2c389-fde6-5c20-94bc-9de36d68766a")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 68.58 91.44 0)
+		(at 119.38 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2040,9 +2318,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8809d2c9-874c-5e3a-a697-8dd44aff118e")
-		(property "Reference" "#PWR0004"
-			(at 68.58 91.44 0)
+		(uuid "76bdebe1-966f-5293-8c86-e2b2244c1037")
+		(property "Reference" "#PWR0005"
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2053,7 +2331,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 96.04 0)
+			(at 119.38 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2063,7 +2341,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 91.44 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2074,7 +2352,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 91.44 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2085,7 +2363,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 91.44 0)
+			(at 119.38 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2096,101 +2374,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1579d737-f238-5902-a6c4-a568debed2f9")
-		)
-		(instances
-			(project "tlv767_linear"
-				(path "/f5c5ffb2-b40b-5026-a1af-d8000f8e2a58"
-					(reference "#PWR0004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 68.58 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b98b04e9-b478-502f-9659-0b57079cbcb4")
-	)
-	(wire
-		(pts
-			(xy 68.58 71.12)
-			(xy 68.58 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db525b6b-5dfe-534a-b67f-081482820483")
-	)
-	(symbol
-		(lib_id "a7_board:+3V3")
-		(at 68.58 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a1068264-fdac-5722-8172-45add445504f")
-		(property "Reference" "#PWR0005"
-			(at 68.58 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 68.58 66.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 68.58 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 68.58 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a242147b-9ce0-508d-b06a-3325e7a12769")
+			(uuid "d414539e-76ab-5586-b79a-19fef243101d")
 		)
 		(instances
 			(project "tlv767_linear"
@@ -2201,16 +2385,99 @@
 			)
 		)
 	)
-	(text "EN follows +5V"
-		(exclude_from_sim no)
-		(at 48.26 98.82 0)
-		(effects
-			(font
-				(size 0.635 0.635)
-			)
-			(justify left bottom)
+	(junction
+		(at 119.38 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4c142639-701d-58cc-8fd6-5d5c325e8a53")
+	)
+	(wire
+		(pts
+			(xy 119.38 86.36)
+			(xy 119.38 88.9)
 		)
-		(uuid "2830f0a3-bdcf-5869-b8b4-78b69f1f253b")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fdbccc9-825a-5a1d-afa4-2cf0e9604a46")
+	)
+	(symbol
+		(lib_id "a7_board:+3V3")
+		(at 119.38 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "756ba55c-dd33-51d4-890a-18dd6ac1c40b")
+		(property "Reference" "#PWR0006"
+			(at 119.38 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 119.38 82.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a5dbdd8a-f212-5b0c-82a9-50f69ee99f0c")
+		)
+		(instances
+			(project "tlv767_linear"
+				(path "/f5c5ffb2-b40b-5026-a1af-d8000f8e2a58"
+					(reference "#PWR0006")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

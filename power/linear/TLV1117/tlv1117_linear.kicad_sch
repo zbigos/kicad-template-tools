@@ -1029,17 +1029,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "a7_board:TLV1117-33IDCYR"
-			(pin_names
-				(offset 1.016)
-			)
+		(symbol "TI_LDO:TLV1117-33IDCYR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 6.8 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1049,7 +1046,7 @@
 				)
 			)
 			(property "Value" "TLV1117-33IDCYR"
-				(at 0 4.5 0)
+				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1091,10 +1088,218 @@
 					)
 				)
 			)
-			(symbol "TLV1117-33IDCYR_1_1"
+			(property "ki_keywords" "LDO regulator linear TI TLV1117 SOT-223-4"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Spec" "3.3V 800mA LDO"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "TLV1117-33IDCYR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Function" "LDO"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Pinout" "1:GND 2:OUT 3:IN 4:OUT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vout" "3.3 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin min" "4.7 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Vin max" "15 V"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iout" "0.8 A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Accuracy" "+-1% @25C; +-4% over temp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Dropout" "1200 mV typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Iq" "5000 uA typ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PSRR" "70 dB"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Package" "SOT-223-4 (DCY)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Operating temperature" "-40..125 C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Marking" "VS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Packing" "LARGE T&R 2500"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Series" "TLV1117"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TLV1117-33IDCYR_0_1"
 				(rectangle
 					(start -5.08 2.54)
-					(end 5.08 -7.62)
+					(end 5.08 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1103,44 +1308,10 @@
 						(type background)
 					)
 				)
+			)
+			(symbol "TLV1117-33IDCYR_1_1"
 				(pin power_in line
-					(at 7.62 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 7.62 -0 180)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -7.62 -0 0)
+					(at -7.62 0 0)
 					(length 2.54)
 					(name "IN"
 						(effects
@@ -1157,8 +1328,26 @@
 						)
 					)
 				)
+				(pin power_out line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin passive line
-					(at 7.62 -0 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(hide yes)
 					(name "OUT"
@@ -1176,13 +1365,31 @@
 						)
 					)
 				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
 			(embedded_fonts no)
 		)
 	)
 	(symbol
-		(lib_id "a7_board:TLV1117-33IDCYR")
-		(at 53.34 76.2 0)
+		(lib_id "TI_LDO:TLV1117-33IDCYR")
+		(at 101.6 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1192,7 +1399,7 @@
 		(dnp no)
 		(uuid "fa03a846-2870-5627-98ed-a664a01a0059")
 		(property "Reference" "U1"
-			(at 53.34 69.4 0)
+			(at 101.6 82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1202,7 +1409,7 @@
 			)
 		)
 		(property "Value" "TLV1117-33IDCYR"
-			(at 53.34 71.7 0)
+			(at 101.6 84.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1212,7 +1419,7 @@
 			)
 		)
 		(property "Footprint" "TI_Packages:SOT-223-4_TI_DCY0004A"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1223,7 +1430,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv1117.pdf"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1234,7 +1441,7 @@
 			)
 		)
 		(property "Description" "800 mA low-dropout regulator, fixed and adjustable, Vout 3.3 V, Vin 4.7-15 V, SOT-223-4"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1245,7 +1452,7 @@
 			)
 		)
 		(property "Spec" "3.3V 800mA LDO"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1256,7 +1463,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1267,7 +1474,7 @@
 			)
 		)
 		(property "MPN" "TLV1117-33IDCYR"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1278,7 +1485,7 @@
 			)
 		)
 		(property "Function" "LDO"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1289,7 +1496,7 @@
 			)
 		)
 		(property "Pinout" "1:GND 2:OUT 3:IN 4:OUT"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1300,7 +1507,7 @@
 			)
 		)
 		(property "Vout" "3.3 V"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1311,7 +1518,7 @@
 			)
 		)
 		(property "Vin min" "4.7 V"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1322,7 +1529,7 @@
 			)
 		)
 		(property "Vin max" "15 V"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1333,7 +1540,7 @@
 			)
 		)
 		(property "Iout" "0.8 A"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1344,7 +1551,7 @@
 			)
 		)
 		(property "Accuracy" "+-1% @25C; +-4% over temp"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1355,7 +1562,7 @@
 			)
 		)
 		(property "Dropout" "1200 mV typ"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1366,7 +1573,7 @@
 			)
 		)
 		(property "Iq" "5000 uA typ"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1377,7 +1584,7 @@
 			)
 		)
 		(property "PSRR" "70 dB"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1388,7 +1595,7 @@
 			)
 		)
 		(property "Package" "SOT-223-4 (DCY)"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1399,7 +1606,7 @@
 			)
 		)
 		(property "Operating temperature" "-40..125 C"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1410,7 +1617,7 @@
 			)
 		)
 		(property "Marking" "VS"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1421,7 +1628,7 @@
 			)
 		)
 		(property "Packing" "LARGE T&R 2500"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1432,7 +1639,7 @@
 			)
 		)
 		(property "Series" "TLV1117"
-			(at 53.34 76.2 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1442,16 +1649,16 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "3"
 			(uuid "0088b753-e6e3-5a54-bfa0-43f7789ebed8")
 		)
 		(pin "2"
 			(uuid "db541036-cd2a-543e-9687-f055fa4dad20")
 		)
-		(pin "3"
+		(pin "4"
 			(uuid "ab8ead70-6b75-579d-a1de-82d93271df3c")
 		)
-		(pin "4"
+		(pin "1"
 			(uuid "25e5ae8e-58b3-57fb-aad8-309de85eefa3")
 		)
 		(instances
@@ -1463,9 +1670,20 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 101.6 96.52)
+			(xy 101.6 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47e60769-e8fd-532b-81f3-e1a7649cc789")
+	)
 	(symbol
-		(lib_id "a7_board:+5V")
-		(at 38.1 71.12 0)
+		(lib_id "a7_board:GND")
+		(at 101.6 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1473,9 +1691,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "47e60769-e8fd-532b-81f3-e1a7649cc789")
+		(uuid "f1482706-a722-5b30-b47c-df200c08ebfa")
 		(property "Reference" "#PWR0001"
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1485,8 +1703,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 38.1 66.82 0)
+		(property "Value" "GND"
+			(at 101.6 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1496,7 +1714,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1507,7 +1725,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1518,7 +1736,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 38.1 71.12 0)
+			(at 101.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1529,7 +1747,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9813a9d9-232e-547b-9470-4f68f8a8bf25")
+			(uuid "7a40dd1c-1839-5e79-8f3e-3da5faffe252")
 		)
 		(instances
 			(project "tlv1117_linear"
@@ -1542,39 +1760,28 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 76.2)
-			(xy 38.1 71.12)
+			(xy 87.63 86.36)
+			(xy 87.63 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7a40dd1c-1839-5e79-8f3e-3da5faffe252")
+		(uuid "197609e5-0baf-5b6e-8b1d-6c1f86d25a64")
 	)
 	(symbol
-		(lib_id "Murata_GRM_0805:GRM21BR61E106KA73L")
-		(at 38.1 81.28 270)
+		(lib_id "a7_board:+5V")
+		(at 87.63 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "197609e5-0baf-5b6e-8b1d-6c1f86d25a64")
-		(property "Reference" "C1"
-			(at 40.2 80.88 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GRM21BR61E106KA73L"
-			(at 38.1 81.28 0)
+		(uuid "70b34a30-c46f-57eb-9ff4-15477435be4e")
+		(property "Reference" "#PWR0002"
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1584,8 +1791,18 @@
 				)
 			)
 		)
-		(property "Footprint" "Murata_MLCC:C_Murata_0805_2012Metric_T1.25_X5R_Tol0.15"
-			(at 38.1 81.28 0)
+		(property "Value" "+5V"
+			(at 87.63 82.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1595,8 +1812,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM21BR61E106KA73"
-			(at 38.1 81.28 0)
+		(property "Datasheet" ""
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1606,129 +1823,8 @@
 				)
 			)
 		)
-		(property "Description" "10uF ±10% 25 V X5R 0805 Murata GRM MLCC (general purpose), 2x1.25x1.25 mm"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spec" "10uF 25V X5R"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM21BR61E106KA73L"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Capacitance" "10uF"
-			(at 40.2 82.48 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Tolerance" "±10%"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "25 V"
-			(at 40.2 83.53 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 40.2 84.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(justify left)
-			)
-		)
-		(property "Size" "0805 (2x1.25x1.25 mm)"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating temperature" "-55 to 85 C"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Series" "GRM (general purpose)"
-			(at 38.1 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 38.1 81.28 0)
+		(property "Description" ""
+			(at 87.63 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1739,10 +1835,209 @@
 			)
 		)
 		(pin "1"
-			(uuid "3f3a708c-4e05-5fab-b50d-a3e6465cf4d7")
+			(uuid "8e793ed5-f126-5594-b1d1-7f09feb033bb")
+		)
+		(instances
+			(project "tlv1117_linear"
+				(path "/889224aa-3564-5fd2-be15-4c8013a4ae2e"
+					(reference "#PWR0002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Murata_GRM_0805:GRM21BR61E106KA73L")
+		(at 87.63 96.52 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3d652626-fd24-5737-805a-996f1a19cda8")
+		(property "Reference" "C1"
+			(at 89.73 96.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GRM21BR61E106KA73L"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Murata_MLCC:C_Murata_0805_2012Metric_T1.25_X5R_Tol0.15"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM21BR61E106KA73"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "10uF ±10% 25 V X5R 0805 Murata GRM MLCC (general purpose), 2x1.25x1.25 mm"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "10uF 25V X5R"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM21BR61E106KA73L"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Capacitance" "10uF"
+			(at 89.73 97.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "±10%"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "25 V"
+			(at 89.73 98.77 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Dielectric" "X5R"
+			(at 89.73 99.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(justify left)
+			)
+		)
+		(property "Size" "0805 (2x1.25x1.25 mm)"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Operating temperature" "-55 to 85 C"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Series" "GRM (general purpose)"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
+			(at 87.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e39aead7-98f5-502b-b438-c0facee79160")
 		)
 		(pin "2"
-			(uuid "0cd9b883-9696-5be9-9857-778391d7f47a")
+			(uuid "9311c54d-a0f0-5a85-b65a-fa84e70f715e")
 		)
 		(instances
 			(project "tlv1117_linear"
@@ -1755,107 +2050,19 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 76.2)
-			(xy 38.1 78.74)
+			(xy 87.63 88.9)
+			(xy 87.63 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ed22d264-bccb-5f34-8094-a91119815eca")
+		(uuid "0916af20-17f6-54f2-b2db-16c506e6c4af")
 	)
 	(wire
 		(pts
-			(xy 38.1 83.82)
-			(xy 38.1 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e39aead7-98f5-502b-b438-c0facee79160")
-	)
-	(symbol
-		(lib_id "a7_board:GND")
-		(at 38.1 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ad172a7a-04a8-5959-bbf9-c43462471b2b")
-		(property "Reference" "#PWR0002"
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 38.1 96.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 38.1 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0916af20-17f6-54f2-b2db-16c506e6c4af")
-		)
-		(instances
-			(project "tlv1117_linear"
-				(path "/889224aa-3564-5fd2-be15-4c8013a4ae2e"
-					(reference "#PWR0002")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 38.1 76.2)
-			(xy 45.72 76.2)
+			(xy 87.63 99.06)
+			(xy 87.63 104.14)
 		)
 		(stroke
 			(width 0)
@@ -1863,37 +2070,9 @@
 		)
 		(uuid "d96f6bcd-86d2-5860-9b57-955f6af65cbe")
 	)
-	(junction
-		(at 38.1 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dde87f90-57a6-5b55-bac0-4fcef43732ab")
-	)
-	(wire
-		(pts
-			(xy 60.96 81.28)
-			(xy 63.5 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "02920efd-7ea2-5eb6-950e-fa3dd5661cb6")
-	)
-	(wire
-		(pts
-			(xy 63.5 81.28)
-			(xy 63.5 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eef4eb69-dcf8-5562-a397-4d202d59b23a")
-	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 63.5 91.44 0)
+		(at 87.63 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1901,9 +2080,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8c9eb978-83e8-506d-a1fd-8b6884aed518")
+		(uuid "dde87f90-57a6-5b55-bac0-4fcef43732ab")
 		(property "Reference" "#PWR0003"
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1914,7 +2093,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 63.5 96.04 0)
+			(at 87.63 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1924,7 +2103,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1935,7 +2114,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1946,7 +2125,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 91.44 0)
+			(at 87.63 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1957,7 +2136,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "91a54933-99ef-565c-b90f-4f7f8e40f80d")
+			(uuid "01e73472-5a6f-52c1-a958-afc474d4cab2")
 		)
 		(instances
 			(project "tlv1117_linear"
@@ -1968,10 +2147,38 @@
 			)
 		)
 	)
+	(junction
+		(at 87.63 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dadb0a32-d4bc-5a62-b284-1efed6189651")
+	)
 	(wire
 		(pts
-			(xy 60.96 76.2)
-			(xy 68.58 76.2)
+			(xy 87.63 88.9)
+			(xy 93.98 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a478b80f-c503-54ef-95b0-df9ec99b2671")
+	)
+	(text "Output capacitor: ESR 0.2 to 0.5 ohm"
+		(exclude_from_sim no)
+		(at 87.63 111.52 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+			)
+			(justify left bottom)
+		)
+		(uuid "91a54933-99ef-565c-b90f-4f7f8e40f80d")
+	)
+	(wire
+		(pts
+			(xy 109.22 88.9)
+			(xy 116.84 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1981,7 +2188,7 @@
 	)
 	(symbol
 		(lib_id "Panasonic_AluCaps:EEEFN1V470P")
-		(at 68.58 81.28 270)
+		(at 116.84 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1991,7 +2198,7 @@
 		(dnp no)
 		(uuid "cda21c20-1b76-5f95-86fa-4aee73d9b3f8")
 		(property "Reference" "C2"
-			(at 70.68 80.88 90)
+			(at 118.94 96.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2002,7 +2209,7 @@
 			)
 		)
 		(property "Value" "EEEFN1V470P"
-			(at 70.68 84.58 90)
+			(at 118.94 99.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2013,7 +2220,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Capacitors:CP_Panasonic_D6.3x5.8"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2024,7 +2231,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/RDE0000C1259.pdf"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2035,7 +2242,7 @@
 			)
 		)
 		(property "Description" "47uF 20% 35V FN aluminium electrolytic, 6.3x5.8 mm, 105C 2000h, ripple 240 mA (100 kHz), ESR 0.36 Ohm"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2046,7 +2253,7 @@
 			)
 		)
 		(property "Spec" "47uF 35V"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2057,7 +2264,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2068,7 +2275,7 @@
 			)
 		)
 		(property "MPN" "EEEFN1V470P"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2079,7 +2286,7 @@
 			)
 		)
 		(property "Capacitance" "47uF"
-			(at 70.68 82.48 90)
+			(at 118.94 97.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2090,7 +2297,7 @@
 			)
 		)
 		(property "Tolerance" "20%"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2101,7 +2308,7 @@
 			)
 		)
 		(property "Voltage" "35 V"
-			(at 70.68 83.53 90)
+			(at 118.94 98.77 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2112,7 +2319,7 @@
 			)
 		)
 		(property "Size" "D6.3x5.8 mm"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2123,7 +2330,7 @@
 			)
 		)
 		(property "Height" "5.8 mm"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2134,7 +2341,7 @@
 			)
 		)
 		(property "Endurance" "2000 h at 105 C"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2145,7 +2352,7 @@
 			)
 		)
 		(property "Ripple current" "240 mA rms at 100 kHz"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2156,7 +2363,7 @@
 			)
 		)
 		(property "ESR" "0.36 Ohm at 100 kHz"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2167,7 +2374,7 @@
 			)
 		)
 		(property "tan delta" "0.12"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2178,7 +2385,7 @@
 			)
 		)
 		(property "Leakage" "16.45 uA"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2189,7 +2396,7 @@
 			)
 		)
 		(property "Series" "FN"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2200,7 +2407,7 @@
 			)
 		)
 		(property "Reflow" "high-temp"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2211,7 +2418,7 @@
 			)
 		)
 		(property "AEC-Q200" "compliant"
-			(at 68.58 81.28 0)
+			(at 116.84 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2238,8 +2445,8 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 76.2)
-			(xy 68.58 78.74)
+			(xy 116.84 88.9)
+			(xy 116.84 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2249,8 +2456,8 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 83.82)
-			(xy 68.58 91.44)
+			(xy 116.84 99.06)
+			(xy 116.84 104.14)
 		)
 		(stroke
 			(width 0)
@@ -2260,7 +2467,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 68.58 91.44 0)
+		(at 116.84 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2270,7 +2477,7 @@
 		(dnp no)
 		(uuid "9973f766-ae68-5f93-9b5b-06d6e415ae32")
 		(property "Reference" "#PWR0004"
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2281,7 +2488,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 96.04 0)
+			(at 116.84 108.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2291,7 +2498,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2302,7 +2509,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2313,7 +2520,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 91.44 0)
+			(at 116.84 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2336,15 +2543,15 @@
 		)
 	)
 	(junction
-		(at 68.58 76.2)
+		(at 116.84 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "98420610-391d-528c-9075-d1598a743746")
 	)
 	(wire
 		(pts
-			(xy 68.58 71.12)
-			(xy 68.58 76.2)
+			(xy 116.84 86.36)
+			(xy 116.84 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2354,7 +2561,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:+3V3")
-		(at 68.58 71.12 0)
+		(at 116.84 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2364,7 +2571,7 @@
 		(dnp no)
 		(uuid "05101693-f92c-507b-a12a-5de54b294701")
 		(property "Reference" "#PWR0005"
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2375,7 +2582,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 68.58 66.82 0)
+			(at 116.84 82.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2385,7 +2592,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2396,7 +2603,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2407,7 +2614,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 71.12 0)
+			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2428,17 +2635,6 @@
 				)
 			)
 		)
-	)
-	(text "Output capacitor: ESR 0.2 to 0.5 ohm"
-		(exclude_from_sim no)
-		(at 48.26 98.82 0)
-		(effects
-			(font
-				(size 0.635 0.635)
-			)
-			(justify left bottom)
-		)
-		(uuid "9c68af25-2a0a-584f-8a79-45575a5fd39e")
 	)
 	(sheet_instances
 		(path "/"

@@ -4,7 +4,8 @@
 
 | You need | Use |
 |---|---|
-| a part from gigalib, with its ratings | `cap()`, `any_cap()` (also tantalums), `inductor()`, `resistor()`; `library_part()` for others, such as LDOs |
+| a part from gigalib, with its ratings | `cap()`, `any_cap()` (also tantalums), `find_c0g()` for a value in pF, `inductor()`, `resistor()` |
+| a crystal, an oscillator or any other gigalib part | `part()`, with its fields as text; `library_part()` for one of a named category, such as an LDO |
 | a symbol from a KiCad library file | `library_symbol()`, and `library_pins()` for its pins |
 | a symbol of our own | `lib_symbol()` |
 | to place symbols and wires | `Sheet` |

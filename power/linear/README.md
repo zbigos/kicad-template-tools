@@ -10,13 +10,18 @@ Linear regulator templates, one folder per part number.
 | [`TLV767/`](TLV767/) | TI TLV767 | 1 A, up to 16 V in | VIN, or a net | adjustable |
 | [`TPS51200DRC/`](TPS51200DRC/) | TI TPS51200DRC | VTT and VREF of DDR2, DDR3, DDR3L and DDR4 | VIN, or a net | PGOOD |
 | [`TPS7A20/`](TPS7A20/) | TI TPS7A20 | 300 mA, up to 6 V in, low noise | VIN, or a net |  |
-| [`TPS7A47/`](TPS7A47/) | TI TPS7A47 | 1 A, up to 35 V in, very low noise | VIN, or a net | set by pins or adjustable |
+| [`TPS7A3001DGN/`](TPS7A3001DGN/) | TI TPS7A3001 | negative rail, 200 mA, low noise | always on, or a net | NR/SS, CFF |
+| [`TPS7A3301RGW/`](TPS7A3301RGW/) | TI TPS7A3301 | negative rail, 1 A, low noise | always on, or a net | NR/SS, CFF |
+| [`TPS72301DBV/`](TPS72301DBV/) | TI TPS72301 | negative rail, 200 mA, up to -10 V in | always on, or a net | CFF |
+| [`LM2991S/`](LM2991S/) | TI LM2991 | negative rail, 1 A | always on, or a net | polymer capacitors |
 
 Options, dividers, part numbers, text sizes and net names work as in [`../switching/`](../switching/README.md#what-the-templates-have-in-common).
 
+The negative regulators share [`kicad_negldo/`](kicad_negldo/): options and checks in `regulator.py`, the layout in `drawing.py`. Each folder holds only the datasheet limits and defaults.
+
 ## The LDOs
 
-All but the TPS51200 share `kicad_ldo/`. They take their part numbers, footprints and pin lists from gigalib.
+The LM1117, LM3480, TLV1117, TLV767 and TPS7A20 share [`kicad_ldo/`](kicad_ldo/). They take their part numbers, symbols and footprints from gigalib.
 
 **The part number** follows from `--vout` and `--package`: the fixed version if there is one, else the adjustable one with a divider. Of several that fit, the script takes the one on a standard reel with the widest temperature range. `--part` overrides it.
 

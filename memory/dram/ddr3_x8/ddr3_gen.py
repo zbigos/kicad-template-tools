@@ -23,6 +23,7 @@ sys.path[:0] = [str(HERE.parents[3] / "common")]
 import ddr3_drawing as drawing  # noqa: E402
 from kicad_blocks import (PORTS, Block, Cap, DesignError, Node, Sheet, cap, main,  # noqa: E402
                           rail_name, resistor, smallest_paper)
+from kicad_blocks.signals import address_members, byte_members, group  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # Micron 4Gb x4, x8, x16 DDR3L SDRAM, Rev. H 4/13
@@ -127,22 +128,18 @@ class Ddr3(Block):
 
     def bus_members(self) -> list[str]:
         """Address, clock and control. An alias serves chips of every size, so it has all of A."""
-        top = max(ADDRESS_BITS) if self.bus_alias else self.address_bits
-        return [f"A[0..{top - 1}]", "BA[0..2]", *drawing.CONTROL.values()]
-
-    def dq_members(self, lane: int) -> list[str]:
-        return [f"DQ[{8 * lane}..{8 * lane + 7}]", f"DQS{lane}_P", f"DQS{lane}_N", f"DM{lane}"]
+        return address_members(max(ADDRESS_BITS) if self.bus_alias else self.address_bits)
 
     def buses(self) -> dict[str, list[str]]:
         """Alias -> members: the shared bus, then the one of each chip."""
         return {self.bus_alias: self.bus_members(),
-                **{f"{self.bus_alias}_B{lane}": self.dq_members(lane) for lane in self.lanes}}
+                **{f"{self.bus_alias}_B{lane}": byte_members(lane) for lane in self.lanes}}
 
     def bus(self, lane: int | None = None) -> str:
-        """The label of the shared bus or of a byte's, a KiCad group: CH0{DDR3} or CH0{A[0..15] BA[0..2] ...}"""
-        members = self.bus_members() if lane is None else self.dq_members(lane)
-        alias = self.bus_alias + ("" if lane is None else f"_B{lane}")
-        return f"{self.channel}{{{alias if self.bus_alias else ' '.join(members)}}}"
+        """The label of the shared bus or of a byte's."""
+        members = self.bus_members() if lane is None else byte_members(lane)
+        suffix = "" if lane is None or not self.bus_alias else f"_B{lane}"
+        return group(self.channel, self.bus_alias + suffix, members)
 
     def summary(self) -> str:
         def count(caps: list[Cap]) -> str:
