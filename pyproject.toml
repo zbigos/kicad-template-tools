@@ -1,7 +1,7 @@
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["common", "fpga", "mcu", "memory", "power", "tests"]
+files = ["common", "connector", "fpga", "mcu", "memory", "power", "tests"]
 explicit_package_bases = true
 # one entry per template folder: the scripts there are not packages
 mypy_path = [
@@ -15,6 +15,7 @@ mypy_path = [
     "power/linear/TPS7A3301RGW",
     "power/linear/TPS72301DBV",
     "power/linear/LM2991S",
+    "connector/optical/sfp",
     "fpga/xilinx/artix7",
     "fpga/xilinx/artix7_io",
     "mcu/raspberry-pi",
