@@ -20,12 +20,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[3] / "common")]
-import filter_checks as checks  # noqa: E402
-import filter_drawing as drawing  # noqa: E402
-from filter_model import Response, Section, Z, coil, damping, gain_db, overshoot, res, response, si  # noqa: E402
-from filter_parts import Bead, Side, Stage, corners, parse, sections  # noqa: E402
-from filter_plot import plot  # noqa: E402
-from filter_presets import PRESETS  # noqa: E402
+from kicad_filter import checks, drawing  # noqa: E402
+from kicad_filter.model import Response, Section, Z, coil, damping, gain_db, overshoot, res, response, si  # noqa: E402
+from kicad_filter.parts import Bead, Side, Stage, corners, parse, sections  # noqa: E402
+from kicad_filter.plot import plot  # noqa: E402
+from kicad_filter.presets import PRESETS  # noqa: E402
 from kicad_blocks import Block, Cap, DesignError, Node, Sheet, any_cap, main, rail_name, smallest_paper  # noqa: E402
 
 @dataclass

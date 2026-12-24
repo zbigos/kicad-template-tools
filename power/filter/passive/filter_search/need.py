@@ -3,9 +3,9 @@ import math
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 
-from filter_model import damping, gain_db, res, si
-from filter_parts import BEAD_H_PER_OHM, Stage, area, corners, farads, sections
-from filter_pool import Bank, banks, near
+from kicad_filter.model import damping, gain_db, res, si
+from kicad_filter.parts import BEAD_H_PER_OHM, Stage, area, corners, farads, sections
+from .pool import Bank, banks, near
 
 from kicad_blocks import Inductor
 

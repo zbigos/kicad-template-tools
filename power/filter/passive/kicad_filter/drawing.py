@@ -3,7 +3,7 @@ import math
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from filter_parts import Bead, Stage
+from .parts import Bead, Stage
 
 from kicad_blocks import Cap, Part, Resistor, Sheet, Text
 from kicad_blocks.banks import CAP_PITCH

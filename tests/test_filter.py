@@ -12,13 +12,13 @@ from helpers import FILTER
 
 import filter_calc
 from filter_gen import RailFilter
-from filter_model import Section, capacitor, coil, damping, gain_db, res, response, roots
-from filter_parts import bead, parse
-from filter_plot import plot
-from filter_presets import PRESETS
-from filter_need import Need
-from filter_search import find
-from filter_topologies import TOPOLOGIES
+from kicad_filter.model import Section, capacitor, coil, damping, gain_db, res, response, roots
+from kicad_filter.parts import bead, parse
+from kicad_filter.plot import plot
+from kicad_filter.presets import PRESETS
+from filter_search.need import Need
+from filter_search.find import find
+from filter_search.topologies import TOPOLOGIES
 from kicad_blocks import DesignError
 
 U22 = "GRM21BR61A226ME44L"

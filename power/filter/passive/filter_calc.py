@@ -22,12 +22,12 @@ from typing import Any
 
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[3] / "common")]
-from filter_checks import LOADS  # noqa: E402
 from filter_gen import RailFilter  # noqa: E402
-from filter_model import si  # noqa: E402
-from filter_need import Need  # noqa: E402
-from filter_search import Found, find  # noqa: E402
-from filter_topologies import TOPOLOGIES  # noqa: E402
+from filter_search.find import Found, find  # noqa: E402
+from filter_search.need import Need  # noqa: E402
+from filter_search.topologies import TOPOLOGIES  # noqa: E402
+from kicad_filter.checks import LOADS  # noqa: E402
+from kicad_filter.model import si  # noqa: E402
 
 PREFIX = {"": 1.0, "u": 1e-6, "m": 1e-3, "k": 1e3, "M": 1e6}
 

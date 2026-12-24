@@ -5,8 +5,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import NamedTuple
 
-from filter_checks import ISAT_MARGIN, MARGIN_CERAMIC, MARGIN_ESR
-from filter_parts import Bead, area, area_of, bead, farads
+from kicad_filter.checks import ISAT_MARGIN, MARGIN_CERAMIC, MARGIN_ESR
+from kicad_filter.parts import Bead, area, area_of, bead, farads
 
 from kicad_blocks import Cap, Inductor, Resistor, cap, inductor, resistor
 from kicad_blocks.parts import Row, gigalib

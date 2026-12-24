@@ -2,9 +2,9 @@
 from dataclasses import dataclass
 
 from filter_gen import RailFilter
-from filter_need import Need, size
-from filter_parts import Bead, area
-from filter_topologies import TOPOLOGIES
+from .need import Need, size
+from kicad_filter.parts import Bead, area
+from .topologies import TOPOLOGIES
 
 from kicad_blocks import DesignError
 

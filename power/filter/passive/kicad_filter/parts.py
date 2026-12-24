@@ -4,7 +4,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from filter_model import Section, Z, capacitor, coil, res
+from .model import Section, Z, capacitor, coil, res
 
 from kicad_blocks import Cap, Inductor, Part, Resistor, any_cap, any_part, biased, inductor, resistor
 from kicad_blocks.cli import expand

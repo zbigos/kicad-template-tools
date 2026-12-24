@@ -22,6 +22,12 @@ python3 filter_gen.py --vin 3.3 --iout 0.5 --stages "L=IHLP2020BZEK1R0M01 C=GRM2
 
 Both save the plot next to the schematic, as `.svg`. It shows the gain and the output impedance, and in orange what they would be without the damping.
 
+| Folder | Contents |
+|---|---|
+| [`examples/`](examples/) | the filters shown below, each as schematic, picture and plot |
+| `kicad_filter/` | code of `filter_gen.py`: model, parts, checks, drawing, plot, presets |
+| `filter_search/` | code of `filter_calc.py`: requirements, part pool, topologies |
+
 ## Which topology
 
 An L and a C resonate. At that frequency an undamped filter makes noise larger, often by 20 dB, and rings after every load step. Something with resistance has to take the energy out.
@@ -48,18 +54,18 @@ Any other chain can be written with `--stages`.
 
 | RC, two stages | Ferrite bead, damped |
 |---|---|
-| ![RC](filter_rc.png) | ![Bead](filter_bead.png) |
-| ![RC plot](filter_rc.svg) | ![Bead plot](filter_bead.svg) |
+| ![RC](examples/filter_rc.png) | ![Bead](examples/filter_bead.png) |
+| ![RC plot](examples/filter_rc.svg) | ![Bead plot](examples/filter_bead.svg) |
 
 | Damped by the ESR of a polymer capacitor | Two LC stages |
 |---|---|
-| ![ESR](filter_esr.png) | ![Two stages](filter_two_stage.png) |
-| ![ESR plot](filter_esr.svg) | ![Two stages plot](filter_two_stage.svg) |
+| ![ESR](examples/filter_esr.png) | ![Two stages](examples/filter_two_stage.png) |
+| ![ESR plot](examples/filter_esr.svg) | ![Two stages plot](examples/filter_two_stage.svg) |
 
 | Resistor and small coil across the coil | Notch at 500 kHz |
 |---|---|
-| ![LC with RP and LP](filter_rl.png) | ![Notch](filter_notch.png) |
-| ![RL plot](filter_rl.svg) | ![Notch plot](filter_notch.svg) |
+| ![LC with RP and LP](examples/filter_rl.png) | ![Notch](examples/filter_notch.png) |
+| ![RL plot](examples/filter_rl.svg) | ![Notch plot](examples/filter_notch.svg) |
 
 **About the notch:** CN is tuned with L to `--freq`. The 20 % tolerance of L moves it, so the calculator counts what is left at the worst corner. RN is there on purpose: without it CN resonates with the ESL of C and *amplifies* noise by some 10 dB near 30 MHz.
 
@@ -117,7 +123,7 @@ At 500 kHz, with nominal L and C. The second damping factor is that at 3.3 V, wh
 | `lcrc-100ma` | 3.3 uH, 1 uF, 0.68R with 22 uF; 0.82R, 4.7 uF | −53 dB | 29.3 kHz | 0.75 / 0.76 | 0.6 dB | 96 mV |
 | `lcfb-100ma` | 3.3 uH, 1 uF, 0.43R with 47 uF; 1kOhm bead, 4.7 uF | −58 dB | 29.3 kHz | 0.83 / 0.81 | 0.5 dB | 32.5 mV |
 
-![12v-lc-3a](filter_12v.png)
+![12v-lc-3a](examples/filter_12v.png)
 
 ## Calculator
 

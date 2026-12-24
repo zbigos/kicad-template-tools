@@ -4,10 +4,10 @@ from collections.abc import Callable, Iterator, Sequence
 from dataclasses import replace
 from itertools import product
 
-from filter_checks import BEAD_LEFT
-from filter_need import Need, damp_rcd, enough, factor, filters_enough, r0, size
-from filter_parts import Bead, Stage, farads
-from filter_pool import Bank, banks, beads, coils, every_value, for_power, near, polarized, trap
+from kicad_filter.checks import BEAD_LEFT
+from .need import Need, damp_rcd, enough, factor, filters_enough, r0, size
+from kicad_filter.parts import Bead, Stage, farads
+from .pool import Bank, banks, beads, coils, every_value, for_power, near, polarized, trap
 
 from kicad_blocks import Inductor, any_cap
 

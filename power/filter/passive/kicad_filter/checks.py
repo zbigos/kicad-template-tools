@@ -2,8 +2,8 @@
 import math
 from typing import TYPE_CHECKING
 
-from filter_model import overshoot, si
-from filter_parts import Bead, Stage
+from .model import overshoot, si
+from .parts import Bead, Stage
 
 from kicad_blocks import Inductor, fmt_ohms
 

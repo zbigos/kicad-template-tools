@@ -4,7 +4,7 @@ from collections.abc import Callable, Sequence
 from html import escape
 from typing import TYPE_CHECKING
 
-from filter_model import si
+from .model import si
 
 if TYPE_CHECKING:
     from filter_gen import RailFilter
