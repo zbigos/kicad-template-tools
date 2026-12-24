@@ -123,6 +123,7 @@ In and out are seen from the bridge. The I/O is 3.3 V and stands 5 V at its inpu
 
 ## Not included
 
+- **Vias under the FT232HQ's pad.** The footprint has none: place your own, to GND.
 - **ESD protection of D+ and D-.** It belongs at the receptacle, and gigalib has no TVS yet.
 - **The drive level of the crystal** and its start-up margin.
 - **Timing of the FIFO.** 60 MHz, see chapter 4.4 of the datasheet.

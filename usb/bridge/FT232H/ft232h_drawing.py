@@ -12,29 +12,29 @@ if TYPE_CHECKING:
     from ft232h_gen import Ft232h
 
 # gigalib's symbol: middle to pin ends, rows from VREGIN, places of the pins on top and below
-ROW, HALF = 2.54, 20.32
-VCCD_ROW, VCCIO_ROW, RESET_ROW, DP_ROW, DN_ROW, ROM_ROW, BOTTOM_ROW = 2, 3, 8, 11, 13, 20, 26
-SIGNAL_ROWS = (*range(13), 14, 16, 18, 20, 21)          # ADBUS0 to 7, ACBUS0 to 9
+ROW, HALF = 2.54, 30.48
+VCCD_ROW, VCCIO_ROW, RESET_ROW, DP_ROW, DN_ROW, ROM_ROW, BOTTOM_ROW = 6, 7, 12, 15, 16, 23, 29
+SIGNAL_ROWS = (*range(8), *range(10, 20))          # ADBUS0 to 7, ACBUS0 to 9
 SENSE, CLOCK_PIN = 15, 13
-VPHY, VPLL, TOP_PINS = -5.08, 7.62, -5.08
-OSCI, OSCO, REF, VCCA, VCORE, TEST, GND = -12.7, -7.62, -2.54, 5.08, 11.43, 13.97, 16.51
+VPHY, VPLL, TOP_PINS = -12.7, 0, -5.08
+OSCI, OSCO, REF, VCCA, VCORE, TEST, GND = -10.16, -5.08, 0, 7.62, 13.97, 16.51, 19.05
 TRUNK = 7.62                                            # the 3.3 V wire, left of the pins
 FILTER, FEED = -20.32, -30.48                           # filtered node and the 3.3 V wire above, from the VREGIN row
 PITCH = 5.08
 # EEPROM: its symbol's middle to the pin ends, and the distance of its signal pins from the chip's
 ROM_HALF, ROM_X = 10.16, 21.59
-SERIES = 8.89                                           # of the resistors in signal lines
+SERIES, START, DROP = 8.89, 21.59, 17.78                # from the pins: resistors, names of the bus, where VBUS_GOOD goes down
 
 
 def draw(d: "Ft232h", s: Sheet) -> None:
-    supply = 0 if not d.c_supply else PITCH * len(d.c_supply) + 7.62 + (12.7 if d.power == "bus" else 0)
-    left = max(TRUNK + PITCH * len(d.c_vcc) + 5.08 + supply, ROM_X + 2 * ROM_HALF + 13.97,
+    supply = 12.7 if d.power == "bus" else 0
+    left = max(TRUNK + PITCH * len(d.c_vcc) + 5.08, TRUNK + PITCH * len(d.c_supply) + 5.08 + supply, ROM_X + 2 * ROM_HALF + 13.97,
                24.13 + max(width(n) for n in d.usb_nets), 33.02)
     pins = round((12.7 + left) / 1.27) * 1.27
     cx, y = pins + HALF, 66.04
     s.symbol(d.ic.symbol, cx, y, f"U{d.ref_u}", map(str, range(1, 50 if "49:GND" in d.ic.fields["Pinout"] else 49)),
              {"Value": d.ic.mpn, **d.ic.fields},
-             {"Reference": Text(cx + 17.78, y - 6.9, 1.27, FROM_LEFT), "Value": Text(cx + 17.78, y - 4.6, 1.27, FROM_LEFT)})
+             {"Reference": Text(cx + 2.54, y - 6.9, 1.27, FROM_LEFT), "Value": Text(cx + 2.54, y - 4.6, 1.27, FROM_LEFT)})
     refs = Refs(d.ref_r, d.ref_c)
     draw_supply(d, s, refs, pins, y)
     draw_filters(d, s, refs, pins, cx, y)
@@ -46,7 +46,7 @@ def draw(d: "Ft232h", s: Sheet) -> None:
             s.no_connect(pins, y + ROW * (ROM_ROW + i))
     draw_bottom(d, s, refs, cx, y + ROW * BOTTOM_ROW)
     draw_bus(d, s, refs, cx + HALF, y)
-    s.note("\n".join(d.notes()), cx + 20.32, y + ROW * BOTTOM_ROW + 6)
+    s.note("\n".join(d.notes()), cx + HALF, y + ROW * BOTTOM_ROW + 6)
 
 
 class Refs:
@@ -88,6 +88,11 @@ def flat(s: Sheet, p: Part, ref: str, x: float, y: float) -> None:
     s.part(p, ref, x, y, 0, {"Reference": Text(x, y - 2.2, 1.27), "Spec": Text(x, y + 1.9)})
 
 
+def between(s: Sheet, p: Part, ref: str, x: float, y: float) -> None:
+    """The same between two other wires, with its text on the wire to the right."""
+    s.part(p, ref, x, y, 0, {"Reference": Text(x + 2.9, y - 0.95, 1.27, FROM_LEFT), "Spec": Text(x + 2.9, y + 0.75, justify=FROM_LEFT)})
+
+
 # ---------------------------------------------------------------- supplies
 def draw_supply(d: "Ft232h", s: Sheet, refs: Refs, pins: float, y: float) -> None:
     """VCCD and VCCIO on the 3.3 V trunk, which goes up to the filters and down to the pull-up of RESET#."""
@@ -99,7 +104,7 @@ def draw_supply(d: "Ft232h", s: Sheet, refs: Refs, pins: float, y: float) -> Non
     s.wire((x, vccd), (x, vccio))
     first = x - 5.08
     s.wire((x, vccd), (first, vccd))
-    end = bank(s, d.c_vcc, refs, first, vccd)
+    bank(s, d.c_vcc, refs, first, vccd)
     if d.power == "3v3":
         s.wire((pins, y), (x, y))
         s.junction(x, y)
@@ -107,16 +112,19 @@ def draw_supply(d: "Ft232h", s: Sheet, refs: Refs, pins: float, y: float) -> Non
         s.wire((x, y), (x, y + FEED))
     else:
         s.wire((x, vccd), (x, y + FEED))
-        start = end - 7.62
-        s.wire((pins, y), (start, y))
-        end = bank(s, d.c_supply, refs, start, y)
+        s.wire((pins, y), (first, y))                       # in the room above the capacitors of VCCD
+        end = bank(s, d.c_supply, refs, first, y)
         if d.power == "bus":
             s.wire((end, y), (end - 5.08, y))
             s.part(d.fb, f"FB{d.ref_fb + 2}", end - 7.62, y, 0,
                    {"Reference": Text(end - 7.62, y + 3.0, 1.27), "Spec": Text(end - 7.62, y + 4.6)})
-            s.small_net(d.inner_net("VREGIN"), end + PITCH * (len(d.c_supply) - 1) + 0.6, y)
+            s.small_net(d.inner_net("VREGIN"), x + 0.5, y)
             s.wire((end - 10.16, y), (end - 12.7, y))
             end -= 12.7
+        clear = x - math.ceil((0.55 * len(d.supply) + 1.27) / 1.27) * 1.27
+        if clear < end:                                     # a long name must not reach the 3.3 V wire
+            s.wire((end, y), (clear, y))
+            end = clear
         s.wire((end, y), (end, y - 2.54))
         s.rail(d.supply, end, y - 2.54)
     # RESET#
@@ -149,9 +157,9 @@ def draw_filters(d: "Ft232h", s: Sheet, refs: Refs, pins: float, cx: float, y: f
         s.wire((at, feed + 7.62), (at, node))
         s.junction(at, node)
         s.wire((at, node), (at, y + TOP_PINS))
-        side = at + (6.35 if i else -7.62)
+        side = at - 7.62
         s.wire((at, node), (side, node))
-        s.small_net(d.inner_net(net), min(at, side) + 0.9, node)
+        s.small_net(d.inner_net(net), side + 0.9, node)
         hang(s, d.c_100n, refs.cap(), side, node)
 
 
@@ -244,7 +252,7 @@ def draw_bottom(d: "Ft232h", s: Sheet, refs: Refs, cx: float, y: float) -> None:
 
 # ---------------------------------------------------------------- signals
 def draw_bus(d: "Ft232h", s: Sheet, refs: Refs, pins: float, y: float) -> None:
-    start = pins + 2 * SERIES
+    start = pins + START
     room = math.ceil((width(max((f"{d.bus}.{n}" for n in d.members), key=len)) + 2.54) / 1.27) * 1.27
     rows: dict[float, str] = {}
     for i, name in enumerate(d.names):
@@ -258,7 +266,7 @@ def draw_bus(d: "Ft232h", s: Sheet, refs: Refs, pins: float, y: float) -> None:
         if i == CLOCK_PIN and d.has_clock:
             s.wire((pins, row), (pins + SERIES - 2.54, row))
             s.small_net(d.inner_net("CLK"), pins + 0.3, row)
-            flat(s, value_only(d.r["clk"]), f"R{refs.res()}", pins + SERIES, row)
+            between(s, value_only(d.r["clk"]), f"R{refs.res()}", pins + SERIES, row)
             s.wire((pins + SERIES + 2.54, row), (start, row))
         else:
             s.wire((pins, row), (start, row))
@@ -269,23 +277,26 @@ def draw_bus(d: "Ft232h", s: Sheet, refs: Refs, pins: float, y: float) -> None:
     if not d.no_netclasses:
         for row in rows:
             netclass(s, d.bus, start - 1.27, row)
-    box(s, start - 2.54, y - 3.4, start + room + 0.8, max(rows) + 1.27, d.bus)
+    middle = y + ROW * 9                                    # between ADBUS and ACBUS
+    for half in ([r for r in rows if r < middle], [r for r in rows if r > middle]):
+        if half:
+            box(s, start - 2.54, min(half) - 3.4, start + room + 0.8, max(half) + 1.27, d.bus)
     if d.sense:
         draw_sense(d, s, d.sense, refs, pins, y + ROW * SIGNAL_ROWS[SENSE])
 
 
 def draw_sense(d: "Ft232h", s: Sheet, net: str, refs: Refs, pins: float, row: float) -> None:
-    """ACBUS7 is high while USB is plugged in."""
+    """ACBUS7 is high while USB is plugged in. The wire goes down and leaves below the other signals."""
     s.wire((pins, row), (pins + SERIES - 2.54, row))
     s.small_net(d.inner_net("ACBUS7"), pins + 0.2, row)
-    flat(s, value_only(d.r["sense"]), f"R{refs.res()}", pins + SERIES, row)
-    x = pins + SERIES + 2.54
-    if d.sense_type == "power":
-        s.wire((x, row), (x + 5.08, row), (x + 5.08, row - 2.54))
-        s.rail(net, x + 5.08, row - 2.54)
+    between(s, value_only(d.r["sense"]), f"R{refs.res()}", pins + SERIES, row)
+    power, local = d.sense_type == "power", d.sense_type == "local"
+    x, out = pins + DROP, row + ROW * (6 if power else 4)
+    end = x + (width(net) if local else 2.54)
+    s.wire((pins + SERIES + 2.54, row), (x, row), (x, out), (end, out))
+    if power:
+        s.wire((end, out), (end, out - 2.54))
+        s.rail(net, end, out - 2.54)
         return
-    local = d.sense_type == "local"
-    end = x + (width(net) if local else 5.08)
-    s.wire((x, row), (end, row))
-    s.port(net, d.sense_type, x + 0.6 if local else end, row, output=True, shape="input")
+    s.port(net, d.sense_type, x + 0.6 if local else end, out, output=True, shape="input")
     s.xs.append(end + width(net) + 5.08)
