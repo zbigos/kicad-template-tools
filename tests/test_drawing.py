@@ -31,6 +31,7 @@ from tps51200_gen import Ldo
 from tps723_gen import Tps723
 from tps7a30_gen import Tps7a30
 from tps7a33_gen import Tps7a33
+from tmux1109_gen import InputMux
 from tps25730_gen import SIGNALS, PdSink
 from usb_c_gen import UsbC
 
@@ -82,6 +83,8 @@ DESIGNS: dict[str, Block] = {
     "ads1299": ads1299_gen.Ads1299(),
     "ads1299 bipolar": ads1299_gen.Ads1299(n_pins="ref", avdd=2.5, avdd_net="+2V5", avss=-2.5, avss_net="-2V5",
                                            clock="external", reference="external", channels=6, gpio_bus="ADS_GPIO"),
+    "tmux1109": InputMux(), "tmux1109 bipolar": InputMux(channels=2, vdd=2.5, vdd_net="+2V5", vss=-2.5, vss_net="-2V5", logic=1.8,
+                                                         en="bus", tvs="none", input_type="local"),
     "ads1299 srb1": ads1299_gen.Ads1299(n_pins="avdd"),
     "ads1299 small": ads1299_gen.Ads1299(part="ADS1299-4PAG", clock="output", no_bias=True),
     "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}

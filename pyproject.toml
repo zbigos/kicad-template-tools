@@ -7,6 +7,7 @@ explicit_package_bases = true
 mypy_path = [
     "common",
     "analog/adc/ADS1299",
+    "analog/mux/TMUX1109",
     "power/switching",
     "power/switching/AP61300Z6-7",
     "power/switching/MAX20408AFOE",
