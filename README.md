@@ -35,6 +35,7 @@ Resistors, capacitors, inductors and LDOs are real part numbers from [gigalib](h
 | [`power/linear/TPS72301DBV`](power/linear/TPS72301DBV/) | negative LDO, 200 mA | -2.7 to -10 V | -1.186 to -10 V |
 | [`power/linear/LM2991S`](power/linear/LM2991S/) | negative LDO, 1 A, ON/OFF | -4 to -26 V | -3 to -24 V |
 | [`power/switching/AP61300Z6-7`](power/switching/AP61300Z6-7/) | buck, 3 A, 2.2 MHz | 2.4 to 5.5 V | 0.6 to 3.6 V |
+| [`power/switching/AP63356DV-7`](power/switching/AP63356DV-7/) | buck, 3.5 A, 450 kHz | 3.8 to 32 V | 0.8 to 31 V |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
 | [`usb/bridge/FT232H`](usb/bridge/FT232H/) | USB 2.0 Hi-Speed to FIFO, UART or JTAG, with EEPROM | mode; 3.3 V, 5 V or VBUS | the FIFO, UART or JTAG on a bus |
 | [`usb/receptacle/UJ20-C`](usb/receptacle/UJ20-C/) | USB-C receptacle, USB 2.0, with TVS and ESD diodes | 5 to 20 V | VBUS, CC1 and CC2, one USB pair |

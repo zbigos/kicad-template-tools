@@ -9,6 +9,7 @@ import helpers  # noqa: F401  (sets the import paths)
 
 import ads1299_gen
 import ap61300_gen
+import ap63356_gen
 import lmk1c_gen
 import max20408_gen
 from abm_gen import Crystal
@@ -91,6 +92,16 @@ CHOICES: dict[type[Block], Choices] = {
         "rtop": [None, "100k"], "rbot": [None, "100k"], "en_signal": SIGNAL, "en_signal_type": KINDS,
         "en_rtop": [None, "100k"], "en_rbot": [None, "100k"], "vin_net": RAILS, "vout_net": [None, "+1V0_CORE_SUPPLY"],
         "en_net": SIGNAL, "ref_u": REF, "ref_l": REF, "ref_c": REF, "ref_fb": REF, "ref_en": [42, 142]},
+    ap63356_gen.Buck: {
+        "vout": [1.8, 2.5, 3.3, 5.0], "iout": [1.0, 2.0, 3.0], "vin": [12.0, 24.0],
+        "inductor": ["IHLP4040DZEK6R8M01", "IHLP4040DZEK4R7M01", "IHLP2525CZEK3R3M01"],
+        "input_caps": [["GRM31CD71H106KE11L"], ["GRM31CD71H106KE11L"] * 2 + ["GRM155R71H104KE14D"]],
+        "output_caps": [["GRM32ER71E226KE15L"] * n for n in (2, 3, 5)], "rtop": [None, "100k"], "rbot": [None, "10k"],
+        "ff_cap": ["auto", "none", "GRM1555C1H150JA01D"], "r_comp": [None, "42.2k"], "c_comp": [None, "GRM155R71H152KA01D"],
+        "c_comp_hf": [None, "GRM1555C1H150JA01D"], "vin_on": [None, 9.0, 10.0], "vin_off": [None, 8.0, 8.8],
+        "en_rtop": [None, "84.5k"], "en_rbot": [None, "11.3k"], "en_signal": SIGNAL, "en_signal_type": KINDS,
+        "pg_type": KINDS, "pg_net": [None, "+3V3", "+3V3_CLOCKS_ANALOG"], "pg_rail": [None, 3.3], "pg_r": ["100k", "10k"],
+        "vin_net": RAILS, "vout_net": [None, "+1V0_CORE_SUPPLY"], "ref_u": REF, "ref_l": REF, "ref_c": REF, "ref_r": REF},
     max20408_gen.Buck: {
         "vout": [0.85, 1.0, 1.8, 3.3], "iout": [3.0, 8.0], "vin": [5.0, 12.0],
         "input_caps": [[N1, "GRM21BR71A475KE51L"] * 2 + [U22] * 2, [N1, "GRM21BR71A475KE51L"] * 2 + [U22] * 4],
