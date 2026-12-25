@@ -6,6 +6,7 @@ Buck converter templates, one folder per regulator part number.
 |---|---|---|---|---|
 | [`AP61300Z6-7/`](AP61300Z6-7/) | Diodes AP61300Z6-7 | up to 3 A from 5 V or 3.3 V | divider from another rail, or a net | |
 | [`AP63356DV-7/`](AP63356DV-7/) | Diodes AP63356DV-7, AP63357DV-7 | up to 3.5 A from 3.8 to 32 V | tied to VIN, UVLO divider, or a net | PG, external compensation |
+| [`AP63356DV-7_inverting/`](AP63356DV-7_inverting/) | Diodes AP63356DV-7, AP63357DV-7 | negative rail, inverting buck-boost | tied to VIN, or UVLO divider | Schottky clamp |
 | [`MAX20408AFOE/`](MAX20408AFOE/) | Analog Devices MAX20408AFOE/VY+ | up to 8 A | RC delay from the input | PGOOD, forced PWM or skip mode |
 
 `kicad_buck/` is shared by all of them: the options and checks that every buck has. It builds on [`common/`](../../common/), which has the gigalib access, resistor picking, drawing helpers, KiCad output and command line. The scripts find both by their relative position, so keep the layout.

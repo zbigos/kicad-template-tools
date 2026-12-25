@@ -54,6 +54,21 @@ TABLE = ((1.2, 2.2e-6, 66e-6, None), (1.5, 2.2e-6, 44e-6, None), (1.8, 2.2e-6, 4
 
 
 # ---------------------------------------------------------------- design
+def uvlo(v_on: float, v_off: float, rtop: str | float | None, rbot: str | float | None,
+         r_case: str) -> tuple[Divider, float, float] | None:
+    """The EN divider for thresholds across it, by datasheet Eq. 2 and 3, and what it really gives.
+    None if v_off is too close to v_on for any divider."""
+    ideal = (EN_OFF / EN_ON * v_on - v_off) / (I_EN_ON - EN_OFF / EN_ON * I_EN)
+    if ideal <= 0:
+        return None
+    top = resistor(nearest(E96, ideal) if rtop is None else rtop, r_case)
+    low = EN_OFF * top.ohms / (v_off - EN_OFF + I_EN_ON * top.ohms)
+    bottom = resistor(nearest(E96, low) if rbot is None else rbot, r_case)
+    on = EN_ON + top.ohms * (EN_ON / bottom.ohms - I_EN)
+    off = EN_OFF + top.ohms * (EN_OFF / bottom.ohms - I_EN_ON)
+    return Divider(top, bottom), on, off
+
+
 @dataclass
 class Buck(Converter):
     PART, KEY, WHAT = "AP63356", "ap63356", "buck converter"
@@ -172,18 +187,13 @@ class Buck(Converter):
         if self.vin_on is None or self.vin_off is None:
             self.report.append("EN tied to VIN: starts with the input")
             return
-        # datasheet Eq. 2 and 3
-        ideal = (EN_OFF / EN_ON * self.vin_on - self.vin_off) / (I_EN_ON - EN_OFF / EN_ON * I_EN)
-        if ideal <= 0:
+        divider = uvlo(self.vin_on, self.vin_off, self.en_rtop, self.en_rbot, self.r_case)
+        if divider is None:
             self.errors.append(f"UVLO: vin_off={self.vin_off:g} V must be below {EN_OFF / EN_ON:.3f} x vin_on "
                                f"({EN_OFF / EN_ON * self.vin_on:.2f} V).")
             return
-        top = resistor(nearest(E96, ideal) if self.en_rtop is None else self.en_rtop, self.r_case)
-        low = EN_OFF * top.ohms / (self.vin_off - EN_OFF + I_EN_ON * top.ohms)
-        bottom = resistor(nearest(E96, low) if self.en_rbot is None else self.en_rbot, self.r_case)
-        self.en = Divider(top, bottom)
-        on = EN_ON + top.ohms * (EN_ON / bottom.ohms - I_EN)
-        off = EN_OFF + top.ohms * (EN_OFF / bottom.ohms - I_EN_ON)
+        self.en, on, off = divider
+        top, bottom = self.en
         self.report.append(f"EN  Rtop={top}  Rbot={bottom}: on at {on:.2f} V, off at {off:.2f} V (typical)")
         for name, got, wanted in (("on", on, self.vin_on), ("off", off, self.vin_off)):
             if abs(got / wanted - 1) > 0.05:

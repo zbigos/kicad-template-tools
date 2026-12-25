@@ -12,6 +12,7 @@ mypy_path = [
     "power/switching/AP61300Z6-7",
     "power/switching/MAX20408AFOE",
     "power/switching/AP63356DV-7",
+    "power/switching/AP63356DV-7_inverting",
     "power/linear",
     "power/linear/TPS51200DRC",
     "power/linear/LM1117",

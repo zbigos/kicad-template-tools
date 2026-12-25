@@ -154,9 +154,11 @@ class Sheet:
         self.parts.add(p.symbol)
         self.symbol(p.symbol, x, y, ref, pins, {"Value": p.mpn, **p.fields}, texts, rot, mirror=mirror)
 
-    def rail(self, net: str, x: float, y: float, rot: int = 0, beside: bool = False) -> None:
+    def rail(self, net: str, x: float, y: float, rot: int = 0, beside: bool = False,
+             below: bool = False) -> None:
         """A power symbol. GND can lie down or hang upwards: `rot` 270 points left, 90 right,
-        180 up. `beside` puts the name to the right of the arrow, where there is no room above it."""
+        180 up. `beside` puts the name to the right of the arrow, where there is no room above it, and
+        `below` under an arrow that was turned to point down."""
         # Power symbols keep KiCad's standard 50 mil net name.
         side = max(6.08, 0.55 * len(net) + 2.5) if rot != 90 else -max(6.08, 0.55 * len(net) + 3.8)     # lying down: beyond the arrow
         tx, ty = (x, y + 4.6) if is_ground(net) else (x + side, y) if rot else (x, y - 4.3)
@@ -165,6 +167,8 @@ class Sheet:
             text = Text(x, y - 4.6, 1.27)
         elif is_ground(net) and rot:
             text = Text(x + (4.6 if rot == 90 else -4.6), y, 1.27, upright=True)
+        elif below:
+            text = Text(x, y + 4.3, 1.27)
         elif beside:
             text = Text(x + 1.27, y - 1.27, 1.27, LEFT)
         ref = f"#PWR{self.pwr:04d}"

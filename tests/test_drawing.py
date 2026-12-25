@@ -9,6 +9,7 @@ import ads1299_gen
 import lmk1c_gen
 import ap61300_gen
 import ap63356_gen
+import ap63356_inv_gen
 import lm1117_gen
 import lm3480_gen
 import tlv767_gen
@@ -50,6 +51,8 @@ DESIGNS: dict[str, Block] = {
     "ap63356": ap63356_gen.Buck(), "ap63356 net": ap63356_gen.Buck(en_signal="PG_1V0", pg_type="hierarchical"),
     "ap63356 all": ap63356_gen.Buck(vin=24, vin_on=10, vin_off=8.8, r_comp="42.2k", c_comp="GRM155R71H152KA01D",
                                     c_comp_hf="GRM1555C1H150JA01D", pg_net="+3V3", pg_rail=3.3, pg_type="global"),
+    "ap63356 inv": ap63356_inv_gen.Inverter(),
+    "ap63356 inv uvlo": ap63356_inv_gen.Inverter(vin_on=10, vin_off=4, clamp="none", ff_cap="none"),
     "tps51200": Ldo(), "tps51200 pgood": Ldo(pg=True),
     "tps51200 rails": Ldo(vldoin=1.5, pg=True, pg_net="+1V8", pg_rail=1.8, en_signal="S3_N"),
     "ddr3": Ddr3(), "ddr3 x32": Ddr3(dq=["0-7", "8-15", "16-23", "24-31"], bus_type="hierarchical"),
