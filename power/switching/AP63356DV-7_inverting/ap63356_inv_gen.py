@@ -26,7 +26,6 @@ from kicad_blocks import (Cap, Divider, Node, Sheet, biased, cap, find_load_cap,
                           library_part, main, rail_name)
 from kicad_buck import Converter  # noqa: E402
 
-FSW_MAX = 500e3
 EN_PIN_MAX = buck.EN_ABS_MAX
 F_RHP_MIN = 100e3                   # rule of thumb, not from the datasheet
 
@@ -159,9 +158,9 @@ class Inverter(Converter):
             self.errors.append(f"EN pin reaches {pin:.1f} V, above its {EN_PIN_MAX:g} V maximum.")
 
     def check_switching(self) -> None:
-        t_on = self.duty(self.vhi) / FSW_MAX
+        t_on = self.duty(self.vhi) / buck.FSW_MAX
         if t_on < buck.T_ON_MIN:
-            self.errors.append(f"On-time at VIN={self.vhi:.2f} V and {FSW_MAX / 1e3:g} kHz is {t_on * 1e9:.0f} "
+            self.errors.append(f"On-time at VIN={self.vhi:.2f} V and {buck.FSW_MAX / 1e3:g} kHz is {t_on * 1e9:.0f} "
                                f"ns, below the {buck.T_ON_MIN * 1e9:.0f} ns minimum.")
         zero = self.rhp_zero(self.vlo)
         self.report.append(f"Duty {self.duty(self.vhi):.3f}..{self.duty(self.vlo):.3f}, right half plane zero "
@@ -173,9 +172,10 @@ class Inverter(Converter):
     def check_coil(self) -> None:
         ind, tag = self.coil, f"Inductor {self.coil}"
         ends = (self.vlo, self.vhi)
-        ripple = {v: self.coil_ripple(v) / (1 - ind.tol) for v in ends}      # inductance at its low end
+        slow = buck.FSW / buck.FSW_MIN           # inductance and frequency at their low ends
+        ripple = {v: self.coil_ripple(v) * slow / (1 - ind.tol) for v in ends}
         peak = max(self.coil_average(v) + ripple[v] / 2 for v in ends)
-        valley = self.coil_average(self.vlo) - ripple[self.vlo] / 2
+        valley = self.coil_average(self.vlo) - self.coil_ripple(self.vlo) / 2
         average = self.coil_average(self.vlo)
         if ind.isat < peak:
             self.errors.append(f"{tag}: saturates at {ind.isat:g} A but the peak current is {peak:.2f} A.")
@@ -194,7 +194,7 @@ class Inverter(Converter):
         if not 0.999 * buck.L_MIN <= ind.henries <= 1.001 * buck.L_MAX:
             self.warnings.append(f"{tag}: outside the recommended 2.2..10 uH.")
         self.report.append(f"Coil {average:.3f} A average, ripple {self.coil_ripple(self.vhi):.2f} A, "
-                           f"peak {peak:.2f} A (L at -{100 * ind.tol:g} %)")
+                           f"peak {peak:.2f} A (L at -{100 * ind.tol:g} %, {buck.FSW_MIN / 1e3:g} kHz)")
 
     def check_capacitors(self) -> None:
         for bank, caps, volts, least in (
@@ -218,7 +218,7 @@ class Inverter(Converter):
 
         left = sum(biased(c, self.vo) for c in self.cout)
         d = self.duty(self.vlo)
-        volts = self.iout * d / (buck.FSW * left)
+        volts = self.iout * d / (buck.FSW_MIN * left)
         if volts > 0.01 * self.vo:
             self.errors.append(f"Output ripple is about {volts * 1e3:.0f} mV, over 1 % of VOUT; add capacitance.")
         rms = self.coil_average(self.vlo) * math.sqrt(d * (1 - d))
