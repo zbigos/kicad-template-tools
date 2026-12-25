@@ -12,15 +12,10 @@ from kicad_blocks.sexpr import dump
 # Net class directives on the edge of the DQS box, and the title of the SFP box on a wire: left as they are
 KNOWN = {"artix7_io_gen", "sfp_gen"}
 # These still have overlaps with some options, mostly with long net names. Take one out when it is fixed.
-NOT_YET = KNOWN | {"ap61300_gen", "max20408_gen", "tps51200_gen", "ddr3_gen", "rp2040_gen", "rp2350_gen",
-                   "tps7a30_gen", "tps7a33_gen", "tps723_gen", "lm2991_gen"}
-
-# EN's net name lies on the wire of the input capacitor
-KNOWN_DESIGNS = {"tps7a30 bare"}
-
+NOT_YET = KNOWN | {"ap61300_gen", "max20408_gen", "tps51200_gen", "ddr3_gen", "rp2040_gen", "rp2350_gen"}
 
 @pytest.mark.parametrize("name", [n for n, d in DESIGNS.items()
-                                  if type(d).__module__ not in KNOWN and n not in KNOWN_DESIGNS])
+                                  if type(d).__module__ not in KNOWN])
 def test_nothing_touches(name: str) -> None:
     assert overlaps(DESIGNS[name].schematic()) == []
 

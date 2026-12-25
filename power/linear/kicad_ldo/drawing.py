@@ -1,8 +1,8 @@
 """The layout of an LDO's schematic around gigalib's IC symbol."""
-import math
 from typing import TYPE_CHECKING
 
 from kicad_blocks import Cap, Sheet, Text
+from kicad_blocks.sheet import name_width
 from kicad_blocks.symbols import gigalib_symbol, library_pins
 
 if TYPE_CHECKING:
@@ -13,11 +13,6 @@ PITCH, STAGGER = 6.35, 5.08          # capacitors of one bank
 CAP_Y = 7.62                         # below the input and output rails
 Y_IN, IC_X = 88.9, 101.6
 Points = dict[str, tuple[float, float]]          # pin name -> where it is on the sheet
-
-
-def width(name: str, size: float = 1.27) -> float:
-    """Length of a net name, rounded up to the grid."""
-    return math.ceil((0.95 * size * len(name) + 1.27) / 1.27) * 1.27
 
 
 def room(c: Cap) -> float:
@@ -74,7 +69,7 @@ def draw_input(d: "LinearRegulator", s: Sheet, at: Points) -> float:
     s.wire((xs[-1], Y_IN), (pin_x, Y_IN))
     if signal:
         # a local label reads to the right: it has to end before the first capacitor
-        start = xs[0] - (width(signal[0]) + 1.27 if signal[1] == "local" else 5.08)
+        start = xs[0] - (name_width(signal[0]) + 1.27 if signal[1] == "local" else 5.08)
         s.wire((pin_x, at["EN"][1]), (start, at["EN"][1]))
         s.port(signal[0], signal[1], start, at["EN"][1])
     return xs[0]
@@ -86,7 +81,7 @@ def draw_output(d: "LinearRegulator", s: Sheet, at: Points) -> None:
     end = rx
     if d.fb:
         name = d.inner_net("ADJ" if "ADJ" in at else "FB")
-        end = rx + max(10.16, width(name, 0.635) + 5.08)        # past the net name
+        end = rx + max(10.16, name_width(name, 0.635) + 5.08)        # past the net name
         tap = out + 10.16
         if "ADJ" in at:                             # leaves the bottom of the IC
             x, y = at["ADJ"]

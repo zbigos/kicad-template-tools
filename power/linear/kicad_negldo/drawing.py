@@ -2,6 +2,7 @@
 from typing import TYPE_CHECKING
 
 from kicad_blocks import Cap, Node, Sheet, Text
+from kicad_blocks.sheet import name_width
 from kicad_blocks.symbols import gigalib_symbol, library_pins
 
 from .limits import Limits
@@ -21,7 +22,7 @@ def library_symbol(lim: Limits) -> Node:
 
 def room(c: Cap) -> float:
     """Width a capacitor and the text beside it take; polymers also show their part number."""
-    return 10.16 if c.esr else 6.35
+    return 11.43 if c.esr else 6.35
 
 
 def upright(s: Sheet, c: Cap, ref: int, x: float, y_from: float, y: float) -> None:
@@ -75,7 +76,8 @@ def draw_input(d: "NegativeLdo", s: Sheet, pin_x: float, vin: float, en: float) 
     """Input bank beside the IN pin, then EN. Returns the left end."""
     grounded = not d.en_signal and d.LIMITS.en_high_is_off
     last = pin_x - room(d.cin[-1]) - (2.54 if grounded else 0)
-    xs = [last - PITCH * (len(d.cin) - 1 - i) for i in range(len(d.cin))]
+    pitch = max(PITCH, *(room(c) for c in d.cin))
+    xs = [last - pitch * (len(d.cin) - 1 - i) for i in range(len(d.cin))]
     s.wire((xs[0], vin - 2.54), (xs[0], vin))
     s.rail(d.in_rail, xs[0], vin - 2.54)
     s.wire(*((x, vin) for x in xs))
@@ -85,7 +87,8 @@ def draw_input(d: "NegativeLdo", s: Sheet, pin_x: float, vin: float, en: float) 
         s.junction(x, vin)
     tie = pin_x - 2.54
     if d.en_signal:
-        start = xs[0] - 5.08
+        # a local label reads to the right: it has to end before the first capacitor
+        start = xs[0] - (name_width(d.en_signal) + 1.27 if d.en_signal_type == "local" else 5.08)
         s.wire((xs[-1], vin), (pin_x, vin))
         s.wire((pin_x, en), (start, en))
         s.port(d.en_signal, d.en_signal_type, start, en)
@@ -107,15 +110,16 @@ def draw_output(d: "NegativeLdo", s: Sheet, rx: float, out: float, ic_y: float,
     fb, tap = ic_y - at[feedback][1], out + 7.62
     first = d.ref_c + len(d.cin)
     nr_name = next((name for name in at if name.startswith("NR")), None)
-    div_x = rx + 10.16
+    div_x = rx + max(10.16, name_width(d.inner_net("FB"), 0.635) + 5.08)        # past the net name
     if nr_name:
         nr = ic_y - at[nr_name][1]
         if d.c_nr:
-            s.wire((rx, nr), (rx + 5.08, nr))
+            nr_x = rx + max(5.08, name_width(d.inner_net("NR"), 0.635) + 2.54)
+            s.wire((rx, nr), (nr_x, nr))
             s.small_net(d.inner_net("NR"), rx + 0.635, nr)
-            upright(s, d.c_nr, first, rx + 5.08, nr, out + CAP_Y + 2.54)
+            upright(s, d.c_nr, first, nr_x, nr, out + CAP_Y + 2.54)
             first += 1
-            div_x = rx + 12.7                   # past the text of the NR cap
+            div_x = max(div_x, nr_x + 7.62)     # past the text of the NR cap
         else:
             s.no_connect(rx, nr)
 
@@ -135,7 +139,8 @@ def draw_output(d: "NegativeLdo", s: Sheet, rx: float, out: float, ic_y: float,
         s.wire((end, out + 6.35), (end, tap), (div_x, tap))
         first += 1
 
-    xs = [end + 7.62 + PITCH * i for i in range(len(d.cout))]
+    pitch = max(PITCH, *(room(c) for c in d.cout))
+    xs = [end + 7.62 + pitch * i for i in range(len(d.cout))]
     s.wire((rx, out), (div_x, out), (end, out), (xs[0], out))
     if d.c_ff:
         s.junction(end, out)
