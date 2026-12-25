@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a checked AP63356DV-7 buck converter as a KiCad 10 schematic.
+"""Generate a checked AP63356DV-7 or AP63357DV-7 buck converter as a KiCad 10 schematic.
 
     python3 ap63356_gen.py                                  # +12V -> +5V, 3 A
     python3 ap63356_gen.py --vin 24 --vout 3.3 --inductor IHLP4040DZEK4R7M01 -o buck_3v3.kicad_sch
@@ -26,7 +26,7 @@ from kicad_buck import Converter  # noqa: E402
 
 # ---------------------------------------------------------------- datasheet
 # Diodes DS41949 Rev. 3-2 (August 2019), AP63356/AP63357.
-MPN = "AP63356DV-7"
+MPNS = {"AP63356DV-7": "forced PWM", "AP63357DV-7": "PFM at light load"}
 VREF, VREF_TOL = 0.800, 0.01
 VIN_MIN, VIN_MAX = 3.8, 32.0
 VOUT_MAX = 31.0
@@ -58,6 +58,7 @@ TABLE = ((1.2, 2.2e-6, 66e-6, None), (1.5, 2.2e-6, 44e-6, None), (1.8, 2.2e-6, 4
 class Buck(Converter):
     PART, KEY, WHAT = "AP63356", "ap63356", "buck converter"
 
+    mpn: str = "AP63356DV-7"      # or "AP63357DV-7"
     vout: float = 5.0
     iout: float = 3.0
     vin: float = 12.0
@@ -107,7 +108,10 @@ class Buck(Converter):
         self.check_options()
         self.stop_on_errors()
 
-        self.ic = library_part(MPN, "ic")
+        self.ic = library_part(self.mpn, "ic")
+        self.mode = MPNS[self.mpn]
+        if self.mpn == "AP63357DV-7":
+            self.report.append("PFM at light load: output ripple there is not estimated")
         self.boot = cap(self.boot_cap)
         self.fb = self.divider("Feedback divider", VREF, self.vout, self.vout_tol,
                                self.rtop, self.rbot, "30k")
@@ -121,6 +125,8 @@ class Buck(Converter):
         self.check_thermal(RDS_HS, RDS_LS, THETA_JA, TJ_MAX)
 
     def check_options(self) -> None:
+        if self.mpn not in MPNS:
+            self.errors.append(f"mpn={self.mpn!r}: use {', '.join(MPNS)}.")
         for name, kind in (("en_signal_type", self.en_signal_type), ("pg_type", self.pg_type)):
             if kind not in PORTS:
                 self.errors.append(f"{name}={kind!r}: use {', '.join(PORTS)}.")

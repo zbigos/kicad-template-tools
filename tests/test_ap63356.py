@@ -30,6 +30,11 @@ def test_defaults() -> None:
     assert not buck.warnings
 
 
+def test_the_pfm_part_differs_only_in_name_and_note() -> None:
+    text = ap63356_gen.Buck(mpn="AP63357DV-7").schematic()
+    assert "AP63357DV-7" in text and "PFM at light load" in text and "forced PWM" not in text
+
+
 def test_uvlo_divider_follows_the_datasheet_equations() -> None:
     en = ap63356_gen.Buck(vin=24, vin_on=10, vin_off=8.8).en
     assert en is not None
@@ -37,6 +42,7 @@ def test_uvlo_divider_follows_the_datasheet_equations() -> None:
 
 
 @pytest.mark.parametrize("options, message", [
+    ({"mpn": "AP63300"}, "use AP63356DV-7, AP63357DV-7"),
     ({"iout": 3.5}, "guaranteed 4.0 A current limit"),
     ({"vin": 32.0}, "the part needs"),
     ({"vin": 24.0, "vout": 1.2, "inductor": "IHLP2525CZEK2R2M01"}, "below the 120 ns minimum"),

@@ -35,7 +35,7 @@ def draw(d: "Buck", s: Sheet) -> None:
     s.input_bank(d.in_rail, list(enumerate(d.cin, d.ref_c + 1 + len(d.cout))), x_last, LX, Y - 5.08)
     draw_output(d, s, refs_c, refs_r)
 
-    s.note(f"U{d.ref_u}: 450 kHz, forced PWM, {'external' if d.external else 'internal'} compensation",
+    s.note(f"U{d.ref_u}: 450 kHz, {d.mode}, {'external' if d.external else 'internal'} compensation",
            X - 12.7, Y + 43.18)
 
 

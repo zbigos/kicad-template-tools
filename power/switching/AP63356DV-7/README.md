@@ -1,7 +1,7 @@
-# AP63356DV-7 buck
+# AP63356 / AP63357 buck
 
-Diodes AP63356: synchronous buck, 3.8 to 32 V in, 0.8 to 31 V out, 3.5 A, 450 kHz, forced PWM. The regulator is
-`AP63356DV-7` in gigalib.
+Diodes AP63356 and AP63357: synchronous buck, 3.8 to 32 V in, 0.8 to 31 V out, 3.5 A, 450 kHz. The AP63356 stays in
+PWM at any load; the AP63357 drops into PFM at light load. The checks are the same. Both are in gigalib.
 
 ![example](ap63356_buck.png)
 
@@ -14,6 +14,7 @@ python3 ap63356_gen.py --vin 24 --vout 3.3 --inductor IHLP4040DZEK4R7M01 -o buck
 
 | Flag | Default | Meaning |
 |---|---|---|
+| `--mpn` | `AP63356DV-7` | or `AP63357DV-7` |
 | `--vout` | 5.0 | output voltage |
 | `--iout` | 3.0 | load current, A. See "3.5 A" below |
 | `--vin`, `--vin-tol` | 12, 0.05 | input voltage and its tolerance |
@@ -64,7 +65,7 @@ Errors: the common ones in [`../README.md`](../README.md), the low-side valley l
 **3.5 A.** The guaranteed high-side current limit is 4.0 A. With the default 6.8 uH from 12 V the worst peak at
 3.5 A is over 4.0 A, so the script refuses it. Use more inductance, if the other checks allow it.
 
-**Not checked.** Loop stability, with either compensation. The external values are yours: datasheet Table 2 gives
+**Not checked.** Loop stability, with either compensation, and the AP63357's output ripple in PFM. The external values are yours: datasheet Table 2 gives
 27k and 3.9 nF at 2.5 V, 27k and 3.3 nF at 3.3 V, 38k and 3.3 nF at 5 V, 47k and 6.8 nF at 12 V, with 3 or 4 x 22 uF.
 
 **Not drawn.** A start delay capacitor on EN.

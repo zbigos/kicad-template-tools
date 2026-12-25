@@ -93,6 +93,7 @@ CHOICES: dict[type[Block], Choices] = {
         "en_rtop": [None, "100k"], "en_rbot": [None, "100k"], "vin_net": RAILS, "vout_net": [None, "+1V0_CORE_SUPPLY"],
         "en_net": SIGNAL, "ref_u": REF, "ref_l": REF, "ref_c": REF, "ref_fb": REF, "ref_en": [42, 142]},
     ap63356_gen.Buck: {
+        "mpn": list(ap63356_gen.MPNS),
         "vout": [1.8, 2.5, 3.3, 5.0], "iout": [1.0, 2.0, 3.0], "vin": [12.0, 24.0],
         "inductor": ["IHLP4040DZEK6R8M01", "IHLP4040DZEK4R7M01", "IHLP2525CZEK3R3M01"],
         "input_caps": [["GRM31CD71H106KE11L"], ["GRM31CD71H106KE11L"] * 2 + ["GRM155R71H104KE14D"]],
