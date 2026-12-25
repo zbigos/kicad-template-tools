@@ -35,10 +35,11 @@ python3 sic46x_gen.py --mpn SiC471ED-T1-GE3 --iout 10 --inductor IHLP6767GZEK4R7
 | `--fsw-r` | from vout and fsw | the fSW resistor, to override |
 | `--ss-cap` | `GCM155R71C333KA37D` | 33 nF, 5.3 ms soft-start (C x 0.8 V / 5 uA) |
 | `--cin` | `2xGCM32DC72A475KE02L GRM188R72A104KA35D` | input capacitors (4.7 uF and 100 nF, 100 V) |
-| `--cout` | `3xGRM32EC81C476KE15L` | output capacitors (47 uF 16 V) |
+| `--cout` | `3xGRM32EC81C476KE15L` `GRM188R72A104KA35D` | output capacitors (47 uF 16 V, and 100 nF as Vishay draws) |
 | `--inductor` | `IHLP5050EZEK4R7M01` | 4.7 uH |
 | `--vdd-cap` | `GRM155Z71A105KE01D` | 1 uF from VDD |
 | `--vdrv-cap` | `GRM188Z71C475KE21D` | 4.7 uF from VDRV |
+| `--vcin-r`, `--vcin-cap` | 0R, 100 nF | VIN to VCIN, and `GRM188R72A104KA35D` at the pin. Vishay asks for an RC filter and fits 0R |
 | `--boot-cap`, `--boot-r` | 100 nF; 3.3R or 4.7R | in series from BOOT to PHASE; 4.7R on the two smallest of each family |
 | `--r-case` | 0402 | case of resistors given as values or picked |
 | `--rtop`, `--rbot` | picked, 10k | feedback divider, Rbot at most 10k |
@@ -66,7 +67,7 @@ python3 sic46x_gen.py --mpn SiC471ED-T1-GE3 --iout 10 --inductor IHLP6767GZEK4R7
 | `PG_5V` | local label, or `--pg-type` | out, open drain |
 | `--en-signal` | label | in |
 | the `--pg-net` rail | power symbol | in |
-| `U1_SW_5V`, `U1_FB_5V`, `U1_BOOT_5V`, `U1_BR_5V`, `U1_PH_5V`, `U1_VDD_5V`, `U1_VDRV_5V`, `U1_SS_5V`, `U1_FSW_5V`, `U1_MODE_5V`, `U1_ILIM_5V`, `U1_VSNS_5V`, `U1_RN_5V`, `U1_COMP_5V`, `U1_CC_5V` | local | stay inside |
+| `U1_SW_5V`, `U1_FB_5V`, `U1_VCIN_5V`, `U1_BOOT_5V`, `U1_BR_5V`, `U1_PH_5V`, `U1_VDD_5V`, `U1_VDRV_5V`, `U1_SS_5V`, `U1_FSW_5V`, `U1_MODE_5V`, `U1_ILIM_5V`, `U1_VSNS_5V`, `U1_RN_5V`, `U1_COMP_5V`, `U1_CC_5V` | local | stay inside |
 
 VCIN is tied straight to VIN (Vishay's example fits 0 ohm in the RC filter); the 100 nF in `--cin` is its capacitor, so
 place it at VCIN. GL is left open. The internal VDRV regulator is always used.

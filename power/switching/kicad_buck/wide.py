@@ -40,8 +40,10 @@ class Wide(Microbuck):
     input_caps: list[str] = field(
         default_factory=lambda: ["GCM32DC72A475KE02L"] * 2 + ["GRM188R72A104KA35D"])
     output_caps: list[str] = field(
-        default_factory=lambda: ["GRM32EC81C476KE15L"] * 3)
+        default_factory=lambda: ["GRM32EC81C476KE15L"] * 3 + ["GRM188R72A104KA35D"])
     inductor: str = "IHLP5050EZEK4R7M01"
+    vcin_r: str | float = "0R"      # from VIN to VCIN; Vishay's schematics fit 0R
+    vcin_cap: str = "GRM188R72A104KA35D"    # at the VCIN pin
     vdd_cap: str = "GRM155Z71A105KE01D"
     vdrv_cap: str = "GRM188Z71C475KE21D"
     boot_cap: str = "GRM155R71H104KE14D"
@@ -93,6 +95,8 @@ class Wide(Microbuck):
         self.r_boot = resistor(self.boot_r if self.boot_r is not None else
                                "4.7R" if small else "3.3R", self.r_case)
         self.r_mode = resistor(MODE_R[self.mode], self.r_case)
+        self.r_vcin, self.vcin = resistor(self.vcin_r, self.r_case), cap(self.vcin_cap)
+        self.check_cap_voltage("VCIN cap", self.vcin, self.vhi)
         self.r_fsw = (resistor(self.fsw_r, self.r_case) if self.fsw_r is not None else
                       self.resistor_for(self.vout / (self.hertz * K_FSW)))
         self.fb = self.divider("Feedback divider", VREF, self.vout, self.vout_tol, self.rtop, self.rbot, "10k")

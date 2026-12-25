@@ -61,6 +61,7 @@ class Buck(Microbuck):
     output_caps: list[str] = field(
         default_factory=lambda: ["GRM32EC81C476KE15L"] * 5)
     inductor: str = "IHLP4040DZEKR36M01"
+    vin_cap: str = "GRM155R71H104KE14D"     # at the VIN pin, which feeds the internal LDO
     vdd_cap: str = "GRM155Z71A105KE01D"
     pvcc_cap: str = "GRM188Z71C475KE21D"
     boot_cap: str = "GRM155R71H104KE14D"
@@ -111,6 +112,8 @@ class Buck(Microbuck):
         self.hertz = self.fsw * 1e3
         self.boot, self.vdd, self.pvcc = cap(self.boot_cap), cap(self.vdd_cap), cap(self.pvcc_cap)
         self.r_boot = resistor(self.boot_r, self.r_case)
+        self.vin_pin = cap(self.vin_cap)
+        self.check_cap_voltage("VIN cap", self.vin_pin, self.vhi)
         self.r_vset = resistor(VSET[self.vout], self.r_case)
         self.r_rt = resistor(FSW[self.fsw], self.r_case)
         self.r_addr = resistor(RES[self.address - ADDRESS], self.r_case)

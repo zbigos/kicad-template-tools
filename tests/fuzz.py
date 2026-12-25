@@ -85,6 +85,7 @@ BIG: Choices = {"input_caps": [[C10], [C10, C10]], "output_caps": [["EEEFN1V470P
 
 # the options that the two 45..60 V microBUCK templates share
 WIDE: Choices = {
+    "vcin_r": ["0R", "10R"], "vcin_cap": ["GRM188R72A104KA35D"],
     "vout": [3.3, 5.0, 12.0], "iout": [2.0, 4.0], "vin": [24.0, 36.0], "fsw": [400, 500], "mode": ["ccm", "skip"],
     "inductor": ["IHLP5050EZEK4R7M01", "IHLP5050EZEK8R2M01"],
     "input_caps": [["GCM32DC72A475KE02L"] * n + ["GRM188R72A104KA35D"] for n in (1, 2, 4)],
@@ -142,7 +143,7 @@ CHOICES: dict[type[Block], Choices] = {
         "vin": [12.0], "fsw": [500, 600], "address": [16, 30], "inductor": ["IHLP4040DZEK1R0M01", "IHLP4040DZEKR36M01"],
         "input_caps": [["GCJ32EC71E226KE02L"] * n + ["GRM155R71H104KE14D"] for n in (1, 3, 4)],
         "output_caps": [["GRM32EC81C476KE15L"] * n for n in (4, 5, 6)], "vdd_cap": ["GRM155Z71A105KE01D"],
-        "pvcc_cap": ["GRM188Z71C475KE21D"], "boot_r": ["0R", "1R"], "en_rtop": ["100k"], "en_rbot": [None, "39k"],
+        "vin_cap": ["GRM155R71H104KE14D"], "pvcc_cap": ["GRM188Z71C475KE21D"], "boot_r": ["0R", "1R"], "en_rtop": ["100k"], "en_rbot": [None, "39k"],
         "en_signal": SIGNAL, "en_signal_type": KINDS, "bus": ["PMB", "PMBUS_AUX"],
         "bus_alias": ["PMBUS", ""], "bus_type": KINDS, "pg_type": KINDS, "pg_net": [None, "+3V3", "+3V3_CLOCKS_ANALOG"],
         "pg_rail": [None, 3.3], "pg_r": ["100k", "10k"], "ff_cap": ["none"], "vin_net": RAILS,

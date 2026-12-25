@@ -30,6 +30,7 @@ python3 sic45x_gen.py --mpn SiC450ED-T1-GE3 --iout 35 --inductor IHLP5050FDEKR15
 | `--cin` | `3xGCJ32EC71E226KE02L GRM155R71H104KE14D` | input capacitors (22 uF 25 V and 100 nF) |
 | `--cout` | `5xGRM32EC81C476KE15L` | output capacitors (47 uF 16 V) |
 | `--inductor` | `IHLP4040DZEKR36M01` | 0.36 uH |
+| `--vin-cap` | 100 nF | `GRM155R71H104KE14D`, at the VIN pin |
 | `--vdd-cap`, `--pvcc-cap` | 1 uF, 4.7 uF | `GRM155Z71A105KE01D`, `GRM188Z71C475KE21D` |
 | `--boot-cap`, `--boot-r` | 100 nF, 0R | in series from BOOT to PHASE |
 | `--r-case` | 0402 | case of the resistors |
@@ -62,7 +63,7 @@ python3 sic45x_gen.py --mpn SiC450ED-T1-GE3 --iout 35 --inductor IHLP5050FDEKR15
 | `U1_SW_1V0`, `U1_EN_1V0`, `U1_BOOT_1V0`, `U1_BR_1V0`, `U1_PH_1V0`, `U1_VDD_1V0`, `U1_PVCC_1V0`, `U1_VSET_1V0`, `U1_RT_1V0`, `U1_ADDR_1V0` | local | stay inside |
 
 VSEN+ senses at the inductor's output and VSEN- goes to GND: in the layout, route both as a pair to the load.
-VIN is tied to PVIN. GH and GL are left open.
+VIN is tied to PVIN and has a capacitor of its own. GH and GL are left open.
 
 ## Checks
 

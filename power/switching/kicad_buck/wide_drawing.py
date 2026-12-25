@@ -46,21 +46,38 @@ def draw_common(d: Wide, s: Sheet, rows: dict[str, int], bottom: float) -> Itera
         s.rail("GND", gx, s.gnd)
     s.no_connect(RX, Y + 2.54 * rows["GL"])
 
+    used = 5 + any(pin == "ILIM" and part is not None for pin, _, part in d.left_parts())
+    refs_r = iter(range(d.ref_r + used, 10000))
     left = draw_left(d, s)
-    vcin, x = Y + 2.54, LX - 5.08                       # VCIN, and EN from below, to VIN
+    vcin, x = Y + 2.54, LX - 5.08                       # EN joins VCIN from below
     left = draw_enable(d, s, left, Y + 2.54 * rows["EN"], vcin)
-    s.wire((LX, vcin), (x, vcin), (x, Y))
-    s.junction(x, Y)
+    left = draw_vcin(d, s, left - 12.7, vcin, next(refs_r))
     s.bus = Y
     first = d.ref_c + 4 + len(d.cout)
     s.input_bank(d.in_rail, list(enumerate(d.cin, first)), left - 10.16, LX, Y - 5.08, CAPS, STAGGER)
     draw_boot(d, s)
-    used = 5 + any(pin == "ILIM" and part is not None for pin, _, part in d.left_parts())
-    return iter(range(d.ref_r + used, 10000))
+    return refs_r
+
+
+def draw_vcin(d: Wide, s: Sheet, x: float, y: float, ref_r: int) -> float:
+    """VIN - resistor - VCIN, with the pin's own capacitor in the column at x. Returns where it leaves VIN."""
+    r, up = x - 7.62, x - 17.78
+    s.wire((LX, y), (x, y), (r + 2.54, y))
+    s.junction(x, y)
+    s.resistor_flat(d.r_vcin, ref_r, r, y, beside=True)
+    s.wire((r - 2.54, y), (up, y), (up, Y))
+    s.junction(up, Y)
+    s.small_net(d.inner_net("VCIN"), LX - room(d.inner_net("VCIN")) - 5.08, y)
+    centre = s.gnd - 10.16
+    s.cap(d.vcin, d.ref_c + 4 + len(d.cout) + len(d.cin), x, centre)
+    s.wire((x, y), (x, centre - 2.54))
+    s.wire((x, centre + 2.54), (x, s.gnd))
+    s.rail("GND", x, s.gnd)
+    return up
 
 
 def extra_caps(d: Wide) -> Iterator[int]:
-    return iter(range(d.ref_c + 4 + len(d.cout) + len(d.cin), 10000))
+    return iter(range(d.ref_c + 5 + len(d.cout) + len(d.cin), 10000))
 
 
 def title(d: Wide, s: Sheet, limit: str) -> None:

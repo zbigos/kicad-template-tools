@@ -28,10 +28,9 @@ def draw(d: "Buck", s: Sheet) -> None:
 
     left = draw_columns(d, s)
     left = min(left, draw_bus(d, s))
-    left = draw_enable(d, s, left)
-    vin, x = Y + 2.54, LX - 5.08                        # VIN to PVIN
-    s.wire((LX, vin), (x, vin), (x, Y))
-    s.junction(x, Y)
+    at = left - 12.7
+    draw_vin(d, s, at)
+    left = draw_enable(d, s, at)
     s.bus = Y
     s.input_bank(d.in_rail, list(enumerate(d.cin, d.ref_c + 3 + len(d.cout))), left - 10.16, LX, Y - 5.08,
                  CAPS, STAGGER)
@@ -39,6 +38,20 @@ def draw(d: "Buck", s: Sheet) -> None:
     draw_output(d, s)
     draw_power_good(d, s, iter(range(d.ref_r + 6, 10000)), PG)
     s.note(f"U{d.ref_u}: {d.vout:g} V, {d.fsw} kHz, PMBus 0x{d.address:02X}", X - 17.78, GND_Y + 11.43)
+
+
+def draw_vin(d: "Buck", s: Sheet, x: float) -> None:
+    """VIN to PVIN, with the pin's own capacitor in the column at x."""
+    y, join = Y + 2.54, LX - 5.08
+    s.wire((LX, y), (join, y), (x, y))
+    s.wire((join, y), (join, Y))
+    s.junction(join, y)
+    s.junction(join, Y)
+    centre = PART_Y
+    s.cap(d.vin_pin, d.ref_c + 3 + len(d.cout) + len(d.cin), x, centre)
+    s.wire((x, y), (x, centre - 2.54))
+    s.wire((x, centre + 2.54), (x, GND_Y))
+    s.rail("GND", x, GND_Y)
 
 
 def draw_columns(d: "Buck", s: Sheet) -> float:
@@ -82,7 +95,7 @@ def draw_enable(d: "Buck", s: Sheet, left: float) -> float:
         s.wire((x, EN), (LX, EN))
         s.port(d.en_signal, d.en_signal_type, x, EN)
         return min(left, LX - room(d.en_signal, 1.1) - 2.54)
-    x = left - 10.16                    # room for the references beside the resistors
+    x = left - max(10.16, room(d.inner_net("EN")) + 2.54)    # room for the references and the net name
     s.resistor(d.r_top, d.ref_r + 3, x, Y, Y + 3.81, EN)
     s.junction(x, Y)
     s.wire((x, EN), (LX, EN))
