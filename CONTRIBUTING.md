@@ -80,7 +80,19 @@ pip install -r requirements-dev.txt
 mypy && pytest          # needs GIGALIB_DIR, or gigalib cloned next to this repository
 ```
 
-While you work, `pytest --changed` runs only the tests that your changes since `origin/main` can reach, committed or not. It doesn't notice a changed gigalib. Run all of them before a pull request; CI always does.
+### Only the tests a change can reach
+
+```sh
+git fetch                            # it compares with origin/main
+pytest --changed                     # while you work, committed or not
+pytest --changed -k overlap          # with any other pytest option
+pytest                               # everything, before a pull request
+```
+
+- **What runs:** the test files that import a changed file, directly or not. An example, README or symbol counts for the folder it is in. Of the tests over all templates, only the affected ones' cases run. `test_repo.py` always runs.
+- **A change in `common/`** or to `tests/conftest.py`, `pyproject.toml` or `requirements-dev.txt` runs nearly everything.
+- **It doesn't notice a changed gigalib.** Run everything after an update.
+- **CI always runs everything**, so a green `--changed` is not the last word.
 
 ## Before you commit
 
@@ -96,6 +108,6 @@ While you work, `pytest --changed` runs only the tests that your changes since `
    Without arguments it goes through every template, which takes a few minutes. Some still have overlaps with some options, mostly long net names; `NOT_YET` in `tests/test_overlap.py` lists them. Don't add to that list. CI runs a few variants of all the others.
 4. If the drawing changed, also open the example in KiCad 10, look at it, check its connections, and replace the `.png`.
 5. If options, defaults or limits changed, update the README in that folder.
-6. Run `mypy` and `pytest`.
+6. Run `mypy` and the whole `pytest`, without `--changed`.
 
 gigalib is an input too: a newer version can change the examples without any change here. CI uses the commit named in `.github/workflows/tests.yml`; when you move it, regenerate the examples in the same commit.

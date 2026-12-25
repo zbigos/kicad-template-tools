@@ -64,3 +64,5 @@ A block on its own always gives these ERC messages, which are harmless: `undefin
 ## Changing this repository
 
 Follow [CONTRIBUTING.md](CONTRIBUTING.md): how templates are designed, drawn and documented, the code rules, and what to do before a commit.
+
+While you work, test with `pytest --changed`: it runs only the tests that your changes since `origin/main` can reach. Run `git fetch` first. Run the whole `pytest` once before the pull request, and after an update of gigalib, which `--changed` doesn't notice.
