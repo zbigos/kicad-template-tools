@@ -1,4 +1,5 @@
 """Places symbols, wires and text. Coordinates are mm, y pointing down."""
+import math
 import uuid
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import replace
@@ -30,6 +31,11 @@ PORTS = {"local": "label", "hierarchical": "hierarchical_label", "global": "glob
 def value_only(r: Resistor) -> Resistor:
     """The drawing shows "10k", not "10k 1% 0.1W"; the hidden fields have the rest."""
     return replace(r, fields={**r.fields, "Spec": fmt_ohms(r.ohms)})
+
+
+def name_width(name: str, size: float = 1.27) -> float:
+    """Length of a net name on the sheet, rounded up to the grid."""
+    return math.ceil((0.95 * size * len(name) + 1.27) / 1.27) * 1.27
 
 
 class Sheet:
