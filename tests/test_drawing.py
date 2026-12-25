@@ -16,6 +16,10 @@ import tlv767_gen
 import tlv1117_gen
 import tps7a20_gen
 import max20408_gen
+import sic43x_gen
+import sic45x_gen
+import sic46x_gen
+import sic466_gen
 from abm_gen import Crystal
 from artix7_gen import Supplies
 from artix7_io_gen import Pins
@@ -51,6 +55,16 @@ DESIGNS: dict[str, Block] = {
     "ap63356": ap63356_gen.Buck(), "ap63356 net": ap63356_gen.Buck(en_signal="PG_1V0", pg_type="hierarchical"),
     "ap63356 all": ap63356_gen.Buck(vin=24, vin_on=10, vin_off=8.8, r_comp="42.2k", c_comp="GRM155R71H152KA01D",
                                     c_comp_hf="GRM1555C1H150JA01D", pg_net="+3V3", pg_rail=3.3, pg_type="global"),
+    "sic46x": sic46x_gen.Buck(), "sic46x us": sic46x_gen.Buck(mode="ultrasonic", en_signal="PG_1V0", pg_net="+3V3",
+                                                       pg_rail=3.3, ff_cap="GRM1555C1H150JA01D"),
+    "sic466": sic466_gen.Buck(), "sic466 50": sic466_gen.Buck(ilimit=50, iout=3, inductor="IHLP5050EZEK8R2M01"),
+    "sic466 100": sic466_gen.Buck(ilimit=100, en_signal="PG_1V0", pg_net="+3V3", pg_rail=3.3),
+    "sic45x": sic45x_gen.Buck(),
+    "sic45x net": sic45x_gen.Buck(mpn="SiC454ED-T1-GE3", iout=8, en_signal="PG_5V", pg_net="+3V3", pg_rail=3.3,
+                                  bus_type="hierarchical"),
+    "sic43x": sic43x_gen.Buck(), "sic43x net": sic43x_gen.Buck(en_signal="PG_1V0", pg_type="hierarchical", pg_net="+3V3",
+                                                             pg_rail=3.3, mode="skip", soft_start=3),
+    "sic43x bias": sic43x_gen.Buck(mpn="SiC437CED-T1-GE3", ff_cap="GRM1555C1H150JA01D"),
     "ap63356 inv": ap63356_inv_gen.Inverter(),
     "ap63356 inv uvlo": ap63356_inv_gen.Inverter(vin_on=10, vin_off=4, clamp="none", ff_cap="none"),
     "tps51200": Ldo(), "tps51200 pgood": Ldo(pg=True),

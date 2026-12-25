@@ -38,6 +38,10 @@ Resistors, capacitors, inductors and LDOs are real part numbers from [gigalib](h
 | [`power/switching/AP63356DV-7`](power/switching/AP63356DV-7/) | buck, 3.5 A, 450 kHz (AP63356 or AP63357) | 3.8 to 32 V | 0.8 to 31 V |
 | [`power/switching/AP63356DV-7_inverting`](power/switching/AP63356DV-7_inverting/) | inverting buck-boost (AP63356 or AP63357) | 3.8 V up, VIN + output <= 32 V | -0.8 V down |
 | [`power/switching/MAX20408AFOE`](power/switching/MAX20408AFOE/) | buck, 8 A, 2.1 MHz | 3 to 36 V | 0.8 to 6 V |
+| [`power/switching/SiC43x`](power/switching/SiC43x/) | buck, 8, 12 or 24 A (Vishay SiC431, SiC437, SiC438), 300 kHz to 1 MHz | 3 to 24 or 28 V | 0.6 to 20 V |
+| [`power/switching/SiC46x`](power/switching/SiC46x/) | buck, 2 to 12 A (Vishay SiC448, SiC461-464, SiC471-474), external ripple | 5 to 45, 55 or 60 V | 0.8 V up |
+| [`power/switching/SiC466`](power/switching/SiC466/) | buck, 2 to 12 A (Vishay SiC466-469, SiC476-479) | 5 to 55 or 60 V | 0.8 to 15 V |
+| [`power/switching/SiC45x`](power/switching/SiC45x/) | PMBus buck, 12 to 40 A (Vishay SiC450, SiC451, SiC453, SiC454) | 4.5 to 20 V | 0.6 to 12 V |
 | [`usb/bridge/FT232H`](usb/bridge/FT232H/) | USB 2.0 Hi-Speed to FIFO, UART or JTAG, with EEPROM | mode; 3.3 V, 5 V or VBUS | the FIFO, UART or JTAG on a bus |
 | [`usb/receptacle/UJ20-C`](usb/receptacle/UJ20-C/) | USB-C receptacle, USB 2.0, with TVS and ESD diodes | 5 to 20 V | VBUS, CC1 and CC2, one USB pair |
 | [`usb/pd/TPS25730S`](usb/pd/TPS25730S/) | USB-C power delivery sink with two N-MOSFETs | voltage and current to ask for | 5 to 20 V, up to 5 A |

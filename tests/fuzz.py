@@ -13,6 +13,10 @@ import ap63356_gen
 import ap63356_inv_gen
 import lmk1c_gen
 import max20408_gen
+import sic43x_gen
+import sic45x_gen
+import sic46x_gen
+import sic466_gen
 from abm_gen import Crystal
 from artix7_gen import Supplies
 from artix7_io_gen import Pins
@@ -79,6 +83,19 @@ ENABLE: Choices = {"en_signal": SIGNAL, "en_signal_type": KINDS}
 DIVIDER: Choices = {"rtop": [None, "10k"], "rbot": [None, "10k"], "ref_r": REF}
 BIG: Choices = {"input_caps": [[C10], [C10, C10]], "output_caps": [["EEEFN1V470P"], ["EEEFN1V470P"] * 3]}
 
+# the options that the two 45..60 V microBUCK templates share
+WIDE: Choices = {
+    "vcin_r": ["0R", "10R"], "vcin_cap": ["GRM188R72A104KA35D"],
+    "vout": [3.3, 5.0, 12.0], "iout": [2.0, 4.0], "vin": [24.0, 36.0], "fsw": [400, 500], "mode": ["ccm", "skip"],
+    "inductor": ["IHLP5050EZEK4R7M01", "IHLP5050EZEK8R2M01"],
+    "input_caps": [["GCM32DC72A475KE02L"] * n + ["GRM188R72A104KA35D"] for n in (1, 2, 4)],
+    "output_caps": [["GRM32EC81C476KE15L"] * n for n in (2, 3, 6)], "rtop": [None], "rbot": [None, "10k"],
+    "ff_cap": ["none", "GRM1555C1H150JA01D"], "en_signal": SIGNAL, "en_signal_type": KINDS, "pg_type": KINDS,
+    "pg_net": [None, "+3V3", "+3V3_CLOCKS_ANALOG"], "pg_rail": [None, 3.3], "pg_r": ["100k", "10k"],
+    "ss_cap": ["GCM155R71C333KA37D"], "vdd_cap": ["GRM155Z71A105KE01D"], "vdrv_cap": ["GRM188Z71C475KE21D"],
+    "boot_r": [None, "1R"], "fsw_r": [None], "vin_net": RAILS, "vout_net": [None, "+1V0_CORE_SUPPLY"],
+    "ref_u": REF, "ref_l": REF, "ref_c": REF, "ref_r": REF}
+
 CHOICES: dict[type[Block], Choices] = {
     lm1117_gen.Ldo: {**LDO, **DIVIDER, **BIG, "package": ["DCY", "NDP", "KTT"]},
     tlv1117_gen.Ldo: {**LDO, **DIVIDER, **BIG, "package": ["DCY", "KVU", "KTT"]},
@@ -115,6 +132,32 @@ CHOICES: dict[type[Block], Choices] = {
         "vin_on": [None, 9.0, 10.0], "vin_off": [None, 4.0], "en_rtop": [None, "36.5k"], "en_rbot": [None, "4.7k"],
         "vin_net": RAILS, "vout_net": [None, "-5V0_ANALOG_SUPPLY"], "ref_u": REF, "ref_l": REF, "ref_c": REF,
         "ref_r": REF, "ref_d": REF},
+    sic46x_gen.Buck: {**WIDE, "mpn": ["SiC461ED-T1-GE3", "SiC462ED-T1-GE3", "SiC471ED-T1-GE3", "SiC448ED-T1-GE3"],
+                      "mode": ["ccm", "skip", "ultrasonic"], "ocp": [None, 8.0], "ilim_r": [None], "rx": [None, "10k"],
+                      "cx": ["GCM155R72A182KA37D"], "cy": ["GCM155R72A222KA37D"], "rcomp": [None, "232k"],
+                      "ccomp": [None, "GCM1555C2A471JE02D"], "crossover": [None, 40.0]},
+    sic466_gen.Buck: {**WIDE, "mpn": ["SiC466ED-T1-GE3", "SiC467ED-T1-GE3", "SiC476ED-T1-GE3"],
+                      "ilimit": [None, 75, 100]},
+    sic45x_gen.Buck: {
+        "mpn": ["SiC450ED-T1-GE3", "SiC453ED-T1-GE3", "SiC454ED-T1-GE3"], "vout": [1.0, 1.8, 3.3], "iout": [6.0, 10.0],
+        "vin": [12.0], "fsw": [500, 600], "address": [16, 30], "inductor": ["IHLP4040DZEK1R0M01", "IHLP4040DZEKR36M01"],
+        "input_caps": [["GCJ32EC71E226KE02L"] * n + ["GRM155R71H104KE14D"] for n in (1, 3, 4)],
+        "output_caps": [["GRM32EC81C476KE15L"] * n for n in (4, 5, 6)], "vdd_cap": ["GRM155Z71A105KE01D"],
+        "vin_cap": ["GRM155R71H104KE14D"], "pvcc_cap": ["GRM188Z71C475KE21D"], "boot_r": ["0R", "1R"], "en_rtop": ["100k"], "en_rbot": [None, "39k"],
+        "en_signal": SIGNAL, "en_signal_type": KINDS, "bus": ["PMB", "PMBUS_AUX"],
+        "bus_alias": ["PMBUS", ""], "bus_type": KINDS, "pg_type": KINDS, "pg_net": [None, "+3V3", "+3V3_CLOCKS_ANALOG"],
+        "pg_rail": [None, 3.3], "pg_r": ["100k", "10k"], "ff_cap": ["none"], "vin_net": RAILS,
+        "vout_net": [None, "+1V0_CORE_SUPPLY"], "ref_u": REF, "ref_l": REF, "ref_c": REF, "ref_r": REF},
+    sic43x_gen.Buck: {
+        "mpn": list(sic43x_gen.MPNS), "vout": [1.2, 3.3, 5.0], "iout": [3.0, 8.0], "vin": [12.0], "fsw": [500, 750],
+        "mode": ["ccm", "skip"], "soft_start": [3, 6], "inductor": ["IHLP4040DZEK1R5M01", "IHLP5050EZEKR33M01"],
+        "input_caps": [["GRM31CD71H106KE11L"] * n for n in (1, 3, 6)],
+        "output_caps": [["GRM32ER71A476KE15L"] * n for n in (3, 4, 8)], "rtop": [None, "45.3k"], "rbot": [None, "10k"],
+        "ff_cap": ["none", "GRM1555C1H150JA01D"], "en_signal": SIGNAL, "en_signal_type": KINDS, "pg_type": KINDS,
+        "ilimit": [None, 78, 100], "vdd_cap": ["GRM155Z71A105KE01D"], "vdrv_cap": ["GRM188Z71C475KE21D"],
+        "boot_r": [None, "1R"], "bias_volts": [5.0], "pg_r": ["100k", "10k"],
+        "pg_net": [None, "+3V3", "+3V3_CLOCKS_ANALOG"], "pg_rail": [None, 3.3], "bias_net": ["+5V", "+5V0_BIAS_SUPPLY"],
+        "vin_net": RAILS, "vout_net": [None, "+1V0_CORE_SUPPLY"], "ref_u": REF, "ref_l": REF, "ref_c": REF, "ref_r": REF},
     max20408_gen.Buck: {
         "vout": [0.85, 1.0, 1.8, 3.3], "iout": [3.0, 8.0], "vin": [5.0, 12.0],
         "input_caps": [[N1, "GRM21BR71A475KE51L"] * 2 + [U22] * 2, [N1, "GRM21BR71A475KE51L"] * 2 + [U22] * 4],

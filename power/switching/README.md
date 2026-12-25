@@ -8,6 +8,10 @@ Buck converter templates, one folder per regulator part number.
 | [`AP63356DV-7/`](AP63356DV-7/) | Diodes AP63356DV-7, AP63357DV-7 | up to 3.5 A from 3.8 to 32 V | tied to VIN, UVLO divider, or a net | PG, external compensation |
 | [`AP63356DV-7_inverting/`](AP63356DV-7_inverting/) | Diodes AP63356DV-7, AP63357DV-7 | negative rail, inverting buck-boost | tied to VIN, or UVLO divider | Schottky clamp |
 | [`MAX20408AFOE/`](MAX20408AFOE/) | Analog Devices MAX20408AFOE/VY+ | up to 8 A | RC delay from the input | PGOOD, forced PWM or skip mode |
+| [`SiC43x/`](SiC43x/) | Vishay SiC431, SiC437, SiC438 | 8, 12 or 24 A from 3 to 24/28 V | tied to VIN, or a net | PG, four switching frequencies |
+| [`SiC46x/`](SiC46x/) | Vishay SiC448, SiC461-464, SiC471-474 | 2 to 12 A from 5 to 45/55/60 V | tied to VIN, or a net | PG, external ripple and compensation |
+| [`SiC466/`](SiC466/) | Vishay SiC466-469, SiC476-479 | 2 to 12 A from 5 to 55/60 V | tied to VIN, or a net | PG, up to 15 V out |
+| [`SiC45x/`](SiC45x/) | Vishay SiC450, SiC451, SiC453, SiC454 (PMBus) | 12 to 40 A from 4.5 to 20 V | divider from VIN, or a net | PG, PMBus bus |
 
 `kicad_buck/` is shared by all of them: the options and checks that every buck has. It builds on [`common/`](../../common/), which has the gigalib access, resistor picking, drawing helpers, KiCad output and command line. The scripts find both by their relative position, so keep the layout.
 
