@@ -80,6 +80,8 @@ pip install -r requirements-dev.txt
 mypy && pytest          # needs GIGALIB_DIR, or gigalib cloned next to this repository
 ```
 
+While you work, `pytest --changed` runs only the tests that your changes since `origin/main` can reach, committed or not. It doesn't notice a changed gigalib. Run all of them before a pull request; CI always does.
+
 ## Before you commit
 
 1. Regenerate the example in every template folder the change can reach, by running its script there without options.
