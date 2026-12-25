@@ -7,7 +7,7 @@ from kicad_blocks import Cap, Divider, Inductor, Regulator, biased
 
 class Ripple(NamedTuple):
     nominal: float          # A, peak to peak
-    worst: float            # with the inductor at its lower tolerance
+    worst: float            # with the inductor at its lower tolerance and the lowest frequency
     peak: float             # worst inductor current
 
 
@@ -64,11 +64,13 @@ class Checks(Regulator):
                                f"{need:.2f} V, but VIN can fall to {self.vlo:.2f} V.")
         return self.vlo >= need
 
-    def check_inductor(self, fsw: float, limit_min: float, limit_high: float, which: str) -> Ripple:
-        """limit_min: guaranteed current limit; limit_high: the `which` (typical, maximum) one."""
+    def check_inductor(self, fsw: float, limit_min: float, limit_high: float, which: str,
+                        fsw_min: float | None = None) -> Ripple:
+        """limit_min: guaranteed current limit; limit_high: the `which` (typical, maximum) one. fsw is the typical
+        frequency; the worst ripple is at fsw_min, if given."""
         tag = f"Inductor {self.coil}"
         di = self.vout * (self.vhi - self.vout) / (self.vhi * self.coil.henries * fsw)
-        worst = di / (1 - self.coil.tol)
+        worst = di / (1 - self.coil.tol) * fsw / (fsw_min or fsw)
         peak = self.iout + worst / 2
         if self.coil.isat < peak:
             self.errors.append(f"{tag}: saturates at {self.coil.isat:g} A but the peak current is "

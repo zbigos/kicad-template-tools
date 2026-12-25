@@ -65,7 +65,7 @@ VIN x D / (fSW x L), output ripple Iout x D / (fSW x Cout), right half plane zer
 
 ## Checks
 
-Errors: VIN + Vo above 32 V, VIN below 3.8 V, on-time below 120 ns at 500 kHz, peak above 4.0 A or valley above 3.2 A,
+Errors: VIN + Vo above 32 V, VIN below 3.8 V, on-time below 120 ns at 500 kHz, peak above 4.0 A at 400 kHz or valley above 3.2 A,
 the coil's saturation and DC ratings, capacitor and clamp voltages, less than 10 uF in either input group, the output
 ripple, and UVLO thresholds that can't be met. Warnings: right half plane zero below 100 kHz (a rule of thumb, not
 from the datasheet), L outside 2.2 to 10 uH, a coil that saturates below the 5 A typical limit, no clamp.

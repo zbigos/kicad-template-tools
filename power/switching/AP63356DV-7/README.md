@@ -58,7 +58,8 @@ python3 ap63356_gen.py --vin 24 --vout 3.3 --inductor IHLP4040DZEK4R7M01 -o buck
 
 ## Checks
 
-Errors: the common ones in [`../README.md`](../README.md), the low-side valley limit (3.2 A), inductor DC rating of
+Errors: the common ones in [`../README.md`](../README.md), with the on-time at 500 kHz and the peak
+current and output ripple at 400 kHz, the datasheet's limits; the low-side valley limit (3.2 A), inductor DC rating of
 135 % of load, ripple above 50 % of 3.5 A, UVLO thresholds more than 5 % off or above the lowest VIN, PG pulled above
 6 V. Warnings: inductance outside 2.2 to 10 uH, ripple below 30 % with more inductance than Table 1, DCR over 30 mOhm.
 

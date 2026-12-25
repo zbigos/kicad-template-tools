@@ -32,6 +32,12 @@ def test_formulas(vin: float, duty: float, on_time: float, average: float, rippl
     assert d.coil_average(vin) + d.coil_ripple(vin) / 2 == pytest.approx(peak, abs=6e-3)
 
 
+def test_peak_is_taken_at_the_lowest_frequency() -> None:
+    d = ap63356_inv_gen.Inverter()
+    peak = d.coil_average(d.vhi) + d.coil_ripple(d.vhi) * 450 / 400 / 0.8 / 2       # 400 kHz, 20 % less inductance
+    assert any(f"peak {peak:.2f} A" in line for line in d.report)
+
+
 def test_uvlo_off_threshold_allows_for_the_negative_rail() -> None:
     d = ap63356_inv_gen.Inverter(vin_on=10, vin_off=4)
     assert d.en is not None

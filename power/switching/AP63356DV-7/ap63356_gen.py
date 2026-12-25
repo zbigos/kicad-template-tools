@@ -31,7 +31,7 @@ VREF, VREF_TOL = 0.800, 0.01
 VIN_MIN, VIN_MAX = 3.8, 32.0
 VOUT_MAX = 31.0
 IOUT_MAX = 3.5
-FSW = 450e3                         # typ, 400..500 kHz
+FSW, FSW_MIN, FSW_MAX = 450e3, 400e3, 500e3     # typ, and its limits
 T_ON_MIN = 120e-9                   # max of the minimum on-time
 T_SS = 4e-3                         # typ soft-start
 RDS_HS, RDS_LS = 0.074, 0.040       # typ
@@ -134,7 +134,7 @@ class Buck(Converter):
         self.check_compensation()
         self.check_enable()
         self.check_pg()
-        self.check_on_time(FSW, T_ON_MIN)
+        self.check_on_time(FSW_MAX, T_ON_MIN)
         self.check_dropout(RDS_HS)
         self.check_ripple()
         self.check_thermal(RDS_HS, RDS_LS, THETA_JA, TJ_MAX)
@@ -215,7 +215,7 @@ class Buck(Converter):
 
     def check_ripple(self) -> None:
         ind, tag = self.coil, f"Inductor {self.coil}"
-        ripple = self.check_inductor(FSW, I_PEAK_MIN, I_PEAK_TYP, "typical")
+        ripple = self.check_inductor(FSW, I_PEAK_MIN, I_PEAK_TYP, "typical", FSW_MIN)
         frac = ripple.nominal / IOUT_MAX
         row = min(TABLE, key=lambda r: abs(r[0] - self.vout))
         if not 0.999 * L_MIN <= ind.henries <= 1.001 * L_MAX:
@@ -236,11 +236,12 @@ class Buck(Converter):
                                f"of load, {IRMS_MARGIN * self.iout:.2f} A.")
         if ind.dcr > DCR_MAX:
             self.warnings.append(f"{tag}: DCR {ind.dcr * 1e3:g} mOhm is above the recommended 30 mOhm.")
-        self.report.append(f"Ripple {ripple.nominal:.2f} A ({100 * frac:.0f} % of 3.5 A), peak {ripple.peak:.2f} A")
+        self.report.append(f"Ripple {ripple.nominal:.2f} A ({100 * frac:.0f} % of 3.5 A), peak {ripple.peak:.2f} A "
+                           f"(L at -{100 * ind.tol:g} %, {FSW_MIN / 1e3:g} kHz)")
 
         self.check_cap_voltage("Boot cap", self.boot, 6.0)
         self.check_caps(CIN_MIN, row[2])
-        self.check_output_ripple(ripple, FSW)
+        self.check_output_ripple(ripple, FSW_MIN)
         self.check_soft_start(T_SS, I_PEAK_MIN)
 
     def library_symbol(self) -> Node | None:

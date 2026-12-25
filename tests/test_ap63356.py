@@ -46,6 +46,8 @@ def test_uvlo_divider_follows_the_datasheet_equations() -> None:
     ({"iout": 3.5}, "guaranteed 4.0 A current limit"),
     ({"vin": 32.0}, "the part needs"),
     ({"vin": 24.0, "vout": 1.2, "inductor": "IHLP2525CZEK2R2M01"}, "below the 120 ns minimum"),
+    ({"vin": 24.0, "vin_tol": 0.08, "vout": 1.5, "iout": 1.0, "inductor": "IHLP2525CZEK3R3M01"}, "is 116 ns, below"),  # 500 kHz
+    ({"iout": 3.35}, "Peak inductor current 4.04 A"),       # 400 kHz
     ({"r_comp": "42.2k"}, "Set r_comp and c_comp together"),
     ({"c_comp_hf": C_COMP}, "needs r_comp"),
     ({"vin_on": 10.0}, "Set vin_on and vin_off together"),
