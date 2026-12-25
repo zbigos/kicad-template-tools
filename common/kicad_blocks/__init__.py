@@ -17,14 +17,14 @@ next to this repository.
 """
 from .block import Block, smallest_paper
 from .cli import main
-from .parts import Cap, Divider, Inductor, Part, Resistor, any_cap, any_part, biased, cap, find_c0g, inductor, library_part, resistor
+from .parts import Cap, Divider, Inductor, Part, Resistor, any_cap, any_part, biased, cap, find_c0g, find_load_cap, inductor, library_part, resistor
 from .regulator import Regulator
 from .sexpr import Node, Q, effects
-from .sheet import PORTS, Sheet, Text
+from .sheet import LEFT, PITCH, PORTS, Sheet, Text
 from .symbols import Field, LibraryPin, Pin, gigalib_symbol, lib_symbol, library_pins, library_symbol, style
-from .values import DesignError, fmt_ohms, rail_name
+from .values import E96, DesignError, fmt_ohms, nearest, rail_name
 
-__all__ = ["Block", "Cap", "DesignError", "Divider", "Field", "Inductor", "LibraryPin", "Node", "PORTS", "Part", "Pin",
-           "Q", "Regulator", "Resistor", "Sheet", "Text", "any_cap", "any_part", "biased", "cap", "effects", "find_c0g",
-           "fmt_ohms", "gigalib_symbol", "inductor", "lib_symbol", "library_part", "library_pins", "library_symbol", "main", "rail_name",
+__all__ = ["Block", "Cap", "DesignError", "Divider", "E96", "Field", "Inductor", "LibraryPin", "Node", "PORTS", "Part", "Pin",
+           "Q", "Regulator", "Resistor", "LEFT", "PITCH", "Sheet", "Text", "any_cap", "any_part", "biased", "cap", "effects", "find_c0g", "find_load_cap",
+           "fmt_ohms", "gigalib_symbol", "inductor", "lib_symbol", "library_part", "library_pins", "library_symbol", "main", "nearest", "rail_name",
            "resistor", "smallest_paper", "style"]
