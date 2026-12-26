@@ -9,7 +9,7 @@ or, as a library:
     from tps51200_gen import Ldo
     Ldo(vddq=1.5, refout_net="CH0_VREF").write("vtt.kicad_sch")
 
-R and C are gigalib part numbers; resistors can also be values (see README).
+The IC, R and C are gigalib parts; R and C are given as part numbers; resistors can also be values (see README).
 
 Invalid designs raise DesignError listing every problem found.
 """
@@ -20,8 +20,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[3] / "common")]
 import tps51200_drawing as drawing  # noqa: E402
-from kicad_blocks import (PORTS, Cap, Node, Regulator, Sheet, biased, cap, main,  # noqa: E402
-                          rail_name, resistor)
+from kicad_blocks import (PORTS, Cap, Node, Regulator, Sheet, biased, cap, library_part,  # noqa: E402
+                          main, rail_name, resistor)
 
 # ---------------------------------------------------------------- datasheet
 # TI SLUS812E, September 2025
@@ -89,6 +89,7 @@ class Ldo(Regulator):
         self.errors, self.warnings, self.report = [], [], []
         self.vtt = self.vddq / 2 if self.vout is None else self.vout
         self.v_ldoin = self.vddq if self.vldoin is None else self.vldoin
+        self.ic = library_part("TPS51200DRCR", "vtt_regulator")
         self.name_nets()
         self.check_ranges()
         self.stop_on_errors()
@@ -228,8 +229,8 @@ class Ldo(Regulator):
              *(f"  {r}" for r in self.report),
              *(f"  WARNING: {w}" for w in self.warnings)])
 
-    def library_symbol(self) -> Node:
-        return drawing.library_symbol()
+    def library_symbol(self) -> Node | None:
+        return None                     # gigalib's, embedded like those of the other parts
 
     def draw(self, sheet: Sheet) -> None:
         drawing.draw(self, sheet)
