@@ -22,9 +22,8 @@ from conn_pins import Net, Parts, expand, net_of  # noqa: E402
 from kicad_blocks import PORTS, Block, DesignError, Node, Sheet, any_cap, main, resistor, smallest_paper  # noqa: E402
 
 RC_R, RC_C = "1M", "GRM31BR73A472KW01L"         # shell to its net: 1 Mohm and 4.7 nF for 1 kV
-DEFAULT_PINS = ["1=+3V3:tvs,fb,cap", "2=GND", "3=UART_TX:esd", "4=UART_RX:esd", "5=SPI.SCK:esd,r=33R",
-                "6=SPI.MOSI:esd,r=33R", "7=SPI.MISO:esd,r=33R", "8=SPI.CS_N:esd,pu=10k", "9=RESET_N:esd,pu=10k,c=100p", "10=GND"]
-
+DEFAULT_PINS = ["1=+3V3:tvs,fb,cap", "2=GND", "3=SPI.SCK:esd,r=33R", "4=UART_TX:esd", "5=SPI.MOSI:esd,r=33R",
+                "6=UART_RX:esd", "7=SPI.MISO:esd,r=33R", "8=RESET_N:esd,pu=10k,c=100p", "9=SPI.CS_N:esd,pu=10k", "10=GND"]
 
 @dataclass
 class Conn(Block):

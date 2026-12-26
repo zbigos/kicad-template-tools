@@ -43,6 +43,11 @@ There can be any number of buses. Pins with the same supply or `nc` share their 
 
 One series part per pin: `fb` or `r`. From the connector outwards: diode, series part, then the rest.
 
+## Layout
+
+The connector is in the middle and every pin is wired straight to its parts; no label joins two halves of a
+pin's circuit. Diodes come first from the pin, then the series part, then pull-ups and capacitors.
+
 ## Options
 
 | Option | Default | |
