@@ -23,6 +23,7 @@ from diffconv_gen import DiffConverter
 from filter_gen import RailFilter
 from ft232h_gen import Ft232h
 from kicad_blocks import Block
+from led_gen import Leds
 import lm1117_gen
 import lm3480_gen
 import tlv767_gen
@@ -209,6 +210,11 @@ CHOICES: dict[type[Block], Choices] = {
         "input_type": KINDS, "electrodes": ["EEG", "ELECTRODE_HEADSET_A"], "electrode_type": KINDS,
         "control_bus": ["MUX", "LEFT_HEMISPHERE_MUX"], "control_type": KINDS, "en": ["supply", "bus"], "shared_address": [False, True],
         "vdd_caps": [[N1], [U1, N1], [U1, N1, N1]], "vss_caps": [[N1], [U1, N1]], "ref_u": REF, "ref_d": REF, "ref_r": REF, "ref_c": REF},
+    Leds: {
+        "leds": [1, 2, 3, 7, 12, 17], "grid": [None], "colours": [["red"], ["red", "amber", "green"]], "size": ["0402", "0603", "1206"],
+        "rail": ["+5V", "+12V"], "vin": [None], "current": [1.0, 2.0, 5.0], "mosfet": ["PMGD175XNE", "PMDT290UNE"],
+        "bus": ["LED", "D", "FPGA_STATUS_LED_N"], "bus_kind": KINDS, "first": [0, 8], "order": [[]], "pulldown": ["100k", "none"],
+        "gate_resistor": ["100R", "1k"], "r_case": CASES, "vgate": [3.3, 1.8], "ref_d": REF, "ref_r": REF, "ref_q": REF},
     lmk1c_gen.Buffer: {
         "mpn": ["LMK1C1106PWR", "LMK1C1108PWR"], "vdd": [3.3, 1.8], "vdd_net": RAILS[1:], "in_net": ["CLK_2M048", "OSC_REFERENCE_CLOCK_2M048"],
         "in_type": KINDS, "out": [["ADS_CLK1", "FPGA_CLK"], ["-", "-", "A", "-", "-", "B"], ["CLK_LEFT_HEMISPHERE_ADC", "-", "B", "C", "D", "E"]],

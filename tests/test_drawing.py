@@ -28,6 +28,7 @@ from ft232h_gen import Ft232h
 from kicad_blocks import Block
 from kicad_blocks.sexpr import parse
 from kicad_blocks.symbols import library_pins
+from led_gen import Leds
 from lm2991_gen import Lm2991
 from lvcmos_gen import FromLvcmos
 from qspi_flash_gen import QspiFlash
@@ -102,7 +103,9 @@ DESIGNS: dict[str, Block] = {
                                                          en="bus", tvs="none", input_type="local"),
     "ads1299 srb1": ads1299_gen.Ads1299(n_pins="avdd"),
     "ads1299 small": ads1299_gen.Ads1299(part="ADS1299-4PAG", clock="output", no_bias=True),
-    "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical")}
+    "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical"),
+    "led": Leds(), "led odd": Leds(leds=7, bus_kind="local", pulldown="none"),
+    "led long": Leds(leds=8, grid="2x2", bus="FPGA_STATUS_LED_N", bus_kind="global")}
 
 
 def point(at: Any) -> tuple[float, float]:
