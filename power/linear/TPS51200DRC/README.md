@@ -94,4 +94,4 @@ Files (command line only; in Python use `write()`, `clipboard()` and `summary()`
 
 Limits come from TI SLUS812E (September 2025). The pinout was compared with KiCad's `Regulator_Linear:TPS51200DRC`.
 
-The IC symbol is `a7_board:TPS51200DRC`, embedded in the schematic, with KiCad's stock DRC0010J footprint. It has the same pins as KiCad's symbol, arranged with inputs on the left and outputs on the right. A `TPS51200DRC` already in your `a7_board` library looks different: replace it with this one, or KiCad's ERC will report a mismatch.
+The IC is gigalib's TPS51200DRCR: symbol `TI_VTT:TPS51200DRCR` and footprint `TI_VTT_Packages:VSON-10-3x3_TI_DRC0010J`, which needs gigalib's libraries in your project. The thermal pad (11) is stacked on the GND pin. The footprint brings four thermal vias.
