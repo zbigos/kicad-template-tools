@@ -3,7 +3,7 @@
 	(generator "conn_gen")
 	(generator_version "1.0")
 	(uuid "0d2e089c-6866-54b2-96b4-679c73b9ca30")
-	(paper "A3")
+	(paper "A4")
 	(lib_symbols
 		(symbol "Murata_FerriteBeads:BLM18SP221SN1D"
 			(pin_numbers
@@ -2652,7 +2652,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x05_Odd_Even")
-		(at 212.09 55.88 0)
+		(at 177.8 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2662,7 +2662,7 @@
 		(dnp no)
 		(uuid "7137e104-027a-5c9d-a5db-32fb75c6c8c4")
 		(property "Reference" "J1"
-			(at 213.36 41.91 0)
+			(at 179.07 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2672,7 +2672,7 @@
 			)
 		)
 		(property "Value" "Conn_02x05_Odd_Even"
-			(at 213.36 44.45 0)
+			(at 179.07 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2682,7 +2682,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 212.09 55.88 0)
+			(at 177.8 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2693,7 +2693,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 212.09 55.88 0)
+			(at 177.8 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2704,7 +2704,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 212.09 55.88 0)
+			(at 177.8 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2755,17 +2755,6 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 50.8)
-			(xy 194.31 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90773b31-0a89-527d-8b1b-dc41b5637e1d")
-	)
-	(wire
-		(pts
 			(xy 92.71 50.8)
 			(xy 105.41 50.8)
 		)
@@ -2773,7 +2762,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a36a9468-2b3d-598d-875b-1a90aa6c8a17")
+		(uuid "90773b31-0a89-527d-8b1b-dc41b5637e1d")
 	)
 	(wire
 		(pts
@@ -2784,12 +2773,23 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "113a9cb3-980e-5b07-b577-2e5365513d57")
+		(uuid "a36a9468-2b3d-598d-875b-1a90aa6c8a17")
 	)
 	(wire
 		(pts
 			(xy 118.11 50.8)
-			(xy 189.23 50.8)
+			(xy 166.37 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "113a9cb3-980e-5b07-b577-2e5365513d57")
+	)
+	(wire
+		(pts
+			(xy 166.37 50.8)
+			(xy 172.72 50.8)
 		)
 		(stroke
 			(width 0)
@@ -2797,43 +2797,32 @@
 		)
 		(uuid "af82402b-61f1-58fd-a312-765275e4c6bd")
 	)
-	(wire
-		(pts
-			(xy 189.23 50.8)
-			(xy 194.31 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13e80511-8e02-574a-90a0-b8d30382f335")
-	)
 	(junction
-		(at 189.23 50.8)
+		(at 166.37 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e4398cc5-d677-597d-8822-32ad6e12488b")
+		(uuid "13e80511-8e02-574a-90a0-b8d30382f335")
 	)
 	(junction
 		(at 105.41 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f20c5f60-6862-5f42-8133-06d481f73856")
+		(uuid "e4398cc5-d677-597d-8822-32ad6e12488b")
 	)
 	(wire
 		(pts
-			(xy 189.23 50.8)
-			(xy 189.23 86.36)
+			(xy 166.37 50.8)
+			(xy 166.37 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "94a50892-fb4a-53dd-84c9-64eb55732149")
+		(uuid "f20c5f60-6862-5f42-8133-06d481f73856")
 	)
 	(symbol
 		(lib_id "Nexperia_TVS_CFP:PTVS5V0P1UP")
-		(at 189.23 90.17 270)
+		(at 166.37 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2841,31 +2830,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b8fd3651-7ec3-5da3-ace6-ce4f682b1f75")
+		(uuid "94a50892-fb4a-53dd-84c9-64eb55732149")
 		(property "Reference" "D1"
-			(at 191.43 88.57 90)
+			(at 164.338 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PTVS5V0P1UP"
-			(at 191.43 90.57 90)
+			(at 168.402 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_TVS:D_SOD-128_Nexperia_SOD128"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2876,7 +2863,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PTVSXP1UP_SER.pdf"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2887,7 +2874,7 @@
 			)
 		)
 		(property "Description" "TVS diode, unidirectional, 5 V standoff, 600 W (10/1000 us), 9.2 V clamping at 65.2 A, SOD-128 (SOD128)"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2898,18 +2885,17 @@
 			)
 		)
 		(property "Spec" "5V 600W Uni"
-			(at 191.43 91.87 90)
+			(at 169.672 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2920,7 +2906,7 @@
 			)
 		)
 		(property "MPN" "PTVS5V0P1UP"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2931,7 +2917,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2942,7 +2928,7 @@
 			)
 		)
 		(property "Vrwm" "5 V"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2953,7 +2939,7 @@
 			)
 		)
 		(property "Vbr min" "6.4 V"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2964,7 +2950,7 @@
 			)
 		)
 		(property "Vbr typ" "6.7 V"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2975,7 +2961,7 @@
 			)
 		)
 		(property "Vbr max" "7 V"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2986,7 +2972,7 @@
 			)
 		)
 		(property "Vclamp max" "9.2 V"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2997,7 +2983,7 @@
 			)
 		)
 		(property "Ipp 10/1000us" "65.2 A"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3008,7 +2994,7 @@
 			)
 		)
 		(property "Ppp 10/1000us" "600 W"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3019,7 +3005,7 @@
 			)
 		)
 		(property "ESD IEC61000-4-2" "30 kV"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3030,7 +3016,7 @@
 			)
 		)
 		(property "Ir max" "400 uA"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3041,7 +3027,7 @@
 			)
 		)
 		(property "Tj max" "150 C"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3052,7 +3038,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3063,7 +3049,7 @@
 			)
 		)
 		(property "Package" "SOD-128 (SOD128)"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3074,7 +3060,7 @@
 			)
 		)
 		(property "Status" "not checked"
-			(at 189.23 90.17 0)
+			(at 166.37 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3085,10 +3071,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "dabfab07-aebe-5133-b96c-fa147d94ba1b")
+			(uuid "626edf54-69a3-5bad-9492-ddd3e7a1fbc0")
 		)
 		(pin "2"
-			(uuid "3508e535-d069-54d6-9375-8a2c332e3e10")
+			(uuid "8554b8d7-cc8a-52b9-970e-73a3544a1674")
 		)
 		(instances
 			(project "conn_header"
@@ -3101,8 +3087,19 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 93.98)
-			(xy 189.23 95.25)
+			(xy 166.37 73.66)
+			(xy 166.37 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3508e535-d069-54d6-9375-8a2c332e3e10")
+	)
+	(wire
+		(pts
+			(xy 105.41 50.8)
+			(xy 105.41 67.31)
 		)
 		(stroke
 			(width 0)
@@ -3110,20 +3107,9 @@
 		)
 		(uuid "3e44ef37-6bb3-5738-b290-e6a4a02b5aad")
 	)
-	(wire
-		(pts
-			(xy 105.41 50.8)
-			(xy 105.41 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6a05b15-bce0-5477-b298-859c8017eb3a")
-	)
 	(symbol
 		(lib_id "Murata_GRM_0402:GRM155R71C104KA88D")
-		(at 105.41 90.17 270)
+		(at 105.41 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3131,9 +3117,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d7b79a41-a8bf-5c83-9cff-5bb3b56d3ce7")
+		(uuid "a6a05b15-bce0-5477-b298-859c8017eb3a")
 		(property "Reference" "C1"
-			(at 107.51 89.77 90)
+			(at 107.51 69.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3144,7 +3130,7 @@
 			)
 		)
 		(property "Value" "GRM155R71C104KA88D"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3155,7 +3141,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_X7R"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3166,7 +3152,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM155R71C104KA88"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3177,7 +3163,7 @@
 			)
 		)
 		(property "Description" "100nF ±10% 16 V X7R 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3188,7 +3174,7 @@
 			)
 		)
 		(property "Spec" "100nF 16V X7R"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3199,7 +3185,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3210,7 +3196,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71C104KA88D"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3221,7 +3207,7 @@
 			)
 		)
 		(property "Capacitance" "100nF"
-			(at 107.51 91.37 90)
+			(at 107.51 71.05 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3232,7 +3218,7 @@
 			)
 		)
 		(property "Tolerance" "±10%"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3243,7 +3229,7 @@
 			)
 		)
 		(property "Voltage" "16 V"
-			(at 107.51 92.42 90)
+			(at 107.51 72.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3254,7 +3240,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 107.51 93.47 90)
+			(at 107.51 73.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3265,7 +3251,7 @@
 			)
 		)
 		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3276,7 +3262,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3287,7 +3273,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3298,7 +3284,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 105.41 90.17 0)
+			(at 105.41 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3309,10 +3295,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "23728b23-73c9-53de-b404-1e8f8141dcbb")
+			(uuid "1671dd1c-f6fc-5b12-85e1-e93bc9199f51")
 		)
 		(pin "2"
-			(uuid "5ca753db-86f6-59d3-b14e-ffdf717d4b78")
+			(uuid "903eaa40-4066-5f12-a231-860117a3c0c6")
 		)
 		(instances
 			(project "conn_header"
@@ -3325,14 +3311,14 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 92.71)
-			(xy 105.41 95.25)
+			(xy 105.41 72.39)
+			(xy 105.41 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "216d55a9-2506-51d1-aaa2-041c69bb2eea")
+		(uuid "5ca753db-86f6-59d3-b14e-ffdf717d4b78")
 	)
 	(wire
 		(pts
@@ -3343,7 +3329,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6b37173a-b438-54b6-b9ff-83a5541f5a05")
+		(uuid "216d55a9-2506-51d1-aaa2-041c69bb2eea")
 	)
 	(symbol
 		(lib_id "a7_board:+3V3")
@@ -3355,7 +3341,7 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a03dd397-afb0-5e5c-9ef1-29a45d98abc9")
+		(uuid "6b37173a-b438-54b6-b9ff-83a5541f5a05")
 		(property "Reference" "#PWR0001"
 			(at 92.71 39.37 0)
 			(hide yes)
@@ -3411,7 +3397,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8788b800-5829-57fb-b49b-7b1ad8eb0924")
+			(uuid "9a172d94-3b43-59e2-9238-b83299ef4b8d")
 		)
 		(instances
 			(project "conn_header"
@@ -3432,15 +3418,16 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2101b949-e790-51ad-8a04-58fa91da56b1")
+		(uuid "8788b800-5829-57fb-b49b-7b1ad8eb0924")
 		(property "Reference" "FB1"
-			(at 115.57 47.6 0)
+			(at 112.776 49.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "BLM18SP221SN1D"
@@ -3488,13 +3475,14 @@
 			)
 		)
 		(property "Spec" "220Ohm 2.8A"
-			(at 115.57 53.7 0)
+			(at 118.364 49.911 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify left)
 			)
 		)
 		(property "Manufacturer" "Murata"
@@ -3619,10 +3607,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1bc5ced-607c-5c63-b024-f7c9a06dbeb3")
+			(uuid "dbf79411-4023-5373-b274-0111e90afee6")
 		)
 		(pin "2"
-			(uuid "2de93b3e-2039-5788-aa81-4e9bdcd70137")
+			(uuid "8cf6fbb2-bff2-59db-bc1a-1268d2b3bbbd")
 		)
 		(instances
 			(project "conn_header"
@@ -3634,19 +3622,30 @@
 		)
 	)
 	(label "J1_P1"
-		(at 119.38 50.8 0)
+		(at 171.45 50.8 180)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
-			(justify left bottom)
+			(justify right bottom)
+		)
+		(uuid "2de93b3e-2039-5788-aa81-4e9bdcd70137")
+	)
+	(wire
+		(pts
+			(xy 64.77 53.34)
+			(xy 123.19 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
 		)
 		(uuid "2be9c778-d0db-5516-9dba-d652d41018c0")
 	)
 	(wire
 		(pts
-			(xy 207.01 53.34)
-			(xy 196.85 53.34)
+			(xy 128.27 53.34)
+			(xy 158.75 53.34)
 		)
 		(stroke
 			(width 0)
@@ -3656,8 +3655,8 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 53.34)
-			(xy 196.85 58.42)
+			(xy 158.75 53.34)
+			(xy 172.72 53.34)
 		)
 		(stroke
 			(width 0)
@@ -3665,21 +3664,16 @@
 		)
 		(uuid "ea181004-bf8c-5a0f-a439-cf44d5c8e7d0")
 	)
-	(wire
-		(pts
-			(xy 64.77 58.42)
-			(xy 113.03 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
+	(junction
+		(at 158.75 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
 		(uuid "cf11af77-fb51-5be2-96cd-94bc15b0f88f")
 	)
 	(wire
 		(pts
-			(xy 118.11 58.42)
-			(xy 176.53 58.42)
+			(xy 158.75 53.34)
+			(xy 158.75 66.04)
 		)
 		(stroke
 			(width 0)
@@ -3687,37 +3681,9 @@
 		)
 		(uuid "a05422d3-afa0-558a-bf96-b1ba0acb8d2c")
 	)
-	(wire
-		(pts
-			(xy 176.53 58.42)
-			(xy 196.85 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e987f99-ec5b-57c1-b8bc-6642dfd8bef7")
-	)
-	(junction
-		(at 176.53 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "19522540-761b-5b3a-9a24-9dfa7dfb7b86")
-	)
-	(wire
-		(pts
-			(xy 176.53 58.42)
-			(xy 176.53 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b45c1b97-cfc2-5fd5-a7cd-67bf32d52785")
-	)
 	(symbol
 		(lib_id "Nexperia_ESD_SOD:PESD5V0X1UB")
-		(at 176.53 90.17 270)
+		(at 158.75 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3725,31 +3691,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a4bc6876-3334-5ad5-a631-d0b87a01ef9b")
+		(uuid "2e987f99-ec5b-57c1-b8bc-6642dfd8bef7")
 		(property "Reference" "D2"
-			(at 178.73 88.57 90)
+			(at 156.718 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PESD5V0X1UB"
-			(at 178.73 90.57 90)
+			(at 160.782 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_ESD:D_SC-79_Nexperia_SOD523"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3760,7 +3724,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0X1UB.pdf"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3771,7 +3735,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, unidirectional, 5.5 V standoff, 0.95 pF typ, 8 kV ESD, SC-79 (SOD523)"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3782,18 +3746,17 @@
 			)
 		)
 		(property "Spec" "5.5V 0.95pF Uni"
-			(at 178.73 91.87 90)
+			(at 162.052 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3804,7 +3767,7 @@
 			)
 		)
 		(property "MPN" "PESD5V0X1UB"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3815,7 +3778,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3826,7 +3789,7 @@
 			)
 		)
 		(property "Vrwm" "5.5 V"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3837,7 +3800,7 @@
 			)
 		)
 		(property "Cd typ" "0.95 pF"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3848,7 +3811,7 @@
 			)
 		)
 		(property "Ipp max" "1.5 A"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3859,7 +3822,7 @@
 			)
 		)
 		(property "ESD" "8 kV"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3870,7 +3833,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3881,7 +3844,7 @@
 			)
 		)
 		(property "Package" "SC-79 (SOD523)"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3892,7 +3855,7 @@
 			)
 		)
 		(property "Qualification" "AEC-Q101"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3903,7 +3866,7 @@
 			)
 		)
 		(property "Status" "Production"
-			(at 176.53 90.17 0)
+			(at 158.75 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3914,10 +3877,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d5989ec9-ed9f-5476-af9c-146614ec1d16")
+			(uuid "f0128021-5a34-5a8e-9a36-1cecf130d1b5")
 		)
 		(pin "2"
-			(uuid "424a1655-0ad8-59a1-b836-129ace0078d1")
+			(uuid "2b134aad-0af7-58cb-95aa-02fbc75fee45")
 		)
 		(instances
 			(project "conn_header"
@@ -3930,18 +3893,18 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 93.98)
-			(xy 176.53 95.25)
+			(xy 158.75 73.66)
+			(xy 158.75 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "06c19f7a-002b-5826-879e-573a1f1f71f5")
+		(uuid "0bb363ac-2b04-56a4-8931-9b75ba0f80f5")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF33R0X")
-		(at 115.57 58.42 180)
+		(at 125.73 53.34 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3949,19 +3912,20 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c606492d-f521-50aa-bdaf-af06ae098ea0")
+		(uuid "f0cc8623-cf5a-5e20-96ce-e7e4d51fd435")
 		(property "Reference" "R1"
-			(at 115.57 56.22 0)
+			(at 122.936 52.324 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "ERJ2RKF33R0X"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3972,7 +3936,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3983,7 +3947,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3994,7 +3958,7 @@
 			)
 		)
 		(property "Description" "33Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4005,17 +3969,18 @@
 			)
 		)
 		(property "Spec" "33R"
-			(at 115.57 60.32 0)
+			(at 128.524 52.451 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4026,7 +3991,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF33R0X"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4037,7 +4002,7 @@
 			)
 		)
 		(property "Resistance" "33Ohm"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4048,7 +4013,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4059,7 +4024,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4070,7 +4035,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4081,7 +4046,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4092,7 +4057,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4103,7 +4068,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 115.57 58.42 0)
+			(at 125.73 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4114,10 +4079,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "143a53fc-149c-5121-94db-6b631caf02bd")
+			(uuid "0c76155a-af27-5fce-ae59-5ea922f84f62")
 		)
 		(pin "2"
-			(uuid "8c38ffe7-5ebf-515f-af75-9bf747734cb6")
+			(uuid "4c07f099-7420-5fce-bc76-507cdfe8c6e2")
 		)
 		(instances
 			(project "conn_header"
@@ -4129,30 +4094,58 @@
 		)
 	)
 	(label "J1_P3"
-		(at 119.38 58.42 0)
+		(at 171.45 53.34 180)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "b09cf99a-9d30-5292-8f5a-8d1574115e9f")
+		(uuid "0ebf5c5f-8893-511e-9ffe-4e5198f8a5ab")
 	)
 	(wire
 		(pts
-			(xy 207.01 55.88)
-			(xy 199.39 55.88)
+			(xy 64.77 55.88)
+			(xy 123.19 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
+		(uuid "986414c3-2930-531c-9b51-c6eddac42035")
+	)
+	(wire
+		(pts
+			(xy 128.27 55.88)
+			(xy 151.13 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c38ffe7-5ebf-515f-af75-9bf747734cb6")
+	)
+	(wire
+		(pts
+			(xy 151.13 55.88)
+			(xy 172.72 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b09cf99a-9d30-5292-8f5a-8d1574115e9f")
+	)
+	(junction
+		(at 151.13 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
 		(uuid "f18f255f-fa58-51c5-9209-94f11d4349ad")
 	)
 	(wire
 		(pts
-			(xy 199.39 55.88)
-			(xy 199.39 66.04)
+			(xy 151.13 55.88)
+			(xy 151.13 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4160,59 +4153,9 @@
 		)
 		(uuid "b3a8362e-5ac1-5b51-bb3a-fac57ca8a212")
 	)
-	(wire
-		(pts
-			(xy 64.77 66.04)
-			(xy 113.03 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cac71c11-b38c-52da-88c6-8d5d0203a040")
-	)
-	(wire
-		(pts
-			(xy 118.11 66.04)
-			(xy 163.83 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "96de2d15-eb08-51fb-ba89-06ea66d5e8a4")
-	)
-	(wire
-		(pts
-			(xy 163.83 66.04)
-			(xy 199.39 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5c4ffa9-3326-52e5-99c3-aeab99fd9cd7")
-	)
-	(junction
-		(at 163.83 66.04)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dfc56083-08f5-553d-9d83-03205828ff49")
-	)
-	(wire
-		(pts
-			(xy 163.83 66.04)
-			(xy 163.83 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7d945b1c-db2b-55fd-9de3-8d667fd9e97c")
-	)
 	(symbol
 		(lib_id "Nexperia_ESD_SOD:PESD5V0X1UB")
-		(at 163.83 90.17 270)
+		(at 151.13 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4220,31 +4163,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0b7c850e-b3e7-5509-b71d-5a59f752214d")
+		(uuid "cac71c11-b38c-52da-88c6-8d5d0203a040")
 		(property "Reference" "D3"
-			(at 166.03 88.57 90)
+			(at 149.098 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PESD5V0X1UB"
-			(at 166.03 90.57 90)
+			(at 153.162 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_ESD:D_SC-79_Nexperia_SOD523"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4255,7 +4196,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0X1UB.pdf"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4266,7 +4207,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, unidirectional, 5.5 V standoff, 0.95 pF typ, 8 kV ESD, SC-79 (SOD523)"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4277,18 +4218,17 @@
 			)
 		)
 		(property "Spec" "5.5V 0.95pF Uni"
-			(at 166.03 91.87 90)
+			(at 154.432 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4299,7 +4239,7 @@
 			)
 		)
 		(property "MPN" "PESD5V0X1UB"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4310,7 +4250,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4321,7 +4261,7 @@
 			)
 		)
 		(property "Vrwm" "5.5 V"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4332,7 +4272,7 @@
 			)
 		)
 		(property "Cd typ" "0.95 pF"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4343,7 +4283,7 @@
 			)
 		)
 		(property "Ipp max" "1.5 A"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4354,7 +4294,7 @@
 			)
 		)
 		(property "ESD" "8 kV"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4365,7 +4305,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4376,7 +4316,7 @@
 			)
 		)
 		(property "Package" "SC-79 (SOD523)"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4387,7 +4327,7 @@
 			)
 		)
 		(property "Qualification" "AEC-Q101"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4398,7 +4338,7 @@
 			)
 		)
 		(property "Status" "Production"
-			(at 163.83 90.17 0)
+			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4409,10 +4349,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "adfaf8f4-66ee-5a5f-8421-6c50dddcfc3a")
+			(uuid "5934d65a-3ec2-54cd-96b9-a212d5008c83")
 		)
 		(pin "2"
-			(uuid "5f7883d8-a8d8-5703-814a-9d5fa8cb1a47")
+			(uuid "5054057f-3a65-5b14-99d6-c1d01acf5f53")
 		)
 		(instances
 			(project "conn_header"
@@ -4425,18 +4365,18 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 93.98)
-			(xy 163.83 95.25)
+			(xy 151.13 73.66)
+			(xy 151.13 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2cc0a4e1-72d2-5cb2-b9c5-8e387f4c9608")
+		(uuid "330f7f2e-fb4a-51f9-aa3b-30767109e98c")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF33R0X")
-		(at 115.57 66.04 180)
+		(at 125.73 55.88 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4444,19 +4384,20 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "41014b5f-c7b0-5f64-aac1-fcbc6b47bdd7")
+		(uuid "e66034b2-44fe-5e96-bf74-bb5cdeade452")
 		(property "Reference" "R2"
-			(at 115.57 63.84 0)
+			(at 122.936 54.864 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "ERJ2RKF33R0X"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4467,7 +4408,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4478,7 +4419,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4489,7 +4430,7 @@
 			)
 		)
 		(property "Description" "33Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4500,17 +4441,18 @@
 			)
 		)
 		(property "Spec" "33R"
-			(at 115.57 67.94 0)
+			(at 128.524 54.991 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4521,7 +4463,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF33R0X"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4532,7 +4474,7 @@
 			)
 		)
 		(property "Resistance" "33Ohm"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4543,7 +4485,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4554,7 +4496,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4565,7 +4507,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4576,7 +4518,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4587,7 +4529,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4598,7 +4540,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 115.57 66.04 0)
+			(at 125.73 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4609,10 +4551,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "268a66ba-9fbe-5bbe-825f-10316152e0f3")
+			(uuid "c2fc79f5-6efc-5c9c-a898-a75cc5bd4a7d")
 		)
 		(pin "2"
-			(uuid "a45c19ab-bc64-5951-9b87-c7c48befd325")
+			(uuid "5e48c608-73e0-599e-ab80-482cae6d6cd1")
 		)
 		(instances
 			(project "conn_header"
@@ -4624,90 +4566,68 @@
 		)
 	)
 	(label "J1_P5"
-		(at 119.38 66.04 0)
+		(at 171.45 55.88 180)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
-			(justify left bottom)
+			(justify right bottom)
+		)
+		(uuid "1b18b3d7-13b2-5861-8ef0-a09b25bd3505")
+	)
+	(wire
+		(pts
+			(xy 64.77 58.42)
+			(xy 123.19 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69917c0b-1ca6-5492-9c56-cf003dbf3bd4")
+	)
+	(wire
+		(pts
+			(xy 128.27 58.42)
+			(xy 143.51 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad22cf3d-122f-5a43-9ac4-30ab0642c151")
+	)
+	(wire
+		(pts
+			(xy 143.51 58.42)
+			(xy 172.72 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8edc50a4-f452-50b8-b158-cfe0405f02f1")
+	)
+	(junction
+		(at 143.51 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a45c19ab-bc64-5951-9b87-c7c48befd325")
+	)
+	(wire
+		(pts
+			(xy 143.51 58.42)
+			(xy 143.51 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
 		)
 		(uuid "ee6073c3-91e5-5af2-8d3b-9d88afe213d2")
 	)
-	(wire
-		(pts
-			(xy 207.01 58.42)
-			(xy 201.93 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9528f908-cc11-518f-9bae-ea00db010c7c")
-	)
-	(wire
-		(pts
-			(xy 201.93 58.42)
-			(xy 201.93 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "625c0e29-e8ba-5afd-ae26-14042bd08543")
-	)
-	(wire
-		(pts
-			(xy 64.77 73.66)
-			(xy 113.03 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5bb119ab-0db0-5566-9efd-0c6839cf4a59")
-	)
-	(wire
-		(pts
-			(xy 118.11 73.66)
-			(xy 151.13 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "292b094e-1bb1-5733-9575-6b0ecf2a8a59")
-	)
-	(wire
-		(pts
-			(xy 151.13 73.66)
-			(xy 201.93 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc1bd749-9d24-5850-b3f8-f9dcc37cb60f")
-	)
-	(junction
-		(at 151.13 73.66)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c111e706-de61-5afe-8d81-4feed4b8e165")
-	)
-	(wire
-		(pts
-			(xy 151.13 73.66)
-			(xy 151.13 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ec65ecf-dec4-5bdc-8fe4-97036640c832")
-	)
 	(symbol
 		(lib_id "Nexperia_ESD_SOD:PESD5V0X1UB")
-		(at 151.13 90.17 270)
+		(at 143.51 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4715,31 +4635,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9c2e5993-0734-5456-93e0-920ac49ad893")
+		(uuid "9528f908-cc11-518f-9bae-ea00db010c7c")
 		(property "Reference" "D4"
-			(at 153.33 88.57 90)
+			(at 141.478 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PESD5V0X1UB"
-			(at 153.33 90.57 90)
+			(at 145.542 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_ESD:D_SC-79_Nexperia_SOD523"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4750,7 +4668,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0X1UB.pdf"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4761,7 +4679,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, unidirectional, 5.5 V standoff, 0.95 pF typ, 8 kV ESD, SC-79 (SOD523)"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4772,18 +4690,17 @@
 			)
 		)
 		(property "Spec" "5.5V 0.95pF Uni"
-			(at 153.33 91.87 90)
+			(at 146.812 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4794,7 +4711,7 @@
 			)
 		)
 		(property "MPN" "PESD5V0X1UB"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4805,7 +4722,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4816,7 +4733,7 @@
 			)
 		)
 		(property "Vrwm" "5.5 V"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4827,7 +4744,7 @@
 			)
 		)
 		(property "Cd typ" "0.95 pF"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4838,7 +4755,7 @@
 			)
 		)
 		(property "Ipp max" "1.5 A"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4849,7 +4766,7 @@
 			)
 		)
 		(property "ESD" "8 kV"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4860,7 +4777,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4871,7 +4788,7 @@
 			)
 		)
 		(property "Package" "SC-79 (SOD523)"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4882,7 +4799,7 @@
 			)
 		)
 		(property "Qualification" "AEC-Q101"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4893,7 +4810,7 @@
 			)
 		)
 		(property "Status" "Production"
-			(at 151.13 90.17 0)
+			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4904,10 +4821,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a97dca0a-0577-5660-93b1-0c04b0fa0ea5")
+			(uuid "99ec99b9-af2e-5970-8998-8a75671831fc")
 		)
 		(pin "2"
-			(uuid "f45102e4-1e2e-5077-abb2-176445fd6f0b")
+			(uuid "0c673579-fe03-5418-a70e-e5c13f4cd834")
 		)
 		(instances
 			(project "conn_header"
@@ -4920,18 +4837,18 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 93.98)
-			(xy 151.13 95.25)
+			(xy 143.51 73.66)
+			(xy 143.51 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1ca8f1b4-5de2-5a61-b11e-5da7705bc588")
+		(uuid "ae8c5463-98b7-53bf-a3f5-0b4191aa8aa2")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF33R0X")
-		(at 115.57 73.66 180)
+		(at 125.73 58.42 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4939,19 +4856,20 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fe6d1c61-a2f0-5725-b1ff-a09e0064161a")
+		(uuid "999e1654-600d-5729-8fae-9f6b8a7b842b")
 		(property "Reference" "R3"
-			(at 115.57 71.46 0)
+			(at 122.936 57.404 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "ERJ2RKF33R0X"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4962,7 +4880,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4973,7 +4891,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4984,7 +4902,7 @@
 			)
 		)
 		(property "Description" "33Ohm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4995,17 +4913,18 @@
 			)
 		)
 		(property "Spec" "33R"
-			(at 115.57 75.56 0)
+			(at 128.524 57.531 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
+				(justify right)
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5016,7 +4935,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF33R0X"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5027,7 +4946,7 @@
 			)
 		)
 		(property "Resistance" "33Ohm"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5038,7 +4957,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5049,7 +4968,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5060,7 +4979,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5071,7 +4990,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5082,7 +5001,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5093,7 +5012,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 115.57 73.66 0)
+			(at 125.73 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5104,10 +5023,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5c6fa4d3-aafb-59ee-af00-c9e5e5e57dd2")
+			(uuid "23b1ffd1-f668-5b2e-8072-d7ea49134f8c")
 		)
 		(pin "2"
-			(uuid "2fb83554-1200-5443-afca-d3cbc8825271")
+			(uuid "bc25887f-77b5-5fc4-a802-adac6ef3e257")
 		)
 		(instances
 			(project "conn_header"
@@ -5119,96 +5038,74 @@
 		)
 	)
 	(label "J1_P7"
-		(at 119.38 73.66 0)
+		(at 171.45 58.42 180)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "f5fb16be-0491-5f85-a8e3-ce5fe81269e3")
+		(uuid "ae50aebd-5922-5bab-b576-c1025113ba40")
 	)
 	(wire
 		(pts
-			(xy 207.01 60.96)
-			(xy 204.47 60.96)
+			(xy 64.77 60.96)
+			(xy 80.01 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d86259e3-ed6c-5b90-8956-339559273596")
+		(uuid "13337190-9962-5abe-9b6e-3aee5d7645fc")
 	)
 	(wire
 		(pts
-			(xy 204.47 60.96)
-			(xy 204.47 81.28)
+			(xy 80.01 60.96)
+			(xy 135.89 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "da6999f6-d207-5670-aa49-dfe178bdbfa2")
+		(uuid "2d63e4a1-187a-51b8-b547-bc74d9947ced")
 	)
 	(wire
 		(pts
-			(xy 64.77 81.28)
-			(xy 80.01 81.28)
+			(xy 135.89 60.96)
+			(xy 172.72 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "15247777-dd50-5132-9444-fb4108e1e6d1")
-	)
-	(wire
-		(pts
-			(xy 80.01 81.28)
-			(xy 138.43 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f3db34f-1be9-572b-bce0-a1c521bb0bf8")
-	)
-	(wire
-		(pts
-			(xy 138.43 81.28)
-			(xy 204.47 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bdfda1ee-51aa-542a-88c6-ee2d171c5aca")
+		(uuid "7d794022-1c86-5c50-b754-20b97c120a61")
 	)
 	(junction
-		(at 138.43 81.28)
+		(at 135.89 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7c08e621-2c8f-56b3-900c-ced115155f43")
+		(uuid "01e5b146-5703-58d3-8ffb-daae986f3f0e")
 	)
 	(junction
-		(at 80.01 81.28)
+		(at 80.01 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7b37e8e3-9bb7-5ccd-8328-67eaa5162476")
+		(uuid "0a6001c0-1134-5072-81fe-ff6e09cac8e6")
 	)
 	(wire
 		(pts
-			(xy 138.43 81.28)
-			(xy 138.43 86.36)
+			(xy 135.89 60.96)
+			(xy 135.89 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "554b2c35-2ade-588a-9708-6e6cf0c78ef2")
+		(uuid "2fb83554-1200-5443-afca-d3cbc8825271")
 	)
 	(symbol
 		(lib_id "Nexperia_ESD_SOD:PESD5V0X1UB")
-		(at 138.43 90.17 270)
+		(at 135.89 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5216,31 +5113,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bed97d0d-12cf-5145-9ed3-f8a15a6794d0")
+		(uuid "f5fb16be-0491-5f85-a8e3-ce5fe81269e3")
 		(property "Reference" "D5"
-			(at 140.63 88.57 90)
+			(at 133.858 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PESD5V0X1UB"
-			(at 140.63 90.57 90)
+			(at 137.922 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_ESD:D_SC-79_Nexperia_SOD523"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5251,7 +5146,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0X1UB.pdf"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5262,7 +5157,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, unidirectional, 5.5 V standoff, 0.95 pF typ, 8 kV ESD, SC-79 (SOD523)"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5273,18 +5168,17 @@
 			)
 		)
 		(property "Spec" "5.5V 0.95pF Uni"
-			(at 140.63 91.87 90)
+			(at 139.192 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5295,7 +5189,7 @@
 			)
 		)
 		(property "MPN" "PESD5V0X1UB"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5306,7 +5200,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5317,7 +5211,7 @@
 			)
 		)
 		(property "Vrwm" "5.5 V"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5328,7 +5222,7 @@
 			)
 		)
 		(property "Cd typ" "0.95 pF"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5339,7 +5233,7 @@
 			)
 		)
 		(property "Ipp max" "1.5 A"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5350,7 +5244,7 @@
 			)
 		)
 		(property "ESD" "8 kV"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5361,7 +5255,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5372,7 +5266,7 @@
 			)
 		)
 		(property "Package" "SC-79 (SOD523)"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5383,7 +5277,7 @@
 			)
 		)
 		(property "Qualification" "AEC-Q101"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5394,7 +5288,7 @@
 			)
 		)
 		(property "Status" "Production"
-			(at 138.43 90.17 0)
+			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5405,10 +5299,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3752a196-cbb1-58c4-aed3-7ef8c85e6de1")
+			(uuid "f4865b53-5a66-5a3c-b850-ab146f2becd6")
 		)
 		(pin "2"
-			(uuid "2277729a-624e-5638-8381-6a5017376cd3")
+			(uuid "67139f27-cb6c-5ab6-9e7b-7dacd825ab04")
 		)
 		(instances
 			(project "conn_header"
@@ -5421,14 +5315,14 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 93.98)
-			(xy 138.43 95.25)
+			(xy 135.89 73.66)
+			(xy 135.89 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f8ee9b60-95a6-5d39-8d14-834404a01645")
+		(uuid "edff232e-fdd7-5da9-b40f-73147ac1258b")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF1002X")
@@ -5440,7 +5334,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8f278517-2f48-57a4-836c-a3ee406d24d5")
+		(uuid "60651281-0ba2-5992-a452-52c8c87080e9")
 		(property "Reference" "R4"
 			(at 82.01 41.91 90)
 			(show_name no)
@@ -5607,10 +5501,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3bfdf9f5-f79c-526b-abf8-29ced023ec87")
+			(uuid "d22471a3-651d-5dfd-abf1-587b05928a83")
 		)
 		(pin "2"
-			(uuid "d0d7d378-e8e5-50ba-918d-20a9a37c17bd")
+			(uuid "59987d35-0768-547c-842c-66dabdab21ce")
 		)
 		(instances
 			(project "conn_header"
@@ -5630,18 +5524,18 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3bf94e9f-a961-5e69-9581-feae4419924a")
+		(uuid "fa402b80-7e85-5177-bf7f-6c502b7e3aef")
 	)
 	(wire
 		(pts
 			(xy 80.01 45.72)
-			(xy 80.01 81.28)
+			(xy 80.01 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "faa5b6d0-fab2-5cc1-9266-7b08777bd501")
+		(uuid "6c428604-3a2f-506a-80c8-0df351d20ce3")
 	)
 	(symbol
 		(lib_id "a7_board:+3V3")
@@ -5653,7 +5547,7 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5dceaf68-8580-516d-b4fd-65f4a4ed3976")
+		(uuid "072afd58-3292-5723-b394-4a83783610f9")
 		(property "Reference" "#PWR0002"
 			(at 80.01 39.37 0)
 			(hide yes)
@@ -5709,7 +5603,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "de1e5349-92f2-5d2b-b178-41445875ec2b")
+			(uuid "6d49b29c-e136-5754-9fda-44990f5fca00")
 		)
 		(instances
 			(project "conn_header"
@@ -5722,19 +5616,93 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 95.25)
-			(xy 138.43 95.25)
+			(xy 105.41 74.93)
+			(xy 135.89 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
+		(uuid "40bc9bcb-a050-5e40-bb92-74f3718e464c")
+	)
+	(wire
+		(pts
+			(xy 135.89 74.93)
+			(xy 143.51 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9d8638f-c9d2-5248-b9f8-2c40c8444cfa")
+	)
+	(wire
+		(pts
+			(xy 143.51 74.93)
+			(xy 151.13 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e773dbd2-e496-52a3-a513-74b11eef94be")
+	)
+	(wire
+		(pts
+			(xy 151.13 74.93)
+			(xy 158.75 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37f06878-f14f-5ef8-a275-d6162b3f750d")
+	)
+	(wire
+		(pts
+			(xy 158.75 74.93)
+			(xy 166.37 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e055b898-a245-580e-a270-a3d57dc72570")
+	)
+	(junction
+		(at 105.41 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "27263ad3-1f6c-5d6f-832c-6265081f8bd2")
+	)
+	(junction
+		(at 135.89 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ae095e44-8e22-516f-8d4a-523a9d20210e")
+	)
+	(junction
+		(at 143.51 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "700d0b53-2ad1-5035-931b-83b249c48732")
+	)
+	(junction
+		(at 151.13 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "de1e5349-92f2-5d2b-b178-41445875ec2b")
+	)
+	(junction
+		(at 158.75 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
 		(uuid "5b5e3481-7cd6-5b52-a733-751ee90149ee")
 	)
 	(wire
 		(pts
-			(xy 138.43 95.25)
-			(xy 151.13 95.25)
+			(xy 105.41 74.93)
+			(xy 105.41 77.47)
 		)
 		(stroke
 			(width 0)
@@ -5742,83 +5710,9 @@
 		)
 		(uuid "e08e462c-61d9-56db-9f0d-0990c9d1d8bf")
 	)
-	(wire
-		(pts
-			(xy 151.13 95.25)
-			(xy 163.83 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67b3e64d-c4c1-5389-87c1-1bc536757fd1")
-	)
-	(wire
-		(pts
-			(xy 163.83 95.25)
-			(xy 176.53 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "538a817d-ba53-5858-bdf4-cdbbfb67daae")
-	)
-	(wire
-		(pts
-			(xy 176.53 95.25)
-			(xy 189.23 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61abbfb1-8cc9-583c-870f-eb00389a9438")
-	)
-	(junction
-		(at 105.41 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "49fdfa90-3ad7-5c2a-9ee6-0241004c994d")
-	)
-	(junction
-		(at 138.43 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1d3c4cf2-351b-5da5-8c33-6ec4ba78028f")
-	)
-	(junction
-		(at 151.13 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ac5dd13b-61da-508c-940d-3131337eae92")
-	)
-	(junction
-		(at 163.83 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fa283c24-257c-540d-a28d-b2b7b01b9f4c")
-	)
-	(junction
-		(at 176.53 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ec8d25b3-38e1-59d9-acb8-80bcacd41a02")
-	)
-	(wire
-		(pts
-			(xy 105.41 95.25)
-			(xy 105.41 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00dafc60-c25f-5599-80cc-5290a0763b44")
-	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 105.41 97.79 0)
+		(at 105.41 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5826,9 +5720,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "92dbbdec-e228-5896-8243-040bd2e57241")
+		(uuid "67b3e64d-c4c1-5389-87c1-1bc536757fd1")
 		(property "Reference" "#PWR0003"
-			(at 105.41 97.79 0)
+			(at 105.41 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5839,7 +5733,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 105.41 102.39 0)
+			(at 105.41 82.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5849,7 +5743,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 105.41 97.79 0)
+			(at 105.41 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5860,7 +5754,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 105.41 97.79 0)
+			(at 105.41 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5871,7 +5765,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 105.41 97.79 0)
+			(at 105.41 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5882,7 +5776,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "209d7cde-427f-566d-85ee-8dd663e43c62")
+			(uuid "1666852e-5249-55ca-89ae-f403b18dd87e")
 		)
 		(instances
 			(project "conn_header"
@@ -5895,6 +5789,66 @@
 	)
 	(wire
 		(pts
+			(xy 64.77 53.34)
+			(xy 52.07 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b32c2c78-1b01-515f-8a70-13b72b5a80a8")
+	)
+	(label "SPI.SCK"
+		(at 52.07 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0a07e343-e16f-5f8c-b067-2bbbeb71970e")
+	)
+	(bus_entry
+		(at 52.07 53.34)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b90e8c4d-22ff-5d96-82c8-4c0d94059bfd")
+	)
+	(wire
+		(pts
+			(xy 64.77 55.88)
+			(xy 52.07 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5aaddf56-2898-59ec-88fd-0ac7b47879e2")
+	)
+	(label "SPI.MOSI"
+		(at 52.07 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b6095183-d4e4-5de4-899f-3926777293a0")
+	)
+	(bus_entry
+		(at 52.07 55.88)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f40e97e8-2bf8-595b-a0a0-5fc095aa3415")
+	)
+	(wire
+		(pts
 			(xy 64.77 58.42)
 			(xy 52.07 58.42)
 		)
@@ -5902,10 +5856,40 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "b2a3d0cd-46dd-5cdd-988d-677c9e2ed4f1")
+	)
+	(label "SPI.MISO"
+		(at 52.07 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b5bf25b2-c4ec-5892-af12-cb67416e1081")
+	)
+	(bus_entry
+		(at 52.07 58.42)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "209d7cde-427f-566d-85ee-8dd663e43c62")
+	)
+	(wire
+		(pts
+			(xy 64.77 60.96)
+			(xy 52.07 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "f3069d36-fdbe-50f9-9652-b0c42cdba88c")
 	)
-	(label "SPI.SCK"
-		(at 52.07 58.42 0)
+	(label "SPI.CS_N"
+		(at 52.07 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5915,7 +5899,7 @@
 		(uuid "c0bf27e9-b402-509e-ba40-3048d1f11557")
 	)
 	(bus_entry
-		(at 52.07 58.42)
+		(at 52.07 60.96)
 		(size -2.54 -2.54)
 		(stroke
 			(width 0)
@@ -5923,10 +5907,10 @@
 		)
 		(uuid "438f23d3-d8b3-5162-a93b-a129e1e53329")
 	)
-	(wire
+	(bus
 		(pts
-			(xy 64.77 66.04)
-			(xy 52.07 66.04)
+			(xy 49.53 58.42)
+			(xy 49.53 55.88)
 		)
 		(stroke
 			(width 0)
@@ -5934,29 +5918,32 @@
 		)
 		(uuid "f0279c4c-8f33-5e9d-83a0-ad59137258bb")
 	)
-	(label "SPI.MOSI"
-		(at 52.07 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
+	(bus
+		(pts
+			(xy 49.53 55.88)
+			(xy 49.53 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
 		)
 		(uuid "d3e4f2c3-8dde-5681-a8f7-46e4765bb693")
 	)
-	(bus_entry
-		(at 52.07 66.04)
-		(size -2.54 -2.54)
+	(bus
+		(pts
+			(xy 49.53 53.34)
+			(xy 49.53 50.8)
+		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "3191b7bf-128c-561d-86d8-8db8f7860fc4")
 	)
-	(wire
+	(bus
 		(pts
-			(xy 64.77 73.66)
-			(xy 52.07 73.66)
+			(xy 49.53 50.8)
+			(xy 46.99 48.26)
 		)
 		(stroke
 			(width 0)
@@ -5964,29 +5951,32 @@
 		)
 		(uuid "d641adbc-780b-520a-9d18-6523b3002d66")
 	)
-	(label "SPI.MISO"
-		(at 52.07 73.66 0)
+	(bus
+		(pts
+			(xy 46.99 48.26)
+			(xy 44.45 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cab1d734-2485-56e7-bb7f-59a622ba06f1")
+	)
+	(global_label "SPI{SCK MOSI MISO CS_N}"
+		(shape bidirectional)
+		(at 44.45 48.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
-		)
-		(uuid "cab1d734-2485-56e7-bb7f-59a622ba06f1")
-	)
-	(bus_entry
-		(at 52.07 73.66)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
+			(justify right)
 		)
 		(uuid "080e676f-00f4-5e20-a39f-c5cba256d22f")
 	)
 	(wire
 		(pts
-			(xy 64.77 81.28)
-			(xy 52.07 81.28)
+			(xy 185.42 50.8)
+			(xy 187.96 50.8)
 		)
 		(stroke
 			(width 0)
@@ -5994,29 +5984,32 @@
 		)
 		(uuid "dd551868-4863-5752-b6a9-936a2a83ff44")
 	)
-	(label "SPI.CS_N"
-		(at 52.07 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
+	(wire
+		(pts
+			(xy 185.42 60.96)
+			(xy 187.96 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
 		)
 		(uuid "4cec92d5-7d07-5528-b2fa-b2a8be8a394f")
 	)
-	(bus_entry
-		(at 52.07 81.28)
-		(size -2.54 -2.54)
+	(wire
+		(pts
+			(xy 187.96 50.8)
+			(xy 187.96 60.96)
+		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "c527aa50-db98-5ef3-833f-e21b6f518af0")
 	)
-	(bus
+	(wire
 		(pts
-			(xy 49.53 78.74)
-			(xy 49.53 71.12)
+			(xy 187.96 60.96)
+			(xy 187.96 74.93)
 		)
 		(stroke
 			(width 0)
@@ -6024,114 +6017,15 @@
 		)
 		(uuid "47e1333e-2a91-5cc0-8423-24f55269c871")
 	)
-	(bus
-		(pts
-			(xy 49.53 71.12)
-			(xy 49.53 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49e66479-2c8c-5058-be88-91261fdff1db")
-	)
-	(bus
-		(pts
-			(xy 49.53 63.5)
-			(xy 49.53 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fc5d2dd-9631-58ad-b91e-743aa5cbb2c5")
-	)
-	(bus
-		(pts
-			(xy 49.53 55.88)
-			(xy 46.99 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "092c0321-78b0-5500-bb21-cdd305965b9a")
-	)
-	(bus
-		(pts
-			(xy 46.99 53.34)
-			(xy 44.45 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9b2a99c-9275-5487-82a9-4c1b620ebd03")
-	)
-	(global_label "SPI{SCK MOSI MISO CS_N}"
-		(shape bidirectional)
-		(at 44.45 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5f3b4455-befd-54fa-8832-81c45d9606a4")
-	)
-	(wire
-		(pts
-			(xy 219.71 50.8)
-			(xy 222.25 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "380f1879-81e1-54bb-b396-56667d15f2f4")
-	)
-	(wire
-		(pts
-			(xy 219.71 60.96)
-			(xy 222.25 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a7452c8-715c-5ca6-8944-176c6c19905d")
-	)
-	(wire
-		(pts
-			(xy 222.25 50.8)
-			(xy 222.25 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c65eea75-7b51-5eae-8529-1c9ab0fb634d")
-	)
-	(wire
-		(pts
-			(xy 222.25 60.96)
-			(xy 222.25 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f767faca-3eb6-5b8e-9e50-1386de59a2cf")
-	)
 	(junction
-		(at 222.25 60.96)
+		(at 187.96 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "87d01401-65ed-5bef-80a2-773445c8bafb")
+		(uuid "49e66479-2c8c-5058-be88-91261fdff1db")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 222.25 68.58 0)
+		(at 187.96 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6139,9 +6033,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "02ee7678-481f-517b-a538-60b1af407ab1")
+		(uuid "6fc5d2dd-9631-58ad-b91e-743aa5cbb2c5")
 		(property "Reference" "#PWR0004"
-			(at 222.25 68.58 0)
+			(at 187.96 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6152,7 +6046,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 222.25 73.18 0)
+			(at 187.96 79.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6162,7 +6056,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 222.25 68.58 0)
+			(at 187.96 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6173,7 +6067,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 222.25 68.58 0)
+			(at 187.96 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6184,7 +6078,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 222.25 68.58 0)
+			(at 187.96 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6195,7 +6089,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9e4e0c96-12ba-5bff-8ade-436b07db8cb6")
+			(uuid "6e6ecedf-4ab5-5908-b833-3134e3986bc4")
 		)
 		(instances
 			(project "conn_header"
@@ -6208,68 +6102,57 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 53.34)
-			(xy 229.87 53.34)
+			(xy 185.42 53.34)
+			(xy 193.04 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d2190976-0e63-5075-850d-4cf67d1a0b27")
+		(uuid "dca8dc7b-24d4-591a-b4b5-1a9c61f5f7fd")
 	)
 	(wire
 		(pts
-			(xy 229.87 53.34)
-			(xy 234.95 53.34)
+			(xy 193.04 53.34)
+			(xy 246.38 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "47207e8e-8f9c-5144-a583-9e8baf568a69")
-	)
-	(wire
-		(pts
-			(xy 234.95 53.34)
-			(xy 300.99 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "10c41fa0-2eb4-58e0-bb33-a235bb543134")
+		(uuid "61cb3b20-8fbb-52b9-978c-6a99d19de1fe")
 	)
 	(junction
-		(at 234.95 53.34)
+		(at 193.04 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6e3a0060-d5f0-5c2e-ae54-e44b1a4fa743")
+		(uuid "191826d4-d61f-5875-9601-cd4b8183f971")
 	)
 	(global_label "UART_TX"
 		(shape bidirectional)
-		(at 300.99 53.34 0)
+		(at 246.38 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "2031bb65-0fff-5fc0-a3b9-29da0a5ccd98")
+		(uuid "19c5c7a1-9a29-5b19-80e5-3b7890cabb2c")
 	)
 	(wire
 		(pts
-			(xy 234.95 53.34)
-			(xy 234.95 73.66)
+			(xy 193.04 53.34)
+			(xy 193.04 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6c4a7de1-22f4-5910-a538-04cd3a2182cf")
+		(uuid "2153e16a-e2ee-5994-bb11-3bb9570fd1bb")
 	)
 	(symbol
 		(lib_id "Nexperia_ESD_SOD:PESD5V0X1UB")
-		(at 234.95 77.47 270)
+		(at 193.04 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6277,31 +6160,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2a55af57-930e-5c5a-86b8-6e08f3e96fc5")
+		(uuid "5a181e12-475f-5a68-b4b5-aa8fcaadf8c2")
 		(property "Reference" "D6"
-			(at 237.15 75.87 90)
+			(at 191.008 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PESD5V0X1UB"
-			(at 237.15 77.87 90)
+			(at 195.072 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_ESD:D_SC-79_Nexperia_SOD523"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6312,7 +6193,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0X1UB.pdf"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6323,7 +6204,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, unidirectional, 5.5 V standoff, 0.95 pF typ, 8 kV ESD, SC-79 (SOD523)"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6334,18 +6215,17 @@
 			)
 		)
 		(property "Spec" "5.5V 0.95pF Uni"
-			(at 237.15 79.17 90)
+			(at 196.342 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6356,7 +6236,7 @@
 			)
 		)
 		(property "MPN" "PESD5V0X1UB"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6367,7 +6247,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6378,7 +6258,7 @@
 			)
 		)
 		(property "Vrwm" "5.5 V"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6389,7 +6269,7 @@
 			)
 		)
 		(property "Cd typ" "0.95 pF"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6400,7 +6280,7 @@
 			)
 		)
 		(property "Ipp max" "1.5 A"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6411,7 +6291,7 @@
 			)
 		)
 		(property "ESD" "8 kV"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6422,7 +6302,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6433,7 +6313,7 @@
 			)
 		)
 		(property "Package" "SC-79 (SOD523)"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6444,7 +6324,7 @@
 			)
 		)
 		(property "Qualification" "AEC-Q101"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6455,7 +6335,7 @@
 			)
 		)
 		(property "Status" "Production"
-			(at 234.95 77.47 0)
+			(at 193.04 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6466,10 +6346,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8c0f4af7-19c8-5694-ba40-a48de9b35c00")
+			(uuid "7c8bb143-5324-57fc-aeca-bafb75b7b10d")
 		)
 		(pin "2"
-			(uuid "0b2abe51-e359-5965-ae74-dab3b7506395")
+			(uuid "5978d374-bbcb-591f-bc2f-c14ac10c1463")
 		)
 		(instances
 			(project "conn_header"
@@ -6482,90 +6362,68 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 81.28)
-			(xy 234.95 82.55)
+			(xy 193.04 73.66)
+			(xy 193.04 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "efa85a43-f46d-508d-b287-c2ca4c24cdf3")
+		(uuid "855ca1ac-039f-5bf2-bccf-14f331d7781b")
 	)
 	(wire
 		(pts
-			(xy 219.71 55.88)
-			(xy 227.33 55.88)
+			(xy 185.42 55.88)
+			(xy 200.66 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "df31cec2-efa3-52a9-935b-9f689cfe6596")
+		(uuid "32ee2356-4950-590a-b412-0f6388748f8f")
 	)
 	(wire
 		(pts
-			(xy 227.33 55.88)
-			(xy 227.33 60.96)
+			(xy 200.66 55.88)
+			(xy 246.38 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "92c98cae-d9ee-59d4-a225-3d3e4ba75924")
-	)
-	(wire
-		(pts
-			(xy 227.33 60.96)
-			(xy 247.65 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ba6e715-00c8-5888-a3b1-f2eab50e7138")
-	)
-	(wire
-		(pts
-			(xy 247.65 60.96)
-			(xy 300.99 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6f355840-e38b-5874-8642-0459359d8fcd")
+		(uuid "bb187950-177a-5249-831d-79272bbc7e08")
 	)
 	(junction
-		(at 247.65 60.96)
+		(at 200.66 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "88ba4a8f-e493-5462-88a7-1c67ceedc6d7")
+		(uuid "104644cb-0c7f-5cef-b7c5-447e7e2482cc")
 	)
 	(global_label "UART_RX"
 		(shape bidirectional)
-		(at 300.99 60.96 0)
+		(at 246.38 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "c6d4b6d5-30f1-5615-adbc-7a069742e061")
+		(uuid "3b189a2a-913f-5513-930e-6417c2284c8f")
 	)
 	(wire
 		(pts
-			(xy 247.65 60.96)
-			(xy 247.65 73.66)
+			(xy 200.66 55.88)
+			(xy 200.66 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1503c2fb-1c8c-59cf-b120-874ceab3f1e8")
+		(uuid "072bc345-278f-50d3-8439-6a841fc5b439")
 	)
 	(symbol
 		(lib_id "Nexperia_ESD_SOD:PESD5V0X1UB")
-		(at 247.65 77.47 270)
+		(at 200.66 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6573,31 +6431,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8e14b46e-7d74-5b54-875b-ec1f01c63aab")
+		(uuid "fce90073-bf13-5f98-bc46-a46e99a6f3a2")
 		(property "Reference" "D7"
-			(at 249.85 75.87 90)
+			(at 198.628 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PESD5V0X1UB"
-			(at 249.85 77.87 90)
+			(at 202.692 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_ESD:D_SC-79_Nexperia_SOD523"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6608,7 +6464,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0X1UB.pdf"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6619,7 +6475,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, unidirectional, 5.5 V standoff, 0.95 pF typ, 8 kV ESD, SC-79 (SOD523)"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6630,18 +6486,17 @@
 			)
 		)
 		(property "Spec" "5.5V 0.95pF Uni"
-			(at 249.85 79.17 90)
+			(at 203.962 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6652,7 +6507,7 @@
 			)
 		)
 		(property "MPN" "PESD5V0X1UB"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6663,7 +6518,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6674,7 +6529,7 @@
 			)
 		)
 		(property "Vrwm" "5.5 V"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6685,7 +6540,7 @@
 			)
 		)
 		(property "Cd typ" "0.95 pF"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6696,7 +6551,7 @@
 			)
 		)
 		(property "Ipp max" "1.5 A"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6707,7 +6562,7 @@
 			)
 		)
 		(property "ESD" "8 kV"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6718,7 +6573,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6729,7 +6584,7 @@
 			)
 		)
 		(property "Package" "SC-79 (SOD523)"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6740,7 +6595,7 @@
 			)
 		)
 		(property "Qualification" "AEC-Q101"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6751,7 +6606,7 @@
 			)
 		)
 		(property "Status" "Production"
-			(at 247.65 77.47 0)
+			(at 200.66 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6762,10 +6617,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a8e330b-c3aa-5964-b0cc-6d8b245e4383")
+			(uuid "19934017-fcb6-5bf5-ab9a-a1bd95450bd3")
 		)
 		(pin "2"
-			(uuid "a5a3f6cc-ae32-5ff3-ac76-73649ae5b15a")
+			(uuid "ab6fb4f7-5547-5ed3-acf9-87d79880ea03")
 		)
 		(instances
 			(project "conn_header"
@@ -6778,124 +6633,102 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 81.28)
-			(xy 247.65 82.55)
+			(xy 200.66 73.66)
+			(xy 200.66 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8f633ad2-c391-570c-9a0d-30d2f508d01a")
+		(uuid "42a88879-4aa1-58a2-8f95-828752444e60")
 	)
 	(wire
 		(pts
-			(xy 219.71 58.42)
-			(xy 224.79 58.42)
+			(xy 185.42 58.42)
+			(xy 208.28 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "558078fe-49de-509b-a5e1-4b9b543c3022")
+		(uuid "5a8af258-5b3e-5632-9027-ed7cbd530baf")
 	)
 	(wire
 		(pts
-			(xy 224.79 58.42)
-			(xy 224.79 68.58)
+			(xy 208.28 58.42)
+			(xy 218.44 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "33407f38-9244-508e-9e62-d3e0d3a9527f")
+		(uuid "9091a7d1-030d-5854-8130-3316bdeb2407")
 	)
 	(wire
 		(pts
-			(xy 224.79 68.58)
-			(xy 260.35 68.58)
+			(xy 218.44 58.42)
+			(xy 231.14 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b84f43b9-ed6c-5c97-b468-dc5c626da43a")
+		(uuid "d41f15d7-83a2-5978-9e81-9daf787ed898")
 	)
 	(wire
 		(pts
-			(xy 260.35 68.58)
-			(xy 273.05 68.58)
+			(xy 231.14 58.42)
+			(xy 246.38 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1c2a50ba-c156-578d-b71c-5255ba27a950")
-	)
-	(wire
-		(pts
-			(xy 273.05 68.58)
-			(xy 285.75 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "466ddbe2-e4f2-524a-8a4b-355e8c6f30d5")
-	)
-	(wire
-		(pts
-			(xy 285.75 68.58)
-			(xy 300.99 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37cf2329-b5e0-5f19-bb52-cd51af387dea")
+		(uuid "9ced9fd7-341c-5af1-b63d-3c551870fe22")
 	)
 	(junction
-		(at 260.35 68.58)
+		(at 208.28 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cb11348f-da59-51b8-b2a7-d886612ac091")
+		(uuid "f4ad7f38-f126-5730-81cc-05ea76887c1b")
 	)
 	(junction
-		(at 273.05 68.58)
+		(at 218.44 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c7fcfe96-7597-5094-a1dd-3651fa0e0dc7")
+		(uuid "e2883a11-4186-5780-9846-0eefae89024c")
 	)
 	(junction
-		(at 285.75 68.58)
+		(at 231.14 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6e0f6bdd-d357-57fa-912a-d2c14a9ba763")
+		(uuid "2e904f6e-680f-543b-a83c-3e7efab85534")
 	)
 	(global_label "RESET_N"
 		(shape bidirectional)
-		(at 300.99 68.58 0)
+		(at 246.38 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "81ceaf19-0393-584f-a735-5e50c0073434")
+		(uuid "a01b1ebf-95ae-56f6-a87a-bd587b1d9cfa")
 	)
 	(wire
 		(pts
-			(xy 260.35 68.58)
-			(xy 260.35 73.66)
+			(xy 208.28 58.42)
+			(xy 208.28 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "31462b17-c612-512f-8c02-598fc0f0a059")
+		(uuid "d8992311-22fb-5dd7-b2fa-331d79c0d59b")
 	)
 	(symbol
 		(lib_id "Nexperia_ESD_SOD:PESD5V0X1UB")
-		(at 260.35 77.47 270)
+		(at 208.28 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6903,31 +6736,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0284979e-801a-5c46-b42e-58ab1ec76f0e")
+		(uuid "bced5493-0cc7-5352-8475-17c93c8aef7a")
 		(property "Reference" "D8"
-			(at 262.55 75.87 90)
+			(at 206.248 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PESD5V0X1UB"
-			(at 262.55 77.87 90)
+			(at 210.312 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Nexperia_ESD:D_SC-79_Nexperia_SOD523"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6938,7 +6769,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0X1UB.pdf"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6949,7 +6780,7 @@
 			)
 		)
 		(property "Description" "ESD protection diode, unidirectional, 5.5 V standoff, 0.95 pF typ, 8 kV ESD, SC-79 (SOD523)"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6960,18 +6791,17 @@
 			)
 		)
 		(property "Spec" "5.5V 0.95pF Uni"
-			(at 262.55 79.17 90)
+			(at 211.582 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
-				(justify left)
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6982,7 +6812,7 @@
 			)
 		)
 		(property "MPN" "PESD5V0X1UB"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6993,7 +6823,7 @@
 			)
 		)
 		(property "Direction" "unidirectional"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7004,7 +6834,7 @@
 			)
 		)
 		(property "Vrwm" "5.5 V"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7015,7 +6845,7 @@
 			)
 		)
 		(property "Cd typ" "0.95 pF"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7026,7 +6856,7 @@
 			)
 		)
 		(property "Ipp max" "1.5 A"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7037,7 +6867,7 @@
 			)
 		)
 		(property "ESD" "8 kV"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7048,7 +6878,7 @@
 			)
 		)
 		(property "Pinout" "1:K 2:A"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7059,7 +6889,7 @@
 			)
 		)
 		(property "Package" "SC-79 (SOD523)"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7070,7 +6900,7 @@
 			)
 		)
 		(property "Qualification" "AEC-Q101"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7081,7 +6911,7 @@
 			)
 		)
 		(property "Status" "Production"
-			(at 260.35 77.47 0)
+			(at 208.28 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7092,10 +6922,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8c9c5c67-0787-5634-b5dc-788a8261b340")
+			(uuid "7ebe850b-df08-5d07-86c2-857fdb893746")
 		)
 		(pin "2"
-			(uuid "78e03896-6b02-5a2b-a0ea-62c63cdbcad6")
+			(uuid "f88349de-a4ba-5883-8628-47c3171c5d33")
 		)
 		(instances
 			(project "conn_header"
@@ -7108,18 +6938,18 @@
 	)
 	(wire
 		(pts
-			(xy 260.35 81.28)
-			(xy 260.35 82.55)
+			(xy 208.28 73.66)
+			(xy 208.28 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4d7862f0-7c95-5f05-99e1-578436455ae9")
+		(uuid "601c3cca-f45e-50a2-b5a8-4952584b237a")
 	)
 	(symbol
 		(lib_id "Panasonic_ERJ_0402:ERJ2RKF1002X")
-		(at 273.05 45.72 270)
+		(at 218.44 43.18 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7127,9 +6957,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0ed36252-9069-51a3-9919-7e4be629cb0d")
+		(uuid "07b27f35-eff4-5f7f-8f6a-d057d55b2b12")
 		(property "Reference" "R5"
-			(at 275.05 44.45 90)
+			(at 220.44 41.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7140,7 +6970,7 @@
 			)
 		)
 		(property "Value" "ERJ2RKF1002X"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7151,7 +6981,7 @@
 			)
 		)
 		(property "Footprint" "Panasonic_Resistors:R_Panasonic_ERJ-0402"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7162,7 +6992,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDN0000/AOA0000C304.pdf"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7173,7 +7003,7 @@
 			)
 		)
 		(property "Description" "10kOhm 1% 0402 precision thick film resistor, 0.1W, TCR ±100 ppm/K, ERJ-2RK, 1.0x0.5x0.35 mm"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7184,7 +7014,7 @@
 			)
 		)
 		(property "Spec" "10k"
-			(at 275.05 46.99 90)
+			(at 220.44 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7195,7 +7025,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7206,7 +7036,7 @@
 			)
 		)
 		(property "MPN" "ERJ2RKF1002X"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7217,7 +7047,7 @@
 			)
 		)
 		(property "Resistance" "10kOhm"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7228,7 +7058,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7239,7 +7069,7 @@
 			)
 		)
 		(property "Power" "0.1W"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7250,7 +7080,7 @@
 			)
 		)
 		(property "TCR" "±100 ppm/K"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7261,7 +7091,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7272,7 +7102,7 @@
 			)
 		)
 		(property "Case" "0402 (1005)"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7283,7 +7113,7 @@
 			)
 		)
 		(property "AEC-Q200" "Grade 0"
-			(at 273.05 45.72 0)
+			(at 218.44 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7294,10 +7124,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9b239f0a-409a-525f-b796-070c946f11b5")
+			(uuid "ffe2cbbe-fbff-57fd-bba0-7b2606b5527a")
 		)
 		(pin "2"
-			(uuid "3ad45259-9879-5afe-99aa-eec5add76361")
+			(uuid "99ff472a-0bb8-5e78-bfee-27cf0d06dfdb")
 		)
 		(instances
 			(project "conn_header"
@@ -7310,29 +7140,29 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 41.91)
-			(xy 273.05 43.18)
+			(xy 218.44 39.37)
+			(xy 218.44 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e369b94b-a456-59de-8319-152cd8f610be")
+		(uuid "9b02168a-a95f-5b78-bf84-1a00b64a2e58")
 	)
 	(wire
 		(pts
-			(xy 273.05 48.26)
-			(xy 273.05 68.58)
+			(xy 218.44 45.72)
+			(xy 218.44 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "168dc065-1860-502a-ad5f-bfacaacde1ce")
+		(uuid "93faf9ba-df56-5ea1-8498-1a012ab3d026")
 	)
 	(symbol
 		(lib_id "a7_board:+3V3")
-		(at 273.05 41.91 0)
+		(at 218.44 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7340,9 +7170,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "72eec7ee-acd9-5fe3-a941-137c06b96380")
+		(uuid "73f01ca5-198f-55af-b5c8-2eb5598f736c")
 		(property "Reference" "#PWR0005"
-			(at 273.05 41.91 0)
+			(at 218.44 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7353,7 +7183,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 273.05 37.61 0)
+			(at 218.44 35.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7363,7 +7193,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 273.05 41.91 0)
+			(at 218.44 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7374,7 +7204,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 273.05 41.91 0)
+			(at 218.44 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7385,7 +7215,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 273.05 41.91 0)
+			(at 218.44 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7396,7 +7226,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "538649e8-3d08-5e41-b0ca-522ee8a73bd2")
+			(uuid "9a2ebbb9-37bd-5437-9674-f4aaa7927456")
 		)
 		(instances
 			(project "conn_header"
@@ -7409,18 +7239,18 @@
 	)
 	(wire
 		(pts
-			(xy 285.75 68.58)
-			(xy 285.75 74.93)
+			(xy 231.14 58.42)
+			(xy 231.14 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a1170681-baec-55e8-babe-205f818ecba4")
+		(uuid "474af835-c535-5545-96e9-82ddf5556b0d")
 	)
 	(symbol
 		(lib_id "Murata_GRM_0402:GRM1555C1H101JA01D")
-		(at 285.75 77.47 270)
+		(at 231.14 69.85 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7428,9 +7258,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a0c21de8-ee74-5643-a9ac-77c7290f25cc")
+		(uuid "c48a5596-e723-51e2-9fe8-8ab7e82b1bc5")
 		(property "Reference" "C2"
-			(at 287.85 77.07 90)
+			(at 233.24 69.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7441,7 +7271,7 @@
 			)
 		)
 		(property "Value" "GRM1555C1H101JA01D"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7452,7 +7282,7 @@
 			)
 		)
 		(property "Footprint" "Murata_MLCC:C_Murata_0402_1005Metric_T0.5_C0G"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7463,7 +7293,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=GRM1555C1H101JA01"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7474,7 +7304,7 @@
 			)
 		)
 		(property "Description" "100pF ±5% 50 V C0G 0402 Murata GRM MLCC (general purpose), 1x0.5x0.5 mm"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7485,7 +7315,7 @@
 			)
 		)
 		(property "Spec" "100pF 50V C0G"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7496,7 +7326,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7507,7 +7337,7 @@
 			)
 		)
 		(property "MPN" "GRM1555C1H101JA01D"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7518,7 +7348,7 @@
 			)
 		)
 		(property "Capacitance" "100pF"
-			(at 287.85 78.67 90)
+			(at 233.24 71.05 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7529,7 +7359,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7540,7 +7370,7 @@
 			)
 		)
 		(property "Voltage" "50 V"
-			(at 287.85 79.72 90)
+			(at 233.24 72.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7551,7 +7381,7 @@
 			)
 		)
 		(property "Dielectric" "C0G"
-			(at 287.85 80.77 90)
+			(at 233.24 73.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7562,7 +7392,7 @@
 			)
 		)
 		(property "Size" "0402 (1x0.5x0.5 mm)"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7573,7 +7403,7 @@
 			)
 		)
 		(property "Operating temperature" "-55 to 125 C"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7584,7 +7414,7 @@
 			)
 		)
 		(property "Series" "GRM (general purpose)"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7595,7 +7425,7 @@
 			)
 		)
 		(property "Applications" "Consumer equipment, Industrial Equipment, Automotive infotainment/comfort equipment, Medical equipment [GHTF A/B/C] except for implant equipment"
-			(at 285.75 77.47 0)
+			(at 231.14 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7606,10 +7436,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "804864ec-688a-533b-b33a-fdde965755f2")
+			(uuid "fc5c4788-0201-50dc-9a6e-1aac4e229ce1")
 		)
 		(pin "2"
-			(uuid "19f60097-4ee5-5f7b-add0-07427f3c9fcc")
+			(uuid "5751c830-5ca1-51bd-97a9-0baea2094007")
 		)
 		(instances
 			(project "conn_header"
@@ -7622,18 +7452,18 @@
 	)
 	(wire
 		(pts
-			(xy 285.75 80.01)
-			(xy 285.75 82.55)
+			(xy 231.14 72.39)
+			(xy 231.14 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4997f03b-4776-54e0-949b-72845092bc13")
+		(uuid "873bd660-d733-5a7f-b15a-263138d7001d")
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 234.95 82.55 0)
+		(at 193.04 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7641,9 +7471,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "95424a7b-290d-58c3-bc8b-ca5f9099aa2e")
+		(uuid "c0ee5612-4061-56b2-93b8-b011e21694db")
 		(property "Reference" "#PWR0006"
-			(at 234.95 82.55 0)
+			(at 193.04 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7654,7 +7484,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 234.95 87.15 0)
+			(at 193.04 79.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7664,7 +7494,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 234.95 82.55 0)
+			(at 193.04 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7675,7 +7505,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 234.95 82.55 0)
+			(at 193.04 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7686,7 +7516,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 234.95 82.55 0)
+			(at 193.04 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7697,7 +7527,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d838ee91-5a93-57ea-9595-dbc784c38b98")
+			(uuid "6afeac54-63da-5fda-a7c2-348f28883263")
 		)
 		(instances
 			(project "conn_header"
@@ -7710,7 +7540,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 247.65 82.55 0)
+		(at 200.66 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7718,9 +7548,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "28314dc2-943b-5b75-b9c6-72441e9c5684")
+		(uuid "718e0e1f-8bd3-5177-a177-7ac3562b3a67")
 		(property "Reference" "#PWR0007"
-			(at 247.65 82.55 0)
+			(at 200.66 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7731,7 +7561,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 247.65 87.15 0)
+			(at 200.66 79.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7741,7 +7571,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 247.65 82.55 0)
+			(at 200.66 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7752,7 +7582,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 247.65 82.55 0)
+			(at 200.66 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7763,7 +7593,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 247.65 82.55 0)
+			(at 200.66 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7774,7 +7604,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ebe6aa32-d15d-5ac1-8463-644081b430c2")
+			(uuid "2e0f0263-7111-5cdb-90d3-b0d99c44f43e")
 		)
 		(instances
 			(project "conn_header"
@@ -7787,7 +7617,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 260.35 82.55 0)
+		(at 208.28 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7795,9 +7625,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d284e521-b15e-59e3-855c-d7458a5e7969")
+		(uuid "2a1b3b30-9ca7-5c3e-9a0c-d2ff15f20bf1")
 		(property "Reference" "#PWR0008"
-			(at 260.35 82.55 0)
+			(at 208.28 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7808,7 +7638,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 260.35 87.15 0)
+			(at 208.28 79.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7818,7 +7648,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 260.35 82.55 0)
+			(at 208.28 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7829,7 +7659,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 260.35 82.55 0)
+			(at 208.28 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7840,7 +7670,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 260.35 82.55 0)
+			(at 208.28 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7851,7 +7681,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e5b13af6-5def-5f2b-9474-6c1de724718a")
+			(uuid "84687916-7871-5f49-89a5-e8cf9fe46760")
 		)
 		(instances
 			(project "conn_header"
@@ -7864,7 +7694,7 @@
 	)
 	(symbol
 		(lib_id "a7_board:GND")
-		(at 285.75 82.55 0)
+		(at 231.14 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7872,9 +7702,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a7b74cc9-3cf7-5b9b-904c-ac4d275fdf21")
+		(uuid "e49e3c2f-4678-50df-bd3d-81344b1eee97")
 		(property "Reference" "#PWR0009"
-			(at 285.75 82.55 0)
+			(at 231.14 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7885,7 +7715,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 285.75 87.15 0)
+			(at 231.14 79.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7895,7 +7725,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 285.75 82.55 0)
+			(at 231.14 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7906,7 +7736,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 285.75 82.55 0)
+			(at 231.14 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7917,7 +7747,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 285.75 82.55 0)
+			(at 231.14 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7928,7 +7758,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ded75a07-f17f-541b-93b9-6184b3749497")
+			(uuid "9381a939-b2ab-5701-b1e4-3a293be46bdd")
 		)
 		(instances
 			(project "conn_header"
@@ -7941,14 +7771,14 @@
 	)
 	(text "ESD and TVS parts go next to J1."
 		(exclude_from_sim no)
-		(at 17.78 113.03 0)
+		(at 17.78 92.71 0)
 		(effects
 			(font
 				(size 0.635 0.635)
 			)
 			(justify left bottom)
 		)
-		(uuid "26212736-5fe4-5e16-ab6d-2cbb9bc51ec1")
+		(uuid "a531568c-78aa-5e12-9504-c2ab30d78fa1")
 	)
 	(sheet_instances
 		(path "/"

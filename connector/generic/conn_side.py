@@ -1,12 +1,11 @@
-"""One side of the connector. Every net gets a row of its own, wired from its pin: down a column next
-to the connector, then outwards. Parts to GND hang in one line below the rows, pull-ups and supply
+"""One side of the connector. Every net runs straight out from its pin, at the pin pitch. Parts to GND hang in one line below the rows, pull-ups and supply
 symbols stand in one line above them. Signals end in their label, or in their bus."""
 from collections.abc import Iterator
 from itertools import count, groupby
 
 from conn_plan import FAR, NEAR, Lane, Plan, snap
 from kicad_blocks import Cap, Resistor, Sheet, Text
-from kicad_blocks.sheet import LEFT, VALUE_SIZE, name_width
+from kicad_blocks.sheet import LEFT, RIGHT, VALUE_SIZE, name_width
 from kicad_blocks.signals import bus_label, collect
 from kicad_blocks.symbols import is_ground
 
@@ -16,20 +15,20 @@ class Side(Plan):
     def x(self, distance: float) -> float:
         return round(self.cx + self.pin_x + self.out * distance, 3)
 
-    def draw(self, s: Sheet, cx: float) -> float:
-        """Returns the lowest point it used."""
+    def draw(self, s: Sheet, cx: float, hang: float) -> float:
+        """`hang` is the line the parts below the rows start on, the same on both sides.
+        Returns the lowest point it used."""
         self.cx = cx
         refs = self.references()
-        self.join_grounds(s)
+        self.join_grounds(s, hang + 8.89)
         for pin, y in self.pins:
             net = self.d.nets.get(pin)
             if not net or net.kind == "nc":
                 s.no_connect(self.x(0), y)
-        low = max([self.bottom, *(lane.y for lane in self.lanes)])
-        hang, stand = low + 5.08, min([lane.y for lane in self.lanes], default=0.0) - 5.08
+        stand = self.pins[0][1] - 5.08
         grounds: list[tuple[float, str]] = []
-        for i, lane in enumerate(self.lanes):
-            self.row(s, lane, i)
+        for lane in self.lanes:
+            self.row(s, lane)
             for key, at in sorted(lane.taps.items(), key=lambda t: t[1]):
                 x = self.x(at)
                 if key == "rail":
@@ -51,7 +50,7 @@ class Side(Plan):
                           rows[0].y - 5.08, self.out)
             bus_label(s, self.d.bus_name(bus), self.d.label, *out, "bidirectional", self.out)
         s.xs.append(cx + self.out * self.extent())
-        return hang + 13.97 if grounds else low
+        return hang + 13.97 if grounds or self.grounds else hang
 
     def references(self) -> dict[str, Iterator[int]]:
         """Designators go on from the left side to the right one."""
@@ -64,11 +63,11 @@ class Side(Plan):
                 "r": count(d.ref_r + used["r"] + used["pu"] + used["pd"]),
                 "c": count(d.ref_c + used["c"] + used["cap"])}
 
-    def join_grounds(self, s: Sheet) -> None:
+    def join_grounds(self, s: Sheet, gnd: float) -> None:
         """The GND pins of this side on one wire, down to a symbol."""
         if not self.grounds:
             return
-        x, gnd = self.x(2.54), self.bottom + 7.62
+        x = self.x(2.54)
         for y in self.grounds:
             s.wire((self.x(0), y), (x, y))
         for a, b in zip(self.grounds, [*self.grounds[1:], gnd]):
@@ -77,32 +76,31 @@ class Side(Plan):
             s.junction(x, y)
         s.rail("GND", x, gnd)
 
-    def row(self, s: Sheet, lane: Lane, i: int) -> None:
-        """The wire from the pins to the last part, and on to the label of a signal."""
+    def row(self, s: Sheet, lane: Lane) -> None:
+        """The wire straight from the pin to the last part, and on to the label of a signal."""
         net = lane.net
         local = self.d.label == "local" and net.kind == "signal" and not net.bus
         end = self.x(lane.end(self.common + (snap(name_width(net.name)) if local else 0)))
-        if lane.pins:
-            column = self.x(self.first + 2.54 * (self.fanned - 1 - i))
-            for y in lane.pins:
+        joins: list[float] = []
+        if len(lane.pins) > 1:                              # the other pins come up or down a column
+            column = self.x(lane.column)
+            joins = [column]
+            for y in lane.pins[1:]:
                 s.wire((self.x(0), y), (column, y))
-            stops = sorted({*lane.pins, lane.y})
-            for a, b in zip(stops, stops[1:]):
+            for a, b in zip(lane.pins, lane.pins[1:]):
                 s.wire((column, a), (column, b))
-            for y in stops:
-                ways = (y in lane.pins) + (y == lane.y) + (y != stops[0]) + (y != stops[-1])
-                if ways > 2:
-                    s.junction(column, y)
-            start = column
-        else:                                               # the shell: straight down from its pin
+            for y in lane.pins[:-1]:
+                s.junction(column, y)
+        start = self.x(0)
+        if not lane.pins:                                   # the shell: down from its pin, then out
             start = self.x(-self.pin_x + (0.0 if self.d.rows == 1 else 1.27))
             s.wire((start, self.bottom + 5.08), (start, lane.y))
         taps = [self.x(at) for at in lane.taps.values()]
         gap: tuple[float, float] | None = None
         if net.series:
-            middle = self.x(self.series_at)
+            middle = self.x(self.fb_at if net.series == "fb" else self.series_at)
             gap = (round(middle - 2.54, 3), round(middle + 2.54, 3))
-        stops = sorted({start, end, *taps, *(gap or ())})
+        stops = sorted({start, end, *joins, *taps, *(gap or ())})
         for a, b in zip(stops, stops[1:]):
             if (a, b) != gap:
                 s.wire((a, lane.y), (b, lane.y))
@@ -122,22 +120,23 @@ class Side(Plan):
         net = lane.net
         if not net.series:
             return
-        part, x = net.parts[net.series], self.x(self.series_at)
+        part, x = net.parts[net.series], self.x(self.fb_at if net.series == "fb" else self.series_at)
         if isinstance(part, Resistor):
-            s.resistor_flat(part, next(refs["r"]), x, lane.y)
+            s.resistor_flat(part, next(refs["r"]), x, lane.y, beside=True)
         else:
-            s.part(part, f"FB{next(refs['fb'])}", x, lane.y, 0,
-                   {"Reference": Text(x, lane.y - 3.2, 1.27), "Spec": Text(x, lane.y + 2.9)})
+            texts = {"Reference": Text(x - 2.794, lane.y - 1.016, 1.27, RIGHT),
+                     "Spec": Text(x + 2.794, lane.y - 0.889, justify=LEFT)}
+            s.part(part, f"FB{next(refs['fb'])}", x, lane.y, 0, texts)
         pin = min(p for p, n in self.d.nets.items() if n.name == net.name and p in dict(self.pins))
         name = f"J{self.d.ref_j}_P{pin}"
-        s.small_net(name, self.x(self.series_at - 10.16) if self.out > 0 else self.x(self.series_at - 3.81), lane.y)
+        s.label(name, self.x(self.name_at), lane.y, VALUE_SIZE, end=self.out < 0)
 
     def shunt(self, s: Sheet, refs: dict[str, Iterator[int]], lane: Lane, key: str, x: float, y: float) -> None:
         """A part from a row to GND, or for the shell to its net. `y` is the line they all start on."""
         part = lane.net.parts[key]
         if key in NEAR:
             s.wire((x, lane.y), (x, y))
-            s.part(part, f"D{next(refs['d'])}", x, y + 3.81, 270, side_texts(x, y + 3.81))
+            s.part(part, f"D{next(refs['d'])}", x, y + 3.81, 270, diode_texts(x, y + 3.81))
             s.wire((x, y + 7.62), (x, y + 8.89))
         elif isinstance(part, Resistor):
             s.resistor(part, next(refs["r"]), x, lane.y, y + 3.81, y + 8.89)
@@ -172,6 +171,7 @@ def hanging(s: Sheet, net: str, x: float, y: float) -> None:
         s.rail(net, x, y, rot=180, below=True)
 
 
-def side_texts(x: float, y: float) -> dict[str, Text]:
-    return {"Reference": Text(x + 2.2, y - 1.6, 1, LEFT), "Value": Text(x + 2.2, y + 0.4, justify=LEFT),
-            "Spec": Text(x + 2.2, y + 1.7, justify=LEFT)}
+def diode_texts(x: float, y: float) -> dict[str, Text]:
+    """Reading upwards: the designator left of the diode, the part number and ratings right of it."""
+    return {"Reference": Text(x - 2.032, y, 1, upright=True), "Value": Text(x + 2.032, y, upright=True),
+            "Spec": Text(x + 3.302, y, upright=True)}

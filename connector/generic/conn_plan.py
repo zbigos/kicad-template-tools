@@ -6,16 +6,17 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from conn_pins import Net
-from kicad_blocks.sheet import name_width
+from kicad_blocks.sheet import VALUE_SIZE, name_width
 from kicad_blocks.signals import width
 
 if TYPE_CHECKING:
     from conn_gen import Conn
 
-ROW = 7.62                  # between rows
 SLOT = 12.7                 # room for one part above or below the rows
-SERIES = 20.32              # room for the parts in line, with their net names
+SERIES = 10.16              # room for the parts in line, with their net names
 SHAPE = 3.81                # of a global or hierarchical label, on top of its name
+DIODE = 7.62                # room for one diode with its texts, which read upwards beside it
+FB_STEP = 10.16             # from the resistors to the ferrites
 NEAR, FAR = ("tvs", "esd"), ("cap", "pu", "pd", "c")
 
 
@@ -25,11 +26,12 @@ def snap(x: float) -> float:
 
 @dataclass
 class Lane:
-    """One row: a net and the pins of this side that are on it."""
+    """One row: a net and the pins of this side that are on it. It runs at its first pin's height."""
     net: Net
     pins: list[float]               # their heights; none for the shell
     y: float = 0.0
     taps: dict[str, float] = field(default_factory=dict)    # part or "rail" -> distance from the pins
+    column: float = 0.0             # where its other pins join it, from the pins
 
     def end(self, common: float) -> float:
         """Where its wire stops, from the pins."""
@@ -56,7 +58,6 @@ class Plan:
             else:
                 by_name[net.name] = Lane(net, [y])
                 self.lanes.append(by_name[net.name])
-        self.fanned = len(self.lanes)                       # rows that need a column
         if d.shell_pin and out == 1:
             self.lanes.append(Lane(d.shell_pin, []))
 
@@ -64,23 +65,45 @@ class Plan:
     def plan(self, pin_x: float, text_edge: float) -> None:
         """`pin_x` and `text_edge`, the outer end of the connector's texts, are from its origin."""
         self.pin_x = pin_x
-        y = -ROW
+        column = 5.08 if self.grounds else 2.54             # past the wire that joins the GND pins
         for lane in self.lanes:
-            y = max(y + ROW, lane.pins[0] if lane.pins else self.bottom + 17.78)
-            lane.y = y
-        self.first = 5.08 if self.grounds else 2.54         # past the wire that joins the GND pins
-        columns = self.first + 2.54 * max(0, self.fanned - 1)
-        x = snap(max(columns + 5.08, (text_edge - pin_x) * self.out + 2.54))
+            lane.y = lane.pins[0] if lane.pins else self.bottom + 7.62
+            if len(lane.pins) > 1:
+                lane.column, column = column, column + 2.54
+        x = 5.08
+        self.name_at = column - 1.27                        # of the nets between a pin and its series part
+        if any(lane.net.series for lane in self.lanes):
+            longest = max(name_width(f"J{self.d.ref_j}_P{pin}", VALUE_SIZE) for pin, _ in self.pins)
+            x = max(x, self.name_at + longest)
+        x = snap(max(x, column + 2.54))
+        upright = bool(self.grounds) or column > 2.54     # wires that run down next to the pins
+        if self.out < 0 and upright and any(key in lane.net.parts for lane in self.lanes for key in NEAR):
+            x = max(x, snap(column + 5.08))         # a diode's texts stay clear of the columns
         for lane in self.lanes:
             for key in NEAR:
                 if key in lane.net.parts:
-                    x = self.place(lane, key, x)
-        self.series_at = x + 10.16
-        if any(lane.net.series for lane in self.lanes):
-            x += SERIES
+                    lane.taps[key], x = x, x + DIODE
+        kinds = {lane.net.series for lane in self.lanes} - {""}
+        # Past the last diode there must be room for the texts of what comes next.
+        diodes = any(key in lane.net.parts for lane in self.lanes for key in NEAR)
+        if kinds:
+            more = (2.54 if "r" in kinds else 5.08) if self.out < 0 else 3.81
+        else:
+            more = 2.54
+        self.series_at = x + (more if diodes else 8.89)
+        if not kinds and diodes:
+            x += more
+        # A ferrite is taller than the pin pitch, so beside resistors it stands further out.
+        self.fb_at = self.series_at + (FB_STEP if "r" in kinds else 0.0)
+        if kinds:
+            x = self.fb_at + SERIES
         for lane in self.lanes:
+            if lane.net.kind == "shell":                        # the last row: room for its name
+                x += snap(name_width(f"J{self.d.ref_j}_SHELL", VALUE_SIZE))
             for key in (*FAR, "rail"):
                 if key in lane.net.parts or key == "rail" and lane.net.kind == "power":
+                    if key in ("pu", "rail"):               # above the rows, so past the texts there
+                        x = max(x, snap((text_edge - pin_x) * self.out + 2.54))
                     x = self.place(lane, key, x)
         self.common = x + 2.54                              # where the signals' labels start
 
@@ -107,8 +130,8 @@ class Plan:
         low, used = -math.inf, x
         for bus in dict.fromkeys(lane.net.bus for lane in lanes):
             rows = [lane for lane in lanes if lane.net.bus == bus]
-            if rows[0].y <= low:
-                used = used + snap(width(self.d.bus_name(bus))) + 7.62
+            if rows[0].y - 5.08 <= low:
+                used = used + snap(max(width(self.d.bus_name(bus)), members)) + 7.62
             else:
                 used = x
             low = rows[-1].y

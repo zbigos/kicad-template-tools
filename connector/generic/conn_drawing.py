@@ -43,16 +43,15 @@ def draw(d: "Conn", s: Sheet) -> None:
              {"Value": value, "Footprint": d.footprint, "Datasheet": "", "Description": ""},
              {"Reference": Text(cx + middle, TOP - 8.89, 1.27), "Value": Text(cx + middle, TOP - 6.35, 1.27)},
              mirror=mirror)
-    low = bottom
-    for side in sides:
-        low = max(low, side.draw(s, cx))
-    shell(d, s, cx + middle, bottom, max([bottom, *(n.y for side in sides for n in side.lanes)]))
+    hang = max([bottom, *(n.y for side in sides for n in side.lanes)]) + 5.08
+    low = max([bottom, *(side.draw(s, cx, hang) for side in sides)])
+    shell(d, s, cx + middle, bottom, hang)
     if any({"esd", "tvs"} & n.parts.keys() for n in d.nets.values()):
         s.note(f"ESD and TVS parts go next to J{d.ref_j}.", MARGIN, low + 12.7)
     s.ys.append(low + 15.24)
 
 
-def shell(d: "Conn", s: Sheet, x: float, bottom: float, rows: float) -> None:
+def shell(d: "Conn", s: Sheet, x: float, bottom: float, hang: float) -> None:
     """The shield or mounting pin, unless it goes through the RC, which the right side draws."""
     if d.shell == "none" or d.shell_pin:
         return
@@ -60,8 +59,8 @@ def shell(d: "Conn", s: Sheet, x: float, bottom: float, rows: float) -> None:
     if d.shell_net == "nc":
         s.no_connect(x, y)
         return
-    # another net than GND hangs below every row, so that its long name is clear of them
-    end = y + 2.54 if d.shell_net == "GND" else max(bottom + 12.7, rows + 2.54)
+    # GND lines up with the other GND symbols. Another net hangs lower, clear of their names.
+    end = hang + (8.89 if d.shell_net == "GND" else 16.51)
     s.wire((x, y), (x, end))
     hanging(s, d.shell_net, x, end)
     s.ys.append(math.ceil(end + 5.08))
