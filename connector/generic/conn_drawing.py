@@ -3,6 +3,8 @@
 This module places the connector, its grounds and its shield or mounting pin. conn_side.py draws
 what hangs on the pins of one side."""
 import math
+from collections.abc import Iterator
+from itertools import count
 from typing import TYPE_CHECKING
 
 import conn_symbols as symbols
@@ -44,14 +46,18 @@ def draw(d: "Conn", s: Sheet) -> None:
              {"Reference": Text(cx + middle, TOP - 8.89, 1.27), "Value": Text(cx + middle, TOP - 6.35, 1.27)},
              mirror=mirror)
     hang = max([bottom, *(n.y for side in sides for n in side.lanes)]) + 5.08
-    low = max([bottom, *(side.draw(s, cx, hang) for side in sides)])
-    shell(d, s, cx + middle, bottom, hang)
+    line = hang + max([8.89, *(p.array.depth for side in sides for p in side.packages)])
+    refs: dict[str, Iterator[int]] = {"d": count(d.ref_d), "fb": count(d.ref_fb), "r": count(d.ref_r), "c": count(d.ref_c)}
+    for side in sides:
+        side.draw(s, cx, hang, line, refs)
+    low = line + 5.08
+    shell(d, s, cx + middle, bottom, line)
     if any({"esd", "tvs"} & n.parts.keys() for n in d.nets.values()):
         s.note(f"ESD and TVS parts go next to J{d.ref_j}.", MARGIN, low + 12.7)
     s.ys.append(low + 15.24)
 
 
-def shell(d: "Conn", s: Sheet, x: float, bottom: float, hang: float) -> None:
+def shell(d: "Conn", s: Sheet, x: float, bottom: float, line: float) -> None:
     """The shield or mounting pin, unless it goes through the RC, which the right side draws."""
     if d.shell == "none" or d.shell_pin:
         return
@@ -60,7 +66,7 @@ def shell(d: "Conn", s: Sheet, x: float, bottom: float, hang: float) -> None:
         s.no_connect(x, y)
         return
     # GND lines up with the other GND symbols. Another net hangs lower, clear of their names.
-    end = hang + (8.89 if d.shell_net == "GND" else 16.51)
+    end = line + (0.0 if d.shell_net == "GND" else 7.62)
     s.wire((x, y), (x, end))
     hanging(s, d.shell_net, x, end)
     s.ys.append(math.ceil(end + 5.08))

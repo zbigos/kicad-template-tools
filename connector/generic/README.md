@@ -48,6 +48,20 @@ One series part per pin: `fb` or `r`. From the connector outwards: diode, series
 The connector is in the middle and every pin is wired straight to its parts; no label joins two halves of a
 pin's circuit. Diodes come first from the pin, then the series part, then pull-ups and capacitors.
 
+## ESD arrays
+
+Name an array from gigalib with `esd=` on several pins and they share it: `"3=A:esd=PESD5V0L4UF"
+"4=B:esd=PESD5V0L4UF"`. Its channels are filled from the upper pin down, with another package when they run
+out; channels left over get no-connect flags and a warning. Each side of the connector has its own packages.
+
+| Array | Example | Notes |
+|---|---|---|
+| common GND, 2 to 6 channels | PESD12VL2BT, PESD5V0L4UF | |
+| four channels in DFN2510 | PUSB3AB4 | its NC pads get no net, so routing straight through them needs the nets assigned in the layout |
+| rail-to-rail | PRTR5V0U4D, PRTR5V0U2F, NUP1301 | VCC goes to `--pull-rail`, which must not be below the pin's voltage; no capacitor is added there |
+
+Refused: arrays with a common cathode, filters, and TVS arrays.
+
 ## Options
 
 | Option | Default | |

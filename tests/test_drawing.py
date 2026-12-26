@@ -110,6 +110,8 @@ DESIGNS: dict[str, Block] = {
     "conn": Conn(), "conn shield": Conn(size="2x04", shell="shield", shell_rc=True, pins=["1-4=D[0..3]:esd", "5-8=GND"]),
     "conn mp": Conn(size="1x06", shell="mp", shell_net="CHASSIS", label="hierarchical",
                     pins=["1-2=+12V:tvs,fb,cap", "3=CAN.H:esd,r=10R", "4=CAN.L:esd,r=10R", "5=FAULT_N:pu=10k,pd=100k", "6=GND"]),
+    "conn array": Conn(pins=["1=+3V3:tvs", "2=GND", "3=A:esd=PESD5V0L4UF,r=33R", "4=B:esd=PESD5V0L4UF",
+                             "5=C:esd=PUSB3AB4", "6=D:esd=PUSB3AB4", "7=E:esd=PRTR5V0U4D", "8=F:esd=NUP1301", "10=GND"]),
     "conn plain": Conn(size="2x03", numbering="counter_clockwise", label="local", pins=["1=+5V", "2=A", "3=B:esd", "4=nc", "6=GND"])}
 
 

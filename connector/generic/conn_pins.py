@@ -3,6 +3,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
+from conn_array import read_array
 from kicad_blocks import Cap, Part, Resistor, any_part, cap, find_c0g, resistor
 from kicad_blocks.parts import gigalib
 from kicad_blocks.symbols import is_ground
@@ -163,7 +164,12 @@ class Parts:
         diode = any_part(value or (ESD if key == "esd" else auto_tvs(volts)), key)
         pinout = diode.fields["Pinout"]
         if pinout not in (("1:K 2:A", "1:A1 2:A2") if key == "esd" else ("1:K 2:A",)):
-            raise ValueError(f"{key}={diode.mpn}: a single diode with two pins is needed, not {pinout}.")
+            array = read_array(diode) if key == "esd" else None
+            if not array:
+                what = "a two-pin diode or an array with a common GND" if key == "esd" else "a two-pin diode"
+                raise ValueError(f"{key}={diode.mpn}: {what} is needed, not {pinout}.")
+            if array.supply is not None and (volts_of(self.pull_rail) or 0.0) < volts:
+                raise ValueError(f"{key}={diode.mpn} clamps to --pull-rail {self.pull_rail}, under the pin's {volts:g} V.")
         if number(diode, "Vrwm", "V") < volts:
             raise ValueError(f"{key}={diode.mpn} stands {diode.fields['Vrwm']}, the pin has {volts:g} V.")
         return diode

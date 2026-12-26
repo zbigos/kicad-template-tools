@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[2] / "common"), str(HERE.parent)]
 import conn_drawing as drawing  # noqa: E402
 import conn_symbols as symbols  # noqa: E402
+from conn_array import read_array  # noqa: E402
 from conn_pins import Net, Parts, expand, net_of  # noqa: E402
 from kicad_blocks import PORTS, Block, DesignError, Node, Sheet, any_cap, main, resistor, smallest_paper  # noqa: E402
 
@@ -117,10 +118,27 @@ class Conn(Block):
             self.warnings.append(f"pins {', '.join(map(str, unlisted))} are not listed and stay unconnected.")
         if not any(n.kind == "gnd" for n in self.nets.values()):
             self.warnings.append("no pin is GND.")
+        for (_, mpn), (used, channels) in sorted(self.array_use().items()):
+            if used % channels:
+                self.warnings.append(f"{used} pins on one side name {mpn}, which has {channels} channels: "
+                                     f"{-used % channels} stay unused.")
         for kind, part, what in (("signal", "esd", "ESD protection"), ("power", "tvs", "a TVS")):
             bare = sorted({n.name for n in self.nets.values() if n.kind == kind and part not in n.parts})
             if bare:
                 self.warnings.append(f"without {what}: {', '.join(bare)}.")
+
+    def array_use(self) -> dict[tuple[int, str], tuple[int, int]]:
+        """(side, part number) -> (nets naming it, its channels). Each side has its own packages."""
+        out: dict[tuple[int, str], tuple[int, int]] = {}
+        seen: set[str] = set()
+        for pin, net in sorted(self.nets.items()):
+            part = net.parts.get("esd")
+            array = read_array(part) if part and part.fields["Pinout"] not in ("1:K 2:A", "1:A1 2:A2") else None
+            if array and net.name not in seen:
+                seen.add(net.name)
+                key = drawing.side_of(self, pin), array.part.mpn
+                out[key] = out.get(key, (0, 0))[0] + 1, len(array.channels)
+        return out
 
     def add_shell(self) -> None:
         if self.shell_rc:

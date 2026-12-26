@@ -1,8 +1,9 @@
 """One side of the connector. Every net runs straight out from its pin, at the pin pitch. Parts to GND hang in one line below the rows, pull-ups and supply
 symbols stand in one line above them. Signals end in their label, or in their bus."""
 from collections.abc import Iterator
-from itertools import count, groupby
+from itertools import groupby
 
+from conn_array import draw_array
 from conn_plan import FAR, NEAR, Lane, Plan, snap
 from kicad_blocks import Cap, Resistor, Sheet, Text
 from kicad_blocks.sheet import LEFT, RIGHT, VALUE_SIZE, name_width
@@ -15,12 +16,11 @@ class Side(Plan):
     def x(self, distance: float) -> float:
         return round(self.cx + self.pin_x + self.out * distance, 3)
 
-    def draw(self, s: Sheet, cx: float, hang: float) -> float:
-        """`hang` is the line the parts below the rows start on, the same on both sides.
-        Returns the lowest point it used."""
+    def draw(self, s: Sheet, cx: float, hang: float, line: float, refs: dict[str, Iterator[int]]) -> None:
+        """`hang` is the line the parts below the rows start on and `line` the one their GND symbols
+        hang on, both the same on both sides. `refs` count the designators of the whole block."""
         self.cx = cx
-        refs = self.references()
-        self.join_grounds(s, hang + 8.89)
+        self.join_grounds(s, line)
         for pin, y in self.pins:
             net = self.d.nets.get(pin)
             if not net or net.kind == "nc":
@@ -39,29 +39,22 @@ class Side(Plan):
                     assert isinstance(part, Resistor)
                     s.resistor(part, next(refs["r"]), x, stand - 6.35, stand - 2.54, lane.y)
                     s.rail(self.d.pull_rail, x, stand - 6.35)
-                else:
-                    self.shunt(s, refs, lane, key, x, hang)
+                elif not (lane.array and key.startswith("esd")):
+                    self.shunt(s, refs, lane, key, x, hang, line)
                     grounds.append((x, self.d.shell_net if lane.net.kind == "shell" else "GND"))
             self.series(s, refs, lane)
-        ground_line(s, grounds, hang + 8.89)
+        for package in self.packages:
+            x = self.x(package.at)
+            taken = [(lane.y, channel) for lane, channel in package.used]
+            draw_array(s, package.array, f"D{next(refs['d'])}", x, hang, line, taken, self.d.pull_rail)
+            grounds.append((x, "GND"))
+        ground_line(s, grounds, line)
         for bus, rows, at in self.buses():
             start = self.x(self.common)
             out = collect(s, {lane.y: lane.net.name for lane in rows}, start, self.x(at) - start,
                           rows[0].y - 5.08, self.out)
             bus_label(s, self.d.bus_name(bus), self.d.label, *out, "bidirectional", self.out)
         s.xs.append(cx + self.out * self.extent())
-        return hang + 13.97 if grounds or self.grounds else hang
-
-    def references(self) -> dict[str, Iterator[int]]:
-        """Designators go on from the left side to the right one."""
-        before = [n for p, n in self.d.nets.items() if self.out == 1 and self.d.rows == 2
-                  and p not in dict(self.pins)]
-        seen = list({n.name: n for n in before if n.kind in ("signal", "power")}.values())
-        used = {k: sum(k in n.parts for n in seen) for k in ("tvs", "esd", "fb", "r", "pu", "pd", "c", "cap")}
-        d = self.d
-        return {"d": count(d.ref_d + used["tvs"] + used["esd"]), "fb": count(d.ref_fb + used["fb"]),
-                "r": count(d.ref_r + used["r"] + used["pu"] + used["pd"]),
-                "c": count(d.ref_c + used["c"] + used["cap"])}
 
     def join_grounds(self, s: Sheet, gnd: float) -> None:
         """The GND pins of this side on one wire, down to a symbol."""
@@ -131,20 +124,21 @@ class Side(Plan):
         name = f"J{self.d.ref_j}_P{pin}"
         s.label(name, self.x(self.name_at), lane.y, VALUE_SIZE, end=self.out < 0)
 
-    def shunt(self, s: Sheet, refs: dict[str, Iterator[int]], lane: Lane, key: str, x: float, y: float) -> None:
+    def shunt(self, s: Sheet, refs: dict[str, Iterator[int]], lane: Lane, key: str, x: float, y: float,
+              line: float) -> None:
         """A part from a row to GND, or for the shell to its net. `y` is the line they all start on."""
         part = lane.net.parts[key]
         if key in NEAR:
             s.wire((x, lane.y), (x, y))
             s.part(part, f"D{next(refs['d'])}", x, y + 3.81, 270, diode_texts(x, y + 3.81))
-            s.wire((x, y + 7.62), (x, y + 8.89))
+            s.wire((x, y + 7.62), (x, line))
         elif isinstance(part, Resistor):
-            s.resistor(part, next(refs["r"]), x, lane.y, y + 3.81, y + 8.89)
+            s.resistor(part, next(refs["r"]), x, lane.y, y + 3.81, line)
         else:
             assert isinstance(part, Cap)
             s.wire((x, lane.y), (x, y + 1.27))
             s.cap(part, next(refs["c"]), x, y + 3.81)
-            s.wire((x, y + 6.35), (x, y + 8.89))
+            s.wire((x, y + 6.35), (x, line))
 
 
 def ground_line(s: Sheet, parts: list[tuple[float, str]], y: float) -> None:

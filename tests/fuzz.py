@@ -222,7 +222,11 @@ CHOICES: dict[type[Block], Choices] = {
         "pins": [["1=+5V", "2=GND", "3=A:esd", "4=CLK_156M25_FPGA_MGT", "5=B:r=33R", "10=GND"],
                  ["1-2=+12V_ANALOG_INPUT:tvs,fb,cap", "3-4=GND", "5-8=FPGA_DATA[0..3]:esd,r=33R", "9=nc", "10=GND"],
                  ["1=FRONT_PANEL.SPI_SCK:esd,fb", "2=FRONT_PANEL.SPI_MOSI:esd,pu=10k,pd=100k,c=100p", "3=I2C.SDA", "4=I2C.SCL", "5=GND",
-                  "6=VBUS:v=5,cap", "7=RESET_REQUEST_FROM_PANEL_N:pu=4k7,c=1n", "10=GND"]],
+                  "6=VBUS:v=5,cap", "7=RESET_REQUEST_FROM_PANEL_N:pu=4k7,c=1n", "10=GND"],
+                 ["1=+5V:tvs", "2=GND", "3=A:esd=PESD5V0L4UF,r=33R", "4=B:esd=PESD5V0L4UF", "5=C:esd=PESD5V0L4UF,pu=10k,c=100p",
+                  "6=D:esd=PUSB3AB4", "7=E:esd=PUSB3AB4", "8=F:esd=PESD12VL2BT,r=33R", "10=GND"],
+                 ["1=FRONT_PANEL.SPI_SCK:esd=PRTR5V0U4D,r=33R", "2=A:esd=PRTR5V0U2F,v=1.8", "3=B:esd=NUP1301,fb", "4=C:esd",
+                  "5=GND", "6=+12V:tvs,fb,cap", "7=D:esd=PRTR5V0U4D", "10=GND"]],
         "label": KINDS, "value": [None, "FRONT_PANEL_HEADER"], "io_volts": [1.8, 3.3], "pull_rail": RAILS[1:],
         "ref_j": REF, "ref_d": REF, "ref_fb": REF, "ref_r": REF, "ref_c": REF},
     lmk1c_gen.Buffer: {

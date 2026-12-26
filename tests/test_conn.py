@@ -1,4 +1,6 @@
 """The generic connector: what each pin gets, and what is refused."""
+import re
+
 import pytest
 from conn_gen import Conn
 
@@ -57,6 +59,25 @@ def test_shell_through_rc() -> None:
 ])
 def test_refused(pins: list[str], expected: str) -> None:
     assert expected in problems(pins=pins)
+
+
+@pytest.mark.parametrize("mpn, packages", [("PESD5V0L4UF", 2), ("PESD12VL2BT", 3), ("PUSB3AB4", 2),
+                                           ("PRTR5V0U4D", 2), ("NUP1301", 5)])
+def test_arrays_share_packages(mpn: str, packages: int) -> None:
+    pins = [f"{i}={name}:esd={mpn}" for i, name in enumerate("ABCDE", 1)]
+    d = Conn(size="1x06", pins=[*pins, "6=GND"])
+    placed = re.findall(rf'\(lib_id "[^"]*:{mpn}"\)', d.schematic())
+    assert len(placed) == packages
+    assert any("stay unused" in w for w in d.warnings) == (packages * d.array_use()[(1, mpn)][1] > 5)
+
+
+@pytest.mark.parametrize("mpn", ["IP4234CZ6", "MMBZ12VDL", "PESD5V0X1BT"])
+def test_arrays_without_a_common_ground_are_refused(mpn: str) -> None:
+    assert "array with a common GND" in problems(pins=[f"1=A:esd={mpn}"])
+
+
+def test_rail_to_rail_needs_a_high_enough_rail() -> None:
+    assert "under the pin" in problems(pins=["1=A:esd=PRTR5V0U4D,v=5"], pull_rail="+3V3")
 
 
 def test_all_problems_at_once() -> None:

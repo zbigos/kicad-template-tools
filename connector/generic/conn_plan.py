@@ -5,6 +5,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from conn_array import Array, Tap, clear_of, read_array
 from conn_pins import Net
 from kicad_blocks.sheet import VALUE_SIZE, name_width
 from kicad_blocks.signals import width
@@ -25,6 +26,14 @@ def snap(x: float) -> float:
 
 
 @dataclass
+class Package:
+    """An array on this side, and the rows on its channels."""
+    array: Array
+    at: float                                       # its origin, from the pins
+    used: list[tuple["Lane", tuple[Tap, ...]]]
+
+
+@dataclass
 class Lane:
     """One row: a net and the pins of this side that are on it. It runs at its first pin's height."""
     net: Net
@@ -32,6 +41,7 @@ class Lane:
     y: float = 0.0
     taps: dict[str, float] = field(default_factory=dict)    # part or "rail" -> distance from the pins
     column: float = 0.0             # where its other pins join it, from the pins
+    array: Array | None = None      # of its ESD protection
 
     def end(self, common: float) -> float:
         """Where its wire stops, from the pins."""
@@ -79,9 +89,17 @@ class Plan:
         upright = bool(self.grounds) or column > 2.54     # wires that run down next to the pins
         if self.out < 0 and upright and any(key in lane.net.parts for lane in self.lanes for key in NEAR):
             x = max(x, snap(column + 5.08))         # a diode's texts stay clear of the columns
+        self.packages: list[Package] = []
+        for lane in self.lanes:
+            pinout = lane.net.parts["esd"].fields["Pinout"] if "esd" in lane.net.parts else ""
+            if pinout not in ("", "1:K 2:A", "1:A1 2:A2"):
+                lane.array = read_array(lane.net.parts["esd"])
         for lane in self.lanes:
             for key in NEAR:
-                if key in lane.net.parts:
+                if key == "esd" and lane.array:
+                    if not any(lane is other for p in self.packages for other, _ in p.used):
+                        x = self.pack(lane, x)
+                elif key in lane.net.parts:
                     lane.taps[key], x = x, x + DIODE
         kinds = {lane.net.series for lane in self.lanes} - {""}
         # Past the last diode there must be room for the texts of what comes next.
@@ -106,6 +124,22 @@ class Plan:
                         x = max(x, snap((text_edge - pin_x) * self.out + 2.54))
                     x = self.place(lane, key, x)
         self.common = x + 2.54                              # where the signals' labels start
+
+    def pack(self, first: Lane, x: float) -> float:
+        """Takes room for an array and gives its channels to the next rows that name it, the upper
+        ones nearest the connector. Returns where it ends."""
+        assert first.array
+        array = clear_of(first.array, name_width(self.d.pull_rail) / 2)
+        at = snap(x + array.half - 2.54)
+        channels = sorted(array.channels, key=lambda c: min(at + self.out * t.column for t in c))
+        taken = [id(other) for p in self.packages for other, _ in p.used]
+        waiting = [n for n in self.lanes if n.array and n.array.part.mpn == array.part.mpn and id(n) not in taken]
+        package = Package(array, at, list(zip(waiting, channels)))
+        for lane, channel in package.used:
+            for i, t in enumerate(channel):
+                lane.taps[f"esd{i}"] = round(at + self.out * t.column, 3)
+        self.packages.append(package)
+        return snap(at + array.half + 2.54)
 
     def place(self, lane: Lane, key: str, x: float) -> float:
         """Takes the next slot for a part, with a long net name centred in it. Returns where it ends."""
