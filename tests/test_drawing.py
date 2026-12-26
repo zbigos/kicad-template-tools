@@ -21,6 +21,7 @@ from artix7_gen import Supplies
 from artix7_io_gen import Pins
 from clearclock_gen import DiffClock
 from cmos_gen import Clock
+from conn_gen import Conn
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
 from filter_gen import RailFilter
@@ -105,7 +106,11 @@ DESIGNS: dict[str, Block] = {
     "ads1299 small": ads1299_gen.Ads1299(part="ADS1299-4PAG", clock="output", no_bias=True),
     "lm2991": Lm2991(), "lm2991 net": Lm2991(en_signal="NEG_OFF", en_signal_type="hierarchical"),
     "led": Leds(), "led odd": Leds(leds=7, bus_kind="local", pulldown="none"),
-    "led long": Leds(leds=8, grid="2x2", bus="FPGA_STATUS_LED_N", bus_kind="global")}
+    "led long": Leds(leds=8, grid="2x2", bus="FPGA_STATUS_LED_N", bus_kind="global"),
+    "conn": Conn(), "conn shield": Conn(size="2x04", shell="shield", shell_rc=True, pins=["1-4=D[0..3]:esd", "5-8=GND"]),
+    "conn mp": Conn(size="1x06", shell="mp", shell_net="CHASSIS", label="hierarchical",
+                    pins=["1-2=+12V:tvs,fb,cap", "3=CAN.H:esd,r=10R", "4=CAN.L:esd,r=10R", "5=FAULT_N:pu=10k,pd=100k", "6=GND"]),
+    "conn plain": Conn(size="2x03", numbering="counter_clockwise", label="local", pins=["1=+5V", "2=A", "3=B:esd", "4=nc", "6=GND"])}
 
 
 def point(at: Any) -> tuple[float, float]:

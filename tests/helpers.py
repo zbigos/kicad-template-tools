@@ -35,10 +35,11 @@ RASPBERRY_PI = ROOT / "mcu" / "raspberry-pi"
 RP2040, RP2350 = RASPBERRY_PI / "rp2040", RASPBERRY_PI / "rp2350"
 
 LED = ROOT / "led" / "driver" / "lowside"
+CONN = ROOT / "connector" / "generic"
 
 for folder in (ROOT / "common", SWITCHING, AP61300, MAX20408, AP63356, AP63356_INV, TPS51200, LINEAR, *LDOS, *NEGATIVE, FILTER, ARTIX7, ARTIX7_IO,
                DDR3, QSPI_FLASH, SFP, USB_C, USB_PD, FT232H, RASPBERRY_PI, RP2040, RP2350, ROOT / "clock", CRYSTAL, CMOS, CLEARCLOCK,
-               DIFFERENTIAL, LVCMOS, ADS1299, TMUX1109, LMK1C, LED):
+               DIFFERENTIAL, LVCMOS, ADS1299, TMUX1109, LMK1C, LED, CONN):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 

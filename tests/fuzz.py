@@ -18,6 +18,7 @@ from artix7_gen import Supplies
 from artix7_io_gen import Pins
 from clearclock_gen import DiffClock
 from cmos_gen import Clock
+from conn_gen import Conn
 from ddr3_gen import Ddr3
 from diffconv_gen import DiffConverter
 from filter_gen import RailFilter
@@ -215,6 +216,15 @@ CHOICES: dict[type[Block], Choices] = {
         "rail": ["+5V", "+12V"], "vin": [None], "current": [1.0, 2.0, 5.0], "mosfet": ["PMGD175XNE", "PMDT290UNE"],
         "bus": ["LED", "D", "FPGA_STATUS_LED_N"], "bus_kind": KINDS, "first": [0, 8], "order": [[]], "pulldown": ["100k", "none"],
         "gate_resistor": ["100R", "1k"], "r_case": CASES, "vgate": [3.3, 1.8], "ref_d": REF, "ref_r": REF, "ref_q": REF},
+    Conn: {
+        "size": ["2x05", "2x08", "1x10", "1x24"], "numbering": ["odd_even", "counter_clockwise", "top_bottom"],
+        "shell": ["none", "shield", "mp"], "shell_net": ["GND", "CHASSIS_FRONT_PANEL", "GND_CHASSIS", "nc"], "shell_rc": [False, True],
+        "pins": [["1=+5V", "2=GND", "3=A:esd", "4=CLK_156M25_FPGA_MGT", "5=B:r=33R", "10=GND"],
+                 ["1-2=+12V_ANALOG_INPUT:tvs,fb,cap", "3-4=GND", "5-8=FPGA_DATA[0..3]:esd,r=33R", "9=nc", "10=GND"],
+                 ["1=FRONT_PANEL.SPI_SCK:esd,fb", "2=FRONT_PANEL.SPI_MOSI:esd,pu=10k,pd=100k,c=100p", "3=I2C.SDA", "4=I2C.SCL", "5=GND",
+                  "6=VBUS:v=5,cap", "7=RESET_REQUEST_FROM_PANEL_N:pu=4k7,c=1n", "10=GND"]],
+        "label": KINDS, "value": [None, "FRONT_PANEL_HEADER"], "io_volts": [1.8, 3.3], "pull_rail": RAILS[1:],
+        "ref_j": REF, "ref_d": REF, "ref_fb": REF, "ref_r": REF, "ref_c": REF},
     lmk1c_gen.Buffer: {
         "mpn": ["LMK1C1106PWR", "LMK1C1108PWR"], "vdd": [3.3, 1.8], "vdd_net": RAILS[1:], "in_net": ["CLK_2M048", "OSC_REFERENCE_CLOCK_2M048"],
         "in_type": KINDS, "out": [["ADS_CLK1", "FPGA_CLK"], ["-", "-", "A", "-", "-", "B"], ["CLK_LEFT_HEMISPHERE_ADC", "-", "B", "C", "D", "E"]],
