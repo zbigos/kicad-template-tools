@@ -214,7 +214,7 @@ CHOICES: dict[type[Block], Choices] = {
     Leds: {
         "leds": [1, 2, 3, 7, 12, 17], "grid": [None], "colours": [["red"], ["red", "amber", "green"]], "size": ["0402", "0603", "1206"],
         "rail": ["+5V", "+12V"], "vin": [None], "current": [1.0, 2.0, 5.0], "mosfet": ["PMGD175XNE", "PMDT290UNE"],
-        "bus": ["LED", "D", "FPGA_STATUS_LED_N"], "bus_kind": KINDS, "first": [0, 8], "order": [[]], "pulldown": ["100k", "none"],
+        "bus": ["LED", "D", "FPGA_STATUS_LED_N"], "bus_kind": KINDS, "first": [None, 0, 8], "order": [[]], "pulldown": ["100k", "none"],
         "gate_resistor": ["100R", "1k"], "r_case": CASES, "vgate": [3.3, 1.8], "ref_d": REF, "ref_r": REF, "ref_q": REF},
     Conn: {
         "size": ["2x05", "2x08", "1x10", "1x24"], "numbering": ["odd_even", "counter_clockwise", "top_bottom"],
