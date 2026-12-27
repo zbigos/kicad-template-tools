@@ -2,7 +2,7 @@
 """N LEDs from a supply rail, each through a resistor and switched by half a dual N-MOSFET.
 
     python3 led_gen.py                                   # 4 green LEDs on +5V, 2x2
-    python3 led_gen.py --leds 8 --grid 2x2 --colours red green --order 3 2 1 0 ...
+    python3 led_gen.py --leds 8 --grid 2x2 --colours red green --order 2 1 4 3 6 5 8 7
 
 The gates are the members of a bus. --order says which signal drives which position.
 --grid counts dual MOSFET blocks. Grids too tall for one A4 sheet are written as several.
@@ -48,7 +48,7 @@ class Leds(Block):
     vgate: float = 3.3
     bus: str = "LED"
     bus_kind: str = "hierarchical"
-    first: int = 0                      # number of the first gate signal
+    first: int | None = None            # number of the first gate signal, default ref_d
     order: list[str] = field(default_factory=list)     # signal of each position
     pulldown: str = "100k"              # or none
     gate_resistor: str = "100R"
@@ -64,7 +64,8 @@ class Leds(Block):
         if n < 1:
             raise DesignError(["--leds must be at least 1."])
         pairs = (n + 1) // 2
-        self.geo = geometry(f"{self.bus}{self.first + n - 1}", self.ref_r + 2 * n - 1)
+        self.start = self.ref_d if self.first is None else self.first
+        self.geo = geometry(f"{self.bus}{self.start + n - 1}", self.ref_r + 2 * n - 1)
         widest = int((285 - self.geo.x0) // self.geo.width)
         cols = max(1, min(math.isqrt(pairs), widest))
         a, _, b = (self.grid or f"{cols}x{math.ceil(pairs / cols)}").partition("x")
@@ -77,7 +78,7 @@ class Leds(Block):
         if volts is None:
             volts = float(self.rail.lstrip("+").replace("V", ".").rstrip("."))
         self.volts = volts
-        signals = list(range(self.first, self.first + n))
+        signals = list(range(self.start, self.start + n))
         self.signals = [int(v) for v in self.order] or signals
         if sorted(self.signals) != signals:
             bad.append(f"--order must list each of {signals[0]} to {signals[-1]} once.")
@@ -148,7 +149,7 @@ class Leds(Block):
 
     @property
     def label(self) -> str:
-        return f"{self.bus}[{self.first}..{self.first + self.leds - 1}]"
+        return f"{self.bus}[{self.start}..{self.start + self.leds - 1}]"
 
     def library_symbol(self) -> Node | None:
         return None
@@ -163,7 +164,7 @@ class Leds(Block):
                 row %= self.per_sheet
             if c.led:
                 lowest[col] = max(lowest.get(col, 0), row)
-            half(sheet, c, self.geo, self.fet.symbol, self.fet.mpn, self.rail,
+            half(sheet, c, self.geo, self.fet, self.rail,
                  self.geo.x0 + self.geo.width * col, TOP + ROW * row)
         buses(sheet, self.geo, lowest, self.label, self.bus_kind)
 

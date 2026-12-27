@@ -187,3 +187,17 @@ def test_labels_have_a_straight_bit_of_wire(name: str) -> None:
         at = point(next(c for c in item if c[0] == "at"))
         ends = [b if a == at else a for a, b in wires if at in (a, b)]
         assert len(ends) == 1 and ends[0][1] == at[1], f"{item[1]}: {ends}"
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_parts_on_the_board_have_a_footprint(name: str) -> None:
+    """The generic connector is the one exception: it has no part, and --footprint is empty unless given."""
+    design = DESIGNS[name]
+    items: Any = parse(design.schematic())
+    missing = []
+    for item in (i for i in items if i[0] == "symbol"):
+        fields = {str(c[1]): str(c[2]) for c in item if c[0] == "property"}
+        connector = isinstance(design, Conn) and fields["Reference"] == f"J{design.ref_j}" and not design.footprint
+        if str(next(c[1] for c in item if c[0] == "on_board")) == "yes" and not fields.get("Footprint") and not connector:
+            missing.append(fields["Reference"])
+    assert missing == []

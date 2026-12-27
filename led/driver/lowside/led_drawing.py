@@ -5,7 +5,7 @@ In a block, transistor A sits in the corner between the drain and the gate of tr
 from dataclasses import dataclass
 from typing import Any, cast
 
-from kicad_blocks import LEFT, Resistor, Sheet, Text, gigalib_symbol, library_pins
+from kicad_blocks import LEFT, Part, Resistor, Sheet, Text, gigalib_symbol, library_pins
 from kicad_blocks.sheet import RIGHT, name_width
 
 TOP, ROW = 38.1, 54.61          # first rail symbol, block pitch downwards
@@ -64,18 +64,19 @@ def geometry(name: str, last_pulldown: int) -> Geometry:
     return Geometry(name_width(name), 1.27 * (len(str(last_pulldown)) - 1))
 
 
-def half(s: Sheet, c: Led, g: Geometry, mosfet: str, value: str, rail: str, bus: float, top: float) -> None:
+def half(s: Sheet, c: Led, g: Geometry, fet: Part, rail: str, bus: float, top: float) -> None:
     """Rail, resistor, LED, transistor, and the gate with its resistor and pull-down."""
     a = c.unit == 1
     ya, yb, gnd = top + 27.94, top + 34.29, top + 41.91
     xm, ym = (bus + g.fet - 8.89, ya) if a else (bus + g.fet, yb)
     x, name = xm + 2.54, f"Q{c.ref_q}{'A' if a else 'B'}"
+    mosfet = fet.symbol
     s.parts.add(mosfet)
     pins = [p.number for p in library_pins(cast(list[Any], gigalib_symbol(mosfet))) if p.unit == c.unit]
     texts = {"Reference": Text(xm + 5.08, ym - 1.27, 1.27, LEFT)}
     if not a:
         texts["Value"] = Text(xm + 5.08, ym + 1.27, 0.635, LEFT)
-    s.symbol(mosfet, xm, ym, f"Q{c.ref_q}", pins, {"Value": value}, texts, unit=c.unit)
+    s.symbol(mosfet, xm, ym, f"Q{c.ref_q}", pins, {"Value": fet.mpn, **fet.fields}, texts, unit=c.unit)
     if c.led is None or c.r is None:            # spare transistor: gate and source to GND
         s.no_connect(x, ym - 5.08)
         low = ym + 5.08
@@ -92,7 +93,7 @@ def half(s: Sheet, c: Led, g: Geometry, mosfet: str, value: str, rail: str, bus:
              {"Reference": Text(x + dx, top + 13.97, 1.27, side),
               "Colour": Text(x + dx, top + 16.51, 0.635, side)}, rot=90)
     s.wire((x, top + 17.78), (x, ym - 5.08))
-    s.upright(f"D{c.ref_d}_K", x, ym - 5.08)
+    s.upright(f"D{c.ref_d}_K", x, ya - 5.08)        # level on A and B
     s.wire((x, ym + 5.08), (x, gnd))
     s.rail("GND", x, gnd)
     start, xr = bus + 2.54, bus + g.gate

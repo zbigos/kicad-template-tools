@@ -22,14 +22,21 @@ python3 led_gen.py --leds 8 --grid 2x2 --colours red green blue amber
 | `--vgate` | 3.3 | gate drive, volts (checked only) |
 | `--bus` | LED | bus and net name |
 | `--bus-kind` | hierarchical | local, hierarchical, global |
-| `--first` | 0 | number of the first signal |
-| `--order` | 0 1 2 ... | signal of each position, row by row |
+| `--first` | `--ref-d` | number of the first signal |
+| `--order` | 1 2 3 ... | signal of each position, row by row |
 | `--pulldown` | 100k | gate pull-down, or `none` |
 | `--gate-resistor` | 100R | series gate resistor |
 | `--r-case` | 0402 | resistor size |
 | `--ref-d`, `--ref-r`, `--ref-q` | 1 | first designators |
 
 Nets: `<bus>[first..last]` (input), `D1_A`, `D1_K`, `Q1A_G`, the rail, GND.
+By default the signal numbers follow the LED designators: `LED1` drives D1, and with `--ref-d 9`, `LED9` drives D9.
+
+**Order on the PCB:** with the MOSFETs in a row, the two gates of a dual come out on opposite sides,
+so the gate resistors can end up in the order 2, 1, 4, 3, ... while the LEDs run 1, 2, 3, 4, ...
+A bus in plain order then crosses inside every pair. It depends on the placement. Prefer swapping the
+two signals of each pair at the source (free on an FPGA). `--order 2 1 4 3` also works, but it changes
+which signal drives which LED, so the numbers stop matching.
 
 More rows than fit on one sheet (3, or 2 if wide) give several A4 files (`name_1`, `name_2`, ...). `--paste` gives one fragment with all rows.
 With an odd number of LEDs the spare transistor has gate and source on GND.
